@@ -53,3 +53,22 @@ export function formatDistance(km: number, region: RegionId): string {
   if (value < 0.1) return `0.1 ${unit}`
   return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${unit}`
 }
+
+/** A reader farther than this from every place in a city is not "near" it (about 50 miles). */
+export const FAR_KM = 80
+
+/** Distance in km from a spot to the closest of the given places, or null with no places. */
+export function nearestKm(spot: Spot, places: readonly Spot[]): number | null {
+  let best: number | null = null
+  for (const place of places) {
+    const km = distanceKm(spot, place)
+    if (best == null || km < best) best = km
+  }
+  return best
+}
+
+/** True when a fix is too far from the city's places for a distance sort to mean anything. */
+export function isFarFromCity(spot: Spot, places: readonly Spot[]): boolean {
+  const km = nearestKm(spot, places)
+  return km != null && km > FAR_KM
+}

@@ -15,7 +15,7 @@ import { ScoreBadge, scoreBand } from '../components/ScoreBadge.tsx'
 import { areaName as cityName, areaPhrase, areaTitle, cityPath, regionOf } from '../lib/city.ts'
 import { useCityCatalog } from '../lib/use-city.ts'
 import { hasHours, isPlaceOpen } from '../lib/hours.ts'
-import { distanceKm, formatDistance, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
+import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
 import { countPlaces } from '../lib/format.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
 import { usePageMeta } from '../lib/meta.ts'
@@ -95,7 +95,9 @@ export function ExplorePage() {
     }
   })
   // Near me (E1): the reader's last fix this session, or null for the guide's own order.
-  const [near, setNear] = useState<Spot | null>(() => readNearMe())
+  const [nearFix, setNear] = useState<Spot | null>(() => readNearMe())
+  // A fix taken in another city is kept for the tab but does not sort or centre this city.
+  const near = nearFix && !isFarFromCity(nearFix, places) ? nearFix : null
   const [locating, setLocating] = useState(false)
   const [nearNote, setNearNote] = useState('')
   const region = regionOf(city)
@@ -123,7 +125,9 @@ export function ExplorePage() {
     setNearNote('')
     const result = await locate()
     setLocating(false)
-    if ('spot' in result) {
+    if ('spot' in result && isFarFromCity(result.spot, places)) {
+      setNearNote('You are too far from this city to sort by distance, so the list keeps its usual order.')
+    } else if ('spot' in result) {
       setNear(result.spot)
       saveNearMe(result.spot)
     } else {
