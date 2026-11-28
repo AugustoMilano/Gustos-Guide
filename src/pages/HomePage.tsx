@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { NearMeCta } from '../components/NearMeCta.tsx'
 import { NightBox } from '../components/NightBox.tsx'
 import { SmartResults } from '../components/SmartResults.tsx'
 import { HOME_FEATURED } from '../content/home-featured.ts'
@@ -64,6 +65,7 @@ export function HomePage() {
       <section className="hero on-navy relative overflow-hidden">
         <div className="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32">
           <h1 className="max-w-3xl font-serif text-5xl italic leading-[1.05] text-cream sm:text-6xl">{areaName(city)}</h1>
+          <NearMeCta city={city} />
           <form className="mt-5" role="search" onSubmit={(event) => event.preventDefault()}>
             <label className="field home-search" htmlFor="home-search">
               <span className="text-cream">Search guides and places</span>

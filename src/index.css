@@ -6860,3 +6860,102 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
   .top-podium .fork-lg .fork-svg svg { width: 52px; height: 52px; }
   .top-podium-card.is-first { padding-top: 0.7rem; }
 }
+
+/* Near me quick action on every city home (Nov 2026). Coral card in the hero, above the search. */
+.near-cta {
+  margin-top: 1.1rem;
+  max-width: 30rem;
+}
+
+.near-cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 16px 10px 12px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ff6a45, #ff5330);
+  color: #181818;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgb(255 83 48 / 38%), inset 0 1px 0 rgb(255 255 255 / 35%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.near-cta-btn:active { transform: scale(0.985); }
+
+.near-cta-btn:focus-visible {
+  outline: 3px solid #fffaf3;
+  outline-offset: 3px;
+}
+
+.near-cta-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fffaf3;
+  color: #ff5330;
+}
+
+.near-cta-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.near-cta-copy strong {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.near-cta-copy small {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.near-cta-arrow {
+  flex: none;
+  margin-left: auto;
+  opacity: 0.75;
+}
+
+.near-cta-btn[aria-busy='true'] .near-cta-icon { animation: near-cta-pulse 1.1s ease-in-out infinite; }
+
+@keyframes near-cta-pulse {
+  50% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.near-cta-note {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fffaf3;
+  color: #181818;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.near-cta-note p { margin: 0; }
+
+@media (hover: hover) {
+  .near-cta-btn:hover { box-shadow: 0 14px 34px rgb(255 83 48 / 48%), inset 0 1px 0 rgb(255 255 255 / 35%); transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .near-cta-btn, .near-cta-btn[aria-busy='true'] .near-cta-icon { animation: none; transition: none; }
+}
