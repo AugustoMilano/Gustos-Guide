@@ -60,7 +60,23 @@ export function CollectionPage() {
     return (
       <main id="main" tabIndex={-1} className="mx-auto min-h-dvh max-w-3xl px-4 pt-28 outline-none" aria-busy="true">
         <p className="sr-only">Loading</p>
-        <div className="skeleton h-12 w-48" />
+        <div className="skeleton h-4 w-24" />
+        <div className="skeleton mt-2 h-9 w-48" />
+        <div className="mt-5 flex gap-2" aria-hidden="true">
+          {[0, 1, 2, 3].map((item) => <div key={item} className="skeleton h-11 w-14 rounded-full" />)}
+        </div>
+        <ul className="mt-4 space-y-3" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((item) => (
+            <li key={item} className="collection-skel flex items-center gap-3 border-2 border-ink/15 bg-[#fffaf3] p-3">
+              <div className="skeleton h-16 w-16 shrink-0" />
+              <div className="flex-1 space-y-2">
+                <div className="skeleton h-5 w-3/4" />
+                <div className="skeleton h-3 w-1/2" />
+              </div>
+              <div className="skeleton h-12 w-14" />
+            </li>
+          ))}
+        </ul>
       </main>
     )
   }

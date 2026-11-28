@@ -44,6 +44,8 @@ export function PlaceGallery({
   const index = Math.min(active, Math.max(photos.length - 1, 0))
   const photo = photos[index]
   const many = photos.length > 1
+  // "Photo coming soon" is a placeholder, not a photo: no 1 / 1 counter and no full-screen viewer.
+  const placeholderOnly = !many && (!photo?.url || photo.illustration)
 
   function step(delta: number) {
     if (!many) return
@@ -70,7 +72,7 @@ export function PlaceGallery({
       step(dx < 0 ? 1 : -1)
       return
     }
-    if (openOnTap && Math.abs(dx) < 8 && Math.abs(dy) < 8) setOpen(true)
+    if (openOnTap && !placeholderOnly && Math.abs(dx) < 8 && Math.abs(dy) < 8) setOpen(true)
   }
 
   if (!photo) return null
@@ -94,7 +96,7 @@ export function PlaceGallery({
             <button type="button" className="photo-nav is-next" aria-label="Next photo" onPointerDown={(event) => event.stopPropagation()} onClick={() => step(1)}>›</button>
           </>
         ) : null}
-        {known ? (
+        {known && !placeholderOnly ? (
           <button type="button" className="photo-expand" aria-label={`View photo ${index + 1} / ${photos.length}`} onPointerDown={(event) => event.stopPropagation()} onClick={() => setOpen(true)}>
             {index + 1} / {photos.length}
           </button>
