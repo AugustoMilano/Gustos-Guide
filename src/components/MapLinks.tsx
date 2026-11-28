@@ -15,8 +15,8 @@ export function MapLinks({ place, prominent = false }: { place: MapPlace; promin
           Directions
         </a>
         {placeUrl ? (
-          <a className={maps} href={placeUrl}>
-            Open in Apple Maps
+          <a className={maps} href={placeUrl} aria-label="Open in Apple Maps">
+            Apple Maps
           </a>
         ) : null}
       </>
@@ -27,8 +27,8 @@ export function MapLinks({ place, prominent = false }: { place: MapPlace; promin
       <a className={directions} href={googleDirectionsUrl(place)}>
         Directions
       </a>
-      <a className={maps} href={googleMapsUrl(place)}>
-        Open in Google Maps
+      <a className={maps} href={googleMapsUrl(place)} aria-label="Open in Google Maps">
+        Google Maps
       </a>
     </>
   )

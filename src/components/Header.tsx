@@ -191,6 +191,30 @@ export function Header() {
     if (menu) menuPanel.current?.focus()
   }, [menu])
 
+  // Phones and tablets: the menu is a full-height sheet under the logo row. Hide the back/city row
+  // and the tab bar behind it, and lock the page so only the menu list scrolls.
+  useLayoutEffect(() => {
+    if (!menu) return
+    const root = document.documentElement
+    const wide = window.matchMedia('(min-width: 1280px)').matches
+    if (wide) return
+    const bar = document.querySelector('.site-header .brand-lockup')
+    const top = bar ? Math.ceil(bar.getBoundingClientRect().bottom) + 8 : 72
+    root.style.setProperty('--menu-top', `${top}px`)
+    root.dataset.menu = 'open'
+    const y = window.scrollY
+    const { overflow } = root.style
+    const bodyOverflow = document.body.style.overflow
+    root.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    return () => {
+      delete root.dataset.menu
+      root.style.overflow = overflow
+      document.body.style.overflow = bodyOverflow
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y)
+    }
+  }, [menu])
+
   // Close both popovers when the route changes (adjusting state during render, not in an effect).
   const [lastRoute, setLastRoute] = useState(route)
   if (route !== lastRoute) {
@@ -319,7 +343,7 @@ export function Header() {
         <m.nav
           ref={menuPanel}
           id="mobile-menu"
-          className="menu-sheet glass grid max-h-[calc(100dvh-var(--header-offset)-0.75rem)] gap-2 overflow-y-auto text-sm font-bold"
+          className="menu-sheet glass grid content-start gap-2 overflow-y-auto text-sm font-bold"
           tabIndex={-1}
           aria-label="Menu"
           style={{ transformOrigin: 'top right' }}

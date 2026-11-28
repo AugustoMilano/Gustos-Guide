@@ -304,7 +304,7 @@ const STEMMED = CONCEPTS.map((concept) => ({
 type StemmedConcept = (typeof STEMMED)[number]
 
 /** One unit of the query: a phrase or word, with the concepts and neighborhood it names. */
-type Term = { raw: string; concepts: StemmedConcept[]; hood: string | null; scopeOnly: boolean; known?: boolean }
+type Term = { raw: string; concepts: StemmedConcept[]; hood: string | null; scopeOnly: boolean; known?: boolean; inNames?: boolean }
 
 function parseTerms(query: string, neighborhoods: string[]): Term[] {
   let text = ` ${stemText(query)} `
@@ -367,10 +367,12 @@ function matchTerm(term: Term, item: Prepared, guideHits: Map<string, string>): 
   const word = term.raw
   // Name: the start of the name is a prefix match; a later word ranks under the guides.
   if (item.name.startsWith(word) && (item.name.length === word.length || item.name[word.length] === ' ' || word.length >= 3)) take(T_PREFIX, 3, 'Place name')
+  // "The Pink Door" starts with "pink" as far as anyone typing is concerned.
+  else if (word.length >= 3 && item.name.startsWith(`the ${word}`)) take(T_PREFIX, 3, 'Place name')
   else if (hasPhrase(item.name, word)) take(T_NAME, 3, 'Place name')
   else if (word.length >= 3 && item.nameTokens.some((token) => token.startsWith(word))) take(T_NAME, 2, 'Place name')
-  else if (!term.known && !word.includes(' ') && fuzzy(word, item.nameTokens[0])) take(T_PREFIX_FUZZY, 1, 'Close spelling')
-  else if (!term.known && !word.includes(' ') && item.nameTokens.some((token) => fuzzy(word, token))) take(T_NAME_FUZZY, 1, 'Close spelling')
+  else if (!term.known && !term.inNames && !word.includes(' ') && fuzzy(word, item.nameTokens[0])) take(T_PREFIX_FUZZY, 1, 'Close spelling')
+  else if (!term.known && !term.inNames && !word.includes(' ') && item.nameTokens.some((token) => fuzzy(word, token))) take(T_NAME_FUZZY, 1, 'Close spelling')
   // Guides this place is in whose title names this term.
   for (const slug of item.guides) {
     const title = guideHits.get(slug)
@@ -416,6 +418,15 @@ function searchIn(scope: CityId, query: string, current: CityId, places: SlimPla
   const scopeItems = prepared.filter((item) => (item.place.city ?? 'seattle') === scope && item.place.closed !== true)
   const neighborhoods = [...new Set(scopeItems.map((item) => item.place.neighborhood).filter(Boolean))]
   const terms = parseTerms(query, neighborhoods)
+  // A word that really is in place names here ("pink" in The Pink Door) is that word, not a close
+  // spelling of a concept ("pint" → beer). Drop concepts that only matched by typo tolerance.
+  // The same goes for names: with a real "pink" here, "Pick-Quick" is not a close spelling of it.
+  for (const term of terms) {
+    if (term.known || term.raw.includes(' ') || term.raw.length < 3) continue
+    if (!scopeItems.some((item) => item.nameTokens.includes(term.raw))) continue
+    term.inNames = true
+    term.concepts = []
+  }
   const whole = stemText(query)
   const concepts = [...new Set(terms.flatMap((term) => term.concepts))]
 

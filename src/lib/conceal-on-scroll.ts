@@ -15,10 +15,26 @@ export function accumulate(travel: number, delta: number): number {
   return travel + delta
 }
 
+/** Collection lists (Cheap eats and friends) scroll inside their own sheet on phones, not the page. */
+function innerScroller(): HTMLElement | null {
+  if (typeof window === 'undefined' || !window.matchMedia('(max-width: 767px)').matches) return null
+  const el = document.querySelector<HTMLElement>('[data-collection-scroll]')
+  if (!el || !el.isConnected || el.clientHeight === 0) return null
+  return el.scrollHeight - el.clientHeight > 1 ? el : null
+}
+
 function readY(): number {
   const root = document.scrollingElement
-  if (root) return root.scrollTop
-  return window.scrollY || 0
+  const page = root ? root.scrollTop : window.scrollY || 0
+  return page + (innerScroller()?.scrollTop ?? 0)
+}
+
+/** How far the page (plus an inner list) can still scroll. Hiding the subheader lowers it. */
+function scrollRange(): number {
+  const root = document.scrollingElement
+  const inner = innerScroller()
+  const page = root ? root.scrollHeight - root.clientHeight : 0
+  return page + (inner ? inner.scrollHeight - inner.clientHeight : 0)
 }
 
 function headerOffset(): number {
@@ -52,11 +68,13 @@ export function useConcealOnScroll(paused = false, resetKey = '') {
   const [concealed, setConcealed] = useState(false)
   useLayoutEffect(() => {
     if (paused) return
+    // A new route starts open. Without this a bar hidden on the last page stayed hidden here.
+    setConcealed(false)
     let last = readY()
     let current = false
     let wasStuck = false
     let travel = 0
-    let lastHeight = document.scrollingElement?.scrollHeight ?? 0
+    let lastHeight = scrollRange()
     let touching = false
     let raf = 0
     let still = 0
@@ -64,7 +82,7 @@ export function useConcealOnScroll(paused = false, resetKey = '') {
 
     const apply = () => {
       const y = readY()
-      const height = document.scrollingElement?.scrollHeight ?? lastHeight
+      const height = scrollRange()
       const shrink = lastHeight - height
       lastHeight = height
       let delta = y - last
@@ -111,7 +129,8 @@ export function useConcealOnScroll(paused = false, resetKey = '') {
 
     apply()
     window.addEventListener('scroll', apply, { passive: true })
-    document.addEventListener('scroll', apply, { passive: true })
+    // Capture also hears inner lists, whose scroll events don't bubble to the document.
+    document.addEventListener('scroll', apply, { passive: true, capture: true })
     window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true })
     window.addEventListener('touchmove', wake, { passive: true, capture: true })
     window.addEventListener('touchend', onTouchEnd, { passive: true, capture: true })
@@ -119,7 +138,7 @@ export function useConcealOnScroll(paused = false, resetKey = '') {
     return () => {
       if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('scroll', apply)
-      document.removeEventListener('scroll', apply)
+      document.removeEventListener('scroll', apply, true)
       window.removeEventListener('touchstart', onTouchStart, true)
       window.removeEventListener('touchmove', wake, true)
       window.removeEventListener('touchend', onTouchEnd, true)

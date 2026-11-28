@@ -21,7 +21,9 @@ function ResultList({ title, hits, onPick }: { title: string; hits: SmartResult[
                 <span className={hit.kind === 'place' ? placeNameClass(hit.title, 'italic leading-tight') : 'block font-serif text-2xl italic leading-tight'}>{hit.title}</span>
                 {resultNote(hit) ? <span className="mt-1 block text-sm">{resultNote(hit)}</span> : null}
               </span>
-              <span className="smart-hit-meta">{hit.detail}</span>
+              <span className="smart-hit-meta">
+                {hit.detail.split(' · ').filter(Boolean).map((part) => <span key={part} className="smart-hit-meta-line">{part}</span>)}
+              </span>
             </Link>
           </li>
         ))}
@@ -51,6 +53,9 @@ export function SmartResults({
   const choice = { prices, unknown: unknownPrice }
   const places = result.places.filter((hit) => matchesPrice({ price: hit.price ?? undefined }, choice))
   const empty = result.guides.length === 0 && result.places.length === 0
+  // A query that names a place ("pink" → The Pink Door) shows Places first, so the hit is not under the fold.
+  const words = query.toLowerCase().split(/\s+/).filter((word) => word.length >= 3)
+  const namesPlace = words.length > 0 && places.slice(0, 3).some((hit) => words.every((word) => hit.title.toLowerCase().split(/[^a-z0-9']+/).some((token) => token.startsWith(word))))
   const pricedOut = !empty && result.places.length > 0 && places.length === 0
   return (
     <div>
@@ -70,8 +75,9 @@ export function SmartResults({
           <p className="mt-1 text-sm">Try a place name, a dish like ramen or tacos, or a neighborhood.</p>
         </div>
       ) : null}
+      {namesPlace ? <ResultList title="Places" hits={places} onPick={onPick} /> : null}
       <ResultList title="Guides" hits={result.guides} onPick={onPick} />
-      <ResultList title="Places" hits={places} onPick={onPick} />
+      {namesPlace ? null : <ResultList title="Places" hits={places} onPick={onPick} />}
       {pricedOut ? <p className="mt-4" role="status">No places at that price.</p> : null}
       {empty ? <ResultList title="Close guides" hits={result.suggestions} onPick={onPick} /> : null}
       {empty ? (

@@ -23,7 +23,7 @@ export function CitySwitcher({ inline = false }: { inline?: boolean } = {}) {
     root.scrollTo({ left: Math.max(0, left), behavior: 'auto' })
   }, [city])
   return (
-    <div ref={bar} className={inline ? 'city-switch city-switch-inline' : 'city-switch city-switch-bar'} role="group" aria-label={inline ? `Top 10 area, ${areaTitle(city)} selected` : `Area, ${areaTitle(city)} selected`}>
+    <div ref={bar} data-count={areasFor(city).filter((item) => item.ready).length} className={inline ? 'city-switch city-switch-inline' : 'city-switch city-switch-bar'} role="group" aria-label={inline ? `Top 10 area, ${areaTitle(city)} selected` : `Area, ${areaTitle(city)} selected`}>
       {areasFor(city).filter((item) => item.ready).map((item) => {
         const on = item.id === city
         const home = cityPath('/', item.id)
