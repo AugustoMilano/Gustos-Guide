@@ -44,8 +44,11 @@ export function TopPage() {
   const reduce = useReducedMotion()
   const name = regionName(city)
   const others = TOP_REGIONS.filter((item) => item !== region)
-  const podium = podiumOrder(shown)
-  const rest = shown.slice(Math.min(3, shown.length))
+  // The podium is for the real top three. With a price filter on, every match lists in rank order
+  // with its true rank, so a #3 bronze never stands beside unmedalled #4 and #7.
+  const filtering = prices.length > 0 || unknownPrice
+  const podium = filtering ? [] : podiumOrder(shown)
+  const rest = filtering ? shown : shown.slice(Math.min(3, shown.length))
   // index.html painted a static copy of this intro (fix77); React's identical markup has replaced it.
   useEffect(() => {
     if (document.documentElement.dataset.prerender === 'top') delete document.documentElement.dataset.prerender
@@ -83,7 +86,7 @@ export function TopPage() {
           />
         </div>
       ) : null}
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="top-jumps mt-4 flex flex-wrap gap-2">
         <Link className="btn text-sm" to={cityPath('/rank')}>Rank a place</Link>
         {others.map((item) => (
           <Link key={item} className="btn text-sm" to={`/${item}/top`}>
@@ -100,14 +103,14 @@ export function TopPage() {
       ) : (
         <>
           {board.scored < 25 ? (
-            <p className="glass mt-5 px-4 py-3 text-sm font-bold">{board.scored} of 25 scored. More coming.</p>
+            <p className="top-progress mt-4 text-sm font-bold">{board.scored} of 25 scored. More coming.</p>
           ) : null}
           {shown.length === 0 ? (
             <div className="mt-5">
               <p className="font-serif text-2xl italic">Nothing in the Top 25 matches that price.</p>
               <button type="button" className="btn mt-3" onClick={() => { setPrices([]); setUnknownPrice(false) }}>Clear filters</button>
             </div>
-          ) : (
+          ) : podium.length === 0 ? null : (
           <div className={`top-podium mt-5${podium.length < 3 ? ' is-short' : ''}`} style={{ ['--podium' as string]: String(podium.length) }}>
             {podium.map((row) => (
               <m.div
