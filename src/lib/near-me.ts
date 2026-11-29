@@ -1,6 +1,6 @@
 // "Near me" for the map list (E1). Location is asked only when the reader taps the chip, and the
 // choice (with the last fix) lives in sessionStorage, so it ends with the tab.
-import type { RegionId } from './city.ts'
+import type { CityId, RegionId } from './city.ts'
 
 export type Spot = { lat: number; lng: number }
 const KEY = 'gusto.near-me'
@@ -71,4 +71,15 @@ export function nearestKm(spot: Spot, places: readonly Spot[]): number | null {
 export function isFarFromCity(spot: Spot, places: readonly Spot[]): boolean {
   const km = nearestKm(spot, places)
   return km != null && km > FAR_KM
+}
+
+/** The closest city or sub-area that has a catalog place within FAR_KM, or null if none do. */
+export function closestCity(spot: Spot, cities: readonly { city: CityId; places: readonly Spot[] }[]): { city: CityId; km: number } | null {
+  let best: { city: CityId; km: number } | null = null
+  for (const { city, places } of cities) {
+    const km = nearestKm(spot, places)
+    if (km == null || km > FAR_KM) continue
+    if (!best || km < best.km) best = { city, km }
+  }
+  return best
 }
