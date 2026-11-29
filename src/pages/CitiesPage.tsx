@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { NearMePicker } from '../components/NearMePicker.tsx'
 import { cityPath, readRegionMemory, REGIONS, writeRegionMemory, type RegionId } from '../lib/city.ts'
 import { usePageMeta } from '../lib/meta.ts'
 
@@ -36,6 +37,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
       <h1 className="mt-2 font-serif text-6xl italic">{landing ? 'Where are you eating?' : 'Choose a city'}</h1>
       <p className="mt-3 max-w-xl">{landing ? 'Pick a city to open its guide.' : 'Pick a city to explore.'}</p>
       </m.div>
+      <NearMePicker />
       <div className="mt-6 grid gap-3">
         {REGIONS.map((region, index) => {
           const on = memory.region === region.id

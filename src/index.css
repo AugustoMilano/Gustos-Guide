@@ -6959,3 +6959,9 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
 @media (prefers-reduced-motion: reduce) {
   .near-cta-btn, .near-cta-btn[aria-busy='true'] .near-cta-icon { animation: none; transition: none; }
 }
+
+/* Near me on the city picker: same coral card as the city-home action, full list width. */
+.near-cta-picker {
+  max-width: none;
+  margin-top: 1.25rem;
+}
