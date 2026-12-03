@@ -6965,3 +6965,109 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
   max-width: none;
   margin-top: 1.25rem;
 }
+
+/* Open now quick action beside Near me on city homes (Dec 2026). Stacked under Near me on phones,
+   side by side from 640px. A quieter cream card so Near me stays the lead action. */
+.near-cta-row { display: grid; gap: 10px; }
+.near-cta:has(.open-cta-btn) { max-width: 30rem; }
+.open-cta-btn {
+  min-height: 56px;
+  padding-block: 6px;
+  background: #fffaf3;
+  color: #141f4d;
+  box-shadow: 0 8px 22px rgb(10 16 40 / 28%), inset 0 0 0 1px rgb(20 31 77 / 8%);
+}
+.open-cta-btn .near-cta-icon { width: 40px; height: 40px; background: #141f4d; color: #fffaf3; }
+@media (hover: hover) {
+  .open-cta-btn:hover { box-shadow: 0 12px 28px rgb(10 16 40 / 34%), inset 0 0 0 1px rgb(20 31 77 / 10%); }
+}
+.open-cta-btn:focus-visible { outline-color: #ff5330; }
+@media (min-width: 640px) {
+  .near-cta:has(.open-cta-btn) { max-width: 44rem; }
+  .near-cta-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .open-cta-btn { min-height: 64px; }
+}
+
+/* Explore: hours line on cards while Open now is on, and the nothing-open state. */
+.open-line { display: block; margin-top: 4px; font-size: 0.8125rem; font-weight: 700; color: #1f6b3a; }
+.open-empty { display: grid; gap: 10px; justify-items: start; }
+.open-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Phone map sheet at peek: only the handle, count and chips show. The list below them stayed
+   painted under the tab bar (the first card peeked through the glass). It hides once the sheet
+   settles at peek, and shows again the moment a drag or a detent change starts. */
+@media (max-width: 767px) {
+  .explore-list.map-sheet .explore-scroll { transition: visibility 0s linear 0s, opacity 160ms ease; }
+  .explore-list.map-sheet.is-peek:not([data-dragging]) .explore-scroll {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s linear 480ms, opacity 200ms ease 300ms;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .explore-list.map-sheet .explore-scroll,
+  .explore-list.map-sheet.is-peek:not([data-dragging]) .explore-scroll { transition: none; }
+}
+
+/* Add to Home Screen (Dec 2026): Menu row, Me button, picker prompt and the iPhone steps sheet. */
+.a2h-btn { display: inline-flex; align-items: center; gap: 8px; }
+.a2h-btn .a2h-glyph { flex: none; }
+.menu-sheet .menu-a2h { min-height: 44px; }
+.a2h-app { display: flex; align-items: center; gap: 14px; }
+.a2h-app img { flex: none; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 14px rgb(20 31 77 / 22%); }
+.a2h-steps { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.a2h-steps li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9375rem; line-height: 1.45; }
+.a2h-step-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #141f4d;
+  color: #fffaf3;
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+.a2h-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-inline: 2px;
+  vertical-align: middle;
+  border-radius: 8px;
+  background: #fffaf3;
+  color: #0a7aff;
+  box-shadow: inset 0 0 0 1px rgb(20 31 77 / 14%);
+}
+.a2h-nudge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 10px 6px 10px 12px;
+  border-radius: 18px;
+  background: #fffaf3;
+  box-shadow: inset 0 0 0 1px rgb(20 31 77 / 10%);
+}
+.a2h-nudge img { flex: none; width: 40px; height: 40px; border-radius: 10px; }
+.a2h-nudge p { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.a2h-nudge strong { font-size: 0.9375rem; }
+.a2h-nudge small { font-size: 0.8125rem; font-weight: 600; opacity: 0.8; }
+.a2h-nudge-add { flex: none; }
+.a2h-nudge-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.a2h-nudge-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* Photo viewer on touch (Dec 2026): the stage owns every gesture. pan-y let iOS Safari claim a
+   two-finger touch as a page scroll and cancel the pinch before it started. */
+.lightbox-stage { touch-action: none; -webkit-touch-callout: none; }

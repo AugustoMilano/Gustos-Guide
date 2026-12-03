@@ -1,3 +1,4 @@
+import { AddToHomeButton } from '../components/AddToHome.tsx'
 import { cuisineMenuLabel } from '../lib/cuisine-label.ts'
 import { isRestaurant } from '../lib/restaurant.ts'
 import { onePerBrand } from '../lib/brand.ts'
@@ -132,6 +133,7 @@ export function ProfilePage() {
         {hidden ? '' : ` · ${beenPlaces.length} been · ${scoreRows.length} ranked`}
       </p>
       {!mine && !person && live && !isFriend && app.user ? <AddFriend person={live.profile} /> : null}
+      {mine ? <AddToHomeButton className="btn mt-3 text-sm" /> : null}
       {mine ? (
         <p className="mt-3 max-w-xl">This is you. Taste match appears on a friend’s profile after you have both scored at least three of the same places.</p>
       ) : hidden ? (

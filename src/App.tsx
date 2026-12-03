@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { InstallSheetHost } from './components/AddToHome.tsx'
 import { CollectionErrorBoundary } from './components/CollectionErrorBoundary.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
@@ -12,7 +13,6 @@ import { HomePage } from './pages/HomePage.tsx'
 import { LegalPage } from './pages/LegalPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { TabBar } from './components/TabBar.tsx'
-import { InstallHint } from './components/InstallHint.tsx'
 import { bootPending, bootPlace, bootSettled, catalogPhase, subscribeCatalog } from './content/load.ts'
 import { barePath, CITY_PREFIXES } from './lib/city.ts'
 import { applyWindowScroll, captureMark, imagesAffectingScroll, locateInWindow, readScrollMark, readWindowScroll, restoreScrollWhenReady, subscribeToLayout, type ScrollMark } from './lib/scroll-restore.ts'
@@ -313,9 +313,9 @@ function Shell() {
         )}
       </Suspense>
       {barePath(pathname) === '/explore' || barePath(pathname).startsWith('/collection/') ? null : <Footer />}
-      <InstallHint />
       <BackToTop />
       <TabBar />
+      <InstallSheetHost />
       {importOffer ? <ImportLocalSheet offer={importOffer} onAccept={() => void acceptImport()} onDismiss={dismissImport} /> : null}
       {needsProfile ? <ProfileSheet mode="welcome" onClose={skipProfile} /> : null}
       <AuthErrorSheet />

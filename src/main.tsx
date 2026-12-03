@@ -5,8 +5,12 @@ import { HashRouter } from 'react-router-dom'
 import { App } from './App.tsx'
 import { AuthRouterGate } from './components/AuthRouterGate.tsx'
 import { settleAuthUrl, watchAuthHash } from './lib/auth-callback.ts'
+import { startInstallWatch } from './lib/install.ts'
 import { AppProvider } from './state/AppState.tsx'
 import './index.css'
+
+// Before anything renders, so an early install event is never missed.
+startInstallWatch()
 
 if (window.location.hostname === 'www.gustosguide.com') {
   const url = new URL(window.location.href)

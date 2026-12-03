@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { InstallNudge } from '../components/AddToHome.tsx'
 import { NearMePicker } from '../components/NearMePicker.tsx'
 import { cityPath, readRegionMemory, REGIONS, writeRegionMemory, type RegionId } from '../lib/city.ts'
 import { usePageMeta } from '../lib/meta.ts'
@@ -66,6 +67,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
           )
         })}
       </div>
+      <InstallNudge />
     </main>
   )
 }

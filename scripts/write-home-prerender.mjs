@@ -89,8 +89,12 @@ function countPlaces(count) {
 
 const CHEVRON = `<svg class="home-shortcut-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>`
 
+function OPEN_CTA(city) {
+  return `<a class="near-cta-btn open-cta-btn" href="#/${city}/explore?open=1"><span class="near-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="2.1" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span class="near-cta-copy"><strong>Open now</strong><small>What&rsquo;s open, on the map</small></span>${CHEVRON.replace('home-shortcut-arrow', 'near-cta-arrow')}</a>`
+}
+
 function NEAR_CTA(city, name) {
-  return `<div class="near-cta"><a class="near-cta-btn" href="#/${city}/explore"><span class="near-cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22"><path d="M14 2 2 7l5 2 2 5 5-12Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="near-cta-copy"><strong>Near me</strong><small>Closest places first, on the map</small></span>${CHEVRON.replace('home-shortcut-arrow', 'near-cta-arrow')}</a><div class="near-cta-live" role="status" aria-live="polite"></div></div>`
+  return `<div class="near-cta"><div class="near-cta-row"><a class="near-cta-btn" href="#/${city}/explore"><span class="near-cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22"><path d="M14 2 2 7l5 2 2 5 5-12Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="near-cta-copy"><strong>Near me</strong><small>Closest places first, on the map</small></span>${CHEVRON.replace('home-shortcut-arrow', 'near-cta-arrow')}</a>${OPEN_CTA(city)}</div><div class="near-cta-live" role="status" aria-live="polite"></div></div>`
 }
 
 function cityShell(city, name, featured) {
@@ -176,6 +180,10 @@ html[data-prerender='home'] .near-cta-copy{display:flex;flex-direction:column;mi
 html[data-prerender='home'] .near-cta-copy strong{font-weight:800;font-size:1.125rem;line-height:1.2}
 html[data-prerender='home'] .near-cta-copy small{font-size:.8125rem;font-weight:650;line-height:1.3}
 html[data-prerender='home'] .near-cta-arrow{flex:none;margin-left:auto;opacity:.75}
+html[data-prerender='home'] .near-cta-row{display:grid;gap:10px}
+html[data-prerender='home'] .open-cta-btn{min-height:56px;padding-top:6px;padding-bottom:6px;background:#fffaf3;color:#141f4d;box-shadow:0 8px 22px rgb(10 16 40 / 28%),inset 0 0 0 1px rgb(20 31 77 / 8%)}
+html[data-prerender='home'] .open-cta-btn .near-cta-icon{width:40px;height:40px;background:#141f4d;color:#fffaf3}
+@media (min-width:640px){html[data-prerender='home'] .near-cta{max-width:44rem}html[data-prerender='home'] .near-cta-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}html[data-prerender='home'] .open-cta-btn{min-height:64px}}
 @media (min-width:40rem){
   html[data-prerender='home'] .home-featured,html[data-prerender='home'] .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
   html[data-prerender='home'] .text-6xl,html[data-prerender='home'] .sm\\:text-6xl{font-size:3.75rem}

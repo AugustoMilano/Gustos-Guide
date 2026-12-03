@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ensureRegion } from '../content/load.ts'
 import { areaName, cityPath, regionOf, type CityId } from '../lib/city.ts'
@@ -12,7 +12,7 @@ type Problem = { kind: 'denied' | 'unavailable' } | { kind: 'far'; km: number }
  * keep the fix for this tab, and open the city map with the list sorted by distance and the map
  * centred on the reader. Anything that cannot do that says why and offers the plain city map.
  */
-export function NearMeCta({ city }: { city: CityId }) {
+export function NearMeCta({ city, children }: { city: CityId; children?: ReactNode }) {
   const navigate = useNavigate()
   const [locating, setLocating] = useState(false)
   const [problem, setProblem] = useState<Problem | null>(null)
@@ -47,6 +47,7 @@ export function NearMeCta({ city }: { city: CityId }) {
 
   return (
     <div className="near-cta">
+      <div className="near-cta-row">
       <button type="button" className="near-cta-btn" aria-busy={locating || undefined} onClick={() => void go()}>
         <span className="near-cta-icon" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="22" height="22"><path d="M14 2 2 7l5 2 2 5 5-12Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg>
@@ -59,6 +60,8 @@ export function NearMeCta({ city }: { city: CityId }) {
           <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
+      {children}
+      </div>
       <div className="near-cta-live" role="status" aria-live="polite">
         {note ? (
           <div className="near-cta-note">

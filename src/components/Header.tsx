@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 're
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { dragSheet } from '../lib/motion.ts'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { AddToHomeButton } from './AddToHome.tsx'
 import { accountAccessibleName, accountGreeting } from '../lib/account-label.ts'
 import { Avatar } from './Avatar.tsx'
 import { barePath, regionName as areaLabel, areaPhrase, areasFor, CITY_PREFIXES, cityPath, isCityPicker, readRegionMemory, writeRegionMemory, type CityId } from '../lib/city.ts'
@@ -390,6 +391,7 @@ export function Header() {
           <button type="button" className="text-left" aria-label="Notifications" onClick={() => { setMenu(false); setBell(true); markNoticesRead() }}>
             Notifications{unread ? ` (${unread})` : ''}
           </button>
+          <AddToHomeButton className="menu-a2h text-left" onPick={() => setMenu(false)} />
         </m.nav>
       ) : null}
       </AnimatePresence>
