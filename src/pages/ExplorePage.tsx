@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import type { MapBounds, MapCamera } from '../components/GuideMap.tsx'
 import { readExploreMemory, saveExploreMemory, type ExploreMemory } from '../lib/explore-memory.ts'
 
@@ -14,7 +14,7 @@ import { GoldenFork } from '../components/GoldenFork.tsx'
 import { ScoreBadge, scoreBand } from '../components/ScoreBadge.tsx'
 import { areaName as cityName, areaPhrase, areaTitle, cityPath, regionOf } from '../lib/city.ts'
 import { useCityCatalog } from '../lib/use-city.ts'
-import { hasHours, isPlaceOpen } from '../lib/hours.ts'
+import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } from '../lib/hours.ts'
 import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
 import { countPlaces } from '../lib/format.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
@@ -87,13 +87,25 @@ export function ExplorePage() {
   const [unknownPrice, setUnknownPrice] = useState(restored?.unknown ?? false)
   const [band, setBand] = useState(restored?.band ?? 'any')
   const [visit, setVisit] = useState(restored?.visit ?? 'any')
-  const [openNow, setOpenNow] = useState(() => {
-    try {
-      return sessionStorage.getItem('gusto.open-now') === '1'
-    } catch {
-      return false
-    }
-  })
+  // Open now (E2): from the city-home quick button (?open=1) or this tab's last choice.
+  const [params, setParams] = useSearchParams()
+  const [openNow, setOpenNow] = useState(() => params.get('open') === '1' || readOpenNow())
+  useEffect(() => {
+    if (params.get('open') !== '1') return
+    saveOpenNow(true)
+    setOpenNow(true)
+    const next = new URLSearchParams(params)
+    next.delete('open')
+    setParams(next, { replace: true })
+  }, [params, setParams])
+  // Re-read the clock every minute while Open now is on, so a place drops off when it closes.
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    if (!openNow) return
+    setNow(new Date())
+    const timer = window.setInterval(() => setNow(new Date()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [openNow])
   // Near me (E1): the reader's last fix this session, or null for the guide's own order.
   const [nearFix, setNear] = useState<Spot | null>(() => readNearMe())
   // A fix taken in another city is kept for the tab but does not sort or centre this city.
@@ -103,15 +115,15 @@ export function ExplorePage() {
   const region = regionOf(city)
 
   function toggleOpenNow() {
-    setOpenNow((value) => {
-      try {
-        sessionStorage.setItem('gusto.open-now', value ? '0' : '1')
-      } catch {
-        // Private mode: the filter still applies for this view.
-      }
-      return !value
-    })
+    const next = !openNow
+    saveOpenNow(next)
+    setOpenNow(next)
     resetArea()
+  }
+
+  function clearOpenNow() {
+    saveOpenNow(false)
+    setOpenNow(false)
   }
 
   async function toggleNear() {
@@ -234,10 +246,17 @@ export function ExplorePage() {
   })
   // Open now uses published hours only; places without hours are left out and counted (E2).
   const unknownHours = openNow ? pool.filter((place) => !hasHours(place)).length : 0
-  const filtered = openNow ? pool.filter((place) => isPlaceOpen(place)) : pool
+  const filtered = openNow ? pool.filter((place) => isPlaceOpen(place, now, city)) : pool
+  // How many places in this view are closed right now (hours known), for the nothing-open state.
+  const closedHere = openNow ? (area ? pool.filter((place) => inside(place, area)) : pool).filter((place) => hasHours(place)).length : 0
   const inView = area ? filtered.filter((place) => inside(place, area)) : filtered
   const distances = new Map(near ? inView.map((place) => [place.id, distanceKm(near, place)]) : [])
   const listed = near ? [...inView].sort((a, b) => (distances.get(a.id) ?? 0) - (distances.get(b.id) ?? 0)) : inView
+  // When Open now leaves nothing on the phone map, lift the sheet once so the reason and the way out are visible.
+  const openEmpty = phoneSheet && openNow && listed.length === 0 && closedHere > 0
+  useEffect(() => {
+    if (openEmpty) setDetent((value) => (value === 'peek' ? 'half' : value))
+  }, [openEmpty])
   const picked = pinnedId ? filtered.find((place) => place.id === pinnedId) : undefined
   const rows = picked ? [picked, ...listed.filter((place) => place.id !== picked.id)].slice(0, 80) : listed.slice(0, 80)
 
@@ -330,7 +349,7 @@ export function ExplorePage() {
           ) : null}
           {nearNote ? <p className="px-3 pb-2 text-sm" role="status">{nearNote}</p> : null}
           {openNow && unknownHours ? (
-            <p className="px-3 pb-2 text-sm" role="status">{unknownHours === 1 ? '1 place has no published hours and is left out.' : `${unknownHours} places have no published hours and are left out.`}</p>
+            <p className="px-3 pb-2 text-sm" role="status">{unknownHours === 1 ? 'Hours unknown for 1 place, so it is left out (not marked closed).' : `Hours unknown for ${unknownHours} places, so they are left out (not marked closed).`}</p>
           ) : null}
           <ul className="panel-pad space-y-3 pb-4">
             {rows.map((place) => (
@@ -353,6 +372,7 @@ export function ExplorePage() {
                       <GoldenFork placeId={place.id} inline />
                     </span>
                     {near ? <span className="mt-1 block text-sm">{formatDistance(distances.get(place.id) ?? 0, region)} away</span> : null}
+                    {openNow ? <span className="open-line">{(placeHoursPhrase(place, now, city) ?? '').replace('Open now · until', 'Open until')}</span> : null}
                   </span>
                   <span className="score-col">
                     <ScoreBadge score={app.gustoScore(place.id)} size="sm" />
@@ -365,9 +385,20 @@ export function ExplorePage() {
             ))}
           </ul>
           {listed.length > rows.length ? <p className="px-3 pb-4 text-sm">Showing {rows.length} of {listed.length}. Zoom in and search this area to narrow it.</p> : null}
-          {listed.length === 0 ? (
+          {listed.length === 0 && openNow && closedHere > 0 ? (
+            <div className="open-empty px-3 pb-6" role="status">
+              <p className="font-serif text-2xl italic">Nothing is open right now.</p>
+              <p className="text-sm">
+                {closedHere === 1 ? 'The 1 place' : `All ${closedHere} places`} {near || area || pool.length !== places.length ? 'that match here' : 'in this guide'} {closedHere === 1 ? 'is' : 'are'} closed at this hour.
+                {unknownHours ? ` ${unknownHours === 1 ? '1 more has' : `${unknownHours} more have`} no published hours.` : ''}
+              </p>
+              <div className="open-empty-actions">
+                <button type="button" className="btn btn-coral" onClick={clearOpenNow}>Show all places</button>
+              </div>
+            </div>
+          ) : listed.length === 0 ? (
             <div className="px-3 pb-6">
-              <p className="font-serif text-2xl italic">Nothing in this view.</p>
+              <p className="font-serif text-2xl italic">{openNow ? 'Nothing open matches.' : 'Nothing in this view.'}</p>
               <button
                 type="button"
                 className="btn mt-3"
@@ -378,13 +409,8 @@ export function ExplorePage() {
                   setUnknownPrice(false)
                   setBand('any')
                   setVisit('any')
-                  setOpenNow(false)
+                  clearOpenNow()
                   setPinnedId(null)
-                  try {
-                    sessionStorage.removeItem('gusto.open-now')
-                  } catch {
-                    // Nothing stored.
-                  }
                   resetArea()
                 }}
               >
