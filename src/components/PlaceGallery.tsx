@@ -242,7 +242,26 @@ function ZoomStage({
   const down = useRef<{ x: number; y: number; moved: boolean } | null>(null)
   const lastTap = useRef(0)
   const lastClick = useRef(0)
+  // True from the moment a second finger lands until every finger lifts: a pinch that ends back at
+  // 1x must not reach the parent as a swipe or a tap.
+  const pinched = useRef(false)
   const [zoomed, setZoomed] = useState(false)
+
+  // iOS Safari fires its own gesture events for two fingers and can zoom the whole page under the
+  // viewer. The stage handles pinch itself, so keep Safari's page zoom out of it.
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const stop = (event: Event) => event.preventDefault()
+    el.addEventListener('gesturestart', stop)
+    el.addEventListener('gesturechange', stop)
+    el.addEventListener('gestureend', stop)
+    return () => {
+      el.removeEventListener('gesturestart', stop)
+      el.removeEventListener('gesturechange', stop)
+      el.removeEventListener('gestureend', stop)
+    }
+  }, [])
 
   const measure = () => {
     const r = box.current?.getBoundingClientRect()
@@ -290,6 +309,8 @@ function ZoomStage({
         points.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
         down.current = { x: event.clientX, y: event.clientY, moved: false }
         if (points.current.size === 2) {
+          pinched.current = true
+          lastTap.current = 0
           const [a, b] = [...points.current.values()]
           pinch.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), scale: view.current.scale }
           pan.current = null
@@ -341,10 +362,19 @@ function ZoomStage({
           return
         }
         if (pan.current) { pan.current = null; return }
+        const afterPinch = pinched.current
+        if (points.current.size === 0) pinched.current = false
+        if (afterPinch) { apply(true); return }
         if (view.current.scale === 1 && points.current.size === 0) onPointerUp(event)
         else apply(true)
       }}
-      onPointerCancel={(event) => { points.current.delete(event.pointerId); pinch.current = null; pan.current = null; down.current = null }}
+      onPointerCancel={(event) => {
+        points.current.delete(event.pointerId)
+        if (points.current.size === 0) pinched.current = false
+        pinch.current = null
+        pan.current = null
+        down.current = null
+      }}
       onWheel={(event) => {
         if (!event.ctrlKey && view.current.scale > 1) {
           view.current.x -= event.deltaX

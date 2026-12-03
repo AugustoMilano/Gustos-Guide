@@ -1,3 +1,4 @@
+import { AddToHomeButton } from '../components/AddToHome.tsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AreaKicker } from '../components/AreaKicker.tsx'
@@ -34,6 +35,7 @@ export function MyGuidesPage() {
     <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-4 pt-24 pb-16 outline-none">
       <AreaKicker />
       <h1 className="mt-2 font-serif text-5xl italic">My guides</h1>
+      <AddToHomeButton className="btn mt-4 text-sm" />
       <p className="mt-2">{app.supabase ? 'House guides stay read-only. These lists live on your account. Drag a row, or use the buttons, to reorder.' : 'House guides stay read-only. These lists live in this browser. Drag a row, or use the buttons, to reorder.'}</p>
       {app.user ? (
         <form className="mt-4 flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); app.createGuide(title); setTitle('') }}>
