@@ -14,6 +14,7 @@
     "test:night": "node --experimental-strip-types scripts/night-plan.test.ts",
     "test:photo-fit": "node --experimental-strip-types scripts/photo-fit.test.ts",
     "test:photo-files": "node scripts/photo-files.test.mjs",
+    "test:open-now": "node --experimental-strip-types scripts/open-now.test.ts",
     "content": "node scripts/build-content.mjs",
     "photos": "node scripts/fetch-photos.mjs",
     "wikimedia": "node scripts/fetch-wikimedia.mjs",

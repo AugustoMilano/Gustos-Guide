@@ -64,12 +64,29 @@ export function formatPeriods(periods: Period[]): string[] {
 }
 
 /**
- * Hours are published in each place's own local time (E2). New York runs on Eastern; every other
- * city in the guide (Seattle, the Bay Area, Los Angeles, San Diego, Vancouver, Portland, Pullman and
- * Moscow, Idaho's panhandle) is on Pacific.
+ * Hours are published in each place's own local time (E2). Each city is read on its own clock:
+ * New York on Eastern; Vancouver on its own Pacific zone (America/Vancouver); Seattle and the
+ * Eastside, the Bay Area, Los Angeles, San Diego, Portland, Pullman, WA and Moscow, Idaho (the
+ * panhandle keeps Pacific time) on America/Los_Angeles.
  */
+export const CITY_ZONES: Record<string, string> = {
+  seattle: 'America/Los_Angeles',
+  eastside: 'America/Los_Angeles',
+  la: 'America/Los_Angeles',
+  sf: 'America/Los_Angeles',
+  eastbay: 'America/Los_Angeles',
+  peninsula: 'America/Los_Angeles',
+  northbay: 'America/Los_Angeles',
+  sandiego: 'America/Los_Angeles',
+  portland: 'America/Los_Angeles',
+  pullman: 'America/Los_Angeles',
+  moscow: 'America/Los_Angeles',
+  vancouver: 'America/Vancouver',
+  nyc: 'America/New_York',
+}
+
 export function placeZone(city: string | undefined): string {
-  return city === 'nyc' ? 'America/New_York' : 'America/Los_Angeles'
+  return (city && CITY_ZONES[city]) || 'America/Los_Angeles'
 }
 
 const zoneFormats = new Map<string, Intl.DateTimeFormat>()
@@ -91,15 +108,36 @@ export function hasHours(place: { periods?: Period[] }): boolean {
   return Boolean(place.periods?.length)
 }
 
-/** Open right now in the place's own timezone, from its published hours only. */
-export function isPlaceOpen(place: { periods?: Period[]; city?: string }, now = new Date()): boolean {
+/** Open right now in the place's own timezone, from its published hours only. `area` is the page's
+ * city, used when a slim row leaves its own city blank (Seattle rows do). */
+export function isPlaceOpen(place: { periods?: Period[]; city?: string }, now = new Date(), area?: string): boolean {
   if (!place.periods?.length) return false
-  const { day, mins } = zonedClock(placeZone(place.city), now)
+  const { day, mins } = zonedClock(placeZone(place.city || area), now)
   return isOpenAt(place.periods, day, mins)
 }
 
-export function placeHoursPhrase(place: { periods?: Period[]; city?: string }, now = new Date()): string | null {
+export function placeHoursPhrase(place: { periods?: Period[]; city?: string }, now = new Date(), area?: string): string | null {
   if (!place.periods?.length) return null
-  const { day, mins } = zonedClock(placeZone(place.city), now)
+  const { day, mins } = zonedClock(placeZone(place.city || area), now)
   return hoursPhraseAt(place.periods, day, mins)
+}
+
+/** Session flag shared by the city-home quick button and the map chip. */
+export const OPEN_NOW_KEY = 'gusto.open-now'
+
+export function readOpenNow(): boolean {
+  try {
+    return sessionStorage.getItem(OPEN_NOW_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveOpenNow(on: boolean) {
+  try {
+    if (on) sessionStorage.setItem(OPEN_NOW_KEY, '1')
+    else sessionStorage.removeItem(OPEN_NOW_KEY)
+  } catch {
+    // Private mode: the filter still applies for this view.
+  }
 }
