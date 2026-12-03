@@ -70,6 +70,8 @@ export function useBottomSheet(
     const begin = (clientY: number, fromList: boolean) => {
       const base = offsets()[current.current]
       drag = { startY: clientY, base, y: base, lastY: clientY, lastT: performance.now(), v: 0, fromList }
+      // Shows the list while the finger moves the sheet up from peek (CSS hides it at rest).
+      el.dataset.dragging = '1'
     }
     const follow = (clientY: number) => {
       if (!drag) return
@@ -91,6 +93,7 @@ export function useBottomSheet(
       if (!drag) return
       const { y, v, base: drag0 } = drag
       drag = null
+      delete el.dataset.dragging
       const o = offsets()
       const travel = y - drag0
       let target: Detent
@@ -141,6 +144,7 @@ export function useBottomSheet(
     place(offsets()[current.current], false)
     obstruct()
     return () => {
+      delete el.dataset.dragging
       watch.disconnect()
       handle.removeEventListener('touchstart', hStart)
       handle.removeEventListener('touchmove', hMove)
