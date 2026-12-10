@@ -1,5 +1,7 @@
 // Replaced in dist/sw.js by scripts/stamp-sw.mjs with GUSTO_BUILD_SHA, or git rev-parse HEAD.
 const CACHE = 'gusto-__GUSTO_BUILD__'
+// Photos outlive a deploy: they are content files, not code. Bump the suffix to drop them all.
+const PHOTO_CACHE = 'gusto-photos-v1'
 
 // True only when this install is replacing a worker that is already controlling a page.
 let replaceOpenClients = false
@@ -16,15 +18,20 @@ self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting()
   if (event.data && event.data.type === 'CACHE_URLS' && Array.isArray(event.data.urls)) {
     event.waitUntil(
-      caches.open(CACHE).then((cache) =>
+      Promise.all([caches.open(CACHE), caches.open(PHOTO_CACHE)]).then(([cache, photos]) =>
         Promise.all(
           event.data.urls.slice(0, 200).map(async (href) => {
             const url = new URL(href, self.location.origin)
-            if (url.origin !== self.location.origin || (await cache.match(url))) return
-            const response = await fetch(url)
-            if (response.ok) await cache.put(url, response)
+            if (url.origin !== self.location.origin) return
+            const target = isPhoto(url) ? photos : cache
+            if (await target.match(url)) return
+            const response = await fetch(url, { credentials: 'same-origin' })
+            // Never keep a redirect for the shell: a navigation cannot be answered with one.
+            if (response.ok && !response.redirected) await target.put(url, response)
           }),
-        ).catch(() => {}),
+        )
+          .then(() => trimPhotos(photos))
+          .catch(() => {}),
       ),
     )
   }
@@ -34,7 +41,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys()
-      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+      // Code and data caches are per build, so an old deploy's files never linger. Photos stay.
+      await Promise.all(keys.filter((key) => key !== CACHE && key !== PHOTO_CACHE).map((key) => caches.delete(key)))
       await self.clients.claim()
       if (replaceOpenClients) {
         const open = await self.clients.matchAll({ type: 'window' })
@@ -58,6 +66,10 @@ self.addEventListener('activate', (event) => {
     })(),
   )
 })
+
+function isPhoto(url) {
+  return url.pathname.startsWith('/photos/')
+}
 
 function isHashedAsset(url) {
   // Hashed chunks include the place and guide catalogs, so a visit caches them for offline.
@@ -108,7 +120,7 @@ async function cacheFirst(request) {
 // Photos are the heavy part of an offline copy. Keep the most recent ones only (C4).
 const PHOTO_LIMIT = 160
 async function trimPhotos(cache) {
-  const keys = (await cache.keys()).filter((key) => new URL(key.url).pathname.startsWith('/photos/'))
+  const keys = (await cache.keys()).filter((key) => isPhoto(new URL(key.url)))
   if (keys.length <= PHOTO_LIMIT) return
   await Promise.all(keys.slice(0, keys.length - PHOTO_LIMIT).map((key) => cache.delete(key)))
 }
@@ -124,19 +136,22 @@ async function fetchFresh(request) {
 }
 
 async function networkFirst(request) {
-  const cache = await caches.open(CACHE)
+  const photo = isPhoto(new URL(request.url))
+  const cache = await caches.open(photo ? PHOTO_CACHE : CACHE)
   try {
     const response = await fetchFresh(request)
-    if (response.ok) {
+    if (response.ok && !response.redirected) {
+      // A recently viewed photo moves to the end, so the trim keeps what was opened last.
+      if (photo) await cache.delete(request)
       await cache.put(request, response.clone())
-      if (new URL(request.url).pathname.startsWith('/photos/')) trimPhotos(cache).catch(() => {})
+      if (photo) trimPhotos(cache).catch(() => {})
     }
     return response
   } catch {
-    const cached = await caches.match(request)
+    const cached = await caches.match(request, { ignoreSearch: request.mode === 'navigate' })
     if (cached) return cached
     if (request.mode === 'navigate') {
-      const shell = (await caches.match('./index.html')) || (await caches.match('./'))
+      const shell = (await caches.match('./', { ignoreSearch: true })) || (await caches.match('./index.html'))
       if (shell) return shell
       return new Response(
         '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf3"><title>Offline · Gusto&#39;s Guide</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#fffaf3;color:#181818;font-family:Georgia,serif;padding:24px;box-sizing:border-box"><main style="max-width:32rem"><p style="margin:0;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase">Gusto&#39;s Guide</p><h1 style="margin:8px 0 0;font-size:48px;font-style:italic;font-weight:400;line-height:1">You are offline.</h1><p style="margin:16px 0 0;font:16px/1.5 system-ui,sans-serif">Open Gusto&#39;s Guide once with a connection. After that, the guides and places you open stay on this device.</p><p style="margin:24px 0 0"><button onclick="location.reload()" style="min-height:44px;padding:0 16px;border:2px solid #181818;border-radius:999px;background:#fffaf3;font:600 16px system-ui,sans-serif;color:#181818">Try again</button></p></main></body></html>',

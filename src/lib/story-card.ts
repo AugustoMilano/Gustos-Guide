@@ -296,3 +296,70 @@ export async function renderGuideStory(guide: { title: string; items: StoryItem[
   ctx.fillText('gustosguide.com', 84, H - 88)
   return blobOf(node)
 }
+
+export type TopStoryRow = { rank: number; name: string; neighborhood: string; score: number }
+
+/** A city's Top 10 as one tall card: ranked places with their Gusto's Score. */
+export async function renderTopStory(top: { city: string; rows: TopStoryRow[] }): Promise<Blob> {
+  await loadFonts()
+  const { canvas: node, ctx } = canvas()
+  frame(ctx)
+  ctx.fillStyle = CREAM_DIM
+  ctx.font = `650 22px ${SANS}`
+  ctx.fillText("GOLDEN FORK · RANKED BY GUSTO'S SCORE", 84, 230)
+  ctx.fillStyle = CREAM
+  ctx.font = `600 96px ${SANS}`
+  const titleLines = wrap(ctx, `${top.city} Top 10`, 912).slice(0, 2)
+  let cursor = 334
+  for (const line of titleLines) {
+    ctx.fillText(line, 84, cursor)
+    cursor += 104
+  }
+  cursor += 12
+  const rows = top.rows.slice(0, 10)
+  const rowH = 118
+  const gap = 12
+  const metals: ForkMetal[] = ['gold', 'silver', 'bronze']
+  for (const row of rows) {
+    const y = cursor
+    ctx.fillStyle = row.rank <= 3 ? 'rgba(255, 250, 243, 0.14)' : 'rgba(255, 250, 243, 0.07)'
+    roundRect(ctx, 84, y, W - 168, rowH, 18)
+    ctx.fill()
+    ctx.textAlign = 'left'
+    ctx.fillStyle = CORAL
+    ctx.font = `700 52px ${SANS}`
+    ctx.fillText(String(row.rank), 112, y + 78)
+    const right = W - 112
+    const metal = row.rank <= 3 ? metals[row.rank - 1] : null
+    const forkSize = 64
+    const scoreRight = metal ? right - forkSize - 16 : right
+    ctx.font = `700 46px ${SANS}`
+    ctx.textAlign = 'right'
+    ctx.fillStyle = CREAM
+    ctx.fillText(row.score.toFixed(1), scoreRight, y + 76)
+    ctx.textAlign = 'left'
+    const nameX = 196
+    const nameMax = scoreRight - 120 - nameX
+    ctx.font = `600 40px ${SANS}`
+    ctx.fillStyle = CREAM
+    ctx.fillText(fit(ctx, row.name, nameMax), nameX, y + 54)
+    ctx.fillStyle = CREAM_DIM
+    ctx.font = `650 20px ${SANS}`
+    ctx.fillText(fit(ctx, row.neighborhood.toUpperCase(), nameMax), nameX, y + 90)
+    if (metal) await drawFork(ctx, metal, metal === 'gold', right - forkSize, y + (rowH - forkSize) / 2, forkSize)
+    cursor += rowH + gap
+  }
+  if (!rows.length) {
+    ctx.fillStyle = CREAM_DIM
+    ctx.font = `600 48px ${SANS}`
+    ctx.fillText('No scores yet.', 84, cursor + 40)
+  }
+  ctx.fillStyle = CREAM_DIM
+  ctx.font = `650 24px ${SANS}`
+  ctx.textAlign = 'left'
+  ctx.fillText("Gusto's Score, out of 10", 84, H - 140)
+  ctx.fillStyle = CORAL
+  ctx.font = `650 36px ${SANS}`
+  ctx.fillText('gustosguide.com', 84, H - 88)
+  return blobOf(node)
+}
