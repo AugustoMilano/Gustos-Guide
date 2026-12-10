@@ -241,14 +241,16 @@ function pinIcon(color: string, hot = false) {
   })
 }
 
-function popupHtml(place: MapPlace): string {
+function popupHtml(place: MapPlace, addable = false): string {
   const apple = prefersAppleMaps()
   const placeUrl = applePlaceUrl(place.id)
   const links = apple
     ? `${placeUrl ? `<a href="${escapeHtml(placeUrl)}">Open in Apple Maps</a><br/>` : ''}<a href="${escapeHtml(appleDirectionsUrl(place))}">Directions</a>`
     : `<a href="${escapeHtml(googleMapsUrl(place))}">Open in Google Maps</a><br/><a href="${escapeHtml(googleDirectionsUrl(place))}">Directions</a>`
   const href = `#/place/${place.id}`
-  return `<strong>${escapeHtml(place.name)}</strong><br/><span>${escapeHtml(place.neighborhood)}</span><br/><a href="${href}">Open ${escapeHtml(place.name)}</a><br/>${links}`
+  const add = addable ? `<button type="button" class="pop-add" data-add-guide="${escapeHtml(place.id)}">+ Add to a guide</button>` : ''
+  // The add button sits right under the name: on a phone the list sheet can cover the popup's lower half.
+  return `<strong>${escapeHtml(place.name)}</strong><br/><span>${escapeHtml(place.neighborhood)}</span>${add}<br/><a href="${href}">Open ${escapeHtml(place.name)}</a><br/>${links}`
 }
 
 function FitPins({
@@ -259,6 +261,7 @@ function FitPins({
   onSelect,
   camera,
   hold,
+  onAddToGuide,
 }: {
   places: MapPlace[]
   statuses: Record<string, VisitStatus>
@@ -267,8 +270,28 @@ function FitPins({
   onSelect?: (id: string) => void
   camera?: MapCamera | null
   hold?: boolean
+  onAddToGuide?: (id: string) => void
 }) {
   const map = useMap()
+  const addRef = useRef(onAddToGuide)
+  addRef.current = onAddToGuide
+  const addable = Boolean(onAddToGuide)
+  // Leaflet stops clicks inside a popup from bubbling, so wire the popup's own button when it opens.
+  useEffect(() => {
+    const onOpen = (event: { popup: { getElement: () => HTMLElement | undefined } }) => {
+      const button = event.popup.getElement()?.querySelector<HTMLButtonElement>('[data-add-guide]')
+      if (!button || button.dataset.wired) return
+      button.dataset.wired = '1'
+      button.addEventListener('click', (click) => {
+        click.preventDefault()
+        click.stopPropagation()
+        const id = button.dataset.addGuide
+        if (id) addRef.current?.(id)
+      })
+    }
+    map.on('popupopen', onOpen as never)
+    return () => { map.off('popupopen', onOpen as never) }
+  }, [map])
   const seenIds = useRef('')
   const markers = useRef(new Map<string, ReturnType<typeof marker>>())
   const groupRef = useRef<MarkerClusterGroup | null>(null)
@@ -317,7 +340,7 @@ function FitPins({
           keyboard: true,
           alt: place.name,
         })
-        pin.bindPopup(popupHtml(place))
+        pin.bindPopup(popupHtml(place, addable))
         pin.on('mouseover', () => hoverRef.current?.(place.id))
         pin.on('mouseout', () => hoverRef.current?.(null))
         pin.on('focus', () => hoverRef.current?.(place.id))
@@ -494,9 +517,11 @@ export function GuideMap({
   focus,
   pending = false,
   city,
+  onAddToGuide,
 }: {
   places: MapPlace[]
   statuses: Record<string, VisitStatus>
+  onAddToGuide?: (id: string) => void
   onMoveEnd?: (box: MapBounds) => void
   onCamera?: (camera: MapCamera) => void
   activeId?: string | null
@@ -536,7 +561,7 @@ export function GuideMap({
       >
         <ZoomButtons />
         <Basemap onReady={() => setBased(true)} />
-        <FitPins places={places} statuses={statuses} activeId={activeId} onHover={onHover} onSelect={onSelect} camera={camera} hold={Boolean(focus)} />
+        <FitPins places={places} statuses={statuses} activeId={activeId} onHover={onHover} onSelect={onSelect} camera={camera} hold={Boolean(focus)} onAddToGuide={onAddToGuide} />
         <FocusSpot spot={focus} />
         <WatchBounds onMoveEnd={onMoveEnd} onCamera={onCamera} />
       </MapContainer>
