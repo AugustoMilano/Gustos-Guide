@@ -323,30 +323,49 @@ function FriendsBeen({ placeId, onSignIn }: { placeId: string; onSignIn: () => v
   if (!app.user && !people.length) {
     return (
       <section className="mt-6">
-        <h2 className="font-serif text-3xl italic">Friends who've been</h2>
-        <p className="mt-2 text-sm">Sign in to see which friends have scored this.</p>
+        <h2 className="font-serif text-3xl italic">Friends' picks</h2>
+        <p className="mt-2 text-sm">Sign in to see which friends scored this, have been, or want to go.</p>
         <button type="button" className="btn mt-3" onClick={onSignIn}>Sign in</button>
       </section>
     )
   }
-  const rows = [
-    ...people.map((person) => ({ id: person.id, name: person.name, handle: person.handle, demo: true, score: person.scores[placeId] as number | undefined })),
-    ...scored.map((person) => ({ id: person.id, name: person.name, handle: person.handle, demo: false, score: person.score })),
-  ]
+  // Friends' picks come from data the account already reads: friendships, friends' scores,
+  // and friends' Been / To go marks. Nothing new is stored.
+  type Pick = { id: string; name: string; handle: string; demo: boolean; score?: number; mark?: 'been' | 'togo' }
+  const byId = new Map<string, Pick>()
+  for (const person of people) byId.set(person.id, { id: person.id, name: person.name, handle: person.handle, demo: true, score: person.scores[placeId] as number | undefined, mark: person.been.includes(placeId) ? 'been' : undefined })
+  for (const person of scored) byId.set(person.id, { ...(byId.get(person.id) ?? { id: person.id, name: person.name, handle: person.handle, demo: false }), score: person.score })
+  for (const friend of app.friends) {
+    const lists = app.friendLists[friend.id]
+    if (!lists) continue
+    const mark = lists.been.includes(placeId) ? 'been' : lists.togo.includes(placeId) ? 'togo' : undefined
+    if (!mark) continue
+    const prior = byId.get(friend.id) ?? { id: friend.id, name: friend.name, handle: friend.handle, demo: false }
+    byId.set(friend.id, { ...prior, mark: prior.mark ?? mark })
+  }
+  const rows = [...byId.values()].sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (a.mark === 'been' ? -1 : 1))
+  const wants = rows.filter((row) => row.mark === 'togo' && row.score === undefined).length
   return (
-    <section className="mt-6">
-      <h2 className="font-serif text-3xl italic">Friends who've been</h2>
-      {rows.length === 0 ? <p className="mt-2 text-sm">None of your friends have scored this yet.</p> : (
-        <ul className="rsvp-list mt-2">
-          {rows.map((person) => (
-            <li key={person.id} className="rsvp-row">
-              <span className="avatar" aria-hidden="true">{person.name.split(' ').map((part) => part[0] ?? '').join('').slice(0, 2)}</span>
-              <Link className="inline-flex min-h-11 min-w-0 flex-1 items-center truncate font-bold" to={`/u/${person.handle}`}>{person.name}</Link>
-              {demoFriendsEnabled && person.demo ? <span className="tag">Seeded</span> : null}
-              {person.score !== undefined ? <span className="tag">{person.score.toFixed(1)}</span> : null}
-            </li>
-          ))}
-        </ul>
+    <section className="mt-6" aria-labelledby="friends-picks">
+      <h2 id="friends-picks" className="font-serif text-3xl italic">Friends' picks</h2>
+      {rows.length === 0 ? <p className="mt-2 text-sm">None of your friends have scored or saved this yet.</p> : (
+        <>
+          <p className="mt-1 text-sm">
+            {rows.length - wants ? `${rows.length - wants} ${rows.length - wants === 1 ? 'friend has' : 'friends have'} been` : ''}
+            {rows.length - wants && wants ? ' · ' : ''}
+            {wants ? `${wants} ${wants === 1 ? 'wants' : 'want'} to go` : ''}
+          </p>
+          <ul className="rsvp-list mt-2">
+            {rows.map((person) => (
+              <li key={person.id} className="rsvp-row">
+                <span className="avatar" aria-hidden="true">{person.name.split(' ').map((part) => part[0] ?? '').join('').slice(0, 2)}</span>
+                <Link className="inline-flex min-h-11 min-w-0 flex-1 items-center truncate font-bold" to={`/u/${person.handle}`}>{person.name}</Link>
+                {demoFriendsEnabled && person.demo ? <span className="tag">Seeded</span> : null}
+                {person.score !== undefined ? <span className="tag">{person.score.toFixed(1)}</span> : person.mark === 'been' ? <span className="tag">Been</span> : person.mark === 'togo' ? <span className="tag">Wants to go</span> : null}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   )
