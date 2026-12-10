@@ -7,6 +7,7 @@ import { ScoreBadge } from '../components/ScoreBadge.tsx'
 import { PlaceThumb } from '../components/PlaceThumb.tsx'
 import { PlaceName } from '../components/PlaceName.tsx'
 import { PriceFilter } from '../components/PriceFilter.tsx'
+import { ShareCardButton } from '../components/ShareCardButton.tsx'
 import { catalogPhase, ensureRegion, subscribeCatalog } from '../content/load.ts'
 import { cityPath, regionName, regionOf, type RegionId } from '../lib/city.ts'
 import { usePageMeta } from '../lib/meta.ts'
@@ -14,6 +15,7 @@ import { regionBoard, type TopRow } from '../lib/top25.ts'
 import { placeCity, useCityId } from '../lib/use-city.ts'
 import { hasUnknownPrice, matchesPrice } from '../lib/price-filter.ts'
 import { useApp } from '../state/AppState.tsx'
+import { canonicalUrl } from '../lib/site.ts'
 import type { Price } from '../types.ts'
 
 const TOP_REGIONS = ['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'pullman'] as const satisfies readonly RegionId[]
@@ -87,6 +89,23 @@ export function TopPage() {
         </div>
       ) : null}
       <div className="top-jumps mt-4 flex flex-wrap gap-2">
+        {board.shown.length ? (
+          <ShareCardButton
+            className="btn btn-coral text-sm"
+            label="Share Top 10"
+            filename={`gustos-guide-${region}-top-10.png`}
+            title={`${name} Top 10 · Gusto's Guide`}
+            text={`${name} Top 10, ranked by Gusto's Score.`}
+            url={canonicalUrl(`#/${region}/top`)}
+            build={async () => {
+              const { renderTopStory } = await import('../lib/story-card.ts')
+              return renderTopStory({
+                city: name,
+                rows: board.shown.slice(0, 10).map((row) => ({ rank: row.rank, name: row.place.name, neighborhood: row.place.neighborhood, score: row.score })),
+              })
+            }}
+          />
+        ) : null}
         <Link className="btn text-sm" to={cityPath('/rank')}>Rank a place</Link>
         {others.map((item) => (
           <Link key={item} className="btn text-sm" to={`/${item}/top`}>

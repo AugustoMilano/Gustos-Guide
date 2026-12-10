@@ -77,7 +77,7 @@ function OfflineBanner() {
     }
   }, [])
   if (!offline) return null
-  return <p className="offline-banner" role="status">You are offline. Pages you already opened still work. New ones wait for a connection.</p>
+  return <p className="offline-banner" role="status">You're offline. Places and guides you've opened still work. New ones wait for a connection.</p>
 }
 
 function BellIcon() {

@@ -85,7 +85,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && window.location.host
           .getEntriesByType('resource')
           .map((entry) => entry.name)
           .filter((name) => name.startsWith(location.origin) && /\/(assets|pd|photos)\/|\/status\.js$/.test(new URL(name).pathname))
-        ready.active?.postMessage({ type: 'CACHE_URLS', urls })
+        // The shell itself, so a home-screen launch with no signal still opens the guide.
+        const shell = ['./', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'].map((path) => new URL(path, location.href).href)
+        ready.active?.postMessage({ type: 'CACHE_URLS', urls: [...shell, ...urls] })
       })
     })
   })

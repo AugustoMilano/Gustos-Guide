@@ -7071,3 +7071,35 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
 /* Photo viewer on touch (Dec 2026): the stage owns every gesture. pan-y let iOS Safari claim a
    two-finger touch as a page scroll and cancel the pinch before it started. */
 .lightbox-stage { touch-action: none; -webkit-touch-callout: none; }
+
+/* HOP-10: add to a guide from the map. */
+.leaflet-popup-content .pop-add {
+  display: block;
+  margin: 8px 0 4px;
+  min-height: 40px;
+  width: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #ff5330;
+  color: #181818;
+  font: 700 14px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.leaflet-popup-content .pop-add:focus-visible { outline: 2px solid #141f4d; outline-offset: 2px; }
+.a2g-list { display: grid; gap: 8px; max-height: 46vh; overflow-y: auto; }
+.a2g-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(24, 24, 24, 0.14);
+  border-radius: 16px;
+  background: #fffaf3;
+}
+.a2g-row[aria-pressed='true'] { border-color: #1f6b3a; background: #eef6ef; }
+.a2g-count { color: rgba(24, 24, 24, 0.62); white-space: nowrap; }
+.a2g-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: #141f4d; color: #fffaf3; font-weight: 700; }
+.a2g-row[aria-pressed='true'] .a2g-mark { background: #1f6b3a; }

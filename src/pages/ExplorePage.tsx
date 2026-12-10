@@ -15,6 +15,7 @@ import { ScoreBadge, scoreBand } from '../components/ScoreBadge.tsx'
 import { areaName as cityName, areaPhrase, areaTitle, cityPath, regionOf } from '../lib/city.ts'
 import { useCityCatalog } from '../lib/use-city.ts'
 import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } from '../lib/hours.ts'
+import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
 import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
 import { countPlaces } from '../lib/format.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
@@ -150,6 +151,7 @@ export function ExplorePage() {
   const [pending, setPending] = useState(false)
   const [detent, setDetent] = useState<Detent>(restored?.detent ?? 'peek')
   const [pinnedId, setPinnedId] = useState<string | null>(restored?.pinnedId ?? null)
+  const [guideFor, setGuideFor] = useState<string | null>(null)
   const [boundCity, setBoundCity] = useState(city)
   const camera = useRef<MapCamera | null>(restored?.camera ?? null)
   const openedAt = useRef(camera.current)
@@ -381,6 +383,12 @@ export function ExplorePage() {
                 <div className="action-row relative z-10 mt-2">
                   <MapLinks place={place} />
                 </div>
+                {pinnedId === place.id ? (
+                  // The tapped pin's card. On a phone the sheet covers the map popup, so the add lives here too.
+                  <button type="button" className="btn btn-coral pin-add relative z-10 mt-2 w-full text-sm" onClick={() => setGuideFor(place.id)}>
+                    + Add to a guide
+                  </button>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -432,6 +440,7 @@ export function ExplorePage() {
           camera={openedAt.current}
           focus={near ? { lat: near.lat, lng: near.lng, zoom: 14 } : null}
           onHover={(id) => setActiveId(id ?? pinnedId)}
+          onAddToGuide={(id) => setGuideFor(id)}
           onSelect={(id) => {
             setActiveId(id)
             setPinnedId(id)
@@ -453,6 +462,10 @@ export function ExplorePage() {
           </button>
         ) : null}
       </div>
+      {guideFor ? (() => {
+        const target = places.find((place) => place.id === guideFor)
+        return target ? <AddToGuideSheet placeId={target.id} placeName={target.name} onClose={() => setGuideFor(null)} /> : null
+      })() : null}
     </main>
   )
 }
