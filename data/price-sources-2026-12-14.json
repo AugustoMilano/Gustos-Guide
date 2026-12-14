@@ -1,0 +1,1473 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": "Read the Apple Maps place page for each new Denver/Boulder and Chicago listing. Used the page PRICE_RANGE score (1–4, shown as $, $$, $$$, $$$$). Left the listing unpriced when the page had no price range. No estimates.",
+  "places": [
+    {
+      "id": "bramble-hare",
+      "name": "Bramble & Hare",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3236443256128659333",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "water-grill-denver",
+      "name": "Water Grill Denver",
+      "city": "denver",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5567213747455150036",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "ocean-prime-denver",
+      "name": "Ocean Prime",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9675349812734622518",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "the-buff-restaurant",
+      "name": "The Buff Restaurant",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5068999765839504110",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "basta",
+      "name": "Basta",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13866973075752883490",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "press-play",
+      "name": "Press Play",
+      "city": "denver",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6209653196915352794",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "yacht-club",
+      "name": "Yacht Club",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16970148358413880455",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "illegal-petes",
+      "name": "Illegal Pete's",
+      "city": "denver",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6746182973743084539",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "peckish",
+      "name": "Peckish",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16915236783772539745",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "acova",
+      "name": "Acova",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16936858739293043322",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "deli-zone",
+      "name": "Deli Zone",
+      "city": "denver",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15631335251086015886",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "matsuhisa-denver",
+      "name": "Matsuhisa",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=419798146862421516",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "blue-sparrow-coffee",
+      "name": "Blue Sparrow Coffee",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9768803917001129508",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "jax-fish-house-oyster-bar",
+      "name": "Jax Fish House & Oyster Bar",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13991769699783372604",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "frasca-food-and-wine",
+      "name": "Frasca Food and Wine",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1939377187188300458",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "jills-restaurant",
+      "name": "Jill’s Restaurant",
+      "city": "denver",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10507961936964934779",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "pizzeria-leopold",
+      "name": "Pizzeria Leopold",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2188125228414531437",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "corrida",
+      "name": "Corrida",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=27660767120509751",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "le-bilboquet",
+      "name": "Le Bilboquet",
+      "city": "denver",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15516026122095790069",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "the-spotted-james",
+      "name": "The Spotted James",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11864643723462007727",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "local-jones",
+      "name": "Local Jones",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17083624541000221685",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "avanti-food-beverage",
+      "name": "Avanti Food & Beverage",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3655616623767520830",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "flagstaff-house",
+      "name": "Flagstaff House",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=18411495358823130297",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "oak-at-fourteenth",
+      "name": "OAK at Fourteenth",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3466826955798304791",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "hapa-sushi-grill-and-sake-bar",
+      "name": "Hapa Sushi Grill and Sake Bar",
+      "city": "denver",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5799938929892992393",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "japango",
+      "name": "Japango",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14323139669121674577",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "the-denver-central-market",
+      "name": "The Denver Central Market",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16820163389964405830",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "forget-me-not",
+      "name": "Forget Me Not",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1415532825890940328",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "linger",
+      "name": "Linger",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1524917263510621853",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "true-food-kitchen",
+      "name": "True Food Kitchen",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=18000771187949687128",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "el-five",
+      "name": "El Five",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13837783159902904222",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "santo",
+      "name": "Santo",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=846328674627293121",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "stellas-cucina",
+      "name": "Stella's Cucina",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12272917914542066795",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "little-man-ice-cream",
+      "name": "Little Man Ice Cream",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12505140653780320906",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "root-down",
+      "name": "Root Down",
+      "city": "denver",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15301489330654856116",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "urban-egg-a-daytime-eatery",
+      "name": "Urban Egg a daytime eatery",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=337804090294914349",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "tavernetta",
+      "name": "Tavernetta",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5142093532671040008",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "work-class",
+      "name": "Work & Class",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1802976641076858193",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "blackbelly",
+      "name": "Blackbelly",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1550187864422522204",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "801-chophouse",
+      "name": "801 Chophouse",
+      "city": "denver",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1104751993126187580",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "black-shirt-brewing-co",
+      "name": "Black Shirt Brewing Co.",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8185067322877667021",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "boulder-dushanbe-teahouse",
+      "name": "Boulder Dushanbe Teahouse",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10689960925277999134",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "sundown-saloon",
+      "name": "Sundown Saloon",
+      "city": "denver",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10033239966700886227",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "rhein-haus-denver",
+      "name": "Rhein Haus",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4499038155946657582",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "cava-denver",
+      "name": "CAVA",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10537685470864098448",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "attic-bar-bistro",
+      "name": "Attic Bar & Bistro",
+      "city": "denver",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1489487429697712124",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "rincon-argentino",
+      "name": "Rincon Argentino",
+      "city": "denver",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17790739407239455411",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-purple-pig",
+      "name": "The Purple Pig",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5620849570346491808",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "bar-roma",
+      "name": "Bar Roma",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11093529034262693279",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "au-cheval-chicago",
+      "name": "Au Cheval",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11611513761172659027",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "bonci",
+      "name": "Bonci",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10780124587062466222",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "middle-brow",
+      "name": "Middle Brow",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3321576327279740902",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "verzenay",
+      "name": "Verzênay",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8434255985968005935",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "offshore-rooftop",
+      "name": "Offshore Rooftop",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1859653232825445285",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "avec",
+      "name": "avec",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11705884188701696298",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "garrett-popcorn-shops",
+      "name": "Garrett Popcorn Shops",
+      "city": "chicago",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13565975070633856388",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "beatrix",
+      "name": "Beatrix",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10785885165012338827",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "mindys-bakery",
+      "name": "Mindy’s Bakery",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5016118534601406834",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "lockwood-lobby-bar",
+      "name": "Lockwood Lobby Bar",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14717183017669932283",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "halligan-bar",
+      "name": "Halligan Bar",
+      "city": "chicago",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6003152813808421896",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "asador-bastian",
+      "name": "Asador Bastian",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17549753230529215914",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "trivoli-tavern",
+      "name": "Trivoli Tavern",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13391213982737504232",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "monteverde",
+      "name": "Monteverde",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=426457809340785975",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "ema",
+      "name": "Ēma",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5720293524171821712",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "dimmi-dimmi",
+      "name": "Dimmi Dimmi",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5833872486636354444",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "rossis",
+      "name": "Rossi's",
+      "city": "chicago",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9503476914410451465",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "ralphs-coffee",
+      "name": "Ralph's Coffee",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2687564303949211997",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "la-scarola",
+      "name": "La Scarola",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17507596893890360685",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "giordanos",
+      "name": "Giordano's",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3879928555345969830",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "pizzeria-portofino",
+      "name": "Pizzeria Portofino",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6106277446881776013",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "boka",
+      "name": "Boka",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=697714411230604865",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "ever",
+      "name": "Ever",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17720049102636314068",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "clark-street-ale-house",
+      "name": "Clark Street Ale House",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6279975034776909841",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "obelix",
+      "name": "Obelix",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=514879514010276643",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "gilt-bar",
+      "name": "Gilt Bar",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7779173371333070724",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "aliveone",
+      "name": "aliveone",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7013715926907703892",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "kumiko",
+      "name": "Kumiko",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3747353550111070840",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "portillos",
+      "name": "Portillo's",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11830045693933056203",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "tre-dita",
+      "name": "Tre Dita",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13082823339629747645",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "mastros-steakhouse-chicago",
+      "name": "Mastro's Steakhouse",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3082396552402267240",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "amorino",
+      "name": "Amorino",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=281740158123047127",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "bavettes-bar-boeuf",
+      "name": "Bavette's Bar & Boeuf",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5046114481611046328",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "kasama",
+      "name": "Kasama",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5503878821995080355",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "popup-bagels",
+      "name": "PopUp Bagels",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8430643927014409870",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "cabra",
+      "name": "Cabra",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10449723616408104591",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "the-dearborn",
+      "name": "The Dearborn",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3377704906375535741",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-hangge-uppe",
+      "name": "The Hangge-Uppe",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12827494424645295117",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "bistronomic",
+      "name": "Bistronomic",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4535336354019993191",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "beacon-doughnuts",
+      "name": "Beacon Doughnuts",
+      "city": "chicago",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10200069785917788052",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "la-chaparrita-grocery",
+      "name": "La Chaparrita Grocery",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16776211988291215737",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "alla-vita",
+      "name": "Alla Vita",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6648081479494419415",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "bisous",
+      "name": "Bisous",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7404165266560851490",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "wildfire",
+      "name": "Wildfire",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12219398367760883667",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "recess",
+      "name": "Recess",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17359588361862256220",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "the-drifter",
+      "name": "The Drifter",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17754308641924834093",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "cindys",
+      "name": "Cindy's",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12957705134474112268",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "stk-chicago",
+      "name": "STK",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10137684617941842415",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "doughnut-vault",
+      "name": "Doughnut Vault",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1309608290695623266",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "armitage-alehouse",
+      "name": "Armitage Alehouse",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7344861751328638936",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "smith-wollensky-chicago",
+      "name": "Smith & Wollensky",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5623571733569166745",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "roberts",
+      "name": "Robert’s",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5340021579811766339",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "gus-sip-dip",
+      "name": "Gus' Sip & Dip",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13762081817306937380",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "rl",
+      "name": "RL",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16961632690992125048",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "j-p-graziano-grocery",
+      "name": "J.P. Graziano Grocery",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7396803257546637151",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "tzuco",
+      "name": "Tzuco",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16347913125050109475",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "aba",
+      "name": "Aba",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1712456038077311321",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "tango-sur",
+      "name": "Tango Sur",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5767252011471800639",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "duck-duck-goat",
+      "name": "Duck Duck Goat",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7137950532611446887",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "goosefoot",
+      "name": "Goosefoot",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2039550288545632988",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "annettes-homemade-italian-ice",
+      "name": "Annette's Homemade Italian Ice",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=73354734045535415",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "elis-ark",
+      "name": "Eli’s Ark",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15307756513546535620",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "indienne",
+      "name": "Indienne",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16348842825756713701",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "moody-tongue",
+      "name": "Moody Tongue",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15268304631357878885",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "best-intentions",
+      "name": "Best Intentions",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7420107807581517705",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "3-arts-club-cafe",
+      "name": "3 Arts Club Café",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4421435722542966647",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-capital-grille-chicago",
+      "name": "The Capital Grille",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3585673341831995639",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "oriole",
+      "name": "Oriole",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6357921700699612817",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "alinea",
+      "name": "Alinea",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2200481455660402996",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "mr-beef",
+      "name": "Mr. Beef",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7603507857085471089",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "blue-chicago",
+      "name": "Blue Chicago",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10682326800172637926",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-hampton-social",
+      "name": "The Hampton Social",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7214802776808054338",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "lh-rooftop",
+      "name": "LH Rooftop",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13542830530816700683",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "eataly",
+      "name": "Eataly",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9769985060727845781",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "wildberry-pancakes-and-cafe",
+      "name": "Wildberry Pancakes and Cafe",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1406762511217729703",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "viaggio",
+      "name": "Viaggio",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16879399091496518171",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "brandos-speakeasy",
+      "name": "Brando's Speakeasy",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10857464253045405141",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "sushi-by-bou",
+      "name": "Sushi by Bou",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1303611894983722978",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "virtue",
+      "name": "Virtue",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6966716254016681032",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "pequods-pizza",
+      "name": "Pequod's Pizza",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8543306803376454292",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "girl-the-goat-chicago",
+      "name": "Girl & the Goat",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3383021579619735048",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "publican-quality-meats",
+      "name": "Publican Quality Meats",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16283592185912304562",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "nobu-chicago",
+      "name": "Nobu",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12921294841122242077",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "lou-malnatis-pizzeria",
+      "name": "Lou Malnati's Pizzeria",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17830306299729788393",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "azul",
+      "name": "Azul",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12295641618353624073",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "hook-and-ladder",
+      "name": "Hook and Ladder",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2592717716114974204",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "the-press-room-chicago",
+      "name": "The Press Room Chicago",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6028317850905453711",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "rose-mary",
+      "name": "Rose Mary",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3034683137865804398",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "loaf-lounge",
+      "name": "Loaf Lounge",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16547442582378584882",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "three-dots-and-a-dash",
+      "name": "Three Dots and a Dash",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8620577135111195194",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "blue-door-farm-stand",
+      "name": "Blue Door Farm Stand",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1816379919316857121",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "blvd-steakhouse",
+      "name": "BLVD Steakhouse",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6779897338943184732",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "ginos-east",
+      "name": "Gino’s East",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11400812125186007943",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "ciccio-mio",
+      "name": "Ciccio Mio",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1180677279219930822",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "osteria-del-pastaio",
+      "name": "Osteria Del Pastaio",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12284627945496216910",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "magnolia-bakery-chicago",
+      "name": "Magnolia Bakery",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9369826629217635749",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "tary",
+      "name": "Tary",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4414244268997731152",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "el-che-steakhouse-bar",
+      "name": "El Che Steakhouse & Bar",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13698708481884756405",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "sepia",
+      "name": "Sepia",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3449930166203970216",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "the-smith-chicago",
+      "name": "The Smith",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17107356051282716299",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "firecakes-craft-donuts",
+      "name": "Firecakes Craft Donuts",
+      "city": "chicago",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3458187519276515250",
+      "evidence": "Apple Maps PRICE_RANGE score 1 of 4"
+    },
+    {
+      "id": "doma",
+      "name": "Doma",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1741394626999490999",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "lou-mitchells",
+      "name": "Lou Mitchell's",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13658707811297286043",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "joes-seafood-prime-steak-stone-crab",
+      "name": "Joe's Seafood, Prime Steak & Stone Crab",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14918710730081532566",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "starbucks-reserve-roastery-chicago",
+      "name": "Starbucks Reserve Roastery",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1634748836039639166",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-aviary",
+      "name": "The Aviary",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7150727231679659581",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "next",
+      "name": "Next",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9859123590971951560",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "beaumonts",
+      "name": "Beaumont's",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1644360631937013231",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "bar-mar",
+      "name": "Bar Mar",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1699787822716687595",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "paulo-gelato-chocolate",
+      "name": "Paulo Gelato & Chocolate",
+      "city": "chicago",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15575255227094386701",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "valhalla",
+      "name": "Valhalla",
+      "city": "chicago",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16252726357771781747",
+      "evidence": "Apple Maps PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "mon-ami-gabi",
+      "name": "Mon Ami Gabi",
+      "city": "chicago",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7582855883945119735",
+      "evidence": "Apple Maps PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "crying-tiger",
+      "name": "Crying Tiger",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5621887624919554017",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "avli",
+      "name": "Avli",
+      "city": "chicago",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2885416102754408474",
+      "evidence": "Apple Maps PRICE_RANGE score 3 of 4"
+    }
+  ]
+}
