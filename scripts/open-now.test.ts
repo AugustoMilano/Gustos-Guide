@@ -23,7 +23,9 @@ for (const city of ['seattle', 'eastside', 'la', 'sf', 'eastbay', 'peninsula', '
 assert.equal(placeZone('vancouver'), 'America/Vancouver')
 assert.equal(placeZone('nyc'), 'America/New_York')
 assert.equal(placeZone(undefined), 'America/Los_Angeles')
-assert.equal(Object.keys(CITY_ZONES).length, 13)
+assert.equal(placeZone('denver'), 'America/Denver')
+assert.equal(placeZone('chicago'), 'America/Chicago')
+assert.equal(Object.keys(CITY_ZONES).length, 15)
 
 assert.deepEqual(zonedClock('America/Los_Angeles', TUE_10AM_PT), { day: 2, mins: 600 })
 assert.deepEqual(zonedClock('America/New_York', TUE_10AM_PT), { day: 2, mins: 780 })
