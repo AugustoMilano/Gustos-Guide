@@ -237,6 +237,70 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "count": 13
     }
   ],
+  "denver": [
+    {
+      "slug": "den-boulder",
+      "title": "Boulder",
+      "count": 19
+    },
+    {
+      "slug": "den-denver",
+      "title": "Denver",
+      "count": 28
+    },
+    {
+      "slug": "den-downtown-boulder",
+      "title": "Downtown Boulder",
+      "count": 15
+    },
+    {
+      "slug": "den-cherry-creek",
+      "title": "Cherry Creek",
+      "count": 8
+    },
+    {
+      "slug": "den-highland",
+      "title": "Highland",
+      "count": 6
+    },
+    {
+      "slug": "den-new-american",
+      "title": "New American",
+      "count": 8
+    }
+  ],
+  "chicago": [
+    {
+      "slug": "chi-river-north",
+      "title": "River North",
+      "count": 32
+    },
+    {
+      "slug": "chi-west-loop",
+      "title": "West Loop",
+      "count": 18
+    },
+    {
+      "slug": "chi-fulton-market",
+      "title": "Fulton Market",
+      "count": 11
+    },
+    {
+      "slug": "chi-the-loop",
+      "title": "The Loop",
+      "count": 11
+    },
+    {
+      "slug": "chi-cocktails-bars",
+      "title": "Cocktails & Bars",
+      "count": 23
+    },
+    {
+      "slug": "chi-new-american",
+      "title": "New American",
+      "count": 17
+    }
+  ],
   "pullman": [
     {
       "slug": "pul-game-day",
