@@ -15,6 +15,8 @@
     "test:photo-fit": "node --experimental-strip-types scripts/photo-fit.test.ts",
     "test:photo-files": "node scripts/photo-files.test.mjs",
     "test:open-now": "node --experimental-strip-types scripts/open-now.test.ts",
+    "test:hop16": "node --experimental-strip-types scripts/hop16.test.ts",
+    "test:new-this-week": "node --experimental-strip-types scripts/new-this-week.test.ts",
     "content": "node scripts/build-content.mjs",
     "photos": "node scripts/fetch-photos.mjs",
     "wikimedia": "node scripts/fetch-wikimedia.mjs",

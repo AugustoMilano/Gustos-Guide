@@ -1,0 +1,616 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": "Yelp price level ($ to $$$$, stored as 1-4) for listings that had no Apple Maps price. Only high-confidence matches: the Yelp business page for the same street address, read from the page itself or from the Yelp result for that business page. Medium-confidence matches (The Purple Pig, The Drifter, Smith & Wollensky, Tary, Giordano's) were left unpriced. No estimates.",
+  "places": [
+    {
+      "id": "the-buff-restaurant",
+      "name": "The Buff Restaurant",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-buff-restaurant-boulder",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2600 Canyon Blvd, Boulder, CO 80302; page title: THE BUFF RESTAURANT - Updated December 2026 - 2099 Reviews - 1538 Photos - 2600 Canyon Blvd, Boulder (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "blue-sparrow-coffee",
+      "name": "Blue Sparrow Coffee",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/blue-sparrow-coffee-denver-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1615 Platte St, Unit 135; page title: BLUE SPARROW COFFEE - Updated September 2026 - 108 Reviews - 146 Photos - 1615 Platte St, Denver, Co",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "avanti-food-beverage",
+      "name": "Avanti Food & Beverage",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/avanti-food-and-beverage-boulder",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1401 Pearl St, Boulder, CO 80302; page title: AVANTI FOOD & BEVERAGE - Updated October 2026 - 288 Reviews - 548 Photos - 1401 Pearl St, Boulder, C",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-denver-central-market",
+      "name": "The Denver Central Market",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-denver-central-market-denver-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2669 Larimer St, Denver, CO 80205; page title: THE DENVER CENTRAL MARKET - 10 Years in Business - Updated December 2026 - 696 Reviews - 1784 Photos",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "linger",
+      "name": "Linger",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/linger-denver-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2030 W 30th Ave, Denver, CO 80211; page title: LINGER - Updated December 2026 - 4445 Reviews - 4588 Photos - 2030 W 30th Ave, Denver, Colorado - As",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "true-food-kitchen",
+      "name": "True Food Kitchen",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/true-food-kitchen-denver-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2800 E Second Ave, Unit 101; page title: TRUE FOOD KITCHEN - Updated September 2026 - 1516 Photos - 2003 Reviews - 2800 E 2nd Ave, Denver, Co",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "little-man-ice-cream",
+      "name": "Little Man Ice Cream",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/little-man-ice-cream-denver",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2620 16th St, Denver, CO 80211; page title: LITTLE MAN - Updated October 2026 - 3026 Reviews - 2737 Photos - 2620 16th St, Denver, Colorado - Ic",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "work-class",
+      "name": "Work & Class",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/work-and-class-denver",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2500 Larimer St, Ste 101; page title: WORK & CLASS - Updated September 2026 - 1714 Photos & 1894 Reviews - 2500 Larimer St, Denver, Colora",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "boulder-dushanbe-teahouse",
+      "name": "Boulder Dushanbe Teahouse",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/boulder-dushanbe-teahouse-boulder",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1770 13th St, Boulder, CO 80302; page title: BOULDER DUSHANBE TEAHOUSE - Updated November 2026 - 2087 Reviews - 3311 Photos - 1770 13th St, Bould",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "rincon-argentino",
+      "name": "Rincon Argentino",
+      "city": "denver",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/rincon-argentino-boulder",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2525 Arapahoe Ave, Unit A05; page title: RINCON ARGENTINO - Updated October 2026 - 875 Reviews - 601 Photos - 2525 Arapahoe Ave, Boulder, Col",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "au-cheval-chicago",
+      "name": "Au Cheval",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/au-cheval-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 800 W Randolph St, Chicago, IL 60607; page title: AU CHEVAL - Updated December 2026 - 9634 Reviews - 10950 Photos - Affordability Rating ($$) - 800 W  (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "bonci",
+      "name": "Bonci",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/bonci-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 161 N Sangamon St, Chicago, IL 60607; page title: BONCI - Updated December 2026 - 661 Reviews - 1170 Photos - 161 N Sangamon St, Chicago, Illinois - P",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "mindys-bakery",
+      "name": "Mindy’s Bakery",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/mindys-bakery-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1623 N Milwaukee Ave, Chicago, IL 60647; page title: MINDY’S BAKERY - Updated November 2026 - 2675 Reviews - 2517 Photos - 1623 N Milwaukee Ave, Chicago,",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "trivoli-tavern",
+      "name": "Trivoli Tavern",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/trivoli-tavern-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 114 N Green St, Chicago, IL 60607; page title: TRIVOLI TAVERN - Updated December 2026 - 1088 Reviews - 2882 Photos - 114 N Green St, Chicago, Illin",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "monteverde",
+      "name": "Monteverde",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/monteverde-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 1020 W Madison St, Chicago, IL 60607; page title: MONTEVERDE - Updated November 2026 - 1598 Reviews - 4361 Photos - 1020 W Madison St, Chicago, Illino",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "ema",
+      "name": "Ēma",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/ema-chicago-6",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 74 W Illinois St, Chicago, IL 60654; page title: EMA - Updated September 2026 - 3962 Photos & 1980 Reviews - 74 W Illinois St, Chicago, Illinois - Me",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "la-scarola",
+      "name": "La Scarola",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/la-scarola-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 721 W Grand Ave, Chicago, IL 60610; page title: LA SCAROLA - Updated December 2026 - 1734 Reviews - 1160 Photos - 721 W Grand Ave, Chicago, Illinois",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "pizzeria-portofino",
+      "name": "Pizzeria Portofino",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/pizzeria-portofino-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 317 N Clark St, Riverfront, IL 60654; page title: Pizzeria Portofino - Updated October 2026 - 1169 Reviews - 2419 Photos - 317 North Clark St, Chicago",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "kumiko",
+      "name": "Kumiko",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/kumiko-chicago-2",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 630 W Lake St, Chicago, IL 60661; page title: KUMIKO - Updated October 2026 - 291 Reviews - 1278 Photos - 630 W Lake St, Chicago, Illinois - Japan",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "portillos",
+      "name": "Portillo's",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/portillos-hot-dogs-chicago-8",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 100 W Ontario St, Chicago, IL 60610; page title: PORTILLO’S & BARNELLI’S CHICAGO - Updated November 2026 - 7442 Reviews - 8361 Photos - 100 W Ontario",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "kasama",
+      "name": "Kasama",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/kasama-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1001 N Winchester Ave, Chicago, IL 60622; page title: KASAMA - Updated November 2026 - 1491 Reviews - 6143 Photos - 1001 N Winchester Ave, Chicago, Illino",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-dearborn",
+      "name": "The Dearborn",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-dearborn-chicago-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 145 N Dearborn St, Chicago, IL 60602; page title: THE DEARBORN - Updated October 2026 - 2826 Reviews - 4599 Photos - 145 N Dearborn St, Chicago, Illin",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-hangge-uppe",
+      "name": "The Hangge-Uppe",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-hangge-uppe-chicago-3",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 14 W Elm St, Chicago, IL 60610; page title: THE HANGGE-UPPE - Updated October 2026 - 353 Reviews - 65 Photos - 14 W Elm St, Chicago, Illinois - ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "la-chaparrita-grocery",
+      "name": "La Chaparrita Grocery",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/la-chaparrita-grocery-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2500 S Whipple St, Chicago, IL 60623; page title: LA CHAPARRITA GROCERY - Updated October 2026 - 199 Reviews - 330 Photos - 2500 S Whipple St, Chicago",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "alla-vita",
+      "name": "Alla Vita",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/alla-vita-chicago-4",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 564 W Randolph St, Chicago, IL 60661; page title: ALLA VITA - Updated October 2026 - 861 Reviews - 2624 Photos - 564 W Randolph St, Chicago, Illinois ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "cindys",
+      "name": "Cindy's",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/cindys-rooftop-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 12 S Michigan Ave, FL 13; page title: Cindy's Rooftop",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "stk-chicago",
+      "name": "STK",
+      "city": "chicago",
+      "price": 4,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/stk-steakhouse-chicago-2",
+      "evidence": "Yelp page header shows \"$$$$\" for the listing at 9 W Kinzie St, Chicago, IL 60654; page title: STK STEAKHOUSE - Updated November 2026 - 2099 Reviews - 2269 Photos - 9 W Kinzie St, Chicago, Illino",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "doughnut-vault",
+      "name": "Doughnut Vault",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-doughnut-vault-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 401 N Franklin St, Chicago, IL 60654; page title: DOUGHNUT VAULT - Updated December 2026 - 1225 Reviews - 1496 Photos - 401 N Franklin, Chicago, Illin (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "armitage-alehouse",
+      "name": "Armitage Alehouse",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/armitage-alehouse-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 1000 W Armitage Ave, Chicago, IL 60614; page title: Armitage Alehouse - Updated October 2026 - 630 Reviews - 1861 Photos - 1000 W Armitage Ave, Chicago,",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "roberts",
+      "name": "Robert’s",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/roberts-pizza-and-dough-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 465 N McClurg Ct, Chicago, IL 60611; page title: ROBERT’S PIZZA AND DOUGH - Updated November 2026 - 1257 Reviews - 1652 Photos - 465 N McClurg Ct, Ch",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "gus-sip-dip",
+      "name": "Gus' Sip & Dip",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/gus-sip-and-dip-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 51 W Hubbard St, Ste 100; page title: GUS’ SIP & DIP - Updated September 2026 - 191 Reviews - 525 Photos - 51 W Hubbard St, Chicago, Illin",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "j-p-graziano-grocery",
+      "name": "J.P. Graziano Grocery",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/j-p-graziano-grocery-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 901 W Randolph St, Chicago, IL 60607; page title: J.P. GRAZIANO GROCERY - Updated December 2026 - 769 Reviews - 533 Photos - Affordability Rating ($$)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "tzuco",
+      "name": "Tzuco",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/tzuco-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 720 N State St, Chicago, IL 60654; page title: TZUCO - Updated November 2026 - 843 Reviews - 2700 Photos - 720 N State St, Chicago, Illinois - Mexi",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "aba",
+      "name": "Aba",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/aba-chicago-2",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 302 N Green St, FL 3; page title: ABA - Updated December 2026 - 2054 Reviews - 5271 Photos - 302 N Green St, Chicago, Illinois - Medit",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "tango-sur",
+      "name": "Tango Sur",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/tango-sur-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 3763 N Southport Ave, Chicago, IL 60613; page title: TANGO SUR - Updated November 2026 - 2788 Reviews - 1205 Photos - 3763 N Southport Ave, Chicago, Illi",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "duck-duck-goat",
+      "name": "Duck Duck Goat",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/duck-duck-goat-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 857 W Fulton Market, Chicago, IL 60607; page title: DUCK DUCK GOAT - Updated December 2026 - 2222 Reviews - 5279 Photos - 857 W Fulton Market, Chicago, ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "annettes-homemade-italian-ice",
+      "name": "Annette's Homemade Italian Ice",
+      "city": "chicago",
+      "price": 1,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/annettes-italian-ice-chicago",
+      "evidence": "Yelp page header shows \"$\" for the listing at 2009 N Bissell St, Chicago, IL 60614; page title: ANNETTE’S ITALIAN ICE - Updated October 2026 - 478 Reviews - 405 Photos - 2009 N Bissell St, Chicago",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "indienne",
+      "name": "Indienne",
+      "city": "chicago",
+      "price": 4,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/indienne-chicago",
+      "evidence": "Yelp page header shows \"$$$$\" for the listing at 217 W Huron St, Chicago, IL 60654; page title: INDIENNE - Updated October 2026 - 308 Reviews - 1931 Photos - 217 W Huron St, Chicago, Illinois - In",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "best-intentions",
+      "name": "Best Intentions",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/best-intentions-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 3281 W Armitage Ave, Chicago, IL 60647; page title: BEST INTENTIONS - Updated November 2026 - 203 Reviews - 215 Photos - 3281 W Armitage Ave, Chicago, I",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "oriole",
+      "name": "Oriole",
+      "city": "chicago",
+      "price": 4,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/oriole-chicago",
+      "evidence": "Yelp page header shows \"$$$$\" for the listing at 661 W Walnut St, Chicago, IL 60661; page title: ORIOLE - Updated November 2026 - 451 Reviews - 2652 Photos - 661 W Walnut St, Chicago, Illinois - Ne",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "alinea",
+      "name": "Alinea",
+      "city": "chicago",
+      "price": 4,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/alinea-chicago",
+      "evidence": "Yelp page header shows \"$$$$\" for the listing at 1723 N Halsted St, Chicago, IL 60614; page title: ALINEA - Updated October 2026 - 2769 Reviews - 10420 Photos - 1723 N Halsted St, Chicago, Illinois -",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "mr-beef",
+      "name": "Mr. Beef",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/mr-beef-chicago-5",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 666 N Orleans St, Chicago, IL 60654; page title: MR. BEEF - Updated December 2026 - 847 Reviews - 1383 Photos - Pricing Details ($$) - 666 N Orleans ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "blue-chicago",
+      "name": "Blue Chicago",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/blue-chicago-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 536 N Clark St, Chicago, IL 60654; page title: BLUE CHICAGO - Updated November 2026 - 316 Reviews - 231 Photos - 536 N Clark St, Chicago, Illinois ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "lh-rooftop",
+      "name": "LH Rooftop",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/lh-rooftop-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 85 E Wacker Dr, Chicago, IL 60601; page title: LH ROOFTOP - Updated November 2026 - 711 Reviews - 1320 Photos - 85 E Wacker Dr, Chicago, Illinois -",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "eataly",
+      "name": "Eataly",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/eataly-chicago-chicago-6",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 43 E Ohio St, Chicago, IL 60611; page title: EATALY - CHICAGO - Updated December 2026 - 4733 Reviews - 10420 Photos - 43 E Ohio St, Chicago, Illi",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "wildberry-pancakes-and-cafe",
+      "name": "Wildberry Pancakes and Cafe",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/wildberry-pancakes-and-cafe-chicago-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 130 E Randolph St, Chicago, IL 60601; page title: WILDBERRY PANCAKES AND CAFE - Updated December 2026 - 10478 Reviews - 11931 Photos - 130 E Randolph ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "virtue",
+      "name": "Virtue",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/virtue-restaurant-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 1462 E 53rd St, Chicago, IL 60615; page title: VIRTUE RESTAURANT - Updated November 2026 - 1266 Reviews - 2363 Photos - 1462 E 53rd St, Chicago, Il",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "pequods-pizza",
+      "name": "Pequod's Pizza",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/pequods-pizza-chicago-3",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2207 N Clybourn Ave, Chicago, IL 60614; page title: PEQUOD’S PIZZA - Updated November 2026 - 9037 Reviews - 6210 Photos - 2207 N Clybourn Ave, Chicago, ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "publican-quality-meats",
+      "name": "Publican Quality Meats",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/publican-quality-meats-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 825 W Fulton Market, Chicago, IL 60607; page title: Publican Quality Meats - Updated October 2026 - 707 Reviews - 855 Photos - 825 W Fulton Market St, C",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "lou-malnatis-pizzeria",
+      "name": "Lou Malnati's Pizzeria",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/lou-malnatis-pizzeria-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 439 N Wells St, Chicago, IL 60654; page title: Lou Malnati’s Pizzeria - Updated November 2026 - 7984 Reviews - 6873 Photos - 439 N Wells St, Chicag",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-press-room-chicago",
+      "name": "The Press Room Chicago",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-press-room-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1134 W Washington Blvd, Chicago, IL 60607; page title: The Press Room",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "loaf-lounge",
+      "name": "Loaf Lounge",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/loaf-lounge-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 2934 N Milwaukee Ave, Chicago, IL 60618; page title: LOAF LOUNGE - Updated December 2026 - 172 Reviews - 329 Photos - Pricing Details ($$) - 2934 N Milwa",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "three-dots-and-a-dash",
+      "name": "Three Dots and a Dash",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/three-dots-and-a-dash-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 435 N Clark St, Chicago, IL 60654; page title: THREE DOTS AND A DASH - Updated October 2026 - 4228 Reviews - 6217 Photos - 435 N Clark St, Chicago,",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "ginos-east",
+      "name": "Gino’s East",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/ginos-east-magnificent-mile-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 162 E Superior St, Chicago, IL 60611; page title: GINO’S EAST - MAGNIFICENT MILE - Updated December 2026 - 3773 Reviews - 3435 Photos - 162 E Superior (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-smith-chicago",
+      "name": "The Smith",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-smith-chicago",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 400 N Clark St, Chicago, IL 60654; page title: THE SMITH - Updated November 2026 - 835 Reviews - 1406 Photos - 400 N Clark St, Chicago, Illinois - ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "doma",
+      "name": "Doma",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/doma-cafe-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 946 N Orleans St, Chicago, IL 60610; page title: DOMA CAFE - Updated December 2026 - 211 Reviews - 402 Photos - 946 N Orleans St, Chicago, Illinois - (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "lou-mitchells",
+      "name": "Lou Mitchell's",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/lou-mitchells-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 565 W Jackson Blvd, Chicago, IL 60661; page title: LOU MITCHELL’S - Updated November 2026 - 1289 Reviews - 1287 Photos - 565 W Jackson Blvd, Chicago, I",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "joes-seafood-prime-steak-stone-crab",
+      "name": "Joe's Seafood, Prime Steak & Stone Crab",
+      "city": "chicago",
+      "price": 4,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/joes-seafood-prime-steak-and-stone-crab-chicago",
+      "evidence": "Yelp page header shows \"$$$$\" for the listing at 60 E Grand Ave, Chicago, IL 60611; page title: JOE’S SEAFOOD, PRIME STEAK & STONE CRAB - Updated December 2026 - 3299 Reviews - 3821 Photos - 60 E ",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "starbucks-reserve-roastery-chicago",
+      "name": "Starbucks Reserve Roastery",
+      "city": "chicago",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/starbucks-reserve-roastery-chicago-chicago",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 646 N Michigan Ave, Chicago, IL 60611; page title: STARBUCKS RESERVE ROASTERY CHICAGO - Updated December 2026 - 2445 Reviews - 11304 Photos - 646 N Mic (also loaded directly)",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "the-aviary",
+      "name": "The Aviary",
+      "city": "chicago",
+      "price": 3,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/the-aviary-chicago-2",
+      "evidence": "Yelp page header shows \"$$$\" for the listing at 955 W Fulton Market, Chicago, IL 60607; page title: THE AVIARY - Updated October 2026 - 1738 Reviews - 3739 Photos - 955 W Fulton Market, Chicago, Illin",
+      "sourceType": "Yelp business page"
+    },
+    {
+      "id": "san-tung",
+      "name": "San Tung",
+      "city": "sf",
+      "price": 2,
+      "source": "Yelp",
+      "url": "https://www.yelp.com/biz/san-tung-san-francisco-2",
+      "evidence": "Yelp page header shows \"$$\" for the listing at 1031 Irving St, San Francisco, CA 94122; page title: SAN TUNG - Updated December 2026 - 8881 Reviews - 10271 Photos - 1031 Irving St, San Francisco, Cali",
+      "sourceType": "Yelp business page"
+    }
+  ]
+}
