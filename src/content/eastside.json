@@ -6084,7 +6084,21 @@
       "placeType": "bar",
       "oneLiner": "",
       "perfectFor": [],
-      "periods": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 600,
+          "end": 60
+        }
+      ],
       "gustoScore": null,
       "website": "https://www.facebook.com/PalmersEast",
       "appleMapsUrl": "https://maps.apple.com/?daddr=47.6738115,-122.1231437&q=Palmer%27s%20East",
@@ -6228,7 +6242,27 @@
       "placeType": "cafe",
       "oneLiner": "",
       "perfectFor": [],
-      "periods": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 360,
+          "end": 900
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 420,
+          "end": 900
+        }
+      ],
       "gustoScore": null,
       "website": "https://villagesquare.cafesinc.com/",
       "phone": "+1 (425) 885-7287",
