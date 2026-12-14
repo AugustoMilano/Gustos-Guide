@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AreaKicker } from '../components/AreaKicker.tsx'
 import { ListShareCard } from '../components/ListShareCard.tsx'
+import { ShareCardButton } from '../components/ShareCardButton.tsx'
 import { PlaceThumb } from '../components/PlaceThumb.tsx'
 import { ScoreBadge } from '../components/ScoreBadge.tsx'
 import { SignInSheet } from '../components/SignInSheet.tsx'
@@ -135,6 +136,26 @@ function GuideEditor({
       </div>
       <div className="mt-3">
         <ListShareCard guide={{ ...guide, title: title.trim() || guide.title }} cover={cover} uploads={app.photos} copied={copied} onCopy={onCopy} />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <ShareCardButton
+          className="btn btn-coral text-sm"
+          label="Share as image"
+          filename={`gustos-guide-${guide.id}.png`}
+          title={`${title.trim() || guide.title} · Gusto's Guide`}
+          text={`${title.trim() || guide.title}, a guide on Gusto's Guide.`}
+          url={app.inviteLink('guide', guide.id)}
+          build={async () => {
+            const { renderListCard } = await import('../lib/story-card.ts')
+            return renderListCard({
+              title: title.trim() || guide.title,
+              rows: guide.placeIds.flatMap((placeId) => {
+                const place = slimById(placeId)
+                return place ? [{ name: place.name, neighborhood: place.neighborhood, score: app.gustoScore(place.id) }] : []
+              }),
+            })
+          }}
+        />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {app.supabase ? (
