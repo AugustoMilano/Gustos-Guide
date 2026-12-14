@@ -22,7 +22,7 @@ import type { Price, SlimPlace } from '../types.ts'
 
 type Row = { id: string; name: string; score: number }
 
-const SHORT: Record<RegionId, string> = { seattle: 'Seattle', la: 'LA', sf: 'SF Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'NYC', denver: 'Denver', chicago: 'Chicago', pullman: 'Pullman' }
+const SHORT: Record<RegionId, string> = { seattle: 'Seattle', la: 'LA', sf: 'SF Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'NYC', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', pullman: 'Pullman' }
 
 export function ProfilePage() {
   const { handle = '' } = useParams()
