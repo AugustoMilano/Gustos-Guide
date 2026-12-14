@@ -1,6 +1,7 @@
 import indexUrl from './slim-index.json?url'
 import { expandCatalog, type SlimFile } from './expand-catalog.ts'
 import { areasFor, asCityId, cityFromPath, REGIONS, type CityId, type RegionId } from '../lib/city.ts'
+import { withCloseDate } from '../lib/close-date.ts'
 import type { Guide, GuideSummary, Place, SlimPlace } from '../types.ts'
 
 const cityFiles: Record<string, () => Promise<string>> = {
@@ -15,6 +16,8 @@ const cityFiles: Record<string, () => Promise<string>> = {
   vancouver: () => import('./slim-city-vancouver.json?url').then((module) => module.default),
   portland: () => import('./slim-city-portland.json?url').then((module) => module.default),
   nyc: () => import('./slim-city-nyc.json?url').then((module) => module.default),
+  denver: () => import('./slim-city-denver.json?url').then((module) => module.default),
+  chicago: () => import('./slim-city-chicago.json?url').then((module) => module.default),
   pullman: () => import('./slim-city-pullman.json?url').then((module) => module.default),
   moscow: () => import('./slim-city-moscow.json?url').then((module) => module.default),
 }
@@ -108,6 +111,10 @@ export function ensureCity(city: string): Promise<void> {
       loadedCities.add(id)
       emit(1)
     })
+    .catch((error: unknown) => {
+      if (loadedCities.size === 0) emit(-1)
+      throw error
+    })
     .finally(() => {
       cityJobs.delete(id)
     })
@@ -122,6 +129,12 @@ export function ensureRegion(city: string): Promise<void> {
 
 export function ensureAllCities(): Promise<void> {
   return Promise.all(Object.keys(cityFiles).map((id) => ensureCity(id))).then(() => undefined)
+}
+
+function onLanding(): boolean {
+  if (typeof window === 'undefined') return false
+  const path = window.location.hash.replace(/^#/, '').split('?')[0]
+  return path === '' || path === '/'
 }
 
 function routeCity(): CityId {
@@ -150,7 +163,8 @@ export const catalogReady: Promise<void> = afterLoad()
     const index = await response.json() as { u?: string; h?: number }
     if (index.u) catalog.updatedAt = index.u
     if (typeof index.h === 'number') catalog.hiddenCount = index.h
-    await ensureCity(routeCity())
+    // The city picker lists no places. Its Seattle download waits until a page or a search asks for it.
+    if (!onLanding()) await ensureCity(routeCity())
   })
   .catch(() => {
     if (loadedCities.size === 0) emit(-1)
@@ -158,7 +172,7 @@ export const catalogReady: Promise<void> = afterLoad()
 
 /** The deep-linked place's own record when it has already arrived (C1). */
 export function bootPlace(id: string): Place | undefined {
-  return boot && boot.id === id && boot.done && boot.value?.id === id ? boot.value : undefined
+  return boot && boot.id === id && boot.done && boot.value?.id === id ? withCloseDate(boot.value) : undefined
 }
 
 /** True while the deep-linked place's own record is still in flight. */
@@ -192,6 +206,8 @@ const placeLoaders = {
   vancouver: () => import('./vancouver.json').then((module) => placeRecord((module.default as RegionFile).places)),
   portland: () => import('./portland.json').then((module) => placeRecord((module.default as RegionFile).places)),
   nyc: () => import('./nyc.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  denver: () => import('./denver.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  chicago: () => import('./chicago.json').then((module) => placeRecord((module.default as RegionFile).places)),
   pullman: () => import('./palouse.json').then((module) => placeRecord((module.default as RegionFile).places)),
 }
 
@@ -204,6 +220,8 @@ const guideLoaders = {
   vancouver: () => import('./vancouver.json').then((module) => (module.default as RegionFile).guides),
   portland: () => import('./portland.json').then((module) => (module.default as RegionFile).guides),
   nyc: () => import('./nyc.json').then((module) => (module.default as RegionFile).guides),
+  denver: () => import('./denver.json').then((module) => (module.default as RegionFile).guides),
+  chicago: () => import('./chicago.json').then((module) => (module.default as RegionFile).guides),
   pullman: () => import('./palouse.json').then((module) => (module.default as RegionFile).guides),
 }
 
@@ -214,7 +232,7 @@ const guideCache = new Map<BundleKey, Promise<Guide[]>>()
 const fullPlaces = new Map<string, Place>()
 
 function rememberPlace(place: Place | null | undefined) {
-  if (place?.id) fullPlaces.set(place.id, place)
+  if (place?.id) fullPlaces.set(place.id, withCloseDate(place))
 }
 
 const fullGuides = new Map<string, Guide>()
