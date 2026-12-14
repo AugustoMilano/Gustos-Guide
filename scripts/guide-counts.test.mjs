@@ -6,7 +6,7 @@ import { resolvedCount } from './write-slim-catalog.mjs'
 const read = (name) => JSON.parse(readFileSync(new URL(`../src/content/${name}`, import.meta.url), 'utf8'))
 const index = read('index.json')
 const seattleGuides = read('guides.json')
-const regional = ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'palouse.json'].map(read)
+const regional = ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'palouse.json'].map(read)
 const placeIds = new Set([
   ...index.places.map((place) => place.id),
   ...regional.flatMap((file) => file.places.map((place) => place.id)),
