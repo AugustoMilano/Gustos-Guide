@@ -1,0 +1,3869 @@
+{
+  "updatedAt": "2026-12-14",
+  "places": [
+    {
+      "id": "bramble-hare",
+      "city": "denver",
+      "name": "Bramble & Hare",
+      "neighborhood": "Downtown Boulder",
+      "address": "1964 13th St, Boulder, CO 80302",
+      "lat": 40.0179737,
+      "lng": -105.2784695,
+      "cuisine": [
+        "Bistro"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0179737,-105.2784695&q=Bramble%20%26%20Hare",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3236443256128659333",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "3236443256128659333",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bistro at Bramble & Hare",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 444-9110",
+      "website": "https://brambleandhare.com/"
+    },
+    {
+      "id": "water-grill-denver",
+      "city": "denver",
+      "name": "Water Grill Denver",
+      "neighborhood": "LoDo",
+      "address": "1691 Market St, Denver, CO 80202",
+      "lat": 39.7508089,
+      "lng": -104.997335,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7508089,-104.997335&q=Water%20Grill%20Denver",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5567213747455150036",
+      "guideSlugs": [
+        "den-denver",
+        "den-lodo"
+      ],
+      "muid": "5567213747455150036",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Water Grill Denver",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 727-5711",
+      "website": "https://www.watergrill.com/"
+    },
+    {
+      "id": "ocean-prime-denver",
+      "city": "denver",
+      "name": "Ocean Prime",
+      "neighborhood": "LoDo",
+      "address": "1465 Larimer St, Denver, CO 80202",
+      "lat": 39.7482952,
+      "lng": -104.9988483,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 960,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 960,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7482952,-104.9988483&q=Ocean%20Prime",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9675349812734622518",
+      "guideSlugs": [
+        "den-denver",
+        "den-lodo"
+      ],
+      "muid": "9675349812734622518",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Ocean Prime",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 825-3663",
+      "website": "https://www.ocean-prime.com/locations-menus/denver-larimer-square"
+    },
+    {
+      "id": "the-buff-restaurant",
+      "city": "denver",
+      "name": "The Buff Restaurant",
+      "neighborhood": "East Boulder",
+      "address": "2600 Canyon Blvd, Boulder, CO 80302",
+      "lat": 40.0171225,
+      "lng": -105.2602082,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0171225,-105.2602082&q=The%20Buff%20Restaurant",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5068999765839504110",
+      "guideSlugs": [
+        "den-boulder",
+        "den-east-boulder"
+      ],
+      "muid": "5068999765839504110",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at The Buff Restaurant",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-9150",
+      "website": "https://www.buffrestaurant.com/"
+    },
+    {
+      "id": "basta",
+      "city": "denver",
+      "name": "Basta",
+      "neighborhood": "East Boulder",
+      "address": "3601 Arapahoe Ave, Ste D155",
+      "lat": 40.0152819,
+      "lng": -105.2483958,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0152819,-105.2483958&q=Basta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13866973075752883490",
+      "guideSlugs": [
+        "den-denver",
+        "den-east-boulder",
+        "den-italian"
+      ],
+      "muid": "13866973075752883490",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Basta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 997-8775",
+      "website": "https://www.bastaboulder.com"
+    },
+    {
+      "id": "press-play",
+      "city": "denver",
+      "name": "Press Play",
+      "neighborhood": "Downtown Boulder",
+      "address": "1005 Pearl St, Boulder, CO 80302",
+      "lat": 40.0175051,
+      "lng": -105.2823901,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 720,
+          "end": 1440
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 960,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0175051,-105.2823901&q=Press%20Play",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6209653196915352794",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-cocktails-bars"
+      ],
+      "muid": "6209653196915352794",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at Press Play",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 508-4916",
+      "website": "http://www.pressplaybar.com"
+    },
+    {
+      "id": "yacht-club",
+      "city": "denver",
+      "name": "Yacht Club",
+      "neighborhood": "Cole",
+      "address": "3701 N Williams St, Denver, CO 80205",
+      "lat": 39.7683063,
+      "lng": -104.9662204,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "start": 960,
+          "end": 1440
+        },
+        {
+          "days": [
+            2
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            3
+          ],
+          "start": 960,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7683063,-104.9662204&q=Yacht%20Club",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16970148358413880455",
+      "guideSlugs": [
+        "den-denver",
+        "den-cocktails-bars"
+      ],
+      "muid": "16970148358413880455",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Yacht Club",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 389-7905",
+      "website": "http://yachtclubbar.com"
+    },
+    {
+      "id": "illegal-petes",
+      "city": "denver",
+      "name": "Illegal Pete's",
+      "neighborhood": "University Hill",
+      "address": "1124 13th St, Boulder, CO 80302",
+      "lat": 40.007786,
+      "lng": -105.27594,
+      "cuisine": [
+        "Mexican"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 630,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.007786,-105.27594&q=Illegal%20Pete%27s",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6746182973743084539",
+      "guideSlugs": [
+        "den-boulder",
+        "den-university-hill"
+      ],
+      "muid": "6746182973743084539",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mexican at Illegal Pete's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 444-3055",
+      "website": "https://www.illegalpetes.com/locations/the-hill"
+    },
+    {
+      "id": "peckish",
+      "city": "denver",
+      "name": "Peckish",
+      "neighborhood": "University Hill",
+      "address": "1119 13th St, Boulder, CO 80302",
+      "lat": 40.0076453,
+      "lng": -105.2765804,
+      "cuisine": [
+        "Chicken"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "start": 645,
+          "end": 1380
+        },
+        {
+          "days": [
+            4,
+            5,
+            6
+          ],
+          "start": 645,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0076453,-105.2765804&q=Peckish",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16915236783772539745",
+      "guideSlugs": [
+        "den-boulder",
+        "den-university-hill"
+      ],
+      "muid": "16915236783772539745",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Chicken at Peckish",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 475-1561",
+      "website": "https://www.peckishco.com"
+    },
+    {
+      "id": "acova",
+      "city": "denver",
+      "name": "Acova",
+      "neighborhood": "Highland",
+      "address": "3651 Navajo St, Denver, CO 80211",
+      "lat": 39.7677891,
+      "lng": -105.0043845,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1320
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 690,
+          "end": 1380
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7677891,-105.0043845&q=Acova",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16936858739293043322",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland",
+        "den-new-american"
+      ],
+      "muid": "16936858739293043322",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Acova",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 736-2718",
+      "website": "https://acovarestaurant.com"
+    },
+    {
+      "id": "deli-zone",
+      "city": "denver",
+      "name": "Deli Zone",
+      "neighborhood": "University Hill",
+      "address": "1322 College Ave, Boulder, CO 80302",
+      "lat": 40.0071749,
+      "lng": -105.2757713,
+      "cuisine": [
+        "Deli",
+        "Sandwiches"
+      ],
+      "placeType": "deli",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 450,
+          "end": 900
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0071749,-105.2757713&q=Deli%20Zone",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15631335251086015886",
+      "guideSlugs": [
+        "den-boulder",
+        "den-university-hill"
+      ],
+      "muid": "15631335251086015886",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Deli at Deli Zone",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 449-6952",
+      "website": "http://delizone.com"
+    },
+    {
+      "id": "matsuhisa-denver",
+      "city": "denver",
+      "name": "Matsuhisa",
+      "neighborhood": "Cherry Creek",
+      "address": "98 North Steele St, Denver, CO 80206",
+      "lat": 39.7175652,
+      "lng": -104.9496406,
+      "cuisine": [
+        "Sushi",
+        "Japanese"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7175652,-104.9496406&q=Matsuhisa",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=419798146862421516",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek"
+      ],
+      "muid": "419798146862421516",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Matsuhisa",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 329-6628",
+      "website": "https://www.matsuhisarestaurants.com/denver/"
+    },
+    {
+      "id": "blue-sparrow-coffee",
+      "city": "denver",
+      "name": "Blue Sparrow Coffee",
+      "neighborhood": "Highland",
+      "address": "1615 Platte St, Unit 135",
+      "lat": 39.7578163,
+      "lng": -105.0077719,
+      "cuisine": [
+        "Coffee"
+      ],
+      "placeType": "cafe",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 390,
+          "end": 1050
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7578163,-105.0077719&q=Blue%20Sparrow%20Coffee",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9768803917001129508",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland"
+      ],
+      "muid": "9768803917001129508",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Coffee at Blue Sparrow Coffee",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 800-2633",
+      "website": "http://bluesparrowcoffee.com"
+    },
+    {
+      "id": "jax-fish-house-oyster-bar",
+      "city": "denver",
+      "name": "Jax Fish House & Oyster Bar",
+      "neighborhood": "Downtown Boulder",
+      "address": "928 Pearl St, Boulder, CO 80302",
+      "lat": 40.0170094,
+      "lng": -105.2831766,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 930,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 930,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0170094,-105.2831766&q=Jax%20Fish%20House%20%26%20Oyster%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13991769699783372604",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "13991769699783372604",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Jax Fish House & Oyster Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 444-1811",
+      "website": "http://www.jaxfishhouse.com/boulder"
+    },
+    {
+      "id": "frasca-food-and-wine",
+      "city": "denver",
+      "name": "Frasca Food and Wine",
+      "neighborhood": "Downtown Boulder",
+      "address": "1738 Pearl St, Boulder, CO 80302",
+      "lat": 40.0191561,
+      "lng": -105.2724659,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1230
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0191561,-105.2724659&q=Frasca%20Food%20and%20Wine",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1939377187188300458",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-italian"
+      ],
+      "muid": "1939377187188300458",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Frasca Food and Wine",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-6966",
+      "website": "https://www.frascafoodandwine.com"
+    },
+    {
+      "id": "jills-restaurant",
+      "city": "denver",
+      "name": "Jill’s Restaurant",
+      "neighborhood": "Downtown Boulder",
+      "address": "900 Walnut St, Boulder, CO 80302",
+      "lat": 40.0160861,
+      "lng": -105.2824972,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 420,
+          "end": 630
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 660,
+          "end": 840
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 900,
+          "end": 1320
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 420,
+          "end": 900
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0160861,-105.2824972&q=Jill%E2%80%99s%20Restaurant",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10507961936964934779",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-new-american"
+      ],
+      "muid": "10507961936964934779",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Jill’s Restaurant",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 406-7399",
+      "website": "https://stjulien.com/eat-drink/jill's-restaurant-and-bistro"
+    },
+    {
+      "id": "pizzeria-leopold",
+      "city": "denver",
+      "name": "Pizzeria Leopold",
+      "neighborhood": "Edgewood",
+      "address": "1990 Wadsworth Blvd, Lakewood, CO 80214",
+      "lat": 39.7471275,
+      "lng": -105.0810149,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1200
+        },
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7471275,-105.0810149&q=Pizzeria%20Leopold",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2188125228414531437",
+      "guideSlugs": [
+        "den-denver"
+      ],
+      "muid": "2188125228414531437",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Pizzeria Leopold",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 248-7208",
+      "website": "https://pizzerialeopold.com"
+    },
+    {
+      "id": "corrida",
+      "city": "denver",
+      "name": "Corrida",
+      "neighborhood": "Downtown Boulder",
+      "address": "1023 Walnut St, Unit 400",
+      "lat": 40.0166388,
+      "lng": -105.2815989,
+      "cuisine": [
+        "Spanish"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 900,
+          "end": 1260
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 900,
+          "end": 1320
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 630,
+          "end": 1320
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 630,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0166388,-105.2815989&q=Corrida",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=27660767120509751",
+      "guideSlugs": [
+        "den-denver",
+        "den-downtown-boulder"
+      ],
+      "muid": "27660767120509751",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Spanish at Corrida",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 444-1333",
+      "website": "https://www.corridaboulder.com"
+    },
+    {
+      "id": "le-bilboquet",
+      "city": "denver",
+      "name": "Le Bilboquet",
+      "neighborhood": "Cherry Creek",
+      "address": "299 St Paul St, Denver, CO 80206",
+      "lat": 39.7208019,
+      "lng": -104.9513134,
+      "cuisine": [
+        "French"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7208019,-104.9513134&q=Le%20Bilboquet",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15516026122095790069",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek"
+      ],
+      "muid": "15516026122095790069",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting French at Le Bilboquet",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 835-9999",
+      "website": "https://www.lebilboquetdenver.com"
+    },
+    {
+      "id": "the-spotted-james",
+      "city": "denver",
+      "name": "The Spotted James",
+      "neighborhood": "Downtown Boulder",
+      "address": "1911 11th St, Boulder, CO 80302",
+      "lat": 40.0168363,
+      "lng": -105.2812684,
+      "cuisine": [
+        "Nightclub"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1050,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0168363,-105.2812684&q=The%20Spotted%20James",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11864643723462007727",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-cocktails-bars"
+      ],
+      "muid": "11864643723462007727",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Nightclub at The Spotted James",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 353-4978",
+      "website": "https://thespottedjames.com"
+    },
+    {
+      "id": "local-jones",
+      "city": "denver",
+      "name": "Local Jones",
+      "neighborhood": "Cherry Creek",
+      "address": "249 Columbine St, Denver, CO 80206",
+      "lat": 39.720333,
+      "lng": -104.957314,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 480,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "start": 450,
+          "end": 1260
+        },
+        {
+          "days": [
+            4,
+            5
+          ],
+          "start": 450,
+          "end": 1320
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 480,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.720333,-104.957314&q=Local%20Jones",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17083624541000221685",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek",
+        "den-new-american"
+      ],
+      "muid": "17083624541000221685",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Local Jones",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 772-5022",
+      "website": "https://localjones.com"
+    },
+    {
+      "id": "avanti-food-beverage",
+      "city": "denver",
+      "name": "Avanti Food & Beverage",
+      "neighborhood": "Downtown Boulder",
+      "address": "1401 Pearl St, Boulder, CO 80302",
+      "lat": 40.0186309,
+      "lng": -105.2771943,
+      "cuisine": [
+        "Food hall"
+      ],
+      "placeType": "market",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1380
+        },
+        {
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "start": 660,
+          "end": 1380
+        },
+        {
+          "days": [
+            4,
+            5
+          ],
+          "start": 660,
+          "end": 1440
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 660,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0186309,-105.2771943&q=Avanti%20Food%20%26%20Beverage",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3655616623767520830",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "3655616623767520830",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Food hall at Avanti Food & Beverage",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 343-7757",
+      "website": "https://www.avantifandb.com/location/avanti-boulder/"
+    },
+    {
+      "id": "flagstaff-house",
+      "city": "denver",
+      "name": "Flagstaff House",
+      "neighborhood": "University Hill",
+      "address": "1138 Flagstaff Rd, Boulder, CO 80302",
+      "lat": 40.007336,
+      "lng": -105.294556,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.007336,-105.294556&q=Flagstaff%20House",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=18411495358823130297",
+      "guideSlugs": [
+        "den-boulder",
+        "den-university-hill",
+        "den-new-american"
+      ],
+      "muid": "18411495358823130297",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Flagstaff House",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-4640",
+      "website": "https://www.flagstaffhouse.com"
+    },
+    {
+      "id": "oak-at-fourteenth",
+      "city": "denver",
+      "name": "OAK at Fourteenth",
+      "neighborhood": "Downtown Boulder",
+      "address": "1400 Pearl St, Boulder, CO 80302",
+      "lat": 40.0181961,
+      "lng": -105.2771373,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0181961,-105.2771373&q=OAK%20at%20Fourteenth",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3466826955798304791",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-new-american"
+      ],
+      "muid": "3466826955798304791",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at OAK at Fourteenth",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 444-3622",
+      "website": "http://www.oakatfourteenth.com"
+    },
+    {
+      "id": "hapa-sushi-grill-and-sake-bar",
+      "city": "denver",
+      "name": "Hapa Sushi Grill and Sake Bar",
+      "neighborhood": "Cherry Creek",
+      "address": "3030 E Second Ave, Suite 105",
+      "lat": 39.7192638,
+      "lng": -104.9512946,
+      "cuisine": [
+        "Sushi",
+        "Japanese"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 1440
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7192638,-104.9512946&q=Hapa%20Sushi%20Grill%20and%20Sake%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5799938929892992393",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek"
+      ],
+      "muid": "5799938929892992393",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Hapa Sushi Grill and Sake Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 322-9554",
+      "website": "https://hapasushi.com/pages/cherry-creek"
+    },
+    {
+      "id": "japango",
+      "city": "denver",
+      "name": "Japango",
+      "neighborhood": "Downtown Boulder",
+      "address": "1136 Pearl Street, Boulder, CO 80302",
+      "lat": 40.0176278,
+      "lng": -105.2803302,
+      "cuisine": [
+        "Sushi",
+        "Japanese"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0176278,-105.2803302&q=Japango",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14323139669121674577",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "14323139669121674577",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Japango",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 938-0330",
+      "website": "https://www.boulderjapango.com"
+    },
+    {
+      "id": "the-denver-central-market",
+      "city": "denver",
+      "name": "The Denver Central Market",
+      "neighborhood": "Curtis Park",
+      "address": "2669 Larimer St, Denver, CO 80205",
+      "lat": 39.7593811,
+      "lng": -104.9845952,
+      "cuisine": [
+        "Food hall"
+      ],
+      "placeType": "market",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 480,
+          "end": 1260
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 1380
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 1260
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 480,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7593811,-104.9845952&q=The%20Denver%20Central%20Market",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16820163389964405830",
+      "guideSlugs": [
+        "den-denver"
+      ],
+      "muid": "16820163389964405830",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Food hall at The Denver Central Market",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 292-3193",
+      "website": "https://www.denvercentralmarket.com"
+    },
+    {
+      "id": "forget-me-not",
+      "city": "denver",
+      "name": "Forget Me Not",
+      "neighborhood": "Cherry Creek",
+      "address": "227 Clayton St, Denver, CO 80206",
+      "lat": 39.7199852,
+      "lng": -104.9561504,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 900,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7199852,-104.9561504&q=Forget%20Me%20Not",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1415532825890940328",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek",
+        "den-cocktails-bars"
+      ],
+      "muid": "1415532825890940328",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Forget Me Not",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 458-5859",
+      "website": "https://forgetmenotdenver.com"
+    },
+    {
+      "id": "linger",
+      "city": "denver",
+      "name": "Linger",
+      "neighborhood": "Highland",
+      "address": "2030 W 30th Ave, Denver, CO 80211",
+      "lat": 39.759476,
+      "lng": -105.011375,
+      "cuisine": [
+        "Asian Fusion"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 660,
+          "end": 840
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1350
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 600,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.759476,-105.011375&q=Linger",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1524917263510621853",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland"
+      ],
+      "muid": "1524917263510621853",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Asian Fusion at Linger",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 993-3120",
+      "website": "https://ediblebeats.com/restaurants/linger/"
+    },
+    {
+      "id": "true-food-kitchen",
+      "city": "denver",
+      "name": "True Food Kitchen",
+      "neighborhood": "Cherry Creek",
+      "address": "2800 E Second Ave, Unit 101",
+      "lat": 39.7192136,
+      "lng": -104.954482,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1260
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7192136,-104.954482&q=True%20Food%20Kitchen",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=18000771187949687128",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek",
+        "den-new-american"
+      ],
+      "muid": "18000771187949687128",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at True Food Kitchen",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 509-7661",
+      "website": "https://www.truefoodkitchen.com/locations/denver/"
+    },
+    {
+      "id": "el-five",
+      "city": "denver",
+      "name": "El Five",
+      "neighborhood": "Highland",
+      "address": "2930 Umatilla St, FL 5",
+      "lat": 39.7591511,
+      "lng": -105.0116391,
+      "cuisine": [
+        "Small plates"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7591511,-105.0116391&q=El%20Five",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13837783159902904222",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland"
+      ],
+      "muid": "13837783159902904222",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Small plates at El Five",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 524-9193",
+      "website": "https://www.ediblebeats.com/el-five"
+    },
+    {
+      "id": "santo",
+      "city": "denver",
+      "name": "Santo",
+      "neighborhood": "Downtown Boulder",
+      "address": "1265 Alpine Ave, Boulder, CO 80304",
+      "lat": 40.0259344,
+      "lng": -105.2811742,
+      "cuisine": [
+        "Mexican"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0259344,-105.2811742&q=Santo",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=846328674627293121",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "846328674627293121",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mexican at Santo",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-6100",
+      "website": "http://www.santoboulder.com"
+    },
+    {
+      "id": "stellas-cucina",
+      "city": "denver",
+      "name": "Stella's Cucina",
+      "neighborhood": "Downtown Boulder",
+      "address": "1123 Walnut St, Boulder, CO 80302",
+      "lat": 40.016937,
+      "lng": -105.280464,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 960,
+          "end": 1320
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 960,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.016937,-105.280464&q=Stella%27s%20Cucina",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12272917914542066795",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-italian"
+      ],
+      "muid": "12272917914542066795",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Stella's Cucina",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 943-1000",
+      "website": "https://www.stellascucina.com"
+    },
+    {
+      "id": "little-man-ice-cream",
+      "city": "denver",
+      "name": "Little Man Ice Cream",
+      "neighborhood": "Highland",
+      "address": "2620 16th St, Denver, CO 80211",
+      "lat": 39.7593275,
+      "lng": -105.0109828,
+      "cuisine": [
+        "Ice cream",
+        "Dessert"
+      ],
+      "placeType": "dessert",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 720,
+          "end": 1380
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 720,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 720,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7593275,-105.0109828&q=Little%20Man%20Ice%20Cream",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12505140653780320906",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland"
+      ],
+      "muid": "12505140653780320906",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Ice cream at Little Man Ice Cream",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 455-3811",
+      "website": "https://www.littlemanicecreamcan.com"
+    },
+    {
+      "id": "root-down",
+      "city": "denver",
+      "name": "Root Down",
+      "neighborhood": "Highland",
+      "address": "1600 W 33rd Ave, Denver, CO 80211",
+      "lat": 39.76307,
+      "lng": -105.0056072,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 840
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 840
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 1020,
+          "end": 1290
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.76307,-105.0056072&q=Root%20Down",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15301489330654856116",
+      "guideSlugs": [
+        "den-denver",
+        "den-highland",
+        "den-new-american"
+      ],
+      "muid": "15301489330654856116",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Root Down",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 993-4200",
+      "website": "https://www.ediblebeats.com/root-down"
+    },
+    {
+      "id": "urban-egg-a-daytime-eatery",
+      "city": "denver",
+      "name": "Urban Egg a daytime eatery",
+      "neighborhood": "Cherry Creek",
+      "address": "3033 E First Ave, Denver, CO 80206",
+      "lat": 39.7184421,
+      "lng": -104.9513905,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 420,
+          "end": 870
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 420,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7184421,-104.9513905&q=Urban%20Egg%20a%20daytime%20eatery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=337804090294914349",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek"
+      ],
+      "muid": "337804090294914349",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at Urban Egg a daytime eatery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 798-3447",
+      "website": "http://www.urbanegg.com/"
+    },
+    {
+      "id": "tavernetta",
+      "city": "denver",
+      "name": "Tavernetta",
+      "neighborhood": "LoDo",
+      "address": "1889 Sixteenth St, Denver, CO 80202",
+      "lat": 39.7530796,
+      "lng": -105.0017881,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 900,
+          "end": 1320
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 690,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7530796,-105.0017881&q=Tavernetta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5142093532671040008",
+      "guideSlugs": [
+        "den-denver",
+        "den-lodo",
+        "den-italian"
+      ],
+      "muid": "5142093532671040008",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Tavernetta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 605-1889",
+      "website": "https://www.tavernettadenver.com"
+    },
+    {
+      "id": "work-class",
+      "city": "denver",
+      "name": "Work & Class",
+      "neighborhood": "Curtis Park",
+      "address": "2500 Larimer St, Ste 101",
+      "lat": 39.7575855,
+      "lng": -104.9862179,
+      "cuisine": [
+        "Latin American"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7575855,-104.9862179&q=Work%20%26%20Class",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1802976641076858193",
+      "guideSlugs": [
+        "den-denver"
+      ],
+      "muid": "1802976641076858193",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Latin American at Work & Class",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 292-0700",
+      "website": "https://www.workandclassdenver.com"
+    },
+    {
+      "id": "blackbelly",
+      "city": "denver",
+      "name": "Blackbelly",
+      "neighborhood": "East Boulder",
+      "address": "1606 Conestoga St, Unit 1",
+      "lat": 40.0150149,
+      "lng": -105.2271312,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0150149,-105.2271312&q=Blackbelly",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1550187864422522204",
+      "guideSlugs": [
+        "den-denver",
+        "den-east-boulder",
+        "den-new-american"
+      ],
+      "muid": "1550187864422522204",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Blackbelly",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 247-1000",
+      "website": "https://www.blackbelly.com"
+    },
+    {
+      "id": "801-chophouse",
+      "city": "denver",
+      "name": "801 Chophouse",
+      "neighborhood": "Cherry Creek",
+      "address": "3000 E First Ave, Denver, CO 80206",
+      "lat": 39.717515,
+      "lng": -104.9533124,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 960,
+          "end": 1320
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 960,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.717515,-104.9533124&q=801%20Chophouse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1104751993126187580",
+      "guideSlugs": [
+        "den-denver",
+        "den-cherry-creek"
+      ],
+      "muid": "1104751993126187580",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at 801 Chophouse",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 214-6474",
+      "website": "https://801chophouse.com/denver/"
+    },
+    {
+      "id": "black-shirt-brewing-co",
+      "city": "denver",
+      "name": "Black Shirt Brewing Co.",
+      "neighborhood": "Cole",
+      "address": "3719 Walnut St, Denver, CO 80205",
+      "lat": 39.7698589,
+      "lng": -104.9729627,
+      "cuisine": [
+        "Brewery",
+        "Beer"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7698589,-104.9729627&q=Black%20Shirt%20Brewing%20Co.",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=8185067322877667021",
+      "guideSlugs": [
+        "den-denver",
+        "den-cocktails-bars"
+      ],
+      "muid": "8185067322877667021",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brewery at Black Shirt Brewing Co.",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 993-2799",
+      "website": "http://www.blackshirtbrewingco.com"
+    },
+    {
+      "id": "boulder-dushanbe-teahouse",
+      "city": "denver",
+      "name": "Boulder Dushanbe Teahouse",
+      "neighborhood": "Downtown Boulder",
+      "address": "1770 13th St, Boulder, CO 80302",
+      "lat": 40.0154299,
+      "lng": -105.2772617,
+      "cuisine": [
+        "Tea"
+      ],
+      "placeType": "cafe",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 660,
+          "end": 1260
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 480,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0154299,-105.2772617&q=Boulder%20Dushanbe%20Teahouse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10689960925277999134",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder"
+      ],
+      "muid": "10689960925277999134",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Tea at Boulder Dushanbe Teahouse",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-4993",
+      "website": "https://www.boulderteahouse.com"
+    },
+    {
+      "id": "sundown-saloon",
+      "city": "denver",
+      "name": "Sundown Saloon",
+      "neighborhood": "Downtown Boulder",
+      "address": "1136 Pearl Street, Boulder, CO 80302",
+      "lat": 40.0175662,
+      "lng": -105.2803355,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 900,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0175662,-105.2803355&q=Sundown%20Saloon",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10033239966700886227",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-cocktails-bars"
+      ],
+      "muid": "10033239966700886227",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at Sundown Saloon",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 449-4987",
+      "website": "https://www.boulderdowntown.com/go/sundown-saloon"
+    },
+    {
+      "id": "rhein-haus-denver",
+      "city": "denver",
+      "name": "Rhein Haus",
+      "neighborhood": "LoDo",
+      "address": "1415 Market St, Denver, CO 80202",
+      "lat": 39.7483432,
+      "lng": -105.0005504,
+      "cuisine": [
+        "German"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 1320
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 900,
+          "end": 1380
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 900,
+          "end": 1440
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=39.7483432,-105.0005504&q=Rhein%20Haus",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4499038155946657582",
+      "guideSlugs": [
+        "den-denver",
+        "den-lodo"
+      ],
+      "muid": "4499038155946657582",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting German at Rhein Haus",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 731-5374",
+      "website": "https://rheinhausdenver.com/"
+    },
+    {
+      "id": "cava-denver",
+      "city": "denver",
+      "name": "CAVA",
+      "neighborhood": "East Boulder",
+      "address": "1695 29th St, Unit 1248",
+      "lat": 40.0169879,
+      "lng": -105.2571907,
+      "cuisine": [
+        "Mediterranean"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 630,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0169879,-105.2571907&q=CAVA",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10537685470864098448",
+      "guideSlugs": [
+        "den-denver",
+        "den-east-boulder"
+      ],
+      "muid": "10537685470864098448",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mediterranean at CAVA",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (720) 414-5088",
+      "website": "https://cava.com/locations/boulder-co"
+    },
+    {
+      "id": "attic-bar-bistro",
+      "city": "denver",
+      "name": "Attic Bar & Bistro",
+      "neighborhood": "Downtown Boulder",
+      "address": "949 Walnut St, Boulder, CO 80302",
+      "lat": 40.0164526,
+      "lng": -105.2823349,
+      "cuisine": [
+        "Pub"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 900,
+          "end": 1380
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 780,
+          "end": 1380
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.0164526,-105.2823349&q=Attic%20Bar%20%26%20Bistro",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1489487429697712124",
+      "guideSlugs": [
+        "den-boulder",
+        "den-downtown-boulder",
+        "den-cocktails-bars"
+      ],
+      "muid": "1489487429697712124",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pub at Attic Bar & Bistro",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 415-1300",
+      "website": "http://www.atticbistro.com"
+    },
+    {
+      "id": "rincon-argentino",
+      "city": "denver",
+      "name": "Rincon Argentino",
+      "neighborhood": "East Boulder",
+      "address": "2525 Arapahoe Ave, Unit A05",
+      "lat": 40.014919,
+      "lng": -105.262779,
+      "cuisine": [
+        "Argentinian"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1200
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=40.014919,-105.262779&q=Rincon%20Argentino",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17790739407239455411",
+      "guideSlugs": [
+        "den-denver",
+        "den-east-boulder"
+      ],
+      "muid": "17790739407239455411",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Argentinian at Rincon Argentino",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (303) 442-4133",
+      "website": "http://www.rinconargentinoboulder.com"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "den-boulder",
+      "title": "Boulder",
+      "dek": "19 places in Boulder, including Bramble & Hare, The Buff Restaurant and Press Play.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "bramble-hare",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-buff-restaurant",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "press-play",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "illegal-petes",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "peckish",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "deli-zone",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jax-fish-house-oyster-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "frasca-food-and-wine",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jills-restaurant",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-spotted-james",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "avanti-food-beverage",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "flagstaff-house",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "oak-at-fourteenth",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "japango",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "santo",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "stellas-cucina",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "boulder-dushanbe-teahouse",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "sundown-saloon",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "attic-bar-bistro",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-denver",
+      "title": "Denver",
+      "dek": "28 places in Denver, including Water Grill Denver, Ocean Prime and Basta.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "water-grill-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "ocean-prime-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "basta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yacht-club",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "acova",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "matsuhisa-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blue-sparrow-coffee",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "pizzeria-leopold",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "corrida",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "le-bilboquet",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "local-jones",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hapa-sushi-grill-and-sake-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-denver-central-market",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "forget-me-not",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "linger",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "true-food-kitchen",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "el-five",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "little-man-ice-cream",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "root-down",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "urban-egg-a-daytime-eatery",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tavernetta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "work-class",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blackbelly",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "801-chophouse",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "black-shirt-brewing-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rhein-haus-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cava-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rincon-argentino",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-downtown-boulder",
+      "title": "Downtown Boulder",
+      "dek": "15 places in Downtown Boulder, including Bramble & Hare, Press Play and Jax Fish House & Oyster Bar.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "bramble-hare",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "press-play",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jax-fish-house-oyster-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "frasca-food-and-wine",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jills-restaurant",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "corrida",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-spotted-james",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "avanti-food-beverage",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "oak-at-fourteenth",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "japango",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "santo",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "stellas-cucina",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "boulder-dushanbe-teahouse",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "sundown-saloon",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "attic-bar-bistro",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-cherry-creek",
+      "title": "Cherry Creek",
+      "dek": "8 places in Cherry Creek, including Matsuhisa, Le Bilboquet and Local Jones.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "matsuhisa-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "le-bilboquet",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "local-jones",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hapa-sushi-grill-and-sake-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "forget-me-not",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "true-food-kitchen",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "urban-egg-a-daytime-eatery",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "801-chophouse",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-highland",
+      "title": "Highland",
+      "dek": "6 places in Highland, including Acova, Blue Sparrow Coffee and Linger.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "acova",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blue-sparrow-coffee",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "linger",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "el-five",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "little-man-ice-cream",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "root-down",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-east-boulder",
+      "title": "East Boulder",
+      "dek": "5 places in East Boulder, including The Buff Restaurant, Basta and Blackbelly.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "the-buff-restaurant",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "basta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blackbelly",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cava-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rincon-argentino",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-lodo",
+      "title": "LoDo",
+      "dek": "4 places in LoDo, including Water Grill Denver, Ocean Prime and Tavernetta.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "water-grill-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "ocean-prime-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tavernetta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rhein-haus-denver",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-university-hill",
+      "title": "University Hill",
+      "dek": "4 places in University Hill, including Illegal Pete's, Peckish and Deli Zone.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "illegal-petes",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "peckish",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "deli-zone",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "flagstaff-house",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-new-american",
+      "title": "New American",
+      "dek": "8 New American picks, including Acova, Jill’s Restaurant and Local Jones.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "acova",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jills-restaurant",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "local-jones",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "flagstaff-house",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "oak-at-fourteenth",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "true-food-kitchen",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "root-down",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blackbelly",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-cocktails-bars",
+      "title": "Cocktails & Bars",
+      "dek": "7 Cocktails & Bars picks, including Press Play, Yacht Club and The Spotted James.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "press-play",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yacht-club",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-spotted-james",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "forget-me-not",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "black-shirt-brewing-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "sundown-saloon",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "attic-bar-bistro",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "den-italian",
+      "title": "Italian",
+      "dek": "4 Italian picks, including Basta, Frasca Food and Wine and Stella's Cucina.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "denver",
+      "entries": [
+        {
+          "placeId": "basta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "frasca-food-and-wine",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "stellas-cucina",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tavernetta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

@@ -18,6 +18,8 @@ const CITY_ORDER = {
   nyc: 10,
   pullman: 11,
   moscow: 12,
+  denver: 13,
+  chicago: 14,
 } as const satisfies Record<CityId, number>
 
 export function cityOf(place: { city?: string }): CityId {

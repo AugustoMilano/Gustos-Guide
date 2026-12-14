@@ -1602,6 +1602,8 @@ main ul.grid > li {
     flex: 1 1 0;
     justify-content: center;
     min-width: 0;
+    padding: 0 8px;
+    gap: 6px;
   }
 }
 
@@ -6016,9 +6018,11 @@ html[data-pre-region='sandiego'] .pre-top-r[data-r='sandiego'],
 html[data-pre-region='vancouver'] .pre-top-r[data-r='vancouver'],
 html[data-pre-region='portland'] .pre-top-r[data-r='portland'],
 html[data-pre-region='nyc'] .pre-top-r[data-r='nyc'],
+html[data-pre-region='denver'] .pre-top-r[data-r='denver'],
+html[data-pre-region='chicago'] .pre-top-r[data-r='chicago'],
 html[data-pre-region='pullman'] .pre-top-r[data-r='pullman'] { display: block; }
-html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'] { --header-offset: 69px; }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'] { --header-offset: 121px; } }
+html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'] { --header-offset: 69px; }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'] { --header-offset: 121px; } }
 html[data-prerender][data-pre-region='seattle'] { --header-offset: 77px; }
 @media (min-width: 1400px) and (max-width: 1405px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
 @media (max-width: 663px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
@@ -6047,6 +6051,8 @@ html[data-prerender='home'][data-area='sandiego'] .pre-home-city[data-city='sand
 html[data-prerender='home'][data-area='vancouver'] .pre-home-city[data-city='vancouver'],
 html[data-prerender='home'][data-area='portland'] .pre-home-city[data-city='portland'],
 html[data-prerender='home'][data-area='nyc'] .pre-home-city[data-city='nyc'],
+html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver'],
+html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow'] { display: block; }
 
@@ -7103,3 +7109,20 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
 .a2g-count { color: rgba(24, 24, 24, 0.62); white-space: nowrap; }
 .a2g-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: #141f4d; color: #fffaf3; font-weight: 700; }
 .a2g-row[aria-pressed='true'] .a2g-mark { background: #1f6b3a; }
+
+/* Explore quick picks: Surprise me, Want to go, Friends' picks. Sits at the top of the list scroller. */
+.explore-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.explore-quick .chip {
+  min-height: 44px;
+}
+
+.explore-surprise {
+  padding-top: 10px;
+  font-size: 0.9375rem;
+}

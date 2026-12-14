@@ -21,6 +21,8 @@ const AREA_NAME = {
   vancouver: 'Vancouver',
   portland: 'Portland',
   nyc: 'New York',
+  denver: 'Denver/Boulder',
+  chicago: 'Chicago',
   pullman: 'Pullman, WA',
   moscow: 'Moscow, ID',
 }
@@ -37,6 +39,8 @@ const CATALOG_FILE = {
   vancouver: 'src/content/vancouver.json',
   portland: 'src/content/portland.json',
   nyc: 'src/content/nyc.json',
+  denver: 'src/content/denver.json',
+  chicago: 'src/content/chicago.json',
   pullman: 'src/content/palouse.json',
   moscow: 'src/content/palouse.json',
 }
@@ -128,6 +132,8 @@ html[data-prerender='home'][data-area='sandiego'] .pre-home-city[data-city='sand
 html[data-prerender='home'][data-area='vancouver'] .pre-home-city[data-city='vancouver'],
 html[data-prerender='home'][data-area='portland'] .pre-home-city[data-city='portland'],
 html[data-prerender='home'][data-area='nyc'] .pre-home-city[data-city='nyc'],
+html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver'],
+html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
 html[data-prerender='home'] .hero{background:#141f4d;color:#fffaf3}

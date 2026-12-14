@@ -22,7 +22,7 @@ export type Period = { days: number[]; start: number; end: number }
 export type SlimPlace = {
   id: string
   /** Omitted places are Seattle. Eastside and Los Angeles are marked. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
   name: string
   neighborhood: string
   address: string
@@ -37,6 +37,8 @@ export type SlimPlace = {
   periods: Period[]
   /** Set only when a stable source says the place has closed. Lists hide it; the page stays. */
   closed?: boolean
+  /** First day the place counts as closed (YYYY-MM-DD, Pacific). Before then it is open and unmarked. */
+  closesOn?: string
   publicRating?: { value: number; count: number; source: string }
   gustoScore: null
   photo: CatalogPhoto
@@ -78,7 +80,7 @@ export type Guide = {
   /** Published sequence. The numbered view follows live house scores instead. */
   pinned?: boolean
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
   entries: GuideEntry[]
 }
 
@@ -91,7 +93,7 @@ export type GuideSummary = {
   ranked: boolean
   count: number
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
 }
 
 export type GuideVisibility = 'private' | 'friends' | 'public'

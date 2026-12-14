@@ -66,6 +66,8 @@ const CITY_CENTER: Record<string, [number, number]> = {
   vancouver: [49.2827, -123.1207],
   portland: [45.5152, -122.6784],
   nyc: [40.7128, -74.006],
+  denver: [39.9, -105.1],
+  chicago: [41.8781, -87.6298],
   pullman: [46.7298, -117.1817],
   moscow: [46.7324, -117.0002],
   sandiego: [32.7157, -117.1611],

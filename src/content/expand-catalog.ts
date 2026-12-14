@@ -1,3 +1,4 @@
+import { closedByDate } from '../lib/close-date.ts'
 import type { CatalogPhoto, GuideGroup, GuideSummary, Period, Price, SlimPlace } from '../types.ts'
 
 const SEP = '\u001f'
@@ -5,7 +6,7 @@ const SEP = '\u001f'
 type RatingCell = 0 | [number, number]
 type PlaceRow = [
   string, string, string, string, string, string, number, string, string,
-  [number, number, number][], number, number, number, string, string, string, string, string, string,
+  [number, number, number][], number, number, number | string, string, string, string, string, string, string,
   RatingCell,
 ]
 type GuideRow = [string, string, string, string, string, number, number, string]
@@ -61,7 +62,8 @@ function placeFrom(row: PlaceRow): SlimPlace {
     oneLiner,
     perfectFor: splitList(perfectFor),
     periods: periodsFrom(periods),
-    ...(closed ? { closed: true } : {}),
+    ...(closed === 1 || (typeof closed === 'string' && closedByDate(closed)) ? { closed: true } : {}),
+    ...(typeof closed === 'string' ? { closesOn: closed } : {}),
     ...(rating ? { publicRating: { value: rating[0], count: rating[1], source: 'Yelp' } } : {}),
     gustoScore: null,
     photo: photoFrom(photo, name),

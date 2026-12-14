@@ -5,6 +5,7 @@ import { PlaceThumb } from '../components/PlaceThumb.tsx'
 import { PlaceMeta, PlaceName } from '../components/PlaceName.tsx'
 import { GoldenFork } from '../components/GoldenFork.tsx'
 import { ScoreBadge } from '../components/ScoreBadge.tsx'
+import { ShareCardButton } from '../components/ShareCardButton.tsx'
 import { StoryShareButton } from '../components/StoryShareButton.tsx'
 import { PriceFilter } from '../components/PriceFilter.tsx'
 import { SlidingRow } from '../components/SlidingRow.tsx'
@@ -128,6 +129,24 @@ export function ListPage() {
       <p className="text-xs font-bold uppercase tracking-wide">{demoFriendsEnabled && guide.demo ? 'Seeded list' : visibility === 'public' ? 'Public list' : visibility === 'friends' ? 'Friends list' : 'Private list'} · {rows.length === guide.placeIds.length ? countPlaces(guide.placeIds.length) : `${rows.length} of ${countPlaces(guide.placeIds.length)}`}</p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-serif text-5xl italic">{guide.emoji ? `${guide.emoji} ` : ''}{guide.title}</h1>
+        <ShareCardButton
+          className="btn btn-coral text-sm"
+          label="Share as image"
+          filename={`gustos-guide-${guide.id}.png`}
+          title={`${guide.title} · Gusto's Guide`}
+          text={`${guide.title}, a guide on Gusto's Guide.`}
+          url={app.inviteLink('guide', guide.id)}
+          build={async () => {
+            const { renderListCard } = await import('../lib/story-card.ts')
+            return renderListCard({
+              title: guide.title,
+              rows: guide.placeIds.flatMap((placeId) => {
+                const place = slimById(placeId)
+                return place ? [{ name: place.name, neighborhood: place.neighborhood, score: app.gustoScore(place.id) }] : []
+              }),
+            })
+          }}
+        />
         <StoryShareButton
           filename={`${guide.id}-story.png`}
           title={guide.title}

@@ -3958,7 +3958,27 @@
       "price": 3,
       "oneLiner": "",
       "perfectFor": [],
-      "periods": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1110,
+          "end": 120
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 1080,
+          "end": 60
+        }
+      ],
       "gustoScore": null,
       "appleMapsUrl": "https://maps.apple.com/?daddr=40.719289,-74.0049212&q=The%20Django",
       "applePlaceUrl": "https://maps.apple.com/place?auid=16367381618007424496",

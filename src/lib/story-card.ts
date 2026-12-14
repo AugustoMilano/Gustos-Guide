@@ -363,3 +363,69 @@ export async function renderTopStory(top: { city: string; rows: TopStoryRow[] })
   ctx.fillText('gustosguide.com', 84, H - 88)
   return blobOf(node)
 }
+
+export type ListCardRow = { name: string; neighborhood: string; score: number | null }
+
+/** Any of the reader's own guides as one tall card, same frame and rows as the Top 10 card. Scores show only where the guide has them. */
+export async function renderListCard(list: { title: string; byline?: string; rows: ListCardRow[] }): Promise<Blob> {
+  await loadFonts()
+  const { canvas: node, ctx } = canvas()
+  frame(ctx)
+  ctx.fillStyle = CREAM_DIM
+  ctx.font = `650 22px ${SANS}`
+  ctx.fillText((list.byline ? list.byline : 'A GUIDE ON GUSTO’S GUIDE').toUpperCase(), 84, 230)
+  ctx.fillStyle = CREAM
+  ctx.font = `600 96px ${SANS}`
+  const titleLines = wrap(ctx, list.title, 912).slice(0, 2)
+  let cursor = 334
+  for (const line of titleLines) {
+    ctx.fillText(line, 84, cursor)
+    cursor += 104
+  }
+  cursor += 12
+  const rows = list.rows.slice(0, 10)
+  const rowH = 118
+  const gap = 12
+  rows.forEach((row, index) => {
+    const y = cursor + index * (rowH + gap)
+    ctx.fillStyle = 'rgba(255, 250, 243, 0.08)'
+    roundRect(ctx, 84, y, W - 168, rowH, 18)
+    ctx.fill()
+    ctx.textAlign = 'left'
+    ctx.fillStyle = CORAL
+    ctx.font = `700 52px ${SANS}`
+    ctx.fillText(String(index + 1), 112, y + 78)
+    const right = W - 112
+    if (typeof row.score === 'number') {
+      ctx.font = `700 46px ${SANS}`
+      ctx.textAlign = 'right'
+      ctx.fillStyle = CREAM
+      ctx.fillText(row.score.toFixed(1), right, y + 76)
+      ctx.textAlign = 'left'
+    }
+    const nameX = 196
+    const nameMax = right - (typeof row.score === 'number' ? 120 : 0) - nameX
+    ctx.font = `600 40px ${SANS}`
+    ctx.fillStyle = CREAM
+    ctx.fillText(fit(ctx, row.name, nameMax), nameX, y + 54)
+    ctx.fillStyle = CREAM_DIM
+    ctx.font = `650 20px ${SANS}`
+    ctx.fillText(fit(ctx, row.neighborhood.toUpperCase(), nameMax), nameX, y + 90)
+  })
+  cursor += rows.length * (rowH + gap)
+  if (!rows.length) {
+    ctx.fillStyle = CREAM_DIM
+    ctx.font = `600 48px ${SANS}`
+    ctx.fillText('Nothing listed yet.', 84, cursor + 40)
+  }
+  if (list.rows.length > rows.length) {
+    ctx.fillStyle = CREAM_DIM
+    ctx.font = `650 24px ${SANS}`
+    ctx.fillText(`and ${list.rows.length - rows.length} more`, 84, Math.min(cursor + 24, H - 150))
+  }
+  ctx.fillStyle = CORAL
+  ctx.font = `650 36px ${SANS}`
+  ctx.textAlign = 'left'
+  ctx.fillText('gustosguide.com', 84, H - 88)
+  return blobOf(node)
+}

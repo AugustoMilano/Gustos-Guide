@@ -101,6 +101,8 @@ export function featuredSlugs(city: CityId): string[] {
     vancouver: ['van-granville-island-public-market', 'van-downtown', 'van-coal-harbour', 'van-seafood', 'van-italian', 'van-japanese', 'van-robson-street'],
     portland: ['pdx-downtown', 'pdx-pearl-district', 'pdx-new-american', 'pdx-pizza', 'pdx-health-food'],
     nyc: ['nyc-tribeca', 'nyc-west-village', 'nyc-soho', 'nyc-italian', 'nyc-french', 'nyc-steak'],
+    denver: ['den-boulder', 'den-denver', 'den-downtown-boulder', 'den-cherry-creek', 'den-highland', 'den-new-american'],
+    chicago: ['chi-river-north', 'chi-west-loop', 'chi-fulton-market', 'chi-the-loop', 'chi-cocktails-bars', 'chi-new-american'],
     pullman: ['pul-game-day', 'pul-cafe'],
     moscow: ['best-of-moscow-id'],
     sandiego: ['sd-little-italy', 'sd-coronado', 'sd-la-jolla', 'sd-seafood', 'sd-mexican', 'sd-north-park'],

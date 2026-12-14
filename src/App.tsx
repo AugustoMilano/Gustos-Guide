@@ -13,8 +13,8 @@ import { HomePage } from './pages/HomePage.tsx'
 import { LegalPage } from './pages/LegalPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { TabBar } from './components/TabBar.tsx'
-import { bootPending, bootPlace, bootSettled, catalogPhase, subscribeCatalog } from './content/load.ts'
-import { barePath, CITY_PREFIXES } from './lib/city.ts'
+import { bootPending, bootPlace, bootSettled, catalogPhase, ensureCity, subscribeCatalog } from './content/load.ts'
+import { barePath, CITY_PREFIXES, cityFromPath } from './lib/city.ts'
 import { applyWindowScroll, captureMark, imagesAffectingScroll, locateInWindow, readScrollMark, readWindowScroll, restoreScrollWhenReady, subscribeToLayout, type ScrollMark } from './lib/scroll-restore.ts'
 import { directLegalSlug } from './lib/site.ts'
 import { useApp } from './state/AppState.tsx'
@@ -230,6 +230,10 @@ function CatalogRoutes() {
   useEffect(() => {
     void bootSettled().then(() => setBootTick((n) => n + 1))
   }, [])
+  // The city picker loads no city. Leaving it for any other page starts that page's city download.
+  useEffect(() => {
+    if (pathname !== '/') void ensureCity(cityFromPath(pathname)).catch(() => undefined)
+  }, [pathname])
   // A place deep link renders from its own record while the catalog waits (C1).
   const bootId = /^\/place\/([a-z0-9-]+)/.exec(barePath(pathname))?.[1] ?? ''
   const fromBoot = phase === 0 && bootId !== '' && bootPlace(bootId) !== undefined
