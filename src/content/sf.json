@@ -7777,6 +7777,69 @@
       "phone": "+1 (415) 685-4860",
       "website": "https://www.benusf.com/",
       "yelpSlug": "benu-san-francisco-4"
+    },
+    {
+      "id": "san-tung",
+      "city": "sf",
+      "name": "San Tung",
+      "neighborhood": "Inner Sunset",
+      "address": "1031 Irving St, San Francisco, CA 94122",
+      "lat": 37.7638163,
+      "lng": -122.4690093,
+      "cuisine": [
+        "Chinese"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Inner Sunset: San Tung at 1031 Irving St. Chinese.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 900
+        },
+        {
+          "days": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "start": 990,
+          "end": 1230
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=37.7638163,-122.4690093&q=San%20Tung",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17446518184600737691",
+      "guideSlugs": [],
+      "muid": "17446518184600737691",
+      "hoursLabel": "",
+      "blurb": "Inner Sunset: San Tung at 1031 Irving St. Chinese.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "/photos/san-tung.jpg",
+          "alt": "San Tung in Inner Sunset",
+          "credit": "Weegee010",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:San_Tung_Chinese_Restaurant,_Sunset_District,_San_Francisco.JPG",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "phone": "+1 (415) 242-0828",
+      "website": "https://www.santungsf.com",
+      "yelpSlug": "san-tung-san-francisco-2"
     }
   ],
   "guides": [
