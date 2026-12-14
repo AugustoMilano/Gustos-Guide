@@ -1,7 +1,19 @@
 import { useState } from 'react'
 import { PlaceArt } from './PlaceArt.tsx'
 import { displayPhotos, type DisplayPhoto, type LivePhoto } from '../lib/gallery.ts'
+import { responsivePhoto } from '../lib/responsivePhoto.ts'
 import type { SlimPlace } from '../types.ts'
+
+function HeroPhoto({ url, sizes, className, first, onError }: { url: string; sizes: string; className: string; first?: boolean; onError: () => void }) {
+  const picture = responsivePhoto(url, sizes)
+  return (
+    <picture>
+      {picture.avifSrcSet ? <source type="image/avif" srcSet={picture.avifSrcSet} sizes={picture.sizes} /> : null}
+      {picture.webpSrcSet ? <source type="image/webp" srcSet={picture.webpSrcSet} sizes={picture.sizes} /> : null}
+      <img src={picture.src} srcSet={picture.srcSet} sizes={picture.sizes} alt="" className={className} loading={first ? 'eager' : 'lazy'} decoding="async" fetchPriority={first ? 'high' : undefined} onError={onError} />
+    </picture>
+  )
+}
 
 export function GuideHero({
   title,
@@ -29,10 +41,10 @@ export function GuideHero({
     <div className="guide-hero relative mt-4 overflow-hidden bg-navy text-cream">
       {photos.length >= 2 ? (
         <div className="grid h-64 grid-cols-3 sm:h-80">
-          <img src={photos[0].url} alt="" className="col-span-2 h-full w-full object-cover" onError={() => markFailed(photos[0].url)} />
+          <HeroPhoto url={photos[0].url ?? ''} sizes="(min-width: 640px) 520px, 66vw" className="col-span-2 h-full w-full object-cover" first onError={() => markFailed(photos[0].url)} />
           <div className="grid grid-rows-2">
-            <img src={photos[1].url} alt="" className="h-full w-full object-cover" onError={() => markFailed(photos[1].url)} />
-            {photos[2] ? <img src={photos[2].url} alt="" className="h-full w-full object-cover" onError={() => markFailed(photos[2].url)} /> : <div className="bg-coral" />}
+            <HeroPhoto url={photos[1].url ?? ''} sizes="(min-width: 640px) 260px, 34vw" className="h-full w-full object-cover" onError={() => markFailed(photos[1].url)} />
+            {photos[2] ? <HeroPhoto url={photos[2].url ?? ''} sizes="(min-width: 640px) 260px, 34vw" className="h-full w-full object-cover" onError={() => markFailed(photos[2].url)} /> : <div className="bg-coral" />}
           </div>
         </div>
       ) : (
