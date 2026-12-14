@@ -30,8 +30,18 @@ import { howToGetIn } from '../lib/visit.ts'
 import { useApp } from '../state/AppState.tsx'
 import { readRecentPlaces, rememberPlace } from '../lib/recent-places.ts'
 import type { Place } from '../types.ts'
+import { placeAlias } from '../lib/place-aliases.ts'
 
+/** Old ids from merged listings land on the listing that replaced them. */
 export function PlacePage() {
+  const { slug = '' } = useParams()
+  const location = useLocation()
+  const target = placeAlias(slug)
+  if (target) return <Navigate replace to={location.pathname.replace(/\/place\/[^/]+$/, '/place/' + target) + location.search} />
+  return <PlaceDetail />
+}
+
+function PlaceDetail() {
   const { slug = '' } = useParams()
   const urlCity = useCityId()
   const navigate = useNavigate()

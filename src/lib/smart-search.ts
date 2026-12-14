@@ -145,6 +145,10 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
   { phrase: 'river north', city: 'chicago' },
   { phrase: 'west loop', city: 'chicago' },
   { phrase: 'fulton market', city: 'chicago' },
+  { phrase: 'nashville', city: 'nashville' },
+  { phrase: 'the gulch', city: 'nashville' },
+  { phrase: '12 south', city: 'nashville' },
+  { phrase: 'germantown', city: 'nashville' },
   { phrase: 'pullman', city: 'pullman' },
   { phrase: 'moscow', city: 'moscow' },
   { phrase: 'la jolla', city: 'sandiego' },
@@ -175,7 +179,7 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
 ]
 
 /** Region names that only pick the scope; they are not neighborhoods to filter on. */
-const SCOPE_ONLY = new Set(['seattle', 'eastside', 'los angeles', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'pullman', 'moscow'])
+const SCOPE_ONLY = new Set(['seattle', 'eastside', 'los angeles', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'nashville', 'pullman', 'moscow'])
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'for', 'in', 'on', 'by', 'at', 'of', 'and', 'or', 'with', 'somewhere', 'something', 'spot', 'spots', 'eats', 'eat', 'eating', 'food', 'place', 'places', 'good', 'best', 'great', 'take', 'taking', 'near', 'around', 'me', 'some', 'want', 'get', 'find', 'restaurant', 'restaurants', 'where', 'go', 'nice', 'top'])
 
