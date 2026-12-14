@@ -93,7 +93,8 @@ export function shareUrl(slug: string): string {
 export function pageShareUrl(hashPath: string): string {
   const path = hashPath.replace(/^#/, '')
   const bare = path.startsWith('/') ? path : `/${path}`
-  if (bare.startsWith('/place/') || bare.startsWith('/guide/')) return `${SITE_ORIGIN}/share${bare}`
+  if (bare.startsWith('/place/')) return `${SITE_ORIGIN}/p/${bare.slice('/place/'.length)}`
+  if (bare.startsWith('/guide/')) return `${SITE_ORIGIN}/g/${bare.slice('/guide/'.length)}`
   return canonicalUrl(`#${bare}`)
 }
 
