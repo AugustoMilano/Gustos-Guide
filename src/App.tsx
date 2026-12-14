@@ -41,6 +41,7 @@ const ScoreQueuePage = lazy(() => import('./pages/ScoreQueuePage.tsx').then((mod
 const QuickScorePage = lazy(() => import('./pages/QuickScorePage.tsx').then((module) => ({ default: module.QuickScorePage })))
 const PhotoQueuePage = lazy(() => import('./pages/PhotoQueuePage.tsx').then((module) => ({ default: module.PhotoQueuePage })))
 const OwnerPage = lazy(() => import('./pages/OwnerPage.tsx').then((module) => ({ default: module.OwnerPage })))
+const NewThisWeekPage = lazy(() => import('./pages/NewThisWeekPage.tsx').then((module) => ({ default: module.NewThisWeekPage })))
 const CollectionPage = lazy(() => import('./pages/CollectionPage.tsx').then((module) => ({ default: module.CollectionPage })))
 
 function CollectionRoute() {
@@ -265,6 +266,7 @@ function CatalogRoutes() {
             <Route key={`${prefix}-collection`} path={`${prefix}/collection/:slug`} element={<CollectionRoute />} />,
             <Route key={`${prefix}-place`} path={`${prefix}/place/:slug`} element={<PlacePage />} />,
             <Route key={`${prefix}-search`} path={`${prefix}/search`} element={<SearchPage />} />,
+            <Route key={`${prefix}-new`} path={`${prefix}/new`} element={<NewThisWeekPage />} />,
             <Route key={`${prefix}-feed`} path={`${prefix}/feed`} element={<FeedPage />} />,
             <Route key={`${prefix}-tonight`} path={`${prefix}/tonight`} element={<TonightPage />} />,
             <Route key={`${prefix}-night`} path={`${prefix}/night`} element={<NightPage />} />,
