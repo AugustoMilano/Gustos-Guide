@@ -7,7 +7,7 @@ type RatingCell = 0 | [number, number]
 type PlaceRow = [
   string, string, string, string, string, string, number, string, string,
   [number, number, number][], number, number, number | string, string, string, string, string, string, string,
-  RatingCell,
+  RatingCell, string?,
 ]
 type GuideRow = [string, string, string, string, string, number, number, string]
 
@@ -47,7 +47,7 @@ function photoFrom(code: string, name: string): CatalogPhoto {
 }
 
 function placeFrom(row: PlaceRow): SlimPlace {
-  const [id, name, neighborhood, city, cuisine, placeType, price, oneLiner, perfectFor, periods, lat, lng, closed, guideSlugs, photo, address, website, phone, yelp, rating] = row
+  const [id, name, neighborhood, city, cuisine, placeType, price, oneLiner, perfectFor, periods, lat, lng, closed, guideSlugs, photo, address, website, phone, yelp, rating, addedOn] = row
   return {
     id,
     ...(city ? { city: city as SlimPlace['city'] } : {}),
@@ -64,6 +64,7 @@ function placeFrom(row: PlaceRow): SlimPlace {
     periods: periodsFrom(periods),
     ...(closed === 1 || (typeof closed === 'string' && closedByDate(closed)) ? { closed: true } : {}),
     ...(typeof closed === 'string' ? { closesOn: closed } : {}),
+    ...(addedOn ? { addedOn } : {}),
     ...(rating ? { publicRating: { value: rating[0], count: rating[1], source: 'Yelp' } } : {}),
     gustoScore: null,
     photo: photoFrom(photo, name),
