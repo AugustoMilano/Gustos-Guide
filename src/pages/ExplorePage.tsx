@@ -88,6 +88,9 @@ export function ExplorePage() {
   const [unknownPrice, setUnknownPrice] = useState(restored?.unknown ?? false)
   const [band, setBand] = useState(restored?.band ?? 'any')
   const [visit, setVisit] = useState(restored?.visit ?? 'any')
+  const [friendsOnly, setFriendsOnly] = useState(false)
+  const [surprise, setSurprise] = useState<string | null>(null)
+  const [surpriseNote, setSurpriseNote] = useState('')
   // Open now (E2): from the city-home quick button (?open=1) or this tab's last choice.
   const [params, setParams] = useSearchParams()
   const [openNow, setOpenNow] = useState(() => params.get('open') === '1' || readOpenNow())
@@ -187,6 +190,9 @@ export function ExplorePage() {
     setUnknownPrice(next?.unknown ?? false)
     setBand(next?.band ?? 'any')
     setVisit(next?.visit ?? 'any')
+    setFriendsOnly(false)
+    setSurprise(null)
+    setSurpriseNote('')
     setArea(next?.area ?? null)
     setDetent(next?.detent ?? 'peek')
     setPinnedId(next?.pinnedId ?? null)
@@ -235,7 +241,26 @@ export function ExplorePage() {
     setPending(false)
   }
 
+  // Want to go and Friends' picks read marks the account already holds. Nothing new is stored, and
+  // each chip stays hidden until there is something behind it (signed out, or no marks yet).
+  const wantCount = places.filter((place) => app.statuses[place.id] === 'togo').length
+  const friendIds = useMemo(() => {
+    const out = new Set<string>()
+    if (!app.user) return out
+    for (const friend of app.friends) {
+      const lists = app.friendLists[friend.id]
+      if (!lists) continue
+      for (const id of lists.been) out.add(id)
+      for (const id of lists.togo) out.add(id)
+    }
+    for (const place of places) if (app.friendScore(place.id).count > 0) out.add(place.id)
+    return out
+  }, [app.user, app.friends, app.friendLists, app.friendScore, places])
+  const showWant = wantCount > 0 || visit === 'togo'
+  const showFriends = friendIds.size > 0 || friendsOnly
+
   const pool = places.filter((place) => {
+    if (friendsOnly && !friendIds.has(place.id)) return false
     if (cuisine !== 'any' && !place.cuisine.includes(cuisine)) return false
     if (neighborhood !== 'any' && place.neighborhood !== neighborhood) return false
     if (!matchesPrice(place, { prices, unknown: unknownPrice })) return false
@@ -261,6 +286,23 @@ export function ExplorePage() {
   }, [openEmpty])
   const picked = pinnedId ? filtered.find((place) => place.id === pinnedId) : undefined
   const rows = picked ? [picked, ...listed.filter((place) => place.id !== picked.id)].slice(0, 80) : listed.slice(0, 80)
+
+  // Surprise me picks one place at random from exactly what the filters, the map area and Open now leave.
+  function surpriseMe() {
+    const options = listed.length > 1 ? listed.filter((place) => place.id !== surprise) : listed
+    if (!options.length) {
+      setSurprise(null)
+      setSurpriseNote(openNow ? 'Nothing open matches, so there is nothing to pick from.' : 'Nothing matches these filters, so there is nothing to pick from.')
+      if (phoneSheet) setDetent((value) => (value === 'peek' ? 'half' : value))
+      return
+    }
+    const choice = options[Math.floor(Math.random() * options.length)]
+    setSurpriseNote('')
+    setSurprise(choice.id)
+    setPinnedId(choice.id)
+    setActiveId(choice.id)
+    if (phoneSheet) setDetent('half')
+  }
 
   function searchThisArea() {
     if (latest.current) setArea(latest.current)
@@ -290,6 +332,9 @@ export function ExplorePage() {
             <button type="button" className="chip glass-chip" aria-pressed={openNow ? 'true' : 'false'} onClick={toggleOpenNow}>
               Open now
             </button>
+            <button type="button" className="chip glass-chip" data-surprise onClick={surpriseMe}>
+              Surprise me
+            </button>
           </div>
           <button
             type="button"
@@ -306,6 +351,26 @@ export function ExplorePage() {
           className="explore-scroll"
           aria-hidden={phoneSheet && !sheet ? true : undefined}
         >
+          {showWant || showFriends ? (
+          <div className="explore-quick panel-pad" role="group" aria-label="Quick picks">
+            {showWant ? (
+              <button type="button" className="chip glass-chip" aria-pressed={visit === 'togo' ? 'true' : 'false'} data-chip="want-to-go" onClick={() => { setVisit(visit === 'togo' ? 'any' : 'togo'); resetArea() }}>
+                Want to go{wantCount ? ' · ' + wantCount : ''}
+              </button>
+            ) : null}
+            {showFriends ? (
+              <button type="button" className="chip glass-chip" aria-pressed={friendsOnly ? 'true' : 'false'} data-chip="friends-picks" onClick={() => { setFriendsOnly(!friendsOnly); resetArea() }}>
+                Friends' picks · {friendIds.size}
+              </button>
+            ) : null}
+          </div>
+          ) : null}
+          {surprise && picked && picked.id === surprise ? (
+            <p className="explore-surprise panel-pad" role="status">
+              Your pick: <Link to={cityPath('/place/' + picked.id)} className="font-bold underline">{picked.name}</Link>.{' '}
+              <button type="button" className="btn text-sm" onClick={surpriseMe}>Another</button>
+            </p>
+          ) : surpriseNote ? <p className="explore-surprise panel-pad" role="status">{surpriseNote}</p> : null}
           <button
             type="button"
             className="explore-filter-toggle btn mx-3 mt-3 text-sm md:hidden"
@@ -417,6 +482,9 @@ export function ExplorePage() {
                   setUnknownPrice(false)
                   setBand('any')
                   setVisit('any')
+                  setFriendsOnly(false)
+                  setSurprise(null)
+                  setSurpriseNote('')
                   clearOpenNow()
                   setPinnedId(null)
                   resetArea()
