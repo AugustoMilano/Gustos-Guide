@@ -55,6 +55,8 @@ const AREAS: { id: string; title: string; cities: string[]; glyph: BadgeSpec['gl
   { id: 'vancouver', title: 'Vancouver', cities: ['vancouver'], glyph: 'mountain', enamel: 'teal' },
   { id: 'portland', title: 'Portland', cities: ['portland'], glyph: 'bridge', enamel: 'plum' },
   { id: 'nyc', title: 'New York', cities: ['nyc'], glyph: 'skyline', enamel: 'graphite', ink: '#ffd36b' },
+  { id: 'denver', title: 'Denver and Boulder', cities: ['denver'], glyph: 'mountain', enamel: 'ocean', ink: '#ffe9b8' },
+  { id: 'chicago', title: 'Chicago', cities: ['chicago'], glyph: 'skyline', enamel: 'sunrise' },
   { id: 'pullman', title: 'Pullman and Moscow', cities: ['pullman', 'moscow'], glyph: 'tree', enamel: 'ruby' },
 ]
 
@@ -88,7 +90,7 @@ export function computeAchievements(input: AchievementInput): Achievement[] {
   }))
 
   // Gusto's Score boards. Users' Been marks never change these; they only read them.
-  const boards = (['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'pullman'] as const).map((region) => regionBoard(region, input.gustoScore).shown)
+  const boards = (['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'pullman'] as const).map((region) => regionBoard(region, input.gustoScore).shown)
   const numberOne = boards.some((board) => board[0] && beenSet.has(board[0].place.id))
   out.push({ id: 'number-one', group: 'Milestones', title: 'Number One', blurb: 'Eat at a city’s #1 on Gusto’s Top 25.', ring: 'leaf', ...step(numberOne ? 1 : 0, 1),
     spec: { key: 'number-one', label: 'Number One', glyph: 'crown', shape: 'burst', metal: 'gold', enamel: 'coral' } })
