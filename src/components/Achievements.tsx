@@ -25,6 +25,7 @@ const GUIDE_AREAS = [
   { id: 'nyc', title: 'New York', cities: ['nyc'] },
   { id: 'denver', title: 'Denver and Boulder', cities: ['denver'] },
   { id: 'chicago', title: 'Chicago', cities: ['chicago'] },
+  { id: 'nashville', title: 'Nashville', cities: ['nashville'] },
   { id: 'pullman', title: 'Pullman and Moscow', cities: ['pullman', 'moscow'] },
 ]
 

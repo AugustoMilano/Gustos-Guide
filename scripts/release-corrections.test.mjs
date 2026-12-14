@@ -26,12 +26,13 @@ const dropped = [
   'japonessa-sushi-cocina',
   'le-pichet',
   'oxbow',
-  'sabine',
   'donna-s',
   'the-dressing-room',
   'tivoli',
   'marmalade',
 ]
+// sabine was merged into bar-sabine on Dec 14, 2026 (HOP-14), so it is no longer in the catalog.
+assert.equal(places.sabine, undefined)
 for (const id of dropped) {
   const urls = (places[id].photos || []).map((photo) => photo.url).filter(Boolean)
   assert.equal(urls.some((url) => url.includes(`/photos/${id}`)), false, id)

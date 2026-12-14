@@ -301,6 +301,23 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "count": 17
     }
   ],
+  "nashville": [
+    {
+      "slug": "nash-downtown",
+      "title": "Downtown",
+      "count": 7
+    },
+    {
+      "slug": "nash-new-american",
+      "title": "New American",
+      "count": 4
+    },
+    {
+      "slug": "nash-southern-hot-chicken",
+      "title": "Southern & Hot Chicken",
+      "count": 4
+    }
+  ],
   "pullman": [
     {
       "slug": "pul-game-day",

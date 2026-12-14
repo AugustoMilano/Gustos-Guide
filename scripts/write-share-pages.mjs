@@ -17,6 +17,7 @@ const added = [
   ['nyc', 'nyc', 'A New York guide.'],
   ['denver', 'denver', 'A Denver and Boulder guide.'],
   ['chicago', 'chicago', 'A Chicago guide.'],
+  ['nashville', 'nashville', 'A Nashville guide.'],
   ['palouse', 'pullman', 'A Pullman and Moscow guide.'],
 ].map(([name, city, fallback]) => ({ city, fallback, ...JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')) }))
 
@@ -316,6 +317,7 @@ const CITY_SHARE = [
   ['nyc', 'New York', 'Manhattan and Brooklyn'],
   ['denver', 'Denver/Boulder', 'Downtown Boulder, Cherry Creek, Highland, and LoDo'],
   ['chicago', 'Chicago', 'River North, the West Loop, Fulton Market, and the Loop'],
+  ['nashville', 'Nashville', 'Downtown, the Gulch, 12 South, and East Nashville'],
   ['pullman', 'Pullman, WA', 'Pullman, WA and Moscow, ID'],
 ]
 for (const [id, name, detail] of CITY_SHARE) {

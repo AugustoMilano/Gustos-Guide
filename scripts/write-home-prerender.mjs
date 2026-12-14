@@ -23,6 +23,7 @@ const AREA_NAME = {
   nyc: 'New York',
   denver: 'Denver/Boulder',
   chicago: 'Chicago',
+  nashville: 'Nashville',
   pullman: 'Pullman, WA',
   moscow: 'Moscow, ID',
 }
@@ -41,6 +42,7 @@ const CATALOG_FILE = {
   nyc: 'src/content/nyc.json',
   denver: 'src/content/denver.json',
   chicago: 'src/content/chicago.json',
+  nashville: 'src/content/nashville.json',
   pullman: 'src/content/palouse.json',
   moscow: 'src/content/palouse.json',
 }
@@ -134,6 +136,7 @@ html[data-prerender='home'][data-area='portland'] .pre-home-city[data-city='port
 html[data-prerender='home'][data-area='nyc'] .pre-home-city[data-city='nyc'],
 html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver'],
 html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
+html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nashville'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
 html[data-prerender='home'] .hero{background:#141f4d;color:#fffaf3}

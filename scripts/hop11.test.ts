@@ -15,6 +15,8 @@ assert.equal(withCloseDate({ closesOn: '2999-01-01' }).closed, undefined)
 // Denver/Boulder and Chicago: Apple Maps data only, scores blank, no photos, every price has a cited source.
 const ledger = json('../data/price-sources-2026-12-14.json')
 const byId = new Map<string, { source?: string; price?: number }>(ledger.places.map((row: { id: string }) => [row.id, row]))
+// HOP-13 (Dec 14, 2026): Yelp prices for places Apple Maps left unpriced.
+for (const row of json('../data/price-sources-2026-12-14-yelp.json').places) if (row.price != null) byId.set(row.id, row)
 const seen = new Set<string>()
 for (const file of ['denver', 'chicago']) {
   const catalog = json('../src/content/' + file + '.json')
@@ -48,5 +50,10 @@ const human = await sharePage(new Request('https://gustosguide.com/p/abc', { hea
 assert.equal(human.status, 302)
 assert.equal(human.headers.get('location'), 'https://gustosguide.com/#/place/abc')
 assert.equal((await sharePage(new Request('https://gustosguide.com/p/nope'), env, 'place', 'nope')).status, 404)
+// Merged listings: the old id serves the listing that replaced it.
+const aliasEnv = { ASSETS: { fetch: async (url: Request | string | URL) => String(url).endsWith('/share/place/bar-sabine/') ? new Response(page.replace('#/place/abc', '#/place/bar-sabine')) : new Response('no', { status: 404 }) } }
+const merged = await sharePage(new Request('https://gustosguide.com/p/sabine', { headers: { 'user-agent': 'Mozilla/5.0 Safari' } }), aliasEnv, 'place', 'sabine')
+assert.equal(merged.status, 302)
+assert.equal(merged.headers.get('location'), 'https://gustosguide.com/#/place/bar-sabine')
 assert.equal((await sharePage(new Request('https://gustosguide.com/p/..%2Fx'), env, 'place', '../x')).status, 404)
 console.log('hop11 ok')

@@ -53,7 +53,7 @@ else {
   else if (bellevue.count !== 17) problems.push(`Bellevue Essentials featured count is ${bellevue.count}, expected 17`)
   if (eastside.length !== 5) problems.push(`Eastside featured has ${eastside.length}, expected 5`)
 }
-for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver/Boulder', chicago: 'Chicago', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
+for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver/Boulder', chicago: 'Chicago', nashville: 'Nashville', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
   if (!html.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
   if (!topHtml.includes(`>${name}</h1>`)) problems.push(`home shell missing heading ${name}`)
   for (const guide of featured[city] ?? []) {

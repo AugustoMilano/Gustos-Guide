@@ -1,0 +1,1196 @@
+{
+  "updatedAt": "2026-12-14",
+  "places": [
+    {
+      "id": "the-catbird-seat",
+      "city": "nashville",
+      "name": "The Catbird Seat",
+      "neighborhood": "Pie Town",
+      "address": "700 8th Ave S, FL 5, Nashville, TN 37203",
+      "lat": 36.1506414,
+      "lng": -86.7787395,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1506414,-86.7787395&q=The%20Catbird%20Seat",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14575211529644633887",
+      "guideSlugs": [
+        "nash-new-american"
+      ],
+      "muid": "14575211529644633887",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at The Catbird Seat",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 810-8200",
+      "website": "https://www.thecatbirdseatrestaurant.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "monells",
+      "city": "nashville",
+      "name": "Monell’s",
+      "neighborhood": "Germantown",
+      "address": "1235 Sixth Ave N, Nashville, TN 37208",
+      "lat": 36.1757455,
+      "lng": -86.7903458,
+      "cuisine": [
+        "Soul food",
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1
+          ],
+          "start": 480,
+          "end": 900
+        },
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 900
+        },
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1230
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 480,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1757455,-86.7903458&q=Monell%E2%80%99s",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=532800439892199182",
+      "guideSlugs": [
+        "nash-southern-hot-chicken"
+      ],
+      "muid": "532800439892199182",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Soul food at Monell’s",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 248-4747",
+      "website": "https://monellstn.com/nashville/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-butter-milk-ranch",
+      "city": "nashville",
+      "name": "The Butter Milk Ranch",
+      "neighborhood": "Belmont Hillsboro",
+      "address": "2407 12th Ave S, Nashville, TN 37204",
+      "lat": 36.1257693,
+      "lng": -86.7894924,
+      "cuisine": [
+        "Bakery",
+        "Brunch"
+      ],
+      "placeType": "bakery",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1257693,-86.7894924&q=The%20Butter%20Milk%20Ranch",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13817692448668931843",
+      "guideSlugs": [],
+      "muid": "13817692448668931843",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at The Butter Milk Ranch",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 465-8300",
+      "website": "https://buttermilkranch.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "husk",
+      "city": "nashville",
+      "name": "Husk",
+      "neighborhood": "Downtown",
+      "address": "37 Rutledge St, Nashville, TN 37210",
+      "lat": 36.155293,
+      "lng": -86.7699015,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 840
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 1020,
+          "end": 1350
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 840
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 1020,
+          "end": 1350
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.155293,-86.7699015&q=Husk",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4761206713616331078",
+      "guideSlugs": [
+        "nash-downtown",
+        "nash-new-american"
+      ],
+      "muid": "4761206713616331078",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Husk",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 256-6565",
+      "website": "https://husknashville.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bastion",
+      "city": "nashville",
+      "name": "Bastion",
+      "neighborhood": "Wedgewood-Houston",
+      "address": "434 Houston St, Nashville, TN 37203",
+      "lat": 36.1429225,
+      "lng": -86.7665035,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 1020,
+          "end": 1440
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 1020,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1429225,-86.7665035&q=Bastion",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14673661930599871759",
+      "guideSlugs": [],
+      "muid": "14673661930599871759",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Bastion",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 490-8434",
+      "website": "https://www.bastionnashville.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "locust",
+      "city": "nashville",
+      "name": "Locust",
+      "neighborhood": "12 South",
+      "address": "2305 12th Ave S, Nashville, TN 37204",
+      "lat": 36.1274079,
+      "lng": -86.7893062,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            5,
+            6
+          ],
+          "start": 720,
+          "end": 900
+        },
+        {
+          "days": [
+            0,
+            5,
+            6
+          ],
+          "start": 1080,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1274079,-86.7893062&q=Locust",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7383630364925899392",
+      "guideSlugs": [],
+      "muid": "7383630364925899392",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Locust",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 205-3737",
+      "website": "https://www.locustnashville.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-pfunky-griddle",
+      "city": "nashville",
+      "name": "The Pfunky Griddle",
+      "neighborhood": "Berry Hill",
+      "address": "2800 Bransford Ave, Nashville, TN 37204",
+      "lat": 36.1163835,
+      "lng": -86.7659372,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 480,
+          "end": 840
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 420,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1163835,-86.7659372&q=The%20Pfunky%20Griddle",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9713948874762522457",
+      "guideSlugs": [
+        "nash-new-american"
+      ],
+      "muid": "9713948874762522457",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at The Pfunky Griddle",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 298-2088",
+      "website": "http://www.thepfunkygriddle.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-stillery",
+      "city": "nashville",
+      "name": "The Stillery",
+      "neighborhood": "Downtown",
+      "address": "113 Second Ave N, Nashville, TN 37201",
+      "lat": 36.1622511,
+      "lng": -86.7756999,
+      "cuisine": [
+        "Gastropub",
+        "Pub"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1622511,-86.7756999&q=The%20Stillery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=514252722949725647",
+      "guideSlugs": [
+        "nash-downtown"
+      ],
+      "muid": "514252722949725647",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Gastropub at The Stillery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 942-8080",
+      "website": "https://www.thestillery.com/downtown",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "yolan",
+      "city": "nashville",
+      "name": "Yolan",
+      "neighborhood": "Downtown",
+      "address": "403 Fourth Ave S, Nashville, TN 37201",
+      "lat": 36.1567764,
+      "lng": -86.7747265,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1567764,-86.7747265&q=Yolan",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3481944316365054711",
+      "guideSlugs": [
+        "nash-downtown"
+      ],
+      "muid": "3481944316365054711",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Yolan",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 231-0405",
+      "website": "https://www.yolannashville.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "pucketts",
+      "city": "nashville",
+      "name": "Puckett's",
+      "neighborhood": "Downtown",
+      "address": "500 Church St, Nashville, TN 37219",
+      "lat": 36.1632124,
+      "lng": -86.7804721,
+      "cuisine": [
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 420,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1632124,-86.7804721&q=Puckett%27s",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5368273491962289287",
+      "guideSlugs": [
+        "nash-downtown",
+        "nash-southern-hot-chicken"
+      ],
+      "muid": "5368273491962289287",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Southern at Puckett's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 770-2772",
+      "website": "https://puckettsgro.com/nashville/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "southern-grist-brewing-co",
+      "city": "nashville",
+      "name": "Southern Grist Brewing Co.",
+      "neighborhood": "East Nashville",
+      "address": "754 Douglas Ave, Nashville, TN 37207",
+      "lat": 36.1931831,
+      "lng": -86.7543232,
+      "cuisine": [
+        "Brewery",
+        "Beer"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 720,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1200
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1931831,-86.7543232&q=Southern%20Grist%20Brewing%20Co.",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6757428814685380449",
+      "guideSlugs": [],
+      "muid": "6757428814685380449",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brewery at Southern Grist Brewing Co.",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (629) 203-7159",
+      "website": "https://www.facebook.com/southerngristbrewingeastnashville",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "417-union",
+      "city": "nashville",
+      "name": "417 Union",
+      "neighborhood": "Downtown",
+      "address": "417 Union St, Nashville, TN 37219",
+      "lat": 36.1647072,
+      "lng": -86.7804771,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "start": 450,
+          "end": 810
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1647072,-86.7804771&q=417%20Union",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16588170713630382129",
+      "guideSlugs": [
+        "nash-downtown"
+      ],
+      "muid": "16588170713630382129",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at 417 Union",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 401-7241",
+      "website": "https://417union.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "st-vito-focacceria",
+      "city": "nashville",
+      "name": "St. Vito Focacceria",
+      "neighborhood": "The Gulch",
+      "address": "605 Mansion St, Nashville, TN 37203",
+      "lat": 36.1515211,
+      "lng": -86.7825465,
+      "cuisine": [
+        "Sicilian",
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 840
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 840
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1515211,-86.7825465&q=St.%20Vito%20Focacceria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12926835904639408822",
+      "guideSlugs": [],
+      "muid": "12926835904639408822",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sicilian at St. Vito Focacceria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 649-8091",
+      "website": "https://www.stvitonashville.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "princes-hot-chicken",
+      "city": "nashville",
+      "name": "Prince's Hot Chicken",
+      "neighborhood": "Southeast",
+      "address": "5814 Nolensville Pike, Nashville, TN 37211",
+      "lat": 36.0438641,
+      "lng": -86.7122661,
+      "cuisine": [
+        "Chicken",
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.0438641,-86.7122661&q=Prince%27s%20Hot%20Chicken",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1583391611382757327",
+      "guideSlugs": [
+        "nash-southern-hot-chicken"
+      ],
+      "muid": "1583391611382757327",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Chicken at Prince's Hot Chicken",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 810-9388",
+      "website": "https://www.princeshotchicken.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "hattie-bs-hot-chicken",
+      "city": "nashville",
+      "name": "Hattie B's Hot Chicken",
+      "neighborhood": "Downtown",
+      "address": "5069 Broadway Pl, Ste A-103, Nashville, TN 37203",
+      "lat": 36.1604525,
+      "lng": -86.7792583,
+      "cuisine": [
+        "Chicken",
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 600,
+          "end": 1440
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 600,
+          "end": 1380
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 600,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1604525,-86.7792583&q=Hattie%20B%27s%20Hot%20Chicken",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4041962394758388646",
+      "guideSlugs": [
+        "nash-downtown",
+        "nash-southern-hot-chicken"
+      ],
+      "muid": "4041962394758388646",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Chicken at Hattie B's Hot Chicken",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (615) 576-8700",
+      "website": "https://www.hattieb.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-twelve-thirty-club",
+      "city": "nashville",
+      "name": "The Twelve Thirty Club",
+      "neighborhood": "Downtown",
+      "address": "550 Broadway, Nashville, TN 37203",
+      "lat": 36.1604639,
+      "lng": -86.7791056,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 600,
+          "end": 1380
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1380
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 660,
+          "end": 1440
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 600,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=36.1604639,-86.7791056&q=The%20Twelve%20Thirty%20Club",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9637733156772648193",
+      "guideSlugs": [
+        "nash-downtown",
+        "nash-new-american"
+      ],
+      "muid": "9637733156772648193",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at The Twelve Thirty Club",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (629) 236-0001",
+      "website": "https://thetwelvethirtyclub.com/",
+      "addedOn": "2026-12-14"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "nash-downtown",
+      "title": "Downtown",
+      "dek": "7 places in Downtown, including Husk, The Stillery and Yolan.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "nashville",
+      "entries": [
+        {
+          "placeId": "husk",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-stillery",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yolan",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "pucketts",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "417-union",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hattie-bs-hot-chicken",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-twelve-thirty-club",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "nash-new-american",
+      "title": "New American",
+      "dek": "4 New American picks, including The Catbird Seat, Husk and The Pfunky Griddle.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "nashville",
+      "entries": [
+        {
+          "placeId": "the-catbird-seat",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "husk",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-pfunky-griddle",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-twelve-thirty-club",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "nash-southern-hot-chicken",
+      "title": "Southern & Hot Chicken",
+      "dek": "4 Southern & Hot Chicken picks, including Monell’s, Puckett's and Prince's Hot Chicken.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "nashville",
+      "entries": [
+        {
+          "placeId": "monells",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "pucketts",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "princes-hot-chicken",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hattie-bs-hot-chicken",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

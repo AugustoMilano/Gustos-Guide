@@ -44,6 +44,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -53,7 +54,7 @@
         }
       ],
       "phone": "+1 (312) 464-1744",
-      "website": "https://thepurplepigchicago.com/"
+      "website": "https://thepurplepigrestaurantgroup.com/locations/chicago/"
     },
     {
       "id": "bar-roma",
@@ -109,6 +110,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -132,7 +134,7 @@
         "New American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -170,6 +172,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -193,7 +196,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -225,6 +228,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -296,6 +300,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -350,6 +355,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -412,6 +418,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -515,6 +522,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -576,6 +584,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -642,6 +651,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -665,7 +675,7 @@
         "Bakery"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -700,6 +710,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -755,6 +766,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -877,6 +889,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -931,6 +944,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -954,7 +968,7 @@
         "Tavern"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1010,6 +1024,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1033,7 +1048,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1069,6 +1084,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1092,7 +1108,7 @@
         "Mediterranean"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1135,6 +1151,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1217,6 +1234,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1297,6 +1315,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1364,6 +1383,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1387,7 +1407,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1430,6 +1450,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1491,6 +1512,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1514,7 +1536,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1552,6 +1574,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1613,6 +1636,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1666,6 +1690,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1758,6 +1783,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1833,6 +1859,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1894,6 +1921,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -1986,6 +2014,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2009,7 +2038,7 @@
         "Japanese"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2046,6 +2075,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2069,7 +2099,7 @@
         "Hot dogs"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2113,6 +2143,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2177,6 +2208,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2238,6 +2270,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2299,6 +2332,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2366,6 +2400,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2389,7 +2424,7 @@
         "Filipino"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2416,6 +2451,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2477,6 +2513,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2554,6 +2591,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2577,7 +2615,7 @@
         "Health food"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2626,6 +2664,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2649,7 +2688,7 @@
         "Nightclub"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2711,6 +2750,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2817,6 +2857,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2884,6 +2925,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2907,7 +2949,7 @@
         "Mexican"
       ],
       "placeType": "market",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2941,6 +2983,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -2964,7 +3007,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3002,6 +3045,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3106,6 +3150,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3166,6 +3211,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3246,6 +3292,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3320,6 +3367,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3343,7 +3391,7 @@
         "New American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3393,6 +3441,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3416,7 +3465,7 @@
         "Steak"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3454,6 +3503,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3477,7 +3527,7 @@
         "Donuts"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3509,6 +3559,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3532,7 +3583,7 @@
         "Pub"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3588,6 +3639,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3649,6 +3701,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3672,7 +3725,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3721,6 +3774,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3744,7 +3798,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3796,6 +3850,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3851,6 +3906,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3875,7 +3931,7 @@
         "Sandwiches"
       ],
       "placeType": "market",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3932,6 +3988,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -3955,7 +4012,7 @@
         "Mexican"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4024,6 +4081,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4047,7 +4105,7 @@
         "Greek"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4096,6 +4154,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4119,7 +4178,7 @@
         "Argentinian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4166,6 +4225,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4189,7 +4249,7 @@
         "Chinese"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4252,6 +4312,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4301,6 +4362,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4324,7 +4386,7 @@
         "Dessert"
       ],
       "placeType": "dessert",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4361,6 +4423,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4431,6 +4494,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4454,7 +4518,7 @@
         "Indian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4484,6 +4548,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4536,6 +4601,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4559,7 +4625,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4625,6 +4691,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4697,6 +4764,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4769,6 +4837,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4792,7 +4861,7 @@
         "American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4822,6 +4891,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4845,7 +4915,7 @@
         "New American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4883,6 +4953,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4906,7 +4977,7 @@
         "Fast food"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4936,6 +5007,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -4959,7 +5031,7 @@
         "Lounge"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5024,6 +5096,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5097,6 +5170,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5121,7 +5195,7 @@
         "Rooftop"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5153,6 +5227,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5176,7 +5251,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5214,6 +5289,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5237,7 +5313,7 @@
         "Brunch"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5268,6 +5344,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5335,6 +5412,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5427,6 +5505,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5482,6 +5561,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5490,8 +5570,7 @@
           "credit": "Illustration"
         }
       ],
-      "phone": "+1 (312) 818-1156",
-      "website": "https://www.sushibybou.com/locations/sushi-suite-202-chicago-il"
+      "phone": "+1 (312) 818-1156"
     },
     {
       "id": "virtue",
@@ -5505,7 +5584,7 @@
         "Southern"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5539,6 +5618,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5562,7 +5642,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5612,6 +5692,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5679,6 +5760,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5702,7 +5784,7 @@
         "Sandwiches"
       ],
       "placeType": "market",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5739,6 +5821,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5837,6 +5920,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5860,7 +5944,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5898,6 +5982,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -5967,6 +6052,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6072,6 +6158,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6095,7 +6182,7 @@
         "Wine"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6151,6 +6238,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6211,6 +6299,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6235,7 +6324,7 @@
         "Cafe"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6265,6 +6354,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6288,7 +6378,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6347,6 +6437,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6408,6 +6499,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6469,6 +6561,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6492,7 +6585,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6530,6 +6623,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6591,6 +6685,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6652,6 +6747,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6714,6 +6810,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6780,6 +6877,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6841,6 +6939,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6901,6 +7000,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -6924,7 +7024,7 @@
         "New American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6974,6 +7074,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7035,6 +7136,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7058,7 +7160,7 @@
         "Cafe"
       ],
       "placeType": "cafe",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -7090,6 +7192,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7113,7 +7216,7 @@
         "Brunch"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -7148,6 +7251,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7171,7 +7275,7 @@
         "Seafood"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -7208,6 +7312,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7231,7 +7336,7 @@
         "Coffee"
       ],
       "placeType": "cafe",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -7269,6 +7374,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7292,7 +7398,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -7328,6 +7434,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7381,6 +7488,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7454,6 +7562,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7520,6 +7629,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7581,6 +7691,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7633,6 +7744,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7705,6 +7817,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7765,6 +7878,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",
@@ -7825,6 +7939,7 @@
       "ids": {},
       "copySource": "draft",
       "updatedAt": "2026-12-14",
+      "addedOn": "2026-12-14",
       "photos": [
         {
           "source": "illustration",

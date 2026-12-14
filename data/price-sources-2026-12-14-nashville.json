@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": "Read the Apple Maps place page for each Nashville listing from Augusto's Apple Maps guide. Used the page PRICE_RANGE score (1-4, shown as $ to $$$$), which Apple shows in a third-party rating panel (OpenTable, Tripadvisor or Yelp). Left the listing unpriced when the page had no price range. No estimates.",
+  "places": [
+    {
+      "id": "the-catbird-seat",
+      "name": "The Catbird Seat",
+      "city": "nashville",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14575211529644633887",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4 (rating panel attributed to OpenTable)"
+    },
+    {
+      "id": "monells",
+      "name": "Monell’s",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=532800439892199182",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-butter-milk-ranch",
+      "name": "The Butter Milk Ranch",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13817692448668931843",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "husk",
+      "name": "Husk",
+      "city": "nashville",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4761206713616331078",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4 (rating panel attributed to Tripadvisor)"
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "city": "nashville",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14673661930599871759",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4 (rating panel attributed to OpenTable)"
+    },
+    {
+      "id": "locust",
+      "name": "Locust",
+      "city": "nashville",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7383630364925899392",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4 (rating panel attributed to OpenTable)"
+    },
+    {
+      "id": "the-pfunky-griddle",
+      "name": "The Pfunky Griddle",
+      "city": "nashville",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9713948874762522457",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4 (rating panel attributed to Yelp)"
+    },
+    {
+      "id": "the-stillery",
+      "name": "The Stillery",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=514252722949725647",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "yolan",
+      "name": "Yolan",
+      "city": "nashville",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3481944316365054711",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4 (rating panel attributed to OpenTable)"
+    },
+    {
+      "id": "pucketts",
+      "name": "Puckett's",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5368273491962289287",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "southern-grist-brewing-co",
+      "name": "Southern Grist Brewing Co.",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6757428814685380449",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "417-union",
+      "name": "417 Union",
+      "city": "nashville",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16588170713630382129",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4 (rating panel attributed to Yelp)"
+    },
+    {
+      "id": "st-vito-focacceria",
+      "name": "St. Vito Focacceria",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12926835904639408822",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "princes-hot-chicken",
+      "name": "Prince's Hot Chicken",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1583391611382757327",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "hattie-bs-hot-chicken",
+      "name": "Hattie B's Hot Chicken",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4041962394758388646",
+      "evidence": "Apple Maps place page has no price range"
+    },
+    {
+      "id": "the-twelve-thirty-club",
+      "name": "The Twelve Thirty Club",
+      "city": "nashville",
+      "price": null,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9637733156772648193",
+      "evidence": "Apple Maps place page has no price range"
+    }
+  ]
+}

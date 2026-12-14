@@ -22,7 +22,7 @@ export type Period = { days: number[]; start: number; end: number }
 export type SlimPlace = {
   id: string
   /** Omitted places are Seattle. Eastside and Los Angeles are marked. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'pullman' | 'moscow'
   name: string
   neighborhood: string
   address: string
@@ -39,6 +39,8 @@ export type SlimPlace = {
   closed?: boolean
   /** First day the place counts as closed (YYYY-MM-DD, Pacific). Before then it is open and unmarked. */
   closesOn?: string
+  /** Day the place went on the guide (YYYY-MM-DD, Pacific). Read from git history; the New this week list sorts on it. */
+  addedOn?: string
   publicRating?: { value: number; count: number; source: string }
   gustoScore: null
   photo: CatalogPhoto
@@ -80,7 +82,7 @@ export type Guide = {
   /** Published sequence. The numbered view follows live house scores instead. */
   pinned?: boolean
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'pullman' | 'moscow'
   entries: GuideEntry[]
 }
 
@@ -93,7 +95,7 @@ export type GuideSummary = {
   ranked: boolean
   count: number
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'pullman' | 'moscow'
 }
 
 export type GuideVisibility = 'private' | 'friends' | 'public'

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NearMeCta } from '../components/NearMeCta.tsx'
 import { OpenNowCta } from '../components/OpenNowCta.tsx'
+import { NewThisWeekSection } from '../components/NewThisWeekSection.tsx'
 import { NightBox } from '../components/NightBox.tsx'
 import { SmartResults } from '../components/SmartResults.tsx'
 import { HOME_FEATURED } from '../content/home-featured.ts'
 import { catalog, ensureAllCities, ensureRegion } from '../content/load.ts'
-import { areaName, cityPath, regionOf, type CityId } from '../lib/city.ts'
+import { areaName, areaPhrase, cityPath, regionOf, type CityId } from '../lib/city.ts'
 import { countPlaces } from '../lib/format.ts'
 import { isPlaceOpen } from '../lib/hours.ts'
 import { regionBoard } from '../lib/top25.ts'
@@ -123,6 +124,7 @@ export function HomePage() {
                 ))}
               </div>
             </section>
+            {ready ? <NewThisWeekSection places={places} area={areaPhrase(city)} /> : null}
             <section className="home-shortcuts mt-6" aria-label="Tonight and Top 25">
               <Link to={cityPath('/tonight')} className="guide-card home-shortcut">
                 <span className="home-shortcut-copy">

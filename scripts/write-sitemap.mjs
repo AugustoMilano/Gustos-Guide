@@ -9,7 +9,7 @@ const eastside = JSON.parse(readFileSync(join(root, 'src/content/eastside.json')
 const la = JSON.parse(readFileSync(join(root, 'src/content/la.json'), 'utf8'))
 const sf = JSON.parse(readFileSync(join(root, 'src/content/sf.json'), 'utf8'))
 const sd = JSON.parse(readFileSync(join(root, 'src/content/sd.json'), 'utf8'))
-const added = ['vancouver', 'portland', 'nyc', 'denver', 'chicago', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
+const added = ['vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
 const addedPlaces = added.flatMap((file) => file.places)
 const addedGuides = added.flatMap((file) => file.guides)
 const site = (process.env.SITE_URL || 'https://gustosguide.com').replace(/\/$/, '')
@@ -77,6 +77,7 @@ export const CITY_CARDS = [
   { id: 'nyc', name: 'New York', detail: 'Manhattan and Brooklyn' },
   { id: 'denver', name: 'Denver/Boulder', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo' },
   { id: 'chicago', name: 'Chicago', detail: 'River North, West Loop, Fulton Market, the Loop' },
+  { id: 'nashville', name: 'Nashville', detail: 'Downtown, The Gulch, 12 South, East Nashville' },
   { id: 'pullman', name: 'Pullman, WA', detail: 'Pullman, WA and Moscow, ID' },
 ]
 for (const dir of ['cities', 'top']) mkdirSync(join(root, 'public/og', dir), { recursive: true })

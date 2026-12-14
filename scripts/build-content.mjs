@@ -21,6 +21,21 @@ function previousWikimedia() {
 }
 
 const wikiById = previousWikimedia()
+
+/** addedOn survives a rebuild: a place keeps its first day, a place new to the catalog gets today (Pacific). */
+function previousAddedOn() {
+  const map = new Map()
+  try {
+    const prev = JSON.parse(readFileSync(join(root, 'src/content/places.json'), 'utf8'))
+    for (const place of Object.values(prev)) if (place.addedOn) map.set(place.id, place.addedOn)
+  } catch {
+    // First build has no catalog yet.
+  }
+  return map
+}
+
+const addedById = previousAddedOn()
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 const rawPlaces = JSON.parse(readFileSync(join(root, 'data/places_categorized.json'), 'utf8'))
 const themes = JSON.parse(readFileSync(join(root, 'data/guide_themes.json'), 'utf8'))
 const providerIds = JSON.parse(readFileSync(join(root, 'data/apple_page_provider_ids.json'), 'utf8'))
@@ -216,7 +231,7 @@ applyLocationOverrides(rawPlaces, loadLocationOverrides())
 // Places listed by hand in a regional file (eastside.json and the rest) are live there,
 // so the Seattle import must not re-hide them as outside_seattle.
 const regionalMuids = new Set(
-  ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'palouse.json'].flatMap((file) => {
+  ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'palouse.json'].flatMap((file) => {
     try {
       return JSON.parse(readFileSync(join(root, 'src/content', file), 'utf8')).places.map((place) => String(place.muid || '')).filter(Boolean)
     } catch {
@@ -630,6 +645,7 @@ const launch = rawPlaces.filter(isLaunch).map((place) => {
     },
     copySource: 'draft',
     updatedAt: UPDATED,
+    addedOn: addedById.get(id) ?? TODAY,
     chain: place.chain_group || null,
     orderThis: orderFor(place.name),
     perfectFor: [],
@@ -1051,6 +1067,7 @@ const slim = launch.map((place) => ({
   applePlaceUrl: place.applePlaceUrl,
   yelpSlug: place.yelpSlug,
   guideSlugs: guideSlugsByPlace.get(place.id) ?? [],
+  addedOn: place.addedOn,
 }))
 
 const full = Object.fromEntries(
@@ -1205,7 +1222,7 @@ for (const guide of guides) {
     if (exclusionIds().has(entry.placeId)) leaks.push(`${guide.slug}:${entry.placeId}`)
   }
 }
-for (const file of ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'palouse.json']) {
+for (const file of ['eastside.json', 'la.json', 'sf.json', 'sd.json', 'vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'palouse.json']) {
   const regional = JSON.parse(readFileSync(join(root, 'src/content', file), 'utf8'))
   for (const place of regional.places) {
     if (permanentlyExcluded(place)) leaks.push(`${file}:${place.id}`)

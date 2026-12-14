@@ -8,6 +8,9 @@ const nov14 = JSON.parse(readFileSync(new URL('../data/price-sources-2026-11-14.
 const nov15 = JSON.parse(readFileSync(new URL('../data/price-sources-2026-11-15.json', import.meta.url), 'utf8'))
 for (const row of nov14.places) later.set(row.id, row)
 for (const row of nov15.places) later.set(row.id, row)
+// Dec 14, 2026 Yelp batch (HOP-13): high-confidence Yelp price levels for places Apple Maps left unpriced.
+const dec14yelp = JSON.parse(readFileSync(new URL('../data/price-sources-2026-12-14-yelp.json', import.meta.url), 'utf8'))
+for (const row of dec14yelp.places) later.set(row.id, row)
 const files = {
   eastside: 'eastside.json',
   la: 'la.json',
@@ -137,4 +140,22 @@ assert.equal(byId.get('javiers').price, 4)
 assert.match(nov15.places.find((row) => row.id === 'javiers').evidence, /\$100\+ per person/)
 assert.equal(byId.get('freddo').price, 1)
 assert.equal(byId.get('van-leeuwen-ice-cream').price, 1)
+// Dec 14, 2026 Yelp batch: every row cites a Yelp business page, and the catalog carries the same price.
+assert.equal(dec14yelp.places.length, 61)
+const dec14Catalog = new Map()
+for (const file of ['denver.json', 'chicago.json', 'sf.json']) {
+  for (const place of JSON.parse(readFileSync(new URL('../src/content/' + file, import.meta.url), 'utf8')).places) dec14Catalog.set(place.id, place)
+}
+for (const row of dec14yelp.places) {
+  const place = dec14Catalog.get(row.id)
+  assert.ok(place, row.id)
+  assert.equal(place.name, row.name)
+  assert.equal(place.price, row.price, row.id)
+  assert.equal(row.source, 'Yelp')
+  assert.match(row.url, /^https:\/\/www\.yelp\.com\/biz\//)
+  assert.ok(!/alibi room/i.test(row.name), row.id)
+}
+for (const name of ['The Purple Pig', 'The Drifter', 'Smith & Wollensky', 'Tary', "Giordano's"]) {
+  assert.ok(!dec14yelp.places.some((row) => row.name === name), name + ' stays out of the batch')
+}
 console.log('price sources ok')

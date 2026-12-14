@@ -24,7 +24,7 @@ export type CollectionWrite = { ok: true } | { ok: false; missing: boolean; mess
 type CollectionFail = { ok: false; missing: boolean; message: string }
 
 function asCity(value: string): CityId | null {
-  if (value === 'seattle' || value === 'eastside' || value === 'la' || value === 'sf' || value === 'eastbay' || value === 'peninsula' || value === 'northbay' || value === 'sandiego' || value === 'vancouver' || value === 'portland' || value === 'nyc' || value === 'denver' || value === 'chicago' || value === 'pullman' || value === 'moscow') return value
+  if (value === 'seattle' || value === 'eastside' || value === 'la' || value === 'sf' || value === 'eastbay' || value === 'peninsula' || value === 'northbay' || value === 'sandiego' || value === 'vancouver' || value === 'portland' || value === 'nyc' || value === 'denver' || value === 'chicago' || value === 'nashville' || value === 'pullman' || value === 'moscow') return value
   return null
 }
 

@@ -13,6 +13,7 @@ function footerLine(city: CityId): string {
   if (city === 'nyc') return 'New York, from the places on this list.'
   if (city === 'denver') return 'Denver and Boulder, from the places on this list.'
   if (city === 'chicago') return 'Chicago, from the places on this list.'
+  if (city === 'nashville') return 'Nashville, from the places on this list.'
   if (city === 'pullman') return 'Pullman, WA, with Moscow, ID across the state line.'
   if (city === 'moscow') return 'Moscow, ID, with Pullman, WA across the state line.'
   if (city === 'sandiego') return 'San Diego, La Jolla, Coronado, Chula Vista, and North County, on one list.'
@@ -24,7 +25,7 @@ export function Footer() {
   const city = useCityId()
   const { pathname } = useLocation()
   const line = isCityPicker(pathname)
-    ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver and Boulder, Chicago, or Pullman and Moscow.'
+    ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver and Boulder, Chicago, Nashville, or Pullman and Moscow.'
     : footerLine(city)
   return (
     <footer className="site-footer on-navy mt-16 bg-navy text-cream">
@@ -40,6 +41,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2">
             <li><Link to={cityPath('/explore')} className="font-serif text-2xl italic">Explore the map</Link></li>
             <li><Link to={cityPath('/guides')} className="font-serif text-2xl italic">All guides</Link></li>
+            <li><Link to={cityPath('/new')} className="font-serif text-2xl italic">New this week</Link></li>
             <li><Link to={cityPath('/tonight')} className="font-serif text-2xl italic">Tonight</Link></li>
             <li><Link to={cityPath('/feed')} className="font-serif text-2xl italic">Friend feed</Link></li>
             <li><Link to={cityPath('/rank')} className="font-serif text-2xl italic">Rank a place</Link></li>
