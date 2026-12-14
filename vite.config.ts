@@ -197,7 +197,7 @@ export default defineConfig({
         }
         // status.js preloads the shared index and this city's file, not the other cities (C1 still skips place links).
         const statusPath = join(process.cwd(), 'dist/status.js')
-        if (!indexName || Object.keys(catalogs).length < 13 || !existsSync(statusPath)) throw new Error('slim city files missing')
+        if (!indexName || Object.keys(catalogs).length < 15 || !existsSync(statusPath)) throw new Error('slim city files missing')
         writeFileSync(statusPath, readFileSync(statusPath, 'utf8')
           .replace("/*CATALOG_INDEX*/''", JSON.stringify(`/assets/${indexName}`))
           .replace('/*CATALOGS*/{}', JSON.stringify(catalogs)))
@@ -257,7 +257,7 @@ export default defineConfig({
         const sizes = JSON.parse(readFileSync('src/content/photo-sizes.json', 'utf8')) as Record<string, { w: number; webp?: number[]; avif?: number[] }>
         const heroes: Record<string, string> = {}
         const avifHeroes: Record<string, string> = {}
-        for (const name of ['places', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'palouse']) {
+        for (const name of ['places', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'palouse']) {
           const data = JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'))
           const list = (Array.isArray(data) ? data : Array.isArray(data.places) ? data.places : Object.values(data)) as { id?: string; photo?: { source?: string; url?: string }; photos?: { source?: string; url?: string }[] }[]
           for (const place of list) {
@@ -276,7 +276,7 @@ export default defineConfig({
         // of region data or the 100 KB catalog. Same records the app already ships, unchanged.
         const pd = join(dist, 'pd')
         mkdirSync(pd, { recursive: true })
-        for (const name of ['places', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'palouse']) {
+        for (const name of ['places', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'palouse']) {
           const data = JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'))
           const list = (Array.isArray(data) ? data : Array.isArray(data.places) ? data.places : Object.values(data)) as { id?: string }[]
           for (const place of list) {
@@ -289,7 +289,7 @@ export default defineConfig({
         const gd = join(dist, 'gd')
         mkdirSync(gd, { recursive: true })
         let guideFiles = 0
-        for (const name of ['guides', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'palouse']) {
+        for (const name of ['guides', 'eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'palouse']) {
           const data = JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'))
           const list = (Array.isArray(data) ? data : Array.isArray(data.guides) ? data.guides : []) as { slug?: string }[]
           for (const guide of list) {
