@@ -176,8 +176,44 @@ function photoImg(photo) {
   return `<img src="${photo.src}"${srcset} alt="" width="400" height="300" decoding="async" loading="lazy" />`
 }
 
+function stampCityPhotos(html, featured) {
+  const regions = [['Seattle', 'seattle'], ['Los Angeles', 'la'], ['San Francisco', 'sf'], ['San Diego', 'sandiego'], ['Vancouver', 'vancouver'], ['Portland', 'portland'], ['New York', 'nyc'], ['Denver/Boulder', 'denver'], ['Chicago', 'chicago'], ['Nashville', 'nashville'], ['Boston', 'boston'], ['Pullman, WA', 'pullman']]
+  return html.replace(/<button type="button" class="city-card">[\s\S]*?<\/button>/g, (button) => {
+    const open = (button.match(/<span\b/g) || []).length
+    const close = (button.match(/<\/span>/g) || []).length
+    const balanced = open > close
+      ? button.replace('<svg class="city-card-chevron"', `${'</span>'.repeat(open - close)}<svg class="city-card-chevron"`)
+      : button
+    const plain = balanced.includes('city-card-photo')
+      ? balanced
+          .replace(/<span class="city-card-main"><img class="city-card-photo"[^>]*>/, '')
+          .replace(/<\/span>(<svg class="city-card-chevron")/, '$1')
+      : balanced
+    const name = plain.match(/leading-none">([^<]+)</)?.[1]
+    const id = regions.find(([label]) => label === name)?.[1]
+    const photo = id ? featured[id]?.find((guide) => guide.photo)?.photo : null
+    if (!photo) return plain
+    const img = `<img class="city-card-photo" src="${photo.src}" alt="" width="72" height="72">`
+    return plain
+      .replace('<span class="min-w-0 text-left">', `<span class="city-card-main">${img}<span class="min-w-0 text-left">`)
+      .replace('<svg class="city-card-chevron"', '</span><svg class="city-card-chevron"')
+  })
+}
+
+function mosaicShots(featured) {
+  const shots = []
+  const seen = new Set()
+  for (const guide of featured) {
+    if (!guide.photo || seen.has(guide.photo.placeId)) continue
+    seen.add(guide.photo.placeId)
+    shots.push(guide)
+    if (shots.length === 3) break
+  }
+  return shots
+}
+
 function cityShell(city, name, featured) {
-  const shots = featured.filter((guide) => guide.photo).slice(0, 3)
+  const shots = mosaicShots(featured)
   const mosaic = shots.length
     ? `<div class="hero-mosaic">${shots.map((guide) => `<a class="hero-shot" href="#/${city}/place/${escapeHtml(guide.photo.placeId)}"><span class="hero-shot-frame" style="background-image:url('${escapeHtml(guide.photo.src)}')"></span><span class="hero-shot-name">${escapeHtml(guide.photo.placeName)}</span></a>`).join('')}</div>`
     : ''
@@ -197,6 +233,8 @@ html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 main.pre-landing,main.pre-top,main.pre-place,main.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
+html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
+html[data-prerender='1'] .city-card-photo{width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;object-position:center}
 html[data-prerender='top'] main.pre-top{display:block}
 html[data-prerender='place'] main.pre-place{display:block}
 html[data-prerender='home'] main.pre-home{display:block}
@@ -222,16 +260,15 @@ html[data-prerender='home'] .hero-layout{display:grid;gap:1.25rem;max-width:72re
 html[data-prerender='home'] .hero-copy{padding:0;max-width:none}
 html[data-prerender='home'] h1.display{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(5.75rem,20vw,8.5rem);line-height:.88;letter-spacing:-.045em;margin:0}
 html[data-prerender='home'] .hero-kicker{margin:0 0 .35rem;color:#ffb09a;font-size:.75rem;font-weight:700}
-html[data-prerender='home'] .hero-mosaic{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-html[data-prerender='home'] .hero-shot{position:relative;display:block;flex:0 0 78%;scroll-snap-align:start;overflow:hidden;border-radius:24px;aspect-ratio:4/3;color:#fffaf3;text-decoration:none}
+html[data-prerender='home'] .hero-mosaic{display:flex;gap:10px;margin-inline:-1rem;padding-inline:1rem;overflow-x:auto;scroll-snap-type:x mandatory}
+html[data-prerender='home'] .hero-shot{position:relative;display:flex;flex:0 0 72%;flex-direction:column;scroll-snap-align:start;overflow:hidden;border-radius:22px;background:var(--color-card);color:var(--color-ink);text-decoration:none}
 html[data-prerender='home'] .hero-shot-frame{display:block;width:100%;height:6.75rem;background-position:center;background-repeat:no-repeat;background-size:cover}
-@media (min-width:900px){html[data-prerender='home'] .hero-shot-frame{height:100%}}
-html[data-prerender='home'] .hero-shot-name{position:absolute;left:12px;right:12px;bottom:12px;font-weight:650}
+html[data-prerender='home'] .hero-shot-name{padding:10px 12px 12px;font-weight:650;line-height:1.2}
 html[data-prerender='home'] .guide-photo{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0}
 html[data-prerender='home'] .guide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 html[data-prerender='home'] .guide-card-copy{display:block;padding:var(--card-pad)}
 html[data-prerender='home'] .static-rest{display:none}
-@media (min-width:900px){html[data-prerender='home'] .hero-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end}html[data-prerender='home'] .hero-mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;height:26rem;overflow:visible}html[data-prerender='home'] .hero-shot{flex:none;aspect-ratio:auto;height:100%}html[data-prerender='home'] .hero-shot:first-child{grid-row:1 / span 2}}
+@media (min-width:900px){html[data-prerender='home'] .hero-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end}html[data-prerender='home'] .hero-mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;height:28rem;margin:0;padding:0;overflow:visible}html[data-prerender='home'] .hero-shot{flex:none;height:100%}html[data-prerender='home'] .hero-shot:first-child{grid-row:1 / span 2}html[data-prerender='home'] .hero-shot-frame{flex:1 1 auto;height:100%;min-height:0}}
 html[data-prerender='home'][data-area='pullman'] .hero{background:linear-gradient(160deg,#981e32 0%,#7a1828 62%,#4d5054 100%)}
 html[data-prerender='home'] .hero-stage .hero-copy{padding:0}
 html[data-prerender='home'] .font-serif,html[data-prerender='home'] h1,html[data-prerender='home'] h2,html[data-prerender='home'] h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.022em;line-height:1.12;margin:0}
@@ -361,6 +398,7 @@ html = html.slice(0, shellAt) + html.slice(shellTo + shellEnd.length)
 const rootOpen = html.indexOf('<div id="root">')
 if (rootOpen < 0) throw new Error('root missing')
 html = html.slice(0, rootOpen) + shell + '\n    ' + html.slice(rootOpen)
+html = stampCityPhotos(html, featured)
 writeFileSync(join(root, 'index.html'), html)
 
 const heroes = {}
