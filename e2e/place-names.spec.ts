@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 /** The ten longest catalog names, plus Betty and the longest single words. */
 const NAMES = [

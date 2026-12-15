@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Classics guide order follows the curated sequence and keeps the later members', async ({ page }) => {
   await page.goto('/#/seattle/guide/classics')

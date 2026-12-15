@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test("Shiro's shows the placeholder and the first Starbucks drops two tags", async ({ page }) => {
   await page.goto('/#/seattle/place/shiro-s-sushi-restaurant')

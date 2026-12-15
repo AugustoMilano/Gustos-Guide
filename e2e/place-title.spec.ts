@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const WIDTHS = [800, 1024, 1280, 1440]
 

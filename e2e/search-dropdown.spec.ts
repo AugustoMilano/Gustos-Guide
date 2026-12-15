@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { type Locator, type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 function parseRgb(value: string): [number, number, number] {
   const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/)

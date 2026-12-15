@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Best Breakfast on the Eastside replaces the old brunch link', async ({ page }) => {
   await page.goto('/#/eastside/guide/eastside-brunch')

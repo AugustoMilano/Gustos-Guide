@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('the guide filter bar hides on the way down and returns on the way up', async ({ page }, info) => {
   await page.route(/supabase\.co/, (route) => route.abort())

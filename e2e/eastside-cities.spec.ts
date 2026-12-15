@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Eastside city tiles list every place in that city', async ({ page }) => {
   await page.goto('/#/eastside/guides')

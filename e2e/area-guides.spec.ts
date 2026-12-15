@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('East Bay, Peninsula, and North Bay each have one featured guide', async ({ page }) => {
   await page.goto('/#/eastbay')

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('Moscow features Best of Moscow, ID and the old café link follows it', async ({ page }) => {
   await page.goto('/#/moscow')

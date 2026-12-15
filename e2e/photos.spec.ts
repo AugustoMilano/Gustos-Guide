@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { displayPhotos, mergeUploads, type LivePhoto } from '../src/lib/gallery.ts'
 import { photoQueue, type RankedGuide } from '../src/lib/photo-queue.ts'
 import type { SlimPlace } from '../src/types.ts'

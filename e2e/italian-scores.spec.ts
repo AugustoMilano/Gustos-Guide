@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const scored = [
   ['pasta-casalinga', '8.0'],

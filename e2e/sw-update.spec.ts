@@ -1,6 +1,7 @@
 import { createServer, type ServerResponse } from 'node:http'
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const V1 = '1111111111111111111111111111111111111111'
 const V2 = '2222222222222222222222222222222222222222'
@@ -150,17 +151,51 @@ async function reset(page: Page) {
   await page.goto(ORIGIN + ROUTE, { waitUntil: 'domcontentloaded' })
 }
 
-async function bootOld(page: Page) {
-  version = 'v1'
+function controllerTimeout(browserName: string) {
+  // Headless WebKit claims the worker later than Chromium. The check is the same.
+  return browserName === 'webkit' ? 20_000 : 8_000
+}
+
+async function controlled(page: Page) {
+  return page.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false)
+}
+
+async function loadShell(page: Page, browserName: string) {
+  // Reloading while WebKit is still installing leaves that worker stuck in
+  // "installing" for the rest of the context. One navigation lets install finish.
+  if (browserName === 'webkit') {
+    await page.goto(ORIGIN + ROUTE, { waitUntil: 'domcontentloaded' })
+    return
+  }
   await reset(page)
   await page.reload({ waitUntil: 'domcontentloaded' })
+}
+
+async function waitForController(page: Page, browserName: string) {
+  const timeout = controllerTimeout(browserName)
+  const poll = () => controlled(page)
+  if (browserName !== 'webkit') {
+    await expect.poll(poll, { timeout }).toBe(true).catch(async () => {
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await expect.poll(poll, { timeout }).toBe(true)
+    })
+    return
+  }
+  // Interval polls, not animation frames: frame callbacks keep WebKit from
+  // finishing install. Reload only after the first claim window, once.
+  const options = { timeout, intervals: [100, 250, 500, 1000] }
+  if (await expect.poll(poll, options).toBe(true).then(() => true, () => false)) return
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect.poll(poll, options).toBe(true)
+}
+
+async function bootOld(page: Page, browserName: string) {
+  version = 'v1'
+  await loadShell(page, browserName)
   await expect(page.locator('#hero')).toHaveText('Eat your way through Seattle.')
   await expect(page.locator('#dek')).toHaveText('From a 7am bun to the last good stool on Pike.')
   await expect(page.locator('#kept')).toHaveText('bis-on-main')
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false), { timeout: 8000 }).toBe(true).catch(async () => {
-    await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false), { timeout: 8000 }).toBe(true)
-  })
+  await waitForController(page, browserName)
 }
 
 async function expectKeptRoute(page: Page) {
@@ -186,8 +221,8 @@ for (const size of [
       await page.setViewportSize({ width: size.width, height: size.height })
     })
 
-    test('a reload of the old shell shows the new boot, not the cached tagline', async ({ page }) => {
-      await bootOld(page)
+    test('a reload of the old shell shows the new boot, not the cached tagline', async ({ page, browserName }) => {
+      await bootOld(page, browserName)
       version = 'v2'
       seen.length = 0
       await page.reload({ waitUntil: 'domcontentloaded' })
@@ -199,8 +234,8 @@ for (const size of [
       await expect(page.locator('#guide-text')).toHaveText('Pike Place')
     })
 
-    test('an open tab takes the new worker without a manual reload', async ({ page }) => {
-      await bootOld(page)
+    test('an open tab takes the new worker without a manual reload', async ({ page, browserName }) => {
+      await bootOld(page, browserName)
       version = 'v2'
       await page.evaluate(async () => {
         const reg = await navigator.serviceWorker.getRegistration()
@@ -214,15 +249,11 @@ for (const size of [
       expect(caches).not.toContain(V1)
     })
 
-    test('a cold start loads the new build, and a deleted chunk reloads instead of going blank', async ({ page }) => {
+    test('a cold start loads the new build, and a deleted chunk reloads instead of going blank', async ({ page, browserName }) => {
       version = 'v2'
-      await reset(page)
-      await page.reload({ waitUntil: 'domcontentloaded' })
+      await loadShell(page, browserName)
       await expect(page.locator('#hero')).toHaveText('Seattle')
-      await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false), { timeout: 8000 }).toBe(true).catch(async () => {
-        await page.reload({ waitUntil: 'domcontentloaded' })
-        await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null).catch(() => false), { timeout: 8000 }).toBe(true)
-      })
+      await waitForController(page, browserName)
       await page.evaluate(() => import('/assets/GuidePage-CKgn3Vvk.js')).catch(() => {})
       await expect.poll(async () => {
         try {

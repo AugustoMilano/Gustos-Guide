@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('the home page does not download MapLibre until the map opens', async ({ page }) => {
   const hits: string[] = []

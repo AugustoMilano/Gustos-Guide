@@ -1,4 +1,5 @@
-import { expect, test, type Browser, type Page } from '@playwright/test'
+import { type Browser, type Page } from '@playwright/test'
+import { disableWebKitBackdropFilters, expect, test } from './fixtures'
 
 async function openExplore(page: Page) {
   await page.goto('/#/explore', { waitUntil: 'domcontentloaded' })
@@ -200,6 +201,7 @@ async function sheetTransition(browser: Browser, reduced: boolean) {
     hasTouch: true,
     isMobile: true,
   })
+  await disableWebKitBackdropFilters(context, browser.browserType().name())
   const page = await context.newPage()
   await openExplore(page)
   const transition = await page.locator('.explore-list').evaluate((el) => getComputedStyle(el).transition)
