@@ -28,7 +28,7 @@ html {
   /* The subheader collapses on scroll. Anchoring would fight that and pop the page back. */
   overflow-anchor: none;
   scroll-padding-top: calc(var(--header-offset) + var(--space-2));
-  --header-offset: 4.75rem;
+  --header-offset: 5.25rem;
 
   /* 8px space scale. 4px is only for hairlines inside a control. */
   --space-1: 4px;
@@ -139,19 +139,19 @@ html[data-status='navy'] {
 
 @media (max-width: 639px) {
   html {
-    --header-offset: 8.6rem;
+    --header-offset: 9.1rem;
   }
 
   html[data-header='areas'] {
-    --header-offset: 12.25rem;
+    --header-offset: 12.75rem;
   }
 
   html[data-header='single'] {
-    --header-offset: 8.75rem;
+    --header-offset: 9.25rem;
   }
 
   html[data-header='picker'] {
-    --header-offset: 5.25rem;
+    --header-offset: 5.75rem;
   }
 }
 
@@ -353,7 +353,7 @@ textarea {
   z-index: 40;
   background-color: var(--status-bar, var(--color-card));
   border-bottom: 2px solid var(--color-ink);
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
@@ -1807,7 +1807,7 @@ main ul.grid > li {
 }
 
 .home-main .hero {
-  min-height: 0;
+  min-height: calc(var(--header-offset) + 22rem);
 }
 
 .hero-copy {
@@ -6042,7 +6042,7 @@ mark {
    the identical React markup. Hidden on every other route so deep links never flash it. */
 main.pre-landing { display: none; }
 html[data-prerender='1'] main.pre-landing { display: flex; }
-html[data-prerender='1'] { --header-offset: 69px; }
+html[data-prerender='1'] { --header-offset: 77px; }
 
 /* Static Top 25 intro (fix77). Offsets are the measured header heights per region and width so the
    React page lands on the same pixels. */
@@ -6060,19 +6060,19 @@ html[data-pre-region='chicago'] .pre-top-r[data-r='chicago'],
 html[data-pre-region='nashville'] .pre-top-r[data-r='nashville'],
 html[data-pre-region='boston'] .pre-top-r[data-r='boston'],
 html[data-pre-region='pullman'] .pre-top-r[data-r='pullman'] { display: block; }
-html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 79px; }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 131px; } }
-html[data-prerender][data-pre-region='seattle'] { --header-offset: 87px; }
-@media (max-width: 719px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 134px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 191px; } }
-html[data-prerender][data-pre-region='sf'] { --header-offset: 87px; }
-@media (max-width: 1027px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 134px; } }
-@media (max-width: 783px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 181px; } }
-@media (max-width: 647px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 233px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 191px; } }
-html[data-prerender][data-pre-region='pullman'] { --header-offset: 87px; }
-@media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 134px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 191px; } }
+html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 87px; }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 139px; } }
+html[data-prerender][data-pre-region='seattle'] { --header-offset: 95px; }
+@media (max-width: 719px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 142px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 199px; } }
+html[data-prerender][data-pre-region='sf'] { --header-offset: 95px; }
+@media (max-width: 1027px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 142px; } }
+@media (max-width: 783px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 189px; } }
+@media (max-width: 647px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 241px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 199px; } }
+html[data-prerender][data-pre-region='pullman'] { --header-offset: 95px; }
+@media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 142px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 199px; } }
 
 /* Static place hero (C1): status.js fills the photo once the place's own record lands, so the
    largest paint does not wait for the app. Same boxes as PlaceGallery > PhotoFrame. */
@@ -6890,6 +6890,35 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
 }
 /* Footer legal links: full 44px touch targets. */
 .footer-legal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 6px; }
+.photo-credits { margin: 0 0 0.35rem; }
+.photo-credits summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #fffaf3;
+}
+.photo-credits ul {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+  color: #fffaf3;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.photo-credits li { break-inside: avoid; padding: 0.2rem 0; }
+.site-footer .photo-credits a {
+  display: inline;
+  min-height: 0;
+  color: #fffaf3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .photo-credits ul { columns: 2; gap: 1.5rem; }
+}
 /* Collection lists paint at once. The sheet's opacity fade-in could stall in WebKit and leave a blank
    sheet under the title for a few seconds. */
 [data-collection-scroll] { animation: none !important; }
@@ -7473,8 +7502,7 @@ html[data-area='pullman'] .home-main .hero {
   .review-headline,
   .city-card,
   .smart-hit,
-  .home-plan,
-  .hero-shot {
+  .home-plan {
     background: #2a2420;
     border-color: rgb(244 239 232 / 12%);
     box-shadow:
@@ -7527,12 +7555,41 @@ h1.display {
   font-weight: 700;
 }
 
+.home-main .hero.hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-city {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(8 14 36 / 72%) 0%, rgb(8 14 36 / 10%) 46%, rgb(8 14 36 / 74%) 100%);
+}
+
 .hero-layout {
+  position: relative;
+  z-index: 2;
   display: grid;
+  flex: 1 1 auto;
   gap: 1.25rem;
   max-width: 72rem;
   margin-inline: auto;
-  padding: calc(var(--header-offset) + 0.35rem) 1rem 2.25rem;
+  padding: calc(var(--header-offset) + 0.35rem) 1rem 2.75rem;
 }
 
 .hero-stage .hero-copy {
@@ -7540,44 +7597,27 @@ h1.display {
   padding: 0;
 }
 
-.hero-mosaic {
-  display: flex;
-  gap: 10px;
-  margin-inline: -1rem;
-  padding-inline: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.hero-mosaic::-webkit-scrollbar { display: none; }
-
-.hero-shot {
-  position: relative;
-  display: flex;
-  flex: 0 0 78%;
-  flex-direction: column;
-  scroll-snap-align: start;
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--color-card);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.hero-shot-frame {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-.hero-shot-name {
-  padding: 10px 12px 12px;
+.hero-credit {
+  position: absolute;
+  z-index: 2;
+  right: 0.85rem;
+  bottom: 0.7rem;
+  max-width: min(28rem, calc(100% - 1.7rem));
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  background: rgb(8 14 36 / 68%);
+  color: #fffaf3;
+  font-size: 0.6875rem;
   font-weight: 650;
-  line-height: 1.2;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.hero-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .guide-photo-card { padding: 0; overflow: hidden; }
@@ -7651,10 +7691,13 @@ h1.display {
   background-color: transparent;
   background-image: linear-gradient(var(--status-bar, var(--color-card)) 0, var(--status-bar, var(--color-card)) max(8px, env(safe-area-inset-top)), transparent max(8px, env(safe-area-inset-top)));
   border-bottom-color: transparent;
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
 }
 
 .site-header .header-bar {
-  margin: 0 8px 8px;
+  width: calc(100% - 16px);
+  margin-inline: auto;
+  margin-bottom: 8px;
   border-radius: 22px;
   background: rgb(var(--card-rgb) / 78%);
   border: 1px solid var(--glass-edge);
@@ -7689,10 +7732,6 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
 }
 
 @media (max-width: 767px) {
-  .hero-shot { flex-basis: 72%; }
-  .hero-shot-frame { height: 6.75rem; aspect-ratio: auto; }
-  .hero-layout { padding-bottom: 0.75rem; }
-
   .home-featured {
     display: flex;
     margin-inline: -1rem;
@@ -7712,33 +7751,13 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
 }
 
 @media (min-width: 900px) {
+  .home-main .hero {
+    min-height: calc(var(--header-offset) + 28rem);
+  }
+
   .hero-layout {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: end;
-  }
-
-  .hero-mosaic {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    height: 28rem;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .hero-shot {
-    flex: none;
-    height: 100%;
-  }
-
-  .hero-shot:first-child { grid-row: 1 / span 2; }
-
-  .hero-shot-frame {
-    flex: 1 1 auto;
-    height: 100%;
-    aspect-ratio: auto;
-    min-height: 0;
   }
 }
 

@@ -1,5 +1,17 @@
+import { CITY_PHOTOS } from '../content/city-photos.ts'
 import { cougArea } from './coug.ts'
-import { isCityHome } from './city.ts'
+import { isCityHome, type CityId } from './city.ts'
+
+/** Give the open city's hero its src. Hidden cities stay unset so they are not downloaded. */
+function primeCityHero(area: string) {
+  if (!area || !(area in CITY_PHOTOS)) return
+  const photo = CITY_PHOTOS[area as CityId]
+  const img = document.querySelector<HTMLImageElement>(`.pre-home-city[data-city="${area}"] .hero-city`)
+  if (!img || img.getAttribute('src')) return
+  img.srcset = `${photo.src720} 720w, ${photo.src} 1600w`
+  img.sizes = '100vw'
+  img.src = photo.src
+}
 
 /**
  * The first-paint hero is shown only when `data-area` matches the city.
@@ -15,8 +27,10 @@ export function syncHomeStage(pathname: string) {
     root.dataset.area = area
     cougArea(area)
   }
-  if (isCityHome(path)) root.dataset.homeLive = '1'
-  else delete root.dataset.homeLive
+  if (isCityHome(path)) {
+    primeCityHero(area)
+    root.dataset.homeLive = '1'
+  } else delete root.dataset.homeLive
   // The static rules and the live rules both show the hero. Drop the static
   // flag once React owns the page, or a later route would keep the old hero.
   if (root.dataset.prerender === 'home') delete root.dataset.prerender
