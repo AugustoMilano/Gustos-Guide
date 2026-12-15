@@ -7569,7 +7569,20 @@ h1.display {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: var(--focal, center 35%);
+}
+
+@media (max-width: 767px) {
+  .home-main .hero.hero-stage {
+    height: calc(var(--header-offset) + 22rem);
+  }
+
+  .hero-city {
+    top: var(--header-offset);
+    bottom: auto;
+    height: calc(100% - var(--header-offset));
+    object-position: var(--focal-m, center 50%);
+  }
 }
 
 .hero-stage::after {
@@ -7669,6 +7682,7 @@ h1.display {
   height: 72px;
   flex: none;
   border-radius: 18px;
+  object-position: var(--focal, center);
 }
 
 .place-stage { position: relative; }

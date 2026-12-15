@@ -1,5 +1,5 @@
 import { m, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { InstallNudge } from '../components/AddToHome.tsx'
 import { NearMePicker } from '../components/NearMePicker.tsx'
@@ -56,7 +56,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
               transition={reduce ? { duration: 0 } : { ...SPRING, delay: (landing ? 0.12 : 0) + index * 0.06 }}
             >
               <span className="city-card-main">
-                <img className="city-card-photo" src={CITY_PHOTOS[region.id].src720} alt="" width={72} height={72} decoding="async" loading="lazy" />
+                <img className="city-card-photo" src={CITY_PHOTOS[region.id].src720} alt="" width={72} height={72} decoding="async" loading="lazy" style={{ '--focal': CITY_PHOTOS[region.id].focal } as CSSProperties} />
                 <span className="min-w-0 text-left">
                   <span className="city-card-title">
                     <span className="font-serif text-4xl italic leading-none">{region.name}</span>

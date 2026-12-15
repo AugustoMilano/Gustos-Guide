@@ -4,6 +4,8 @@ import photos from './city-photos.json'
 export type CityPhoto = {
   src: string
   src720: string
+  focal: string
+  focalMobile: string
   alt: string
   author: string
   license: string

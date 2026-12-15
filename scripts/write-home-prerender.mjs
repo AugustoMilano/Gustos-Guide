@@ -93,7 +93,7 @@ function placeIndex(data) {
 const cityPhotos = loadJson('src/content/city-photos.json')
 for (const city of Object.keys(AREA_NAME)) {
   const photo = cityPhotos[city]
-  if (!photo?.src || !photo.src720 || !photo.alt || !photo.author || !photo.license || !photo.licenseUrl || !photo.sourceUrl) {
+  if (!photo?.src || !photo.src720 || !photo.focal || !photo.focalMobile || !photo.alt || !photo.author || !photo.license || !photo.licenseUrl || !photo.sourceUrl) {
     throw new Error(`city photo incomplete: ${city}`)
   }
 }
@@ -201,7 +201,7 @@ function stampCityPhotos(html) {
     const id = regions.find(([label]) => label === name)?.[1]
     const photo = id ? cityPhotos[id] : null
     if (!photo) return plain
-    const img = `<img class="city-card-photo" src="${photo.src720}" alt="" width="72" height="72" decoding="async" loading="lazy">`
+    const img = `<img class="city-card-photo" src="${photo.src720}" alt="" width="72" height="72" decoding="async" loading="lazy" style="--focal:${escapeHtml(photo.focal)}">`
     return plain
       .replace('<span class="min-w-0 text-left">', `<span class="city-card-main">${img}<span class="min-w-0 text-left">`)
       .replace('<svg class="city-card-chevron"', '</span><svg class="city-card-chevron"')
@@ -212,8 +212,8 @@ function cityHero(city) {
   const photo = cityPhotos[city]
   const srcset = `${photo.src720} 720w, ${photo.src} 1600w`
   // data-src, not src: the parser would otherwise fetch every city's photo.
-  // A sync script below promotes the open city; home-stage does the same on navigation.
-  const img = `<img class="hero-city" data-src="${escapeHtml(photo.src)}" data-srcset="${escapeHtml(srcset)}" sizes="100vw" alt="${escapeHtml(photo.alt)}" width="1600" height="900">`
+  // status.js promotes the open city; home-stage does the same on navigation.
+  const img = `<img class="hero-city" data-src="${escapeHtml(photo.src)}" data-srcset="${escapeHtml(srcset)}" sizes="100vw" alt="${escapeHtml(photo.alt)}" width="1600" height="900" style="--focal:${escapeHtml(photo.focal)};--focal-m:${escapeHtml(photo.focalMobile)}">`
   const credit = `<p class="hero-credit">Photo: <a href="${escapeHtml(photo.sourceUrl)}">${escapeHtml(photo.author)}</a> · <a href="${escapeHtml(photo.licenseUrl)}" rel="license">${escapeHtml(photo.license)}</a></p>`
   return { img, credit }
 }
@@ -246,7 +246,7 @@ html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:va
 main.pre-landing,main.pre-top,main.pre-place,.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
 html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
-html[data-prerender='1'] .city-card-photo{width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;object-position:center}
+html[data-prerender='1'] .city-card-photo{width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;object-position:var(--focal, center)}
 html[data-prerender='top'] main.pre-top{display:block}
 html[data-prerender='place'] main.pre-place{display:block}
 html[data-prerender='home'] .pre-home{display:block}
@@ -268,7 +268,8 @@ html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
 html[data-prerender='home'] .hero{position:relative;display:flex;flex-direction:column;min-height:calc(var(--header-offset) + 22rem);overflow:hidden;background:#141f4d;color:#fffaf3;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
-html[data-prerender='home'] .hero-city{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+html[data-prerender='home'] .hero-city{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:var(--focal, center 35%)}
+@media (max-width:767px){html[data-prerender='home'] .hero{height:calc(var(--header-offset) + 22rem)}html[data-prerender='home'] .hero-city{top:var(--header-offset);bottom:auto;height:calc(100% - var(--header-offset));object-position:var(--focal-m, center 50%)}}
 html[data-prerender='home'] .hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(8 14 36 / 72%) 0%,rgb(8 14 36 / 10%) 46%,rgb(8 14 36 / 74%) 100%)}
 html[data-prerender='home'] .hero-layout{position:relative;z-index:2;display:grid;flex:1 1 auto;gap:1.25rem;max-width:72rem;margin-inline:auto;padding:calc(var(--header-offset) + .35rem) 1rem 2.75rem}
 html[data-prerender='home'] .hero-copy{padding:0;max-width:none}
