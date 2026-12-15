@@ -1,0 +1,189 @@
+{
+  "seattle": {
+    "src": "/photos/city-seattle.1600.webp",
+    "src720": "/photos/city-seattle.720.webp",
+    "focal": "5% 14%",
+    "focalMobile": "0% 50%",
+    "alt": "Seattle skyline with the Space Needle and Mount Rainier",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_4.jpg"
+  },
+  "eastside": {
+    "src": "/photos/city-eastside.1600.webp",
+    "src720": "/photos/city-eastside.720.webp",
+    "focal": "38% 28%",
+    "focalMobile": "32% 50%",
+    "alt": "Eastside, the Bellevue skyline from Lake Washington",
+    "author": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellevue_skyline_from_Lake_Washington.JPG"
+  },
+  "la": {
+    "src": "/photos/city-la.1600.webp",
+    "src720": "/photos/city-la.720.webp",
+    "focal": "51% 37%",
+    "focalMobile": "51% 50%",
+    "alt": "Los Angeles with Mount Baldy",
+    "author": "Alek Leckszas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg"
+  },
+  "sf": {
+    "src": "/photos/city-sf.1600.webp",
+    "src720": "/photos/city-sf.720.webp",
+    "focal": "50% 0%",
+    "focalMobile": "50% 50%",
+    "alt": "San Francisco, the Bay Bridge at dusk from Yerba Buena Island",
+    "author": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Span_of_the_San_Francisco-Oakland_Bay_Bridge_at_dusk,_seen_from_Yerba_Buena_Island.jpg"
+  },
+  "eastbay": {
+    "src": "/photos/city-eastbay.1600.webp",
+    "src720": "/photos/city-eastbay.720.webp",
+    "focal": "63% 67%",
+    "focalMobile": "71% 50%",
+    "alt": "East Bay, the cathedral on Lake Merritt",
+    "author": "Poshotenk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_on_Lake_Merritt.jpg"
+  },
+  "peninsula": {
+    "src": "/photos/city-peninsula.1600.webp",
+    "src720": "/photos/city-peninsula.720.webp",
+    "focal": "58% 20%",
+    "focalMobile": "64% 50%",
+    "alt": "Peninsula, Stanford Memorial Church",
+    "author": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanford_Memorial_Church_(2025)-L1007381.jpg"
+  },
+  "northbay": {
+    "src": "/photos/city-northbay.1600.webp",
+    "src720": "/photos/city-northbay.720.webp",
+    "focal": "60% 0%",
+    "focalMobile": "63% 50%",
+    "alt": "North Bay, Sausalito Yacht Harbor",
+    "author": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sausalito_Yacht_Harbor_panorama.jpg"
+  },
+  "sandiego": {
+    "src": "/photos/city-sandiego.1600.webp",
+    "src720": "/photos/city-sandiego.720.webp",
+    "focal": "22% 0%",
+    "focalMobile": "17% 50%",
+    "alt": "San Diego bayfront, skyline, and convention center",
+    "author": "Roman Eugeniusz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego,California,USA._-_panoramio_(53).jpg"
+  },
+  "vancouver": {
+    "src": "/photos/city-vancouver.1600.webp",
+    "src720": "/photos/city-vancouver.720.webp",
+    "focal": "53% 65%",
+    "focalMobile": "54% 50%",
+    "alt": "Vancouver, Burrard Street Bridge looking south",
+    "author": "DXR",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burrard_St_Bridge,_Vancouver,_south_view_20240831_1.jpg"
+  },
+  "portland": {
+    "src": "/photos/city-portland.1600.webp",
+    "src720": "/photos/city-portland.720.webp",
+    "focal": "53% 0%",
+    "focalMobile": "55% 50%",
+    "alt": "Portland skyline",
+    "author": "Michael Barera",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portland_July_2017_27_(skyline).jpg"
+  },
+  "nyc": {
+    "src": "/photos/city-nyc.1600.webp",
+    "src720": "/photos/city-nyc.720.webp",
+    "focal": "18% 0%",
+    "focalMobile": "12% 50%",
+    "alt": "New York, Lower Manhattan from Governors Island with a fishing boat",
+    "author": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Governors_Island_with_a_fishing_boat_(46294p).jpg"
+  },
+  "denver": {
+    "src": "/photos/city-denver.1600.webp",
+    "src720": "/photos/city-denver.720.webp",
+    "focal": "20% 92%",
+    "focalMobile": "14% 50%",
+    "alt": "Denver/Boulder, sunrise over the Denver skyline",
+    "author": "Robert Kash",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_Over_Denver_Skyline.jpg"
+  },
+  "chicago": {
+    "src": "/photos/city-chicago.1600.webp",
+    "src720": "/photos/city-chicago.720.webp",
+    "focal": "0% 20%",
+    "focalMobile": "0% 50%",
+    "alt": "Chicago River toward Michigan Avenue at blue hour",
+    "author": "NorbertNagel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_River_toward_Michigan_Avenue_at_blue_hour.jpg"
+  },
+  "nashville": {
+    "src": "/photos/city-nashville.1600.webp",
+    "src720": "/photos/city-nashville.720.webp",
+    "focal": "79% 11%",
+    "focalMobile": "87% 50%",
+    "alt": "Nashville skyline from the Cumberland River",
+    "author": "King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nashville_from_Cumberland_River_September_2026_005.jpg"
+  },
+  "boston": {
+    "src": "/photos/city-boston.1600.webp",
+    "src720": "/photos/city-boston.720.webp",
+    "focal": "42% 1%",
+    "focalMobile": "39% 50%",
+    "alt": "Boston skyline at sunset across the harbor",
+    "author": "Marco Nürnberger from Nuremberg, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boston_sunset_skyline_(14075965417).jpg"
+  },
+  "pullman": {
+    "src": "/photos/city-pullman.1600.webp",
+    "src720": "/photos/city-pullman.720.webp",
+    "focal": "21% 100%",
+    "focalMobile": "10% 50%",
+    "alt": "Pullman, WA, Washington State University campus",
+    "author": "Jeremy Segrott from Cardiff, Wales, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Washington_State_University,_Pullman_(16921585034).jpg"
+  },
+  "moscow": {
+    "src": "/photos/city-moscow.1600.webp",
+    "src720": "/photos/city-moscow.720.webp",
+    "focal": "77% 4%",
+    "focalMobile": "92% 50%",
+    "alt": "Moscow, ID, the University of Idaho Administration Building",
+    "author": "Apstrinka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_of_Idaho_Administration_Building.jpg"
+  }
+}

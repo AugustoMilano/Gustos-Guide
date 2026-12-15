@@ -18,15 +18,40 @@
     home.dataset.prerender = 'home'
     home.dataset.preRegion = homeRegion
     home.dataset.header = homeRegion === 'la' || homeRegion === 'sandiego' || homeRegion === 'vancouver' || homeRegion === 'portland' || homeRegion === 'nyc' || homeRegion === 'denver' || homeRegion === 'chicago' || homeRegion === 'nashville' || homeRegion === 'boston' ? 'single' : 'areas'
-    var homeHeroes = /*HOME_HEROES*/{"seattle":"/photos/the-pink-door.400.webp","eastside":"/photos/ascend-prime-steak-and-sushi-gusto-1.400.webp","la":"/photos/blue-plate-taco.400.webp","sf":"/photos/la-taqueria.400.webp","peninsula":"/photos/ramen-nagi.400.webp","vancouver":"/photos/italian-kitchen.400.webp","portland":"/photos/jake-s-grill.400.webp","nyc":"/photos/magnolia-bakery-nyc.400.webp"}
+    var homeHeroes = /*HOME_HEROES*/{"seattle":"/photos/city-seattle.1600.webp","eastside":"/photos/city-eastside.1600.webp","la":"/photos/city-la.1600.webp","sf":"/photos/city-sf.1600.webp","eastbay":"/photos/city-eastbay.1600.webp","peninsula":"/photos/city-peninsula.1600.webp","northbay":"/photos/city-northbay.1600.webp","sandiego":"/photos/city-sandiego.1600.webp","vancouver":"/photos/city-vancouver.1600.webp","portland":"/photos/city-portland.1600.webp","nyc":"/photos/city-nyc.1600.webp","denver":"/photos/city-denver.1600.webp","chicago":"/photos/city-chicago.1600.webp","nashville":"/photos/city-nashville.1600.webp","boston":"/photos/city-boston.1600.webp","pullman":"/photos/city-pullman.1600.webp","moscow":"/photos/city-moscow.1600.webp"}
     var heroSrc = homeHeroes[cityId]
     if (heroSrc) {
       var preload = document.createElement('link')
       preload.rel = 'preload'
       preload.as = 'image'
       preload.href = heroSrc
+      var heroCard = heroSrc.replace('.1600.webp', '.720.webp')
+      preload.setAttribute('imagesrcset', heroCard + ' 720w, ' + heroSrc + ' 1600w')
+      preload.setAttribute('imagesizes', '100vw')
       preload.setAttribute('fetchpriority', 'high')
       document.head.appendChild(preload)
+    }
+    // Promote the open city's hero from data-src. An inline script cannot do this:
+    // script-src is 'self' only. The head script runs before the hero exists, so watch
+    // until the parser inserts it. home-stage covers a later in-app city change.
+    var primeOpenHero = function () {
+      var img = document.querySelector('.pre-home-city[data-city="' + cityId + '"] .hero-city')
+      if (!img || img.getAttribute('src')) return !!img
+      var set = img.getAttribute('data-srcset')
+      var src = img.getAttribute('data-src')
+      if (set) img.setAttribute('srcset', set)
+      if (src) img.src = src
+      return !!img.getAttribute('src')
+    }
+    if (!primeOpenHero()) {
+      var heroWatch = new MutationObserver(function () {
+        if (primeOpenHero()) heroWatch.disconnect()
+      })
+      heroWatch.observe(document.documentElement, { childList: true, subtree: true })
+      document.addEventListener('DOMContentLoaded', function () {
+        primeOpenHero()
+        heroWatch.disconnect()
+      })
     }
     document.addEventListener('DOMContentLoaded', function () {
       var hour = new Date().getHours()
@@ -36,11 +61,6 @@
       for (var p = 0; p < titles.length; p++) titles[p].textContent = title
       var fields = document.querySelectorAll('.pre-plan-input')
       for (var q = 0; q < fields.length; q++) fields[q].setAttribute('placeholder', ph)
-      var frames = document.querySelectorAll('.pre-home-city[data-city="' + cityId + '"] .hero-shot-frame')
-      for (var f = 0; f < frames.length; f++) {
-        var shot = frames[f].getAttribute('data-shot')
-        if (shot) frames[f].style.backgroundImage = 'url("' + shot + '")'
-      }
     })
   }
   // Top 25 deep links: show the static intro shipped in index.html (fix77) until React replaces it.

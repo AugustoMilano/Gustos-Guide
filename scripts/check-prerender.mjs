@@ -61,6 +61,21 @@ for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Easts
     if (!html.includes(`${guide.count} ${guide.count === 1 ? 'place' : 'places'}`)) problems.push(`home shell missing count for ${guide.slug}`)
   }
 }
+const cityPhotos = JSON.parse(readFileSync('src/content/city-photos.json', 'utf8'))
+const photoIds = Object.keys(cityPhotos)
+if (photoIds.length !== 17) problems.push(`expected 17 city photos, found ${photoIds.length}`)
+for (const [id, photo] of Object.entries(cityPhotos)) {
+  if (!html.includes(`data-city="${id}"`)) problems.push(`home shell missing ${id}`)
+  if (!html.includes(photo.src)) problems.push(`hero missing ${id} photo`)
+  if (!html.includes(photo.author)) problems.push(`hero missing credit for ${id}`)
+  if (!html.includes(photo.licenseUrl)) problems.push(`hero missing license link for ${id}`)
+}
+if (html.includes('class="hero-mosaic"') || html.includes('class="hero-shot"')) problems.push('city hero still uses the place mosaic')
+if (!html.includes('class="hero-city"')) problems.push('city hero missing full-bleed photo')
+if (!html.includes('class="hero-credit"')) problems.push('city hero missing photo credit')
+for (const id of ['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman']) {
+  if (!html.includes(`class="city-card-photo" src="${cityPhotos[id].src720}"`)) problems.push(`picker missing ${id} city photo`)
+}
 if (problems.length) {
   console.error('prerender drift:\n' + problems.join('\n'))
   process.exit(1)

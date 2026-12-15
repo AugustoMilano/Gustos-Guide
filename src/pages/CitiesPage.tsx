@@ -1,9 +1,9 @@
 import { m, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { InstallNudge } from '../components/AddToHome.tsx'
 import { NearMePicker } from '../components/NearMePicker.tsx'
-import { HOME_FEATURED } from '../content/home-featured.ts'
+import { CITY_PHOTOS } from '../content/city-photos.ts'
 import { cityPath, readRegionMemory, REGIONS, writeRegionMemory, type RegionId } from '../lib/city.ts'
 import { viewTransition } from '../lib/motion.ts'
 import { usePageMeta } from '../lib/meta.ts'
@@ -56,16 +56,14 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
               transition={reduce ? { duration: 0 } : { ...SPRING, delay: (landing ? 0.12 : 0) + index * 0.06 }}
             >
               <span className="city-card-main">
-              {HOME_FEATURED[region.id]?.find((guide) => guide.photo)?.photo ? (
-                <img className="city-card-photo" src={HOME_FEATURED[region.id].find((guide) => guide.photo)!.photo!.src} alt="" width={72} height={72} />
-              ) : null}
-              <span className="min-w-0 text-left">
-                <span className="city-card-title">
-                  <span className="font-serif text-4xl italic leading-none">{region.name}</span>
-                  {on ? <span className="city-card-tag">Last opened</span> : null}
+                <img className="city-card-photo" src={CITY_PHOTOS[region.id].src720} alt="" width={72} height={72} decoding="async" loading="lazy" style={{ '--focal': CITY_PHOTOS[region.id].focal } as CSSProperties} />
+                <span className="min-w-0 text-left">
+                  <span className="city-card-title">
+                    <span className="font-serif text-4xl italic leading-none">{region.name}</span>
+                    {on ? <span className="city-card-tag">Last opened</span> : null}
+                  </span>
+                  <span className="mt-2 block text-sm">{region.detail}</span>
                 </span>
-                <span className="mt-2 block text-sm">{region.detail}</span>
-              </span>
               </span>
               <svg className="city-card-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                 <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
