@@ -11,6 +11,7 @@ import { StoryShareButton } from '../components/StoryShareButton.tsx'
 import { SignInSheet } from '../components/SignInSheet.tsx'
 import { MyOrderEditor } from '../components/MyOrderEditor.tsx'
 import { applyOrder, useMyOrder } from '../lib/my-order.ts'
+import { HOME_FEATURED, type HomeFeaturedPhoto } from '../content/home-featured.ts'
 import { catalog, catalogPhase, ensureRegion, loadGuide, peekGuide, subscribeCatalog } from '../content/load.ts'
 import { cityPath } from '../lib/city.ts'
 import { cuisineMenuLabel } from '../lib/cuisine-label.ts'
@@ -48,10 +49,27 @@ const GUIDE_MOVED: Record<string, string> = {
   'eastside-brunch': 'best-breakfast-on-the-east-side',
 }
 
+function GuideLead({ slug, photo, reduce }: { slug: string; photo: HomeFeaturedPhoto | null; reduce: boolean | null }) {
+  if (!photo) return null
+  return (
+    <span className="guide-lead" style={reduce ? undefined : { viewTransitionName: `guide-photo-${slug}` }}>
+      <img
+        src={photo.src}
+        srcSet={photo.src720 ? `${photo.src} 400w, ${photo.src720} 720w` : undefined}
+        sizes="(max-width: 767px) 92vw, 40rem"
+        alt=""
+        width={400}
+        height={300}
+      />
+    </span>
+  )
+}
+
 export function GuidePage() {
   const reduceMotion = useReducedMotion()
   const { slug = '' } = useParams()
   const urlCity = useCityId()
+  const lead = HOME_FEATURED[urlCity]?.find((item) => item.slug === slug)?.photo ?? null
   useSyncExternalStore(subscribeCatalog, catalogPhase, catalogPhase)
   useEffect(() => { void ensureRegion(urlCity) }, [urlCity])
   const { statuses, setStatus, user, photos, friendScore, gustoScore, accounts } = useApp()
@@ -208,7 +226,8 @@ export function GuidePage() {
       <main id="main" tabIndex={-1} className="mx-auto min-h-dvh max-w-6xl px-4 pt-20 outline-none" aria-busy="true">
         <p className="sr-only">Loading</p>
         <p className="text-xs font-bold tracking-[0.14em] uppercase">{summary?.group}</p>
-        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl" style={reduceMotion ? undefined : { viewTransitionName: `guide-${summary?.slug ?? ''}` }}>{summary?.title}</h1>
+        <GuideLead slug={slug} photo={lead} reduce={reduceMotion} />
+        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl" style={reduceMotion ? undefined : { viewTransitionName: `guide-${slug}` }}>{summary?.title}</h1>
         <div className="mt-4 flex gap-3 overflow-hidden" aria-hidden="true">
           {Array.from({ length: 4 }, (_, index) => (
             <div key={index} className="skeleton h-52 w-52 shrink-0 sm:w-60" />
@@ -252,6 +271,7 @@ export function GuidePage() {
           </div>
         </div>
         <p className="mt-2 text-xs font-bold tracking-[0.14em] uppercase">{guide.group} · Updated {formatDay(guide.updatedAt)}</p>
+        <GuideLead slug={guide.slug} photo={lead} reduce={reduceMotion} />
         <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl" style={reduceMotion ? undefined : { viewTransitionName: `guide-${guide.slug}` }}>{guide.title}</h1>
         <div className="city-switch sort-seg mt-3" role="group" aria-label="Sort this guide">
           {([['score', "Gusto's Score"], ['guide', 'Guide order'], ['near', 'Near me'], ['my', 'My order']] as [typeof sort, string][]).map(([id, label]) => (

@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AddToHomeButton } from './AddToHome.tsx'
 import { accountAccessibleName, accountGreeting } from '../lib/account-label.ts'
 import { Avatar } from './Avatar.tsx'
-import { barePath, regionName as areaLabel, areaPhrase, areasFor, CITY_PREFIXES, cityPath, isCityPicker, readRegionMemory, writeRegionMemory, type CityId } from '../lib/city.ts'
+import { barePath, regionName as areaLabel, areaPhrase, areasFor, cityPath, isCityHome, isCityPicker, readRegionMemory, writeRegionMemory, type CityId } from '../lib/city.ts'
 import { SearchField } from './SearchField.tsx'
 import { useCityId } from '../lib/use-city-id.ts'
 import { AreaKicker } from './AreaKicker.tsx'
@@ -62,8 +62,6 @@ function useDismiss(open: boolean, close: () => void, refs: RefObject<HTMLElemen
 const CityButton = m.create(Link)
 const SPRING = { type: 'spring' as const, stiffness: 420, damping: 32 }
 
-const HOME_PATHS = new Set(['/', ...CITY_PREFIXES])
-
 function OfflineBanner() {
   const [offline, setOffline] = useState(() => typeof navigator !== 'undefined' && !navigator.onLine)
   useEffect(() => {
@@ -118,7 +116,13 @@ export function Header() {
   const [menuRefs] = useState(() => [menuPanel, menuButton])
   const reduceMotion = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
-  const [onHero, setOnHero] = useState(() => HOME_PATHS.has(location.pathname))
+  const cityHome = isCityHome(location.pathname)
+  const [onHero, setOnHero] = useState(cityHome)
+  const [trackedPath, setTrackedPath] = useState(location.pathname)
+  if (trackedPath !== location.pathname) {
+    setTrackedPath(location.pathname)
+    setOnHero(cityHome && window.scrollY < 64)
+  }
   const route = `${location.pathname}${location.search}`
   const { dock: subheader, concealed: subheaderConcealed } = useConcealOnScroll(menu || bell, route)
 
@@ -162,11 +166,13 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      const hero = document.querySelector('.hero')
+      const hero = [...document.querySelectorAll('.hero')].find((node) => node.getClientRects().length > 0)
       const bar = document.querySelector('.site-header')
       const heroBottom = hero?.getBoundingClientRect().bottom ?? 0
       const barHeight = bar?.getBoundingClientRect().height ?? 0
-      const heroOn = heroBottom > barHeight * 0.45
+      const overHero = heroBottom > barHeight * 0.45
+      // A city home at the top of the page is navy even if the hero has not been measured yet.
+      const heroOn = overHero || (isCityHome(location.pathname) && window.scrollY < 64)
       setOnHero(heroOn)
       setScrolled(window.scrollY > 12)
       setStatusBar(heroOn ? 'navy' : 'cream')

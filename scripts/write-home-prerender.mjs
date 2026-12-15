@@ -231,13 +231,13 @@ const CRITICAL_CSS = `/* City-home first paint: enough color and type to show th
    the same sizes: no font swap, no larger text block, and no late Largest Contentful Paint. */
 html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181818;--color-coral:#ff5330;--color-card:#fffaf3;--gutter:12px;--card-pad:16px;--icon-md:24px;--hit:44px;--header-offset:4.75rem}
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
-main.pre-landing,main.pre-top,main.pre-place,main.pre-home,.pre-home-city,.pre-top-r{display:none}
+main.pre-landing,main.pre-top,main.pre-place,.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
 html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
 html[data-prerender='1'] .city-card-photo{width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;object-position:center}
 html[data-prerender='top'] main.pre-top{display:block}
 html[data-prerender='place'] main.pre-place{display:block}
-html[data-prerender='home'] main.pre-home{display:block}
+html[data-prerender='home'] .pre-home{display:block}
 html[data-prerender='home'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-prerender='home'][data-area='eastside'] .pre-home-city[data-city='eastside'],
 html[data-prerender='home'][data-area='la'] .pre-home-city[data-city='la'],
@@ -382,7 +382,7 @@ writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 const shells = Object.entries(AREA_NAME)
   .map(([city, name]) => cityShell(city, name, featured[city]))
   .join('')
-const homeMain = `<main class="home-main outline-none pre-home">${shells}</main>`
+const homeMain = `<div class="home-main outline-none pre-home">${shells}</div>`
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
