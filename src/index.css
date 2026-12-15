@@ -6060,25 +6060,26 @@ html[data-pre-region='chicago'] .pre-top-r[data-r='chicago'],
 html[data-pre-region='nashville'] .pre-top-r[data-r='nashville'],
 html[data-pre-region='boston'] .pre-top-r[data-r='boston'],
 html[data-pre-region='pullman'] .pre-top-r[data-r='pullman'] { display: block; }
-html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 69px; }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 121px; } }
-html[data-prerender][data-pre-region='seattle'] { --header-offset: 77px; }
-@media (min-width: 1400px) and (max-width: 1405px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
-@media (max-width: 663px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 181px; } }
-html[data-prerender][data-pre-region='sf'] { --header-offset: 125px; }
-@media (min-width: 966px) and (max-width: 1279px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 77px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 181px; } }
-html[data-prerender][data-pre-region='pullman'] { --header-offset: 77px; }
-@media (max-width: 1503px) and (min-width: 1400px), (max-width: 1303px) and (min-width: 1280px), (max-width: 755px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 125px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 181px; } }
+html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 79px; }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 131px; } }
+html[data-prerender][data-pre-region='seattle'] { --header-offset: 87px; }
+@media (max-width: 719px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 134px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 191px; } }
+html[data-prerender][data-pre-region='sf'] { --header-offset: 87px; }
+@media (max-width: 1027px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 134px; } }
+@media (max-width: 783px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 181px; } }
+@media (max-width: 647px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 233px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 191px; } }
+html[data-prerender][data-pre-region='pullman'] { --header-offset: 87px; }
+@media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 134px; } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 191px; } }
 
 /* Static place hero (C1): status.js fills the photo once the place's own record lands, so the
    largest paint does not wait for the app. Same boxes as PlaceGallery > PhotoFrame. */
 main.pre-place { display: none; }
 html[data-prerender='place'] main.pre-place { display: block; padding-top: calc(var(--header-offset) + 1rem); }
-main.pre-home, .pre-home-city { display: none; }
-html[data-prerender='home'] main.pre-home { display: block; }
+.pre-home, .pre-home-city { display: none; }
+html[data-prerender='home'] .pre-home { display: block; }
 html[data-prerender='home'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-prerender='home'][data-area='eastside'] .pre-home-city[data-city='eastside'],
 html[data-prerender='home'][data-area='la'] .pre-home-city[data-city='la'],
@@ -7489,7 +7490,7 @@ html[data-area='pullman'] .home-main .hero {
 }
 
 /* The first-paint hero lives outside #root so it survives React. Keep it once the app is live. */
-html[data-home-live='1'] main.pre-home { display: block; }
+html[data-home-live='1'] .pre-home { display: block; }
 html[data-home-live='1'] .pre-home-city { display: none; }
 html[data-home-live='1'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-home-live='1'][data-area='eastside'] .pre-home-city[data-city='eastside'],
@@ -7586,6 +7587,22 @@ h1.display {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--color-navy);
+}
+
+.guide-lead {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 16 / 9;
+}
+
+.guide-lead img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .guide-photo img,
@@ -7728,7 +7745,8 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .home-featured .guide-photo-card {
-      animation: card-rise linear both;
+      /* backwards only: the rise plays on entry, then lets hover and press own transform. */
+      animation: card-rise linear backwards;
       animation-timeline: view();
       animation-range: entry 0% cover 18%;
     }

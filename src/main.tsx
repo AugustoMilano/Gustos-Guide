@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { LazyMotion } from 'framer-motion'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
-import { App } from './App.tsx'
+import { RouterProvider } from 'react-router-dom'
+import { router } from './App.tsx'
 import { AuthRouterGate } from './components/AuthRouterGate.tsx'
 import { settleAuthUrl, watchAuthHash } from './lib/auth-callback.ts'
 import { startInstallWatch } from './lib/install.ts'
@@ -104,9 +104,7 @@ if (window.location.hostname !== 'www.gustosguide.com') {
       <LazyMotion features={loadMotionFeatures} strict>
       <AppProvider>
         <AuthRouterGate>
-          <HashRouter>
-            <App />
-          </HashRouter>
+          <RouterProvider router={router} />
         </AuthRouterGate>
       </AppProvider>
       </LazyMotion>

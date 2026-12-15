@@ -13,7 +13,9 @@ import { countPlaces } from '../lib/format.ts'
 import { isPlaceOpen } from '../lib/hours.ts'
 import { regionBoard } from '../lib/top25.ts'
 import { usePageMeta } from '../lib/meta.ts'
+import { MorphLink } from '../components/MorphLink.tsx'
 import { viewTransition } from '../lib/motion.ts'
+import { prefetchGuidePage } from '../lib/route-ready.ts'
 import { nightExamples, nightPlaceholder, planTitle } from '../lib/night-plan.ts'
 import { smartSearch } from '../lib/smart-search.ts'
 import { useApp } from '../state/AppState.tsx'
@@ -58,14 +60,7 @@ export function HomePage() {
   const { gustoScore } = useApp()
   useEffect(() => { void ensureRegion(city) }, [city])
   useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
-  useEffect(() => {
-    const root = document.documentElement
-    root.dataset.homeLive = '1'
-    if (root.dataset.prerender === 'home') delete root.dataset.prerender
-    return () => {
-      delete root.dataset.homeLive
-    }
-  }, [city])
+  useEffect(() => { void prefetchGuidePage() }, [])
   // Same rule as the Tonight page: a place is open when its published hours say so right now.
   const openCount = useMemo(() => (ready ? places.filter((place) => isPlaceOpen(place, undefined, city)).length : 0), [places, ready, city])
   const topCount = useMemo(() => regionBoard(regionOf(city), gustoScore).shown.length, [city, gustoScore, catalog.places.length])
@@ -131,9 +126,9 @@ export function HomePage() {
               {failed ? <p className="mt-4">The guide list didn't load. <button type="button" className="btn" onClick={() => window.location.reload()}>Try again</button></p> : null}
               <div className="home-featured mt-4">
                 {featured.map((guide) => (
-                  <Link key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className={`guide-card${guide.photo ? ' guide-photo-card' : ''}`} viewTransition={!reduce}>
+                  <MorphLink key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className={`guide-card${guide.photo ? ' guide-photo-card' : ''}`} prefetch={prefetchGuidePage}>
                     {guide.photo ? (
-                      <span className="guide-photo">
+                      <span className="guide-photo" style={reduce ? undefined : { viewTransitionName: `guide-photo-${guide.slug}` }}>
                         <img
                           src={guide.photo.src}
                           srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
@@ -150,7 +145,7 @@ export function HomePage() {
                       <p className="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">{countPlaces(guide.count)}</p>
                       <h3 className="mt-2 font-serif text-3xl italic" style={reduce ? undefined : { viewTransitionName: `guide-${guide.slug}` }}>{guide.title}</h3>
                     </span>
-                  </Link>
+                  </MorphLink>
                 ))}
               </div>
             </section>

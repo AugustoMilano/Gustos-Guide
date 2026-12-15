@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { MorphLink } from './MorphLink.tsx'
+import { prefetchPlacePage } from '../lib/route-ready.ts'
 import { cityPath } from '../lib/city.ts'
 import { cuisineLabel } from '../lib/cuisine-label.ts'
 import { PlaceArt } from './PlaceArt.tsx'
@@ -205,11 +207,11 @@ export function GuideEntryCard({
   const image = (
     <div className="guide-shot-wrap relative min-w-0">
       <RankMedal number={number} size="md" className="absolute top-3 left-3 z-10" />
-      <Link to={cityPath(`/place/${place.id}`)} className="block" aria-label={place.name} viewTransition={!reduceMotion}>
+      <MorphLink to={cityPath(`/place/${place.id}`)} className="block" label={place.name} prefetch={prefetchPlacePage}>
         <span className="block" style={reduceMotion ? undefined : { viewTransitionName: `place-${place.id}` }}>
           <Shot place={place} photo={photo} priority={index === 0} />
         </span>
-      </Link>
+      </MorphLink>
       {shots.length > 1 ? (
         <div className="absolute right-3 bottom-10 flex gap-1">
           {shots.slice(0, 4).map((shot, shotIndex) => (
@@ -232,7 +234,7 @@ export function GuideEntryCard({
       <div className="entry-head">
         <h3 className={placeNameClass(place.name, 'max-w-full italic leading-[1.15]')}>
           {number != null ? <span className="rank-slot text-coral not-italic">{number}</span> : null}
-          <Link to={cityPath(`/place/${place.id}`)} viewTransition={!reduceMotion}>{place.name}</Link>
+          <MorphLink to={cityPath(`/place/${place.id}`)} prefetch={prefetchPlacePage}>{place.name}</MorphLink>
         </h3>
         <span className="score-col">
           <ScoreBadge score={score} size="sm" />

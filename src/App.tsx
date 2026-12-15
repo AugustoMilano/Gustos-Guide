@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType } from 'react'
+import { createHashRouter, Outlet, useLocation, useNavigate, type RouteObject } from 'react-router-dom'
 import { InstallSheetHost } from './components/AddToHome.tsx'
 import { CollectionErrorBoundary } from './components/CollectionErrorBoundary.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Header } from './components/Header.tsx'
+import { HomeStage } from './components/HomeStage.tsx'
 import { ImportLocalSheet } from './components/ImportLocalSheet.tsx'
 import { SaveFailureBar } from './components/SaveFailureBar.tsx'
 import { ProfileSheet } from './components/ProfileSheet.tsx'
@@ -14,35 +15,49 @@ import { LegalPage } from './pages/LegalPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { TabBar } from './components/TabBar.tsx'
 import { bootPending, bootPlace, bootSettled, catalogPhase, ensureCity, subscribeCatalog } from './content/load.ts'
-import { barePath, CITY_PREFIXES, cityFromPath } from './lib/city.ts'
+import { barePath, CITY_PREFIXES, cityFromPath, isCityHome } from './lib/city.ts'
 import { applyWindowScroll, captureMark, imagesAffectingScroll, locateInWindow, readScrollMark, readWindowScroll, restoreScrollWhenReady, subscribeToLayout, type ScrollMark } from './lib/scroll-restore.ts'
 import { directLegalSlug } from './lib/site.ts'
 import { useApp } from './state/AppState.tsx'
 
-const GuidePage = lazy(() => import('./pages/GuidePage.tsx').then((module) => ({ default: module.GuidePage })))
-const PlacePage = lazy(() => import('./pages/PlacePage.tsx').then((module) => ({ default: module.PlacePage })))
-const GuideIndexPage = lazy(() => import('./pages/GuideIndexPage.tsx').then((module) => ({ default: module.GuideIndexPage })))
-const EastsideCityPage = lazy(() => import('./pages/EastsideCityPage.tsx').then((module) => ({ default: module.EastsideCityPage })))
-const SearchPage = lazy(() => import('./pages/SearchPage.tsx').then((module) => ({ default: module.SearchPage })))
-const FeedPage = lazy(() => import('./pages/FeedPage.tsx').then((module) => ({ default: module.FeedPage })))
-const PlansPage = lazy(() => import('./pages/PlanPage.tsx').then((module) => ({ default: module.PlansPage })))
-const PlanDetailPage = lazy(() => import('./pages/PlanPage.tsx').then((module) => ({ default: module.PlanDetailPage })))
-const RankPage = lazy(() => import('./pages/RankPage.tsx').then((module) => ({ default: module.RankPage })))
-const TopPage = lazy(() => import('./pages/TopPage.tsx').then((module) => ({ default: module.TopPage })))
-const MyGuidesPage = lazy(() => import('./pages/MyGuidesPage.tsx').then((module) => ({ default: module.MyGuidesPage })))
-const ProfilePage = lazy(() => import('./pages/ProfilePage.tsx').then((module) => ({ default: module.ProfilePage })))
-const ExplorePage = lazy(() => import('./pages/ExplorePage.tsx').then((module) => ({ default: module.ExplorePage })))
-const PlanWizardPage = lazy(() => import('./pages/PlanPage.tsx').then((module) => ({ default: module.PlanWizardPage })))
-const ListPage = lazy(() => import('./pages/ListPage.tsx').then((module) => ({ default: module.ListPage })))
-const JoinPage = lazy(() => import('./pages/JoinPage.tsx').then((module) => ({ default: module.JoinPage })))
-const TonightPage = lazy(() => import('./pages/TonightPage.tsx').then((module) => ({ default: module.TonightPage })))
-const NightPage = lazy(() => import('./pages/NightPage.tsx').then((module) => ({ default: module.NightPage })))
-const ScoreQueuePage = lazy(() => import('./pages/ScoreQueuePage.tsx').then((module) => ({ default: module.ScoreQueuePage })))
-const QuickScorePage = lazy(() => import('./pages/QuickScorePage.tsx').then((module) => ({ default: module.QuickScorePage })))
-const PhotoQueuePage = lazy(() => import('./pages/PhotoQueuePage.tsx').then((module) => ({ default: module.PhotoQueuePage })))
-const OwnerPage = lazy(() => import('./pages/OwnerPage.tsx').then((module) => ({ default: module.OwnerPage })))
-const NewThisWeekPage = lazy(() => import('./pages/NewThisWeekPage.tsx').then((module) => ({ default: module.NewThisWeekPage })))
 const CollectionPage = lazy(() => import('./pages/CollectionPage.tsx').then((module) => ({ default: module.CollectionPage })))
+
+function screen(path: string, load: () => Promise<{ Component: ComponentType }>): RouteObject {
+  return { path, lazy: load }
+}
+
+function cityRoutes(prefix: string): RouteObject[] {
+  const base = prefix.replace(/^\//, '')
+  const path = (rest: string) => (base ? `${base}/${rest}` : rest)
+  const routes: RouteObject[] = []
+  if (prefix) routes.push({ path: base, element: <HomePage /> })
+  routes.push(
+    screen(path('explore'), () => import('./pages/ExplorePage.tsx').then((m) => ({ Component: m.ExplorePage }))),
+    screen(path('guides'), () => import('./pages/GuideIndexPage.tsx').then((m) => ({ Component: m.GuideIndexPage }))),
+    screen(path('city/:slug'), () => import('./pages/EastsideCityPage.tsx').then((m) => ({ Component: m.EastsideCityPage }))),
+    screen(path('guide/:slug'), () => import('./pages/GuidePage.tsx').then((m) => ({ Component: m.GuidePage }))),
+    { path: path('collection/:slug'), element: <CollectionRoute /> },
+    screen(path('place/:slug'), () => import('./pages/PlacePage.tsx').then((m) => ({ Component: m.PlacePage }))),
+    screen(path('search'), () => import('./pages/SearchPage.tsx').then((m) => ({ Component: m.SearchPage }))),
+    screen(path('new'), () => import('./pages/NewThisWeekPage.tsx').then((m) => ({ Component: m.NewThisWeekPage }))),
+    screen(path('feed'), () => import('./pages/FeedPage.tsx').then((m) => ({ Component: m.FeedPage }))),
+    screen(path('tonight'), () => import('./pages/TonightPage.tsx').then((m) => ({ Component: m.TonightPage }))),
+    screen(path('night'), () => import('./pages/NightPage.tsx').then((m) => ({ Component: m.NightPage }))),
+    screen(path('score'), () => import('./pages/ScoreQueuePage.tsx').then((m) => ({ Component: m.ScoreQueuePage }))),
+    screen(path('score/quick'), () => import('./pages/QuickScorePage.tsx').then((m) => ({ Component: m.QuickScorePage }))),
+    screen(path('photos'), () => import('./pages/PhotoQueuePage.tsx').then((m) => ({ Component: m.PhotoQueuePage }))),
+    screen(path('plans'), () => import('./pages/PlanPage.tsx').then((m) => ({ Component: m.PlansPage }))),
+    screen(path('plans/wizard'), () => import('./pages/PlanPage.tsx').then((m) => ({ Component: m.PlanWizardPage }))),
+    screen(path('plan/:id'), () => import('./pages/PlanPage.tsx').then((m) => ({ Component: m.PlanDetailPage }))),
+    screen(path('list/:id'), () => import('./pages/ListPage.tsx').then((m) => ({ Component: m.ListPage }))),
+    screen(path('join/:token'), () => import('./pages/JoinPage.tsx').then((m) => ({ Component: m.JoinPage }))),
+    screen(path('rank'), () => import('./pages/RankPage.tsx').then((m) => ({ Component: m.RankPage }))),
+    screen(path('top'), () => import('./pages/TopPage.tsx').then((m) => ({ Component: m.TopPage }))),
+    screen(path('my'), () => import('./pages/MyGuidesPage.tsx').then((m) => ({ Component: m.MyGuidesPage }))),
+    screen(path('u/:handle'), () => import('./pages/ProfilePage.tsx').then((m) => ({ Component: m.ProfilePage }))),
+  )
+  return routes
+}
 
 function CollectionRoute() {
   const { pathname } = useLocation()
@@ -59,8 +74,15 @@ function ScrollManager() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
   }, [])
+  useLayoutEffect(() => {
+    const key = location.key && location.key !== 'default' ? location.key : `url:${location.pathname}${location.search}`
+    const saved = positions.current.get(key)
+    if ((saved?.y ?? 0) === 0 && isCityHome(location.pathname) && window.scrollY > 1) applyWindowScroll(0)
+  }, [location.pathname, location.search, location.key])
   useEffect(() => {
-    const key = location.key
+    // Hash visits that skip history.pushState all report key "default". Keying
+    // those by the URL keeps one page's scroll from landing on the next.
+    const key = location.key && location.key !== 'default' ? location.key : `url:${location.pathname}${location.search}`
     // The profile's Top 10 picker swaps area in place; stay where the reader is.
     const keep = (location.state as { keepScroll?: boolean } | null)?.keepScroll
     const saved: ScrollMark = positions.current.get(key) ?? { y: keep ? window.scrollY : 0 }
@@ -117,6 +139,8 @@ function ScrollManager() {
     document.addEventListener('click', freezeIfLeaving, true)
     window.addEventListener('wheel', onUserMove, { passive: true })
     window.addEventListener('touchmove', onUserMove, { passive: true })
+    window.addEventListener('keydown', onUserMove)
+    if (saved.y === 0 && isCityHome(location.pathname) && window.scrollY > 1) applyWindowScroll(0)
     return () => {
       left = true
       restore.stop()
@@ -129,8 +153,9 @@ function ScrollManager() {
       document.removeEventListener('click', freezeIfLeaving, true)
       window.removeEventListener('wheel', onUserMove)
       window.removeEventListener('touchmove', onUserMove)
+      window.removeEventListener('keydown', onUserMove)
     }
-  }, [location.key])
+  }, [location.pathname, location.search, location.key])
   return null
 }
 
@@ -253,42 +278,7 @@ function CatalogRoutes() {
     }
     return <PageSkeleton />
   }
-  return (
-        <Routes>
-          <Route path="/cities" element={<CitiesPage />} />
-          <Route path="/" element={<CitiesPage landing />} />
-          {['', ...CITY_PREFIXES].flatMap((prefix) => [
-            ...(prefix ? [<Route key={`${prefix}-home`} path={prefix} element={<HomePage />} />] : []),
-            <Route key={`${prefix}-explore`} path={`${prefix}/explore`} element={<ExplorePage />} />,
-            <Route key={`${prefix}-guides`} path={`${prefix}/guides`} element={<GuideIndexPage />} />,
-            <Route key={`${prefix}-city`} path={`${prefix}/city/:slug`} element={<EastsideCityPage />} />,
-            <Route key={`${prefix}-guide`} path={`${prefix}/guide/:slug`} element={<GuidePage />} />,
-            <Route key={`${prefix}-collection`} path={`${prefix}/collection/:slug`} element={<CollectionRoute />} />,
-            <Route key={`${prefix}-place`} path={`${prefix}/place/:slug`} element={<PlacePage />} />,
-            <Route key={`${prefix}-search`} path={`${prefix}/search`} element={<SearchPage />} />,
-            <Route key={`${prefix}-new`} path={`${prefix}/new`} element={<NewThisWeekPage />} />,
-            <Route key={`${prefix}-feed`} path={`${prefix}/feed`} element={<FeedPage />} />,
-            <Route key={`${prefix}-tonight`} path={`${prefix}/tonight`} element={<TonightPage />} />,
-            <Route key={`${prefix}-night`} path={`${prefix}/night`} element={<NightPage />} />,
-            <Route key={`${prefix}-score`} path={`${prefix}/score`} element={<ScoreQueuePage />} />,
-            <Route key={`${prefix}-quick`} path={`${prefix}/score/quick`} element={<QuickScorePage />} />,
-            <Route key={`${prefix}-photos`} path={`${prefix}/photos`} element={<PhotoQueuePage />} />,
-            <Route key={`${prefix}-plans`} path={`${prefix}/plans`} element={<PlansPage />} />,
-            <Route key={`${prefix}-wizard`} path={`${prefix}/plans/wizard`} element={<PlanWizardPage />} />,
-            <Route key={`${prefix}-plan`} path={`${prefix}/plan/:id`} element={<PlanDetailPage />} />,
-            <Route key={`${prefix}-list`} path={`${prefix}/list/:id`} element={<ListPage />} />,
-            <Route key={`${prefix}-join`} path={`${prefix}/join/:token`} element={<JoinPage />} />,
-            <Route key={`${prefix}-rank`} path={`${prefix}/rank`} element={<RankPage />} />,
-            <Route key={`${prefix}-top`} path={`${prefix}/top`} element={<TopPage />} />,
-            <Route key={`${prefix}-my`} path={`${prefix}/my`} element={<MyGuidesPage />} />,
-            <Route key={`${prefix}-profile`} path={`${prefix}/u/:handle`} element={<ProfilePage />} />,
-          ])}
-          <Route path="/owner" element={<OwnerPage />} />
-          <Route path="/terms" element={<LegalPage slug="terms" />} />
-          <Route path="/privacy" element={<LegalPage slug="privacy" />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-  )
+  return <Outlet />
 }
 
 function Shell() {
@@ -297,6 +287,7 @@ function Shell() {
   const legal = directLegalSlug()
   return (
     <>
+      <HomeStage />
       <ScrollManager />
       <EdgeBack />
       <button
@@ -334,3 +325,19 @@ function Shell() {
 export function App() {
   return <Shell />
 }
+
+export const router = createHashRouter([
+  {
+    path: '/',
+    element: <Shell />,
+    children: [
+      { index: true, element: <CitiesPage landing /> },
+      { path: 'cities', element: <CitiesPage /> },
+      ...['', ...CITY_PREFIXES].flatMap((prefix) => cityRoutes(prefix)),
+      screen('owner', () => import('./pages/OwnerPage.tsx').then((m) => ({ Component: m.OwnerPage }))),
+      { path: 'terms', element: <LegalPage slug="terms" /> },
+      { path: 'privacy', element: <LegalPage slug="privacy" /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])

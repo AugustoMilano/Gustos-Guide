@@ -179,6 +179,12 @@ export function isCityPicker(pathname: string): boolean {
   return path === '/cities' || path === '/'
 }
 
+/** A city's own home, not the picker and not a guide, map, or place under that city. */
+export function isCityHome(pathname: string): boolean {
+  const path = (pathname.split('?')[0] || '/').replace(/\/$/, '') || '/'
+  return CITY_PREFIXES.some((prefix) => path === prefix)
+}
+
 export function cityFromPath(pathname: string): CityId {
   const path = (pathname.split('?')[0] || '/').replace(/\/$/, '') || '/'
   for (const prefix of CITY_PREFIXES) {
