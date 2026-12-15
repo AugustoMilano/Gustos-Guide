@@ -179,23 +179,25 @@ function PlaceDetail() {
         <button type="button" className="btn" onClick={goBack}>Back</button>
       </p>
       <div className="place-grid">
-        <PlaceGallery
-          key={place.id}
-          photos={photos}
-          active={active}
-          onChange={choose}
-          known={loaded !== null}
-          transitionName={reduceMotion ? undefined : `place-${place.id}`}
-        />
+        <div className="place-stage">
+          <PlaceGallery
+            key={place.id}
+            photos={photos}
+            active={active}
+            onChange={choose}
+            known={loaded !== null}
+            transitionName={reduceMotion ? undefined : `place-${place.id}`}
+          />
+          <div className="place-score-float">
+            <ScoreBadge score={app.gustoScore(place.id)} />
+            <GoldenFork placeId={place.id} size="md" />
+          </div>
+        </div>
         <div className="place-identity">
           <p className="area-kicker">{areaTitle(placeCity(place))}</p>
           <PlaceMeta parts={[...place.cuisine.map((item) => cuisineLabel(item)), place.neighborhood]} className="mt-2 text-xs font-bold tracking-[0.14em] uppercase" />
           <h1 className={placeNameClass(place.name, 'mt-1 italic leading-none')}>{place.name}</h1>
           {place.closed ? <p className="closed-banner mt-3" role="status">Closed.</p> : null}
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <ScoreBadge score={app.gustoScore(place.id)} />
-            <GoldenFork placeId={place.id} size="md" />
-          </div>
           <HouseScorePad placeId={place.id} />
           {app.user && !app.user.isOwner && app.scores[place.id] ? <p className="mt-2 text-sm">Your score {app.scores[place.id].score.toFixed(1)}</p> : null}
           {reference ? <p className="public-ref mt-2">{reference}</p> : null}

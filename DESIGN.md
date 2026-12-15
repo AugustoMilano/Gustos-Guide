@@ -32,7 +32,7 @@ Yelp is the only outside rating. It stays a small gray line. No Tripadvisor, Fou
 
 ## Type
 
-System UI for names, titles, and everything else. On Apple that is SF Pro. Titles are not a downloaded face: a webfont on the city home competed with first paint, so the stack stays on the device.
+The city name stays on the system stack so the first paint does not wait on a font. Section titles and the wordmark use self-hosted Fraunces (variable, latin, `font-display: optional`).
 
 | Token | Size | Use |
 | --- | --- | --- |

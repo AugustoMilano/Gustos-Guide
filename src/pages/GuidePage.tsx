@@ -208,7 +208,7 @@ export function GuidePage() {
       <main id="main" tabIndex={-1} className="mx-auto min-h-dvh max-w-6xl px-4 pt-20 outline-none" aria-busy="true">
         <p className="sr-only">Loading</p>
         <p className="text-xs font-bold tracking-[0.14em] uppercase">{summary?.group}</p>
-        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl">{summary?.title}</h1>
+        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl" style={reduceMotion ? undefined : { viewTransitionName: `guide-${summary?.slug ?? ''}` }}>{summary?.title}</h1>
         <div className="mt-4 flex gap-3 overflow-hidden" aria-hidden="true">
           {Array.from({ length: 4 }, (_, index) => (
             <div key={index} className="skeleton h-52 w-52 shrink-0 sm:w-60" />
@@ -252,7 +252,7 @@ export function GuidePage() {
           </div>
         </div>
         <p className="mt-2 text-xs font-bold tracking-[0.14em] uppercase">{guide.group} · Updated {formatDay(guide.updatedAt)}</p>
-        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl">{guide.title}</h1>
+        <h1 className="mt-1 font-serif text-4xl italic leading-none sm:text-5xl" style={reduceMotion ? undefined : { viewTransitionName: `guide-${guide.slug}` }}>{guide.title}</h1>
         <div className="city-switch sort-seg mt-3" role="group" aria-label="Sort this guide">
           {([['score', "Gusto's Score"], ['guide', 'Guide order'], ['near', 'Near me'], ['my', 'My order']] as [typeof sort, string][]).map(([id, label]) => (
             <button key={id} type="button" className="city-switch-btn" aria-pressed={sort === id} data-sort={id} onClick={() => { setEditingOrder(false); if (id === 'near') sortNear(); else if (id === 'my') sortMine(); else setSort(id) }}>

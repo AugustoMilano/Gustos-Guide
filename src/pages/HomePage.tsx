@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useTransition } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { NearMeCta } from '../components/NearMeCta.tsx'
 import { OpenNowCta } from '../components/OpenNowCta.tsx'
@@ -58,7 +59,12 @@ export function HomePage() {
   useEffect(() => { void ensureRegion(city) }, [city])
   useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
   useEffect(() => {
-    if (document.documentElement.dataset.prerender === 'home') delete document.documentElement.dataset.prerender
+    const root = document.documentElement
+    root.dataset.homeLive = '1'
+    if (root.dataset.prerender === 'home') delete root.dataset.prerender
+    return () => {
+      delete root.dataset.homeLive
+    }
   }, [city])
   // Same rule as the Tonight page: a place is open when its published hours say so right now.
   const openCount = useMemo(() => (ready ? places.filter((place) => isPlaceOpen(place, undefined, city)).length : 0), [places, ready, city])
@@ -68,31 +74,27 @@ export function HomePage() {
     [query, city, ready, gustoScore, catalog.places.length],
   )
   const featured = HOME_FEATURED[city]
+  const reduce = useReducedMotion()
 
   return (
     <main id="main" tabIndex={-1} className="home-main outline-none">
-      <section className="hero on-navy relative overflow-hidden">
-        <div className="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32">
-          <h1 className="max-w-3xl font-serif text-5xl italic leading-[1.05] text-on-hero sm:text-6xl">{areaName(city)}</h1>
-          <NearMeCta city={city}>
-            <OpenNowCta />
-          </NearMeCta>
-          <form className="mt-5" role="search" onSubmit={(event) => event.preventDefault()}>
-            <label className="field home-search" htmlFor="home-search">
-              <span className="text-on-hero">Search guides and places</span>
-              <input
-                id="home-search"
-                className="glass-input w-full"
-                value={draft}
-                autoComplete="off"
-                placeholder="Place or neighborhood"
-                onChange={(event) => setDraft(event.target.value)}
-              />
-            </label>
-          </form>
-        </div>
-      </section>
-      <div className="mx-auto max-w-6xl px-4 pt-8 pb-16">
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-16">
+        <NearMeCta city={city}>
+          <OpenNowCta />
+        </NearMeCta>
+        <form className="mt-4" role="search" onSubmit={(event) => event.preventDefault()}>
+          <label className="field home-search" htmlFor="home-search">
+            <span>Search guides and places</span>
+            <input
+              id="home-search"
+              className="glass-input w-full"
+              value={draft}
+              autoComplete="off"
+              placeholder="Place or neighborhood"
+              onChange={(event) => setDraft(event.target.value)}
+            />
+          </label>
+        </form>
         {typed && !result ? (
           <div className="mt-6 grid gap-2" aria-busy="true">
             <p className="sr-only">Loading</p>
@@ -129,9 +131,25 @@ export function HomePage() {
               {failed ? <p className="mt-4">The guide list didn't load. <button type="button" className="btn" onClick={() => window.location.reload()}>Try again</button></p> : null}
               <div className="home-featured mt-4">
                 {featured.map((guide) => (
-                  <Link key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className="guide-card">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">{countPlaces(guide.count)}</p>
-                    <h3 className="mt-2 font-serif text-3xl italic">{guide.title}</h3>
+                  <Link key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className={`guide-card${guide.photo ? ' guide-photo-card' : ''}`} viewTransition={!reduce}>
+                    {guide.photo ? (
+                      <span className="guide-photo">
+                        <img
+                          src={guide.photo.src}
+                          srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
+                          sizes="(max-width: 767px) 78vw, 30vw"
+                          alt=""
+                          width={400}
+                          height={300}
+                          decoding="async"
+                          loading="lazy"
+                        />
+                      </span>
+                    ) : null}
+                    <span className="guide-card-copy">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">{countPlaces(guide.count)}</p>
+                      <h3 className="mt-2 font-serif text-3xl italic" style={reduce ? undefined : { viewTransitionName: `guide-${guide.slug}` }}>{guide.title}</h3>
+                    </span>
                   </Link>
                 ))}
               </div>

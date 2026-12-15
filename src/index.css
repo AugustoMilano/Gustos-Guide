@@ -6278,15 +6278,31 @@ body {
   letter-spacing: -0.011em;
 }
 
+@font-face {
+  font-family: Fraunces;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
 h1,
+h1.display {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-synthesis: none;
+}
+
 h2,
 h3,
 .font-serif,
 .wordmark {
-  font-family: var(--font-sans);
+  font-family: Fraunces, var(--font-sans);
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.022em;
+  font-weight: 560;
+  letter-spacing: -0.03em;
   font-synthesis: none;
 }
 
@@ -7456,8 +7472,270 @@ html[data-area='pullman'] .home-main .hero {
   .review-headline,
   .city-card,
   .smart-hit,
-  .home-plan {
-    background: #262220;
-    border-color: rgb(244 239 232 / 10%);
+  .home-plan,
+  .hero-shot {
+    background: #2a2420;
+    border-color: rgb(244 239 232 / 12%);
+    box-shadow:
+      0 18px 40px rgb(0 0 0 / 42%),
+      inset 0 1px 0 rgb(244 239 232 / 10%);
   }
+
+  .site-header.is-scrolled .header-bar,
+  .site-header.on-hero .header-bar {
+    background: rgb(18 16 14 / 72%);
+    border-color: rgb(244 239 232 / 14%);
+  }
+}
+
+/* The first-paint hero lives outside #root so it survives React. Keep it once the app is live. */
+html[data-home-live='1'] main.pre-home { display: block; }
+html[data-home-live='1'] .pre-home-city { display: none; }
+html[data-home-live='1'][data-area='seattle'] .pre-home-city[data-city='seattle'],
+html[data-home-live='1'][data-area='eastside'] .pre-home-city[data-city='eastside'],
+html[data-home-live='1'][data-area='la'] .pre-home-city[data-city='la'],
+html[data-home-live='1'][data-area='sf'] .pre-home-city[data-city='sf'],
+html[data-home-live='1'][data-area='eastbay'] .pre-home-city[data-city='eastbay'],
+html[data-home-live='1'][data-area='peninsula'] .pre-home-city[data-city='peninsula'],
+html[data-home-live='1'][data-area='northbay'] .pre-home-city[data-city='northbay'],
+html[data-home-live='1'][data-area='sandiego'] .pre-home-city[data-city='sandiego'],
+html[data-home-live='1'][data-area='vancouver'] .pre-home-city[data-city='vancouver'],
+html[data-home-live='1'][data-area='portland'] .pre-home-city[data-city='portland'],
+html[data-home-live='1'][data-area='nyc'] .pre-home-city[data-city='nyc'],
+html[data-home-live='1'][data-area='denver'] .pre-home-city[data-city='denver'],
+html[data-home-live='1'][data-area='chicago'] .pre-home-city[data-city='chicago'],
+html[data-home-live='1'][data-area='nashville'] .pre-home-city[data-city='nashville'],
+html[data-home-live='1'][data-area='boston'] .pre-home-city[data-city='boston'],
+html[data-home-live='1'][data-area='pullman'] .pre-home-city[data-city='pullman'],
+html[data-home-live='1'][data-area='moscow'] .pre-home-city[data-city='moscow'] { display: block; }
+.static-rest { display: none; }
+
+/* Editorial stage. Photos stay unaltered: cover, no filter, caption under the frame. */
+h1.display {
+  margin: 0;
+  font-size: clamp(5.75rem, 20vw, 8.5rem);
+  font-weight: 560;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.hero-kicker {
+  margin: 0 0 0.35rem;
+  color: #ffb09a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hero-layout {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: calc(var(--header-offset) + 0.35rem) 1rem 2.25rem;
+}
+
+.hero-stage .hero-copy {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-mosaic {
+  display: flex;
+  gap: 10px;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hero-mosaic::-webkit-scrollbar { display: none; }
+
+.hero-shot {
+  position: relative;
+  display: flex;
+  flex: 0 0 78%;
+  flex-direction: column;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hero-shot-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-shot-name {
+  padding: 10px 12px 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.guide-photo-card { padding: 0; overflow: hidden; }
+
+.guide-photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.guide-photo img,
+.city-card-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.guide-card-copy { display: block; padding: var(--card-pad); }
+
+.city-card-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.city-card-photo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 18px;
+}
+
+.place-stage { position: relative; }
+
+.place-score-float {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.place-score-float > * { pointer-events: auto; }
+
+.site-header {
+  background-color: transparent;
+  background-image: linear-gradient(var(--status-bar, var(--color-card)) 0, var(--status-bar, var(--color-card)) max(8px, env(safe-area-inset-top)), transparent max(8px, env(safe-area-inset-top)));
+  border-bottom-color: transparent;
+}
+
+.site-header .header-bar {
+  margin: 0 8px 8px;
+  border-radius: 22px;
+  background: rgb(var(--card-rgb) / 78%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / 12%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+.site-header.on-hero {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.site-header.on-hero .header-bar {
+  background: rgb(16 24 60 / 58%);
+  border-color: rgb(255 255 255 / 16%);
+  color: #fffaf3;
+}
+
+html[data-area='pullman'] .site-header.on-hero .header-bar {
+  background: rgb(120 22 40 / 68%);
+}
+
+.site-header.is-scrolled .header-bar {
+  margin-bottom: 6px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.site-header.is-scrolled .wordmark {
+  font-size: 1.35rem;
+}
+
+@media (max-width: 767px) {
+  .hero-shot { flex-basis: 72%; }
+  .hero-shot-frame { height: 6.75rem; aspect-ratio: auto; }
+  .hero-layout { padding-bottom: 0.75rem; }
+
+  .home-featured {
+    display: flex;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .home-featured::-webkit-scrollbar { display: none; }
+
+  .home-featured .guide-card {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: end;
+  }
+
+  .hero-mosaic {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 28rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .hero-shot {
+    flex: none;
+    height: 100%;
+  }
+
+  .hero-shot:first-child { grid-row: 1 / span 2; }
+
+  .hero-shot-frame {
+    flex: 1 1 auto;
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-featured .guide-photo-card {
+      animation: card-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes card-rise {
+  from { transform: translateY(16px); }
+  to { transform: none; }
 }

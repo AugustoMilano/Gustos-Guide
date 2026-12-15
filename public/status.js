@@ -18,6 +18,16 @@
     home.dataset.prerender = 'home'
     home.dataset.preRegion = homeRegion
     home.dataset.header = homeRegion === 'la' || homeRegion === 'sandiego' || homeRegion === 'vancouver' || homeRegion === 'portland' || homeRegion === 'nyc' || homeRegion === 'denver' || homeRegion === 'chicago' || homeRegion === 'nashville' || homeRegion === 'boston' ? 'single' : 'areas'
+    var homeHeroes = /*HOME_HEROES*/{"seattle":"/photos/the-pink-door.400.webp","eastside":"/photos/ascend-prime-steak-and-sushi-gusto-1.400.webp","la":"/photos/blue-plate-taco.400.webp","sf":"/photos/la-taqueria.400.webp","peninsula":"/photos/ramen-nagi.400.webp","vancouver":"/photos/italian-kitchen.400.webp","portland":"/photos/jake-s-grill.400.webp","nyc":"/photos/magnolia-bakery-nyc.400.webp"}
+    var heroSrc = homeHeroes[cityId]
+    if (heroSrc) {
+      var preload = document.createElement('link')
+      preload.rel = 'preload'
+      preload.as = 'image'
+      preload.href = heroSrc
+      preload.setAttribute('fetchpriority', 'high')
+      document.head.appendChild(preload)
+    }
     document.addEventListener('DOMContentLoaded', function () {
       var hour = new Date().getHours()
       var title = hour < 11 ? 'Plan my morning' : hour < 17 ? 'Plan my afternoon' : 'Plan my night'
@@ -26,6 +36,11 @@
       for (var p = 0; p < titles.length; p++) titles[p].textContent = title
       var fields = document.querySelectorAll('.pre-plan-input')
       for (var q = 0; q < fields.length; q++) fields[q].setAttribute('placeholder', ph)
+      var frames = document.querySelectorAll('.pre-home-city[data-city="' + cityId + '"] .hero-shot-frame')
+      for (var f = 0; f < frames.length; f++) {
+        var shot = frames[f].getAttribute('data-shot')
+        if (shot) frames[f].style.backgroundImage = 'url("' + shot + '")'
+      }
     })
   }
   // Top 25 deep links: show the static intro shipped in index.html (fix77) until React replaces it.
