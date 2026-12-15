@@ -102,7 +102,7 @@ export function HomePage() {
             <div className="skeleton home-pending" />
             <div className="skeleton home-pending" />
           </div>
-        ) : result ? (
+        ) : typed && result ? (
           <div aria-busy={pending}>
             <SmartResults query={query} result={result} />
           </div>

@@ -111,7 +111,7 @@ export function SearchPage() {
           <div className="skeleton home-pending" />
           <div className="skeleton home-pending" />
         </div>
-      ) : result ? <div aria-busy={pending}><SmartResults query={query} result={result} onPick={() => setRecents(rememberSearch(query))} /></div> : (
+      ) : typed && result ? <div aria-busy={pending}><SmartResults query={query} result={result} onPick={() => setRecents(rememberSearch(query))} /></div> : (
         <section className="mt-6" aria-label="Start with a guide">
           {featured.length ? (
             <>
