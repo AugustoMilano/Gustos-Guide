@@ -7281,8 +7281,14 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
     -webkit-text-fill-color: rgb(244 239 232 / 62%);
   }
 
-  .leaflet-control-attribution {
+  /* Beats Leaflet's .leaflet-container .leaflet-control-attribution even when that
+     stylesheet is injected after this one (Map hover preloads the canvas CSS first). */
+  .leaflet-container .leaflet-control-attribution.leaflet-control {
     background: var(--dock);
+    color: var(--color-ink);
+  }
+
+  .leaflet-container .leaflet-control-attribution.leaflet-control a {
     color: var(--color-ink);
   }
 
