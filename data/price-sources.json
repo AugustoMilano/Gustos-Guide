@@ -602,7 +602,7 @@
       "city": "la",
       "price": 2,
       "source": "Official site",
-      "url": "https://www.ggiata.com/location/ggiata-deli/",
+      "url": "https://www.ggiata.com/",
       "evidence": "Official site schema.org priceRange \"$$\""
     },
     {
@@ -2888,7 +2888,7 @@
       "city": "nyc",
       "price": 3,
       "source": "Official site",
-      "url": "https://taorestaurant.com",
+      "url": "https://taogroup.com/venues/tao-uptown-new-york/",
       "evidence": "Official site schema.org priceRange \"$$$\""
     },
     {

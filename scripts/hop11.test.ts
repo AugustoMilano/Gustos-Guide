@@ -17,6 +17,8 @@ const ledger = json('../data/price-sources-2026-12-14.json')
 const byId = new Map<string, { source?: string; price?: number }>(ledger.places.map((row: { id: string }) => [row.id, row]))
 // HOP-13 (Dec 14, 2026): Yelp prices for places Apple Maps left unpriced.
 for (const row of json('../data/price-sources-2026-12-14-yelp.json').places) if (row.price != null) byId.set(row.id, row)
+// HOP-18 (Dec 14, 2026): approved round-2 prices, including medium-confidence ones.
+for (const row of json('../data/price-sources-2026-12-14-round2.json').places) if (row.price != null) byId.set(row.id, row)
 const seen = new Set<string>()
 for (const file of ['denver', 'chicago']) {
   const catalog = json('../src/content/' + file + '.json')

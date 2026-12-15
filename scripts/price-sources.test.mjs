@@ -158,4 +158,28 @@ for (const row of dec14yelp.places) {
 for (const name of ['The Purple Pig', 'The Drifter', 'Smith & Wollensky', 'Tary', "Giordano's"]) {
   assert.ok(!dec14yelp.places.some((row) => row.name === name), name + ' stays out of the batch')
 }
+// Dec 14, 2026 round 2 (HOP-18): Augusto approved every proposed price, including medium confidence.
+const round2 = JSON.parse(readFileSync(new URL('../data/price-sources-2026-12-14-round2.json', import.meta.url), 'utf8'))
+assert.equal(round2.places.length, 20)
+assert.equal(new Set(round2.places.map((row) => row.id)).size, 20)
+const round2Catalog = new Map()
+for (const file of ['denver.json', 'chicago.json']) {
+  for (const place of JSON.parse(readFileSync(new URL('../src/content/' + file, import.meta.url), 'utf8')).places) round2Catalog.set(place.id, place)
+}
+for (const row of round2.places) {
+  const place = round2Catalog.get(row.id)
+  assert.ok(place, row.id)
+  assert.equal(place.name, row.name)
+  assert.equal(place.city, row.city)
+  assert.equal(place.price, row.price, row.id)
+  assert.ok(row.source)
+  assert.match(row.url, /^https:\/\//)
+  assert.ok(row.evidence.length > 20, row.id)
+  assert.ok(!/alibi room/i.test(row.name), row.id)
+  assert.ok(!/blinkiesdonuts\.site|saffronroseicecream\.com|mykonosgreenlake\.com/.test(row.url + row.evidence), row.id)
+}
+for (const id of ['cava-denver', 'amorino', 'elis-ark', 'paulo-gelato-chocolate']) {
+  assert.ok(!round2.places.some((row) => row.id === id), id + ' stays unpriced')
+  assert.equal(round2Catalog.get(id).price ?? null, null, id)
+}
 console.log('price sources ok')

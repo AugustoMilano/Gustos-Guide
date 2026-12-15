@@ -13,7 +13,7 @@
         "Mediterranean"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -324,7 +324,7 @@
         "Bakery"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1175,7 +1175,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1474,7 +1474,7 @@
         "Pizza"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2356,7 +2356,7 @@
         "Steak"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2475,7 +2475,7 @@
         "Bagels"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3069,7 +3069,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3316,7 +3316,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -3663,7 +3663,7 @@
         "Steak"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4573,7 +4573,7 @@
         "Beer"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -4715,7 +4715,7 @@
         "Cafe"
       ],
       "placeType": "cafe",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -5716,7 +5716,7 @@
         "New American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6006,7 +6006,7 @@
         "Latin American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6647,7 +6647,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -6834,7 +6834,7 @@
         "Central Asian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
