@@ -120,4 +120,20 @@ for (const place of catalog.places) {
   }
 }
 
+const redirects = readFileSync(join(root, 'public/_redirects'), 'utf8')
+const hopPaths = redirects
+  .split('\n')
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith('#'))
+  .map((line) => line.split(/\s+/))
+  .filter((cols) => cols[1] === '/hop.htm' && cols[2] === '200')
+  .map((cols) => cols[0])
+const nashvilleHops = hopPaths.filter((path) => path === '/nashville' || path.startsWith('/nashville/'))
+const bostonHops = hopPaths.filter((path) => path === '/boston' || path.startsWith('/boston/'))
+assert.deepEqual(
+  bostonHops,
+  nashvilleHops.map((path) => path.replace('/nashville', '/boston')),
+  'Boston hop rules should match Nashville',
+)
+
 console.log(`hop20 ok (${catalog.places.length} places, ${priced} priced, cheap eats ${cheap.length})`)
