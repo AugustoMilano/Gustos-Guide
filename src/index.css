@@ -6042,7 +6042,7 @@ mark {
    the identical React markup. Hidden on every other route so deep links never flash it. */
 main.pre-landing { display: none; }
 html[data-prerender='1'] main.pre-landing { display: flex; }
-html[data-prerender='1'] { --header-offset: 77px; }
+html[data-prerender='1'] { --header-pad: max(8px, env(safe-area-inset-top, 0px)); --header-offset: calc(69px + var(--header-pad)); }
 
 /* Static Top 25 intro (fix77). Offsets are the measured header heights per region and width so the
    React page lands on the same pixels. */
@@ -6060,19 +6060,20 @@ html[data-pre-region='chicago'] .pre-top-r[data-r='chicago'],
 html[data-pre-region='nashville'] .pre-top-r[data-r='nashville'],
 html[data-pre-region='boston'] .pre-top-r[data-r='boston'],
 html[data-pre-region='pullman'] .pre-top-r[data-r='pullman'] { display: block; }
-html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 87px; }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 139px; } }
-html[data-prerender][data-pre-region='seattle'] { --header-offset: 95px; }
-@media (max-width: 719px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 142px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 199px; } }
-html[data-prerender][data-pre-region='sf'] { --header-offset: 95px; }
-@media (max-width: 1027px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 142px; } }
-@media (max-width: 783px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 189px; } }
-@media (max-width: 647px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 241px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: 199px; } }
-html[data-prerender][data-pre-region='pullman'] { --header-offset: 95px; }
-@media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 142px; } }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: 199px; } }
+html[data-prerender] { --header-pad: max(8px, env(safe-area-inset-top, 0px)); }
+html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: calc(79px + var(--header-pad)); }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: calc(131px + var(--header-pad)); } }
+html[data-prerender][data-pre-region='seattle'] { --header-offset: calc(87px + var(--header-pad)); }
+@media (max-width: 719px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: calc(134px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: calc(191px + var(--header-pad)); } }
+html[data-prerender][data-pre-region='sf'] { --header-offset: calc(87px + var(--header-pad)); }
+@media (max-width: 1027px) { html[data-prerender][data-pre-region='sf'] { --header-offset: calc(134px + var(--header-pad)); } }
+@media (max-width: 783px) { html[data-prerender][data-pre-region='sf'] { --header-offset: calc(181px + var(--header-pad)); } }
+@media (max-width: 647px) { html[data-prerender][data-pre-region='sf'] { --header-offset: calc(233px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='sf'] { --header-offset: calc(191px + var(--header-pad)); } }
+html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(87px + var(--header-pad)); }
+@media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(134px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(191px + var(--header-pad)); } }
 
 /* Static place hero (C1): status.js fills the photo once the place's own record lands, so the
    largest paint does not wait for the app. Same boxes as PlaceGallery > PhotoFrame. */
@@ -7574,13 +7575,13 @@ h1.display {
 
 @media (max-width: 767px) {
   .home-main .hero.hero-stage {
-    height: calc(var(--header-offset) + 22rem);
+    height: calc(var(--hero-photo-top, var(--header-offset)) + 22rem);
   }
 
   .hero-city {
-    top: var(--header-offset);
+    top: var(--hero-photo-top, var(--header-offset));
     bottom: auto;
-    height: calc(100% - var(--header-offset));
+    height: calc(100% - var(--hero-photo-top, var(--header-offset)));
     object-position: var(--focal-m, center 50%);
   }
 }
