@@ -639,7 +639,6 @@
         }
       ],
       "phone": "+1 (310) 477-5533",
-      "website": "https://saffronrosepersianicecream.com",
       "yelpSlug": "saffron-and-rose-persian-ice-cream-los-angeles",
       "price": 1
     },
@@ -773,7 +772,7 @@
         "source": "Yelp"
       },
       "yelpSlug": "c0pfOA5RQTBCN4PByu8Wzw",
-      "website": "https://www.blinkiesdonuts.com/"
+      "website": "http://www.blinkiesdonuts.com/"
     },
     {
       "id": "mamie",
@@ -3336,7 +3335,7 @@
         }
       ],
       "phone": "+1 (323) 798-5713",
-      "website": "https://www.ggiata.com/location/ggiata-deli/"
+      "website": "https://www.ggiata.com/"
     },
     {
       "id": "il-pastaio",
@@ -4195,7 +4194,7 @@
       ],
       "phone": "+1 (323) 366-2940",
       "_n": 2,
-      "website": "https://www.ysabel.la/",
+      "website": "http://www.ysabel.la/",
       "yelpSlug": "ysabel-west-hollywood",
       "price": 3
     },
@@ -6554,7 +6553,7 @@
         }
       ],
       "phone": "+1 (323) 656-2007",
-      "website": "http://www.thesaddleranch.com/locations/sunset-strip",
+      "website": "https://www.thesaddleranch.com/locations/sunset-strip",
       "yelpSlug": "saddle-ranch-chop-house-west-hollywood",
       "price": 2
     },

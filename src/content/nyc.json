@@ -3796,7 +3796,7 @@
         }
       ],
       "phone": "+1 (212) 888-2288",
-      "website": "https://taorestaurant.com"
+      "website": "https://taogroup.com/venues/tao-uptown-new-york/"
     },
     {
       "id": "l-appartement-4f",
@@ -6602,11 +6602,17 @@
           "days": [
             3,
             4,
-            5,
-            6
+            5
           ],
           "start": 480,
           "end": 1260
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 480,
+          "end": 1140
         }
       ],
       "gustoScore": null,
@@ -13007,7 +13013,7 @@
         }
       ],
       "phone": "+1 (212) 317-0113",
-      "website": "https://www.peaknyc.com"
+      "website": "https://taogroup.com/venues/peak-restaurant-new-york/"
     },
     {
       "id": "rio-de-la-plata-bakery-pastry-shop",

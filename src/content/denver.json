@@ -386,7 +386,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -521,7 +521,7 @@
         "Chicken"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1248,7 +1248,7 @@
         "Nightclub"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -1806,7 +1806,7 @@
         "Cocktails"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 3,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -2090,7 +2090,7 @@
         "Mexican"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [

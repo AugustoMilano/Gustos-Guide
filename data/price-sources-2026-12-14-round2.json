@@ -1,0 +1,206 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": "Round 2 prices for Denver/Boulder and Chicago listings Apple Maps left unpriced. Google Places priceLevel is the deciding source when it had one (1 = $, 2 = $$, 3 = $$$, 4 = $$$$). Azul had no Google price, so Restaurantji is the deciding source and OpenTable is cited with it. Evidence quotes every source from the approved proposal. Augusto approved all 20 proposed prices, including the medium-confidence ones. CAVA, Amorino, Eli's Ark, and Paulo Gelato & Chocolate stayed unpriced and are not in this file.",
+  "places": [
+    {
+      "id": "the-purple-pig",
+      "name": "The Purple Pig",
+      "city": "chicago",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJl8NTEawsDogRwXH-IVDyH2A",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJl8NTEawsDogRwXH-IVDyH2A): priceLevel PRICE_LEVEL_EXPENSIVE, $40-$100 per person, at The Purple Pig Restaurant, 444 N Michigan Ave Upper Level, Chicago, IL 60611. Yelp (https://www.yelp.com/search?find_loc=Magnificent+Mile%2C+Chicago%2C+IL+60611): results list shows The Purple Pig \"$$$\" (Near North Side). Toast (https://toast.app/r/the-purple-pig-mag-mile): ordering page for 444 N Michigan Ave lists price range $30-60 $$$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "the-drifter",
+      "name": "The Drifter",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJxyOjRrUsDogRER62aX-rNJE",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJxyOjRrUsDogRER62aX-rNJE): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at The Drifter, 676-8 N Orleans St, Chicago, IL 60654. Yelp (https://www.yelp.com/biz/the-drifter-chicago-chicago-2): page highlight shows \"$$\". Restaurantji (https://www.restaurantji.com/il/chicago/the-drifter-/): $$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "smith-wollensky-chicago",
+      "name": "Smith & Wollensky",
+      "city": "chicago",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ0UCxLa4sDogRMomCwKTcXS4",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ0UCxLa4sDogRMomCwKTcXS4): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, $100+ per person, at Smith & Wollensky - Chicago, 318 N State St, Chicago, IL 60654. Yelp (https://www.yelp.com/search?find_desc=Smith+%26+Wollensky&find_loc=Chicago%2C+IL): results list shows \"Smith & Wollensky - Chicago\" $$$$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "tary",
+      "name": "Tary",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJd9l5u1MtDogRjhXRP0d83YE",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJd9l5u1MtDogRjhXRP0d83YE): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at TARY, 111 W Illinois St, Chicago, IL 60654. Yelp (https://www.yelp.com/search?find_desc=Coffee+Shop&find_loc=The+Loop%2C+Chicago%2C+IL): results list shows \"TARY Coffee\" $$. Restaurantji (https://www.restaurantji.com/il/chicago/tary-coffee-house-/): $$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "giordanos",
+      "name": "Giordano's",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJOxc99b4sDogReRG3-qoMN5Q",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJOxc99b4sDogReRG3-qoMN5Q): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at Giordano's, 223 W Jackson Blvd, Chicago, IL 60606. Yelp (https://www.yelp.com/biz/giordanos-chicago-30): Giordano's at 130 E Randolph, 700 E Grand and 1040 W Belmont all show $$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "yacht-club",
+      "name": "Yacht Club",
+      "city": "denver",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ-ScCWBt5bIcRnVLoXL9U7pc",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ-ScCWBt5bIcRnVLoXL9U7pc): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at Yacht Club, 3701 N Williams St, Denver, CO 80205. Toast (https://toast.app/r/yacht-club-denver): lists $ (lower-priced channel; Google used).",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "peckish",
+      "name": "Peckish",
+      "city": "denver",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJy_u6mIPta4cRA41jjnW3KpU",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJy_u6mIPta4cRA41jjnW3KpU): priceLevel PRICE_LEVEL_INEXPENSIVE, $10-$20 per person, at Peckish Pizza and Wings - Boulder, 1119 13th St, Boulder, CO 80302.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "the-spotted-james",
+      "name": "The Spotted James",
+      "city": "denver",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJGYMciL_ta4cReYJrd4Zp5Go",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJGYMciL_ta4cReYJrd4Zp5Go): priceLevel PRICE_LEVEL_INEXPENSIVE, $10-$20 per person, at The Spotted James, 1911 11th St, Boulder, CO 80302.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "forget-me-not",
+      "name": "Forget Me Not",
+      "city": "denver",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJT14h_Y5_bIcRS5yTNFUsEKI",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJT14h_Y5_bIcRS5yTNFUsEKI): priceLevel PRICE_LEVEL_EXPENSIVE, $30-$80 per person, at Forget Me Not, 227 Clayton St, Denver, CO 80206. Restaurantji (https://www.restaurantji.com/co/denver/forget-me-not-/): $$$$. OpenTable (https://www.opentable.com/r/forget-me-not-denver): $31 to $50.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "santo",
+      "name": "Santo",
+      "city": "denver",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJa7MkgZvua4cRzBJNaVCEpFQ",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJa7MkgZvua4cRzBJNaVCEpFQ): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at Santo, 1265 Alpine Ave., Boulder, CO 80304. Restaurantji (https://www.restaurantji.com/co/boulder/santo-/): $$. OpenTable (https://www.opentable.com/r/santo-boulder): $30 and under.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "verzenay",
+      "name": "Verzênay",
+      "city": "chicago",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ-31z8hGuD4gRN3AdPZoVNQQ",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ-31z8hGuD4gRN3AdPZoVNQQ): priceLevel PRICE_LEVEL_INEXPENSIVE, $10-$20 per person, at Verzênay Chicago, 2507 N Lincoln Ave, Chicago, IL 60614. Uber Eats (https://www.ubereats.com/store/verzenay-chicago/GmZy31VxU_i7uWyGh_vvyA): $.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "dimmi-dimmi",
+      "name": "Dimmi Dimmi",
+      "city": "chicago",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJAW51HQDTD4gR9ctCvVJQqt0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJAW51HQDTD4gR9ctCvVJQqt0): priceLevel PRICE_LEVEL_EXPENSIVE, $30-$90 per person, at Dimmi Dimmi Corner Italian, 1112 W Armitage Ave, Chicago, IL 60614. Toast (https://toast.app/r/dimmi-dimmi-1112-w-armitage): $$$.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "bavettes-bar-boeuf",
+      "name": "Bavette's Bar & Boeuf",
+      "city": "chicago",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJyauRlLYsDogRE_Hnbxx7V8E",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJyauRlLYsDogRE_Hnbxx7V8E): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, $100+ per person, at Bavette's Bar & Boeuf, 218 W Kinzie St, Chicago, IL 60654.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "popup-bagels",
+      "name": "PopUp Bagels",
+      "city": "chicago",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJP8oVvNXTD4gRW4hFm2LSTB0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJP8oVvNXTD4gRW4hFm2LSTB0): priceLevel PRICE_LEVEL_INEXPENSIVE, $10-$20 per person, at PopUp Bagels, 2321 N Lincoln Ave, Chicago, IL 60614.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "bisous",
+      "name": "Bisous",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ5fYLgnctDogR2Oi8Z14g8pw",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ5fYLgnctDogR2Oi8Z14g8pw): priceLevel PRICE_LEVEL_MODERATE, $20-$60 per person, at Bisous, 938 W Fulton Market, Chicago, IL 60607.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "moody-tongue",
+      "name": "Moody Tongue",
+      "city": "chicago",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJKREupjctDogRPMJ46mxncfM",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJKREupjctDogRPMJ46mxncfM): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, $100+ per person, at Moody Tongue, 2515 S Wabash Ave, Chicago, IL 60616. OpenTable (https://www.opentable.com/r/moody-tongue-brewing-company-chicago): $50 and over. Moody Tongue website (https://www.moodytongue.com/): intimate fine dining with a 10+ course tasting menu and beer pairings.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "3-arts-club-cafe",
+      "name": "3 Arts Club Café",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJI9-bbkXTD4gRXW_oUmh1zrg",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJI9-bbkXTD4gRXW_oUmh1zrg): priceLevel PRICE_LEVEL_MODERATE, $20-$30 per person, at 3 Arts Club Cafe at RH Chicago, 1300 N Dearborn St, Chicago, IL 60610. OpenTable (https://www.opentable.com/r/3-arts-club-cafe-at-rh-chicago): $31 to $50.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "girl-the-goat-chicago",
+      "name": "Girl & the Goat",
+      "city": "chicago",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJs8mbNsUsDogRUnpg-b_IK5E",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJs8mbNsUsDogRUnpg-b_IK5E): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, $100+ per person, at Girl & The Goat, 809 W Randolph St, Chicago, IL 60607. OpenTable (https://www.opentable.com/r/girl-and-the-goat-chicago): $30 and under (disagrees; Google used).",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "ciccio-mio",
+      "name": "Ciccio Mio",
+      "city": "chicago",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ3y7Zs1ctDogRSTUTHxxmFHI",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ3y7Zs1ctDogRSTUTHxxmFHI): priceLevel PRICE_LEVEL_MODERATE, $30-$50 per person, at Ciccio Mio, 226 W Kinzie St, Chicago, IL 60654.",
+      "sourceType": "Google Places priceLevel"
+    },
+    {
+      "id": "azul",
+      "name": "Azul",
+      "city": "chicago",
+      "price": 2,
+      "source": "Restaurantji",
+      "url": "https://www.restaurantji.com/il/chicago/azul-2/",
+      "evidence": "Restaurantji (https://www.restaurantji.com/il/chicago/azul-2/): $$. OpenTable (https://www.opentable.com/r/azul-chicago): $31 to $50. Google Places had no price for Azul.",
+      "sourceType": "Restaurantji"
+    }
+  ]
+}

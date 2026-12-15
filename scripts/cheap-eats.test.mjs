@@ -30,6 +30,16 @@ const fake = [
 ]
 assert.equal(cheapEatsFor(fake, 'nyc').length, 0)
 assert.equal(cheapEatsFor(fake, 'seattle').length, 0)
+
+// HOP-18: new $ prices join the automatic Cheap eats lists. Seattle stays curated.
+const denver = JSON.parse(readFileSync(new URL('../src/content/denver.json', import.meta.url), 'utf8')).places
+const chicago = JSON.parse(readFileSync(new URL('../src/content/chicago.json', import.meta.url), 'utf8')).places
+const denverCheap = cheapEatsFor(denver, 'denver', () => null)
+const chicagoCheap = cheapEatsFor(chicago, 'chicago', () => null)
+for (const id of ['peckish', 'the-spotted-james']) assert.ok(denverCheap.some((place) => place.id === id), id)
+for (const id of ['verzenay', 'popup-bagels']) assert.ok(chicagoCheap.some((place) => place.id === id), id)
+assert.equal(denverCheap.some((place) => place.id === 'alibi-room'), false)
+assert.equal(chicagoCheap.some((place) => place.id === 'alibi-room'), false)
 assert.equal(seattleCheapEatsBlocked('nyc', 'cheap-eats', 'alibi-room'), true)
 assert.deepEqual(omitSeattleCheapEats('nyc', ['alibi-room', 'x']), ['x'])
 
