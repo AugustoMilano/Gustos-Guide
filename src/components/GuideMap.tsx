@@ -441,6 +441,17 @@ function FitPins({
   }, [map, idKey, colorKey])
 
   useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const repaint = () => {
+      for (const [id, pin] of markers.current) {
+        pin.setIcon(pinIcon(pinColor(statuses[id] ?? 'none'), id === activeId))
+      }
+    }
+    media.addEventListener('change', repaint)
+    return () => media.removeEventListener('change', repaint)
+  }, [activeId, statuses])
+
+  useEffect(() => {
     for (const [id, pin] of markers.current) {
       const status = statuses[id] ?? 'none'
       const hot = id === activeId
