@@ -51,12 +51,18 @@
     })
   }
   document.documentElement.dataset.area = cityM ? cityId : ''
-  var color = navy ? (cityId === 'pullman' && cityM ? '#981E32' : '#141F4D') : '#FFFAF3'
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+  var brand = cityId === 'pullman' && cityM ? '#981E32' : '#141F4D'
+  var color = navy ? brand : (dark ? '#1E1B18' : '#FFFAF3')
   document.documentElement.dataset.status = navy ? 'navy' : 'cream'
   document.documentElement.style.setProperty('--status-bar', color)
   document.documentElement.style.backgroundColor = color
   var nodes = document.querySelectorAll('meta[name="theme-color"]')
-  for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute('content', color)
+  for (var i = 0; i < nodes.length; i++) {
+    var media = nodes[i].getAttribute('media') || ''
+    var schemeDark = media.indexOf('dark') !== -1 ? true : media.indexOf('light') !== -1 ? false : dark
+    nodes[i].setAttribute('content', navy ? brand : (schemeDark ? '#1E1B18' : '#FFFAF3'))
+  }
   var paint = function () {
     document.body.style.backgroundColor = color
     var bar = document.getElementById('top-chrome')
@@ -76,7 +82,8 @@
   var want = bare === '/top' ? routes.top : guideSlug ? routes.guide : null
   // The map route is the only first paint that needs the tile server, so only it warms that up.
   if (mapRoute) {
-    var tiles = [['preconnect', 'https://tiles.openfreemap.org'], ['preload', 'https://tiles.openfreemap.org/styles/positron'], ['preload', 'https://tiles.openfreemap.org/planet']]
+    var mapStyle = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'https://tiles.openfreemap.org/styles/dark' : 'https://tiles.openfreemap.org/styles/positron'
+    var tiles = [['preconnect', 'https://tiles.openfreemap.org'], ['preload', mapStyle], ['preload', 'https://tiles.openfreemap.org/planet']]
     for (var t = 0; t < tiles.length; t++) {
       var tile = document.createElement('link')
       tile.rel = tiles[t][0]

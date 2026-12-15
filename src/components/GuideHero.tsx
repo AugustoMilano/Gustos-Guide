@@ -38,7 +38,7 @@ export function GuideHero({
     if (photos.length === 3) break
   }
   return (
-    <div className="guide-hero relative mt-4 overflow-hidden bg-navy text-cream">
+    <div className="guide-hero relative mt-4 overflow-hidden bg-navy text-on-hero">
       {photos.length >= 2 ? (
         <div className="grid h-64 grid-cols-3 sm:h-80">
           <HeroPhoto url={photos[0].url ?? ''} sizes="(min-width: 640px) 520px, 66vw" className="col-span-2 h-full w-full object-cover" first onError={() => markFailed(photos[0].url)} />

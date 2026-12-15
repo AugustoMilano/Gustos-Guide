@@ -423,7 +423,7 @@ export function ExplorePage() {
               <li
                 key={place.id}
                 id={`explore-${place.id}`}
-                className={`explore-card relative border-2 bg-[#fffaf3] ${activeId === place.id ? 'is-hot border-coral' : 'border-ink'}`}
+                className={`explore-card relative border-2 bg-card ${activeId === place.id ? 'is-hot border-coral' : 'border-ink'}`}
                 aria-current={pinnedId === place.id ? 'true' : undefined}
                 onMouseEnter={() => setActiveId(place.id)}
                 onMouseLeave={() => setActiveId(pinnedId)}

@@ -29,11 +29,11 @@ export function Footer() {
     ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver and Boulder, Chicago, Nashville, Boston, or Pullman and Moscow.'
     : footerLine(city)
   return (
-    <footer className="site-footer on-navy mt-16 bg-navy text-cream">
+    <footer className="site-footer on-navy mt-16 bg-navy text-on-hero">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="font-serif text-6xl italic leading-none sm:text-8xl">Go eat.</p>
-          <p className="mt-4 max-w-md text-cream">
+          <p className="mt-4 max-w-md text-on-hero">
             {line}
           </p>
         </div>
@@ -50,7 +50,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-cream/20 px-4 py-4 text-sm">
+      <div className="border-t border-on-hero/20 px-4 py-4 text-sm">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2">
           <p>House notes, still being eaten through.</p>
           <p className="footer-legal flex flex-wrap gap-x-2">

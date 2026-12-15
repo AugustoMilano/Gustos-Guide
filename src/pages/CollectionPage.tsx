@@ -67,7 +67,7 @@ export function CollectionPage() {
         </div>
         <ul className="mt-4 space-y-3" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((item) => (
-            <li key={item} className="collection-skel flex items-center gap-3 border-2 border-ink/15 bg-[#fffaf3] p-3">
+            <li key={item} className="collection-skel flex items-center gap-3 border-2 border-ink/15 bg-card p-3">
               <div className="skeleton h-16 w-16 shrink-0" />
               <div className="flex-1 space-y-2">
                 <div className="skeleton h-5 w-3/4" />
@@ -188,7 +188,7 @@ export function CollectionPage() {
               <li
                 key={place.id}
                 id={`collection-${place.id}`}
-                className={`explore-card relative border-2 bg-[#fffaf3] ${activeId === place.id ? 'is-hot border-coral' : 'border-ink'}`}
+                className={`explore-card relative border-2 bg-card ${activeId === place.id ? 'is-hot border-coral' : 'border-ink'}`}
                 onMouseEnter={() => setActiveId(place.id)}
                 onMouseLeave={() => setActiveId((current) => (current === place.id ? null : current))}
               >

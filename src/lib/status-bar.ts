@@ -1,10 +1,43 @@
 import { cougArea, installCougEggs } from './coug.ts'
 
-/** Colors the iOS status bar to match the sticky header. Same values in dark mode: the header stays light. */
+/** Colors the iOS status bar to match the sticky header. Cream follows the active scheme; navy and Pullman crimson stay brand colors. */
 export const STATUS_NAVY = '#141F4D'
 export const STATUS_CREAM = '#FFFAF3'
+/** Header and status bar when the system scheme is dark and the bar is not on the navy hero. Matches --color-card. */
+export const STATUS_CREAM_DARK = '#1E1B18'
 /** Pullman, WA wears crimson instead of navy (Coug game days). */
 export const STATUS_CRIMSON = '#981E32'
+
+export function prefersDark() {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
+function themeScheme(media: string | null): 'light' | 'dark' | 'active' {
+  if (!media) return 'active'
+  if (media.includes('dark')) return 'dark'
+  if (media.includes('light')) return 'light'
+  return 'active'
+}
+
+/** Light and dark theme-color for a header tone. The painted bar uses the active one. */
+export function statusPair(tone: StatusBarTone): { light: string; dark: string } {
+  if (tone === 'navy' && syncArea() === 'pullman') return { light: STATUS_CRIMSON, dark: STATUS_CRIMSON }
+  if (tone === 'navy') return { light: STATUS_NAVY, dark: STATUS_NAVY }
+  return { light: STATUS_CREAM, dark: STATUS_CREAM_DARK }
+}
+
+export function statusColor(tone: StatusBarTone) {
+  const pair = statusPair(tone)
+  return prefersDark() ? pair.dark : pair.light
+}
+
+function metaColor(node: Element, tone: StatusBarTone) {
+  const pair = statusPair(tone)
+  const scheme = themeScheme(node.getAttribute('media'))
+  if (scheme === 'dark') return pair.dark
+  if (scheme === 'light') return pair.light
+  return prefersDark() ? pair.dark : pair.light
+}
 
 /** Marks the open area on <html> so region themes can scope their CSS. */
 export function syncArea(): string {
@@ -39,7 +72,7 @@ function paintTopChrome(color: string) {
 
 export function setStatusBar(tone: StatusBarTone) {
   if (typeof document === 'undefined') return
-  const color = tone === 'navy' ? (syncArea() === 'pullman' ? STATUS_CRIMSON : STATUS_NAVY) : STATUS_CREAM
+  const color = statusColor(tone)
   const root = document.documentElement
   const bar = document.querySelector('.site-header')
   const metas = document.querySelectorAll('meta[name="theme-color"]')
@@ -49,7 +82,7 @@ export function setStatusBar(tone: StatusBarTone) {
   const chromeColored = chrome instanceof HTMLElement && chrome.dataset.color === color
   let synced = root.dataset.status === tone && root.style.getPropertyValue('--status-bar') === color && barColored && bodyColored && chromeColored
   for (const node of metas) {
-    if (node.getAttribute('content') !== color) synced = false
+    if (node.getAttribute('content')?.toUpperCase() !== metaColor(node, tone).toUpperCase()) synced = false
   }
   if (synced) return
   root.dataset.status = tone
@@ -62,7 +95,7 @@ export function setStatusBar(tone: StatusBarTone) {
     bar.style.backdropFilter = 'none'
     bar.style.setProperty('-webkit-backdrop-filter', 'none')
   }
-  for (const node of metas) node.setAttribute('content', color)
+  for (const node of metas) node.setAttribute('content', metaColor(node, tone))
 }
 
 function toHex(color: string): string | null {
@@ -87,13 +120,15 @@ export function syncThemeColor() {
   if (!sameColor(root.style.backgroundColor, color)) root.style.backgroundColor = color
   if (document.body && !sameColor(document.body.style.backgroundColor, color)) document.body.style.backgroundColor = color
   paintTopChrome(color)
+  const tone: StatusBarTone = root.dataset.status === 'navy' ? 'navy' : 'cream'
   const fresh = color === lastThemeColor
   lastThemeColor = color
   for (const node of document.querySelectorAll('meta[name="theme-color"]')) {
-    if (fresh && node instanceof HTMLMetaElement && node.dataset.synced === '1' && node.content.toUpperCase() === color) continue
+    const nextColor = metaColor(node, tone)
+    if (fresh && node instanceof HTMLMetaElement && node.dataset.synced === '1' && node.content.toUpperCase() === nextColor.toUpperCase()) continue
     // Safari can ignore attribute edits on a live theme-color tag; re-insert a fresh node.
     const next = node.cloneNode() as HTMLMetaElement
-    next.setAttribute('content', color)
+    next.setAttribute('content', nextColor)
     next.dataset.synced = '1'
     node.replaceWith(next)
   }
@@ -119,5 +154,11 @@ export function watchThemeColor() {
   for (const type of ['scroll', 'resize', 'hashchange', 'popstate', 'pageshow']) {
     window.addEventListener(type, schedule, { passive: true })
   }
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+  scheme.addEventListener('change', () => {
+    const tone: StatusBarTone = document.documentElement.dataset.status === 'navy' ? 'navy' : 'cream'
+    setStatusBar(tone)
+    schedule()
+  })
   schedule()
 }

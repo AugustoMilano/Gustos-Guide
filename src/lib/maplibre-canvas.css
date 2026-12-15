@@ -28,13 +28,25 @@
 .maplibregl-ctrl-attrib {
   margin: 0 0 4px 4px;
   padding: 0 6px;
-  background: rgb(255 250 243 / 88%);
-  color: #181818;
+  background: rgb(var(--card-rgb, 255 250 243) / 88%);
+  color: var(--color-ink, #181818);
   font-size: 11px;
   line-height: 18px;
   pointer-events: auto;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: #141f4d;
+  color: var(--color-link, #141f4d);
+}
+
+/* Same override as index.css. Specificity is above Leaflet's own rule so a later leaflet.css cannot restore the white chip. */
+@media (prefers-color-scheme: dark) {
+  .leaflet-container .leaflet-control-attribution.leaflet-control {
+    background: var(--dock, rgb(18 16 14 / 92%));
+    color: var(--color-ink, #f4efe8);
+  }
+
+  .leaflet-container .leaflet-control-attribution.leaflet-control a {
+    color: var(--color-ink, #f4efe8);
+  }
 }

@@ -98,5 +98,5 @@ A button's width follows its grid cell, not its label. `.action-row` is `repeat(
 - Invent a Gusto's Score, a review, or a one-liner.
 - Show any outside rating except the Yelp line.
 - Recolor the Golden Fork tiers (gold with a pink gem, silver, bronze, navy and coral for 4–25).
-- Add a dark theme. `color-scheme` stays light.
+- Ship a second palette that ignores `prefers-color-scheme`. Dark mode follows the system scheme.
 - Size a badge from the words "Best of the best" or "Not yet rated".
