@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type TestInfo } from '@playwright/test'
+import { type Locator, type TestInfo } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 // Headless WebKit never settles tap targets, so the other specs force the click there too.
 const tap = (locator: Locator, info: TestInfo) =>

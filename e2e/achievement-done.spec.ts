@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 const catalog = JSON.parse(readFileSync(new URL('../src/content/index.json', import.meta.url), 'utf8')) as {
   guides: { slug: string }[]

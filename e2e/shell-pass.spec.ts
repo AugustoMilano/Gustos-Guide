@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 async function signIn(page: Page, name: string) {
   const direct = page.getByRole('button', { name: 'Sign in', exact: true })
