@@ -29,6 +29,7 @@ html {
   overflow-anchor: none;
   scroll-padding-top: calc(var(--header-offset) + var(--space-2));
   --header-offset: 5.25rem;
+  --header-pad: max(8px, env(safe-area-inset-top, 0px));
 
   /* 8px space scale. 4px is only for hairlines inside a control. */
   --space-1: 4px;
@@ -6074,6 +6075,23 @@ html[data-prerender][data-pre-region='sf'] { --header-offset: calc(87px + var(--
 html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(87px + var(--header-pad)); }
 @media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(134px + var(--header-pad)); } }
 @media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(191px + var(--header-pad)); } }
+
+/* Phone hero photo stays on the open header. These rules are not the live
+   --header-offset, which shrinks when the city row hides, and they follow the
+   viewport so a rotation does not wait for that row to open. */
+html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(79px + var(--header-pad)); }
+@media (max-width: 639px) { html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(131px + var(--header-pad)); } }
+html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(87px + var(--header-pad)); }
+@media (max-width: 719px) { html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
+html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(87px + var(--header-pad)); }
+@media (max-width: 1027px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
+@media (max-width: 783px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(181px + var(--header-pad)); } }
+@media (max-width: 647px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(233px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
+html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(87px + var(--header-pad)); }
+@media (max-width: 807px) { html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
 
 /* Static place hero (C1): status.js fills the photo once the place's own record lands, so the
    largest paint does not wait for the app. Same boxes as PlaceGallery > PhotoFrame. */
