@@ -318,6 +318,38 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "count": 4
     }
   ],
+  "boston": [
+    {
+      "slug": "bos-back-bay-south-end",
+      "title": "Back Bay & South End",
+      "count": 30
+    },
+    {
+      "slug": "bos-north-end",
+      "title": "North End",
+      "count": 17
+    },
+    {
+      "slug": "bos-downtown-beacon-hill",
+      "title": "Downtown & Beacon Hill",
+      "count": 24
+    },
+    {
+      "slug": "bos-seaport",
+      "title": "Seaport",
+      "count": 7
+    },
+    {
+      "slug": "bos-cambridge-somerville",
+      "title": "Cambridge & Somerville",
+      "count": 6
+    },
+    {
+      "slug": "bos-cocktails-bars",
+      "title": "Cocktails & Bars",
+      "count": 18
+    }
+  ],
   "pullman": [
     {
       "slug": "pul-game-day",

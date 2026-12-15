@@ -257,6 +257,7 @@ export function QuickScorePage() {
                   <option value="denver">Denver/Boulder</option>
                   <option value="chicago">Chicago</option>
                   <option value="nashville">Nashville</option>
+                  <option value="boston">Boston</option>
                   <option value="pullman">Pullman, WA</option>
                   <option value="moscow">Moscow, ID</option>
                 </select>

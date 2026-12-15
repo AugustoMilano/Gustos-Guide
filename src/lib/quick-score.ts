@@ -21,6 +21,7 @@ const CITY_ORDER = {
   denver: 13,
   chicago: 14,
   nashville: 15,
+  boston: 16,
 } as const satisfies Record<CityId, number>
 
 export function cityOf(place: { city?: string }): CityId {

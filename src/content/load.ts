@@ -19,6 +19,7 @@ const cityFiles: Record<string, () => Promise<string>> = {
   denver: () => import('./slim-city-denver.json?url').then((module) => module.default),
   chicago: () => import('./slim-city-chicago.json?url').then((module) => module.default),
   nashville: () => import('./slim-city-nashville.json?url').then((module) => module.default),
+  boston: () => import('./slim-city-boston.json?url').then((module) => module.default),
   pullman: () => import('./slim-city-pullman.json?url').then((module) => module.default),
   moscow: () => import('./slim-city-moscow.json?url').then((module) => module.default),
 }
@@ -210,6 +211,7 @@ const placeLoaders = {
   denver: () => import('./denver.json').then((module) => placeRecord((module.default as RegionFile).places)),
   chicago: () => import('./chicago.json').then((module) => placeRecord((module.default as RegionFile).places)),
   nashville: () => import('./nashville.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  boston: () => import('./boston.json').then((module) => placeRecord((module.default as RegionFile).places)),
   pullman: () => import('./palouse.json').then((module) => placeRecord((module.default as RegionFile).places)),
 }
 
@@ -225,6 +227,7 @@ const guideLoaders = {
   denver: () => import('./denver.json').then((module) => (module.default as RegionFile).guides),
   chicago: () => import('./chicago.json').then((module) => (module.default as RegionFile).guides),
   nashville: () => import('./nashville.json').then((module) => (module.default as RegionFile).guides),
+  boston: () => import('./boston.json').then((module) => (module.default as RegionFile).guides),
   pullman: () => import('./palouse.json').then((module) => (module.default as RegionFile).guides),
 }
 

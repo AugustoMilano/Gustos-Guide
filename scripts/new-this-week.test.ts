@@ -59,7 +59,7 @@ assert.deepEqual(newThisWeek([p('a'), p('b')], TODAY).places, [])
 const files: [string, (doc: any) => any[]][] = [
   ['places', (doc) => Object.values(doc)],
   ['index', (doc) => doc.places],
-  ...['eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'palouse'].map((name): [string, (doc: any) => any[]] => [name, (doc) => doc.places]),
+  ...['eastside', 'la', 'sf', 'sd', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'palouse'].map((name): [string, (doc: any) => any[]] => [name, (doc) => doc.places]),
 ]
 const ledger = json('../data/added-on-ledger-2026-12-14.json')
 const dayById = new Map<string, { addedOn: string; commit: string }>(ledger.places.map((row: { id: string; addedOn: string; commit: string }) => [row.id, row]))

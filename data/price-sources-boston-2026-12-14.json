@@ -1,0 +1,852 @@
+{
+  "checkedAt": "2026-12-14",
+  "method": "Apple Maps place-page PRICE_RANGE (1-4) first; Google Places priceLevel (1=$ .. 4=$$$$) when Apple has none. Left blank when neither has one. No estimates.",
+  "places": [
+    {
+      "id": "krasi",
+      "name": "Krasi",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16201799692225485698",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "tatte-bakery-and-cafe",
+      "name": "Tatte Bakery and Cafe",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ4TN6r5B744kR0NyN-spvs3c",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ4TN6r5B744kR0NyN-spvs3c): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "sunny-girl",
+      "name": "Sunny Girl",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJDfKYHxhx44kRn5tN5e2OhVU",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJDfKYHxhx44kRn5tN5e2OhVU): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "eataly-boston",
+      "name": "Eataly",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15313722909103149408",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "als-state-street-cafe",
+      "name": "Al's State Street Cafe",
+      "city": "boston",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4571528040312149090",
+      "evidence": "Apple Maps place page PRICE_RANGE score 1 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "zuma-boston",
+      "name": "Zuma",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJw3ETSpl744kRC5dtxe0bukY",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJw3ETSpl744kRC5dtxe0bukY): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "bar-vlaha",
+      "name": "Bar Vlaha",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11954039021847293976",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "the-bebop",
+      "name": "The Bebop",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3054023730473895420",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "wa-shin",
+      "name": "Wa Shin",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ2Tp-EGR744kRmfemBPwk9Vk",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ2Tp-EGR744kRmfemBPwk9Vk): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "brewers-fork",
+      "name": "Brewer's Fork",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJEyReRvFw44kRnztp30gCLeM",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJEyReRvFw44kRnztp30gCLeM): priceLevel PRICE_LEVEL_MODERATE, range 20-30 USD"
+    },
+    {
+      "id": "galleria-umberto-rosticceria",
+      "name": "Galleria Umberto Rosticceria",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJbyGIIYlw44kRgPsk38Af8pU",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJbyGIIYlw44kRgPsk38Af8pU): priceLevel PRICE_LEVEL_INEXPENSIVE, range 1-10 USD"
+    },
+    {
+      "id": "giacomos-ristorante",
+      "name": "Giacomo's Ristorante",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJKRXowbtz44kRORvv6Mx_MDw",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJKRXowbtz44kRORvv6Mx_MDw): priceLevel PRICE_LEVEL_MODERATE, range 20-60 USD"
+    },
+    {
+      "id": "backbar",
+      "name": "backbar",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJxdjhActw44kRUrSIrEPktdc",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJxdjhActw44kRUrSIrEPktdc): priceLevel PRICE_LEVEL_MODERATE, range 30-40 USD"
+    },
+    {
+      "id": "lenox-sophia",
+      "name": "Lenox Sophia",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJpVXCDfl744kRT4AXE69Puw0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJpVXCDfl744kRT4AXE69Puw0): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "buttermilk-bourbon",
+      "name": "Buttermilk & Bourbon",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJN_AW9wt644kRqBK2oztOokI",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJN_AW9wt644kRqBK2oztOokI): priceLevel PRICE_LEVEL_MODERATE, range 20-40 USD"
+    },
+    {
+      "id": "caffe-vittoria",
+      "name": "Caffé Vittoria",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJZw_RIolw44kRkWTqTEB5d_4",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJZw_RIolw44kRkWTqTEB5d_4): priceLevel PRICE_LEVEL_MODERATE, range 10-20 USD"
+    },
+    {
+      "id": "bardos-bar-pizza",
+      "name": "Bardo's Bar Pizza",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJrco8FtF744kRm5R3hJcFIss",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJrco8FtF744kRm5R3hJcFIss): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "mooo",
+      "name": "Mooo....",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=12209821740763945918",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "mike-pattys",
+      "name": "Mike & Patty’s",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7937563037251934820",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "long-bar-and-terrace",
+      "name": "Long Bar and Terrace",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ_UL5Pbh744kRKijJON4U710",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ_UL5Pbh744kRKijJON4U710): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "moxies",
+      "name": "Moxies",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17498252429267900201",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "the-friendly-toast",
+      "name": "The Friendly Toast",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ8V9mMnN644kRpeZLuoShwNg",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ8V9mMnN644kRpeZLuoShwNg): priceLevel PRICE_LEVEL_MODERATE, range 20-30 USD"
+    },
+    {
+      "id": "pammys",
+      "name": "Pammy's",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJC35Yf1B344kRAg1CTTMsPU8",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJC35Yf1B344kRAg1CTTMsPU8): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "mooncusser",
+      "name": "Mooncusser",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11454201541939865648",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "carmelinas",
+      "name": "Carmelina's",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJCTK0bYlw44kRZYlFMM9e3jg",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJCTK0bYlw44kRZYlFMM9e3jg): priceLevel PRICE_LEVEL_MODERATE, range 30-60 USD"
+    },
+    {
+      "id": "silver-dove-afternoon-tea",
+      "name": "Silver Dove Afternoon Tea",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5791692895937752211",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "prima",
+      "name": "Prima",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJEU121HZx44kRCj6Kq9xcz5s",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJEU121HZx44kRCj6Kq9xcz5s): priceLevel PRICE_LEVEL_EXPENSIVE, range 40-100 USD"
+    },
+    {
+      "id": "bovas-bakery",
+      "name": "Bova's Bakery",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJSQ-HS4lw44kRA0iC6zNgsbU",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJSQ-HS4lw44kRA0iC6zNgsbU): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "kava-neo-taverna",
+      "name": "KAVA neo-taverna",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJrSIPVWx644kRN4cErNjHLME",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJrSIPVWx644kRN4cErNjHLME): priceLevel PRICE_LEVEL_EXPENSIVE, range 30-90 USD"
+    },
+    {
+      "id": "contessa",
+      "name": "Contessa",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=16404246017210545055",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "the-wig-shop",
+      "name": "The Wig Shop",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJH3npKJ1w44kR_dYvt0jLaCs",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJH3npKJ1w44kR_dYvt0jLaCs): priceLevel PRICE_LEVEL_MODERATE, range 20-60 USD"
+    },
+    {
+      "id": "saigon-babylon",
+      "name": "Saigon Babylon",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJJfNY00p344kRnW7YLC-lDc0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJJfNY00p344kRnW7YLC-lDc0): priceLevel PRICE_LEVEL_EXPENSIVE, range 30-80 USD"
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "city": "boston",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17627266600290352351",
+      "evidence": "Apple Maps place page PRICE_RANGE score 1 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "trifecta",
+      "name": "Trifecta",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9269957980481269828",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "bleacher-bar",
+      "name": "Bleacher Bar",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=7083150810235506397",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "flour-bakery-cafe",
+      "name": "Flour Bakery + Café",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJSwPckXZ744kRg647eCPJRRA",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJSwPckXZ744kRg647eCPJRRA): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "kured",
+      "name": "Kured",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJsbWDMl1x44kRoiL61nQmB1w",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJsbWDMl1x44kRoiL61nQmB1w): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "spy-bar",
+      "name": "Spy Bar",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJy_92UwB744kR-k4X9l_ipXA",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJy_92UwB744kR-k4X9l_ipXA): priceLevel PRICE_LEVEL_MODERATE, range 10-60 USD"
+    },
+    {
+      "id": "neptune-oyster",
+      "name": "Neptune Oyster",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJCe7kLY9w44kR55gvVv3g8zs",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJCe7kLY9w44kR55gvVv3g8zs): priceLevel PRICE_LEVEL_EXPENSIVE, range 40-100 USD"
+    },
+    {
+      "id": "the-daily-catch",
+      "name": "The Daily Catch",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14530885266601585615",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "lolita-tequila-bar",
+      "name": "Lolita Tequila Bar",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ0VQFcQx644kR9HL-L98mUFY",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ0VQFcQx644kR9HL-L98mUFY): priceLevel PRICE_LEVEL_EXPENSIVE, range 20-70 USD"
+    },
+    {
+      "id": "cafe-sauvage",
+      "name": "Café Sauvage",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15174210739950472458",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "o-ya",
+      "name": "o ya",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6315062042915398765",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "the-tam",
+      "name": "The Tam",
+      "city": "boston",
+      "price": 1,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=4316001081871288496",
+      "evidence": "Apple Maps place page PRICE_RANGE score 1 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "high-street-place-food-hall",
+      "name": "High Street Place Food Hall",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJnb_EVuVx44kR8yQp-gomBrQ",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJnb_EVuVx44kR8yQp-gomBrQ): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "select-oyster-bar",
+      "name": "Select Oyster Bar",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=5817984570758147028",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "comfort-kitchen",
+      "name": "Comfort Kitchen",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=14681727633207697974",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "rare-steakhouse",
+      "name": "Rare Steakhouse",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3526915817835741855",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "blank-street",
+      "name": "Blank Street",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6449188038542104569",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "serene-republic-of-venice",
+      "name": "Serene Republic of Venice",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJpSjEwhZ644kRUk-NlLAlxmk",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJpSjEwhZ644kRUk-NlLAlxmk): priceLevel PRICE_LEVEL_EXPENSIVE, range 50-100 USD"
+    },
+    {
+      "id": "grill-23-bar",
+      "name": "Grill 23 & Bar",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13719511992460229335",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "f1-arcade",
+      "name": "F1 Arcade",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJEb5_VTBx44kRwkSBAbxDeX0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJEb5_VTBx44kRwkSBAbxDeX0): priceLevel PRICE_LEVEL_EXPENSIVE, range 20-70 USD"
+    },
+    {
+      "id": "sarma",
+      "name": "Sarma",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13365421912107789711",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "fox-the-knife",
+      "name": "Fox & the Knife",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=18111153211321280485",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "la-famiglia-giorgios",
+      "name": "La Famiglia Giorgio's",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJv7k_M4lw44kRuVhaTg8i9UQ",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJv7k_M4lw44kRuVhaTg8i9UQ): priceLevel PRICE_LEVEL_MODERATE, range 20-30 USD"
+    },
+    {
+      "id": "florina-pizzeria-paninoteca",
+      "name": "Florina Pizzeria & Paninoteca",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ2ZnBFptw44kR9hxjPS25PTY",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ2ZnBFptw44kR9hxjPS25PTY): priceLevel PRICE_LEVEL_INEXPENSIVE, range 1-20 USD"
+    },
+    {
+      "id": "the-paramount",
+      "name": "The Paramount",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15898459754270423842",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "greco",
+      "name": "Greco",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=2294118881294847821",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "la-padrona",
+      "name": "La Padrona",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJd9JNGBR744kRUy2_3Oktr-k",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJd9JNGBR744kRUy2_3Oktr-k): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    },
+    {
+      "id": "the-red-fox",
+      "name": "The Red Fox",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9762397696169577020",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "modern-underground-bar-grill",
+      "name": "Modern Underground Bar & Grill",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13862917924226972316",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "lukes-lobster-downtown-crossing",
+      "name": "Luke's Lobster Downtown Crossing",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=1796603103695963155",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "felipes-taqueria",
+      "name": "Felipe's Taqueria",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJIZZdOEJdXEAR6RG1ashN1lo",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJIZZdOEJdXEAR6RG1ashN1lo): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "crescent-ridge",
+      "name": "Crescent Ridge",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9662586102333406411",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=11105442091103919055",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "capri",
+      "name": "Capri",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ-8xRWQ5744kRZPEb34f88yk",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ-8xRWQ5744kRZPEb34f88yk): priceLevel PRICE_LEVEL_EXPENSIVE, range 50-100 USD"
+    },
+    {
+      "id": "james-hook-co",
+      "name": "James Hook & Co",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15279051669514100108",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4"
+    },
+    {
+      "id": "mida",
+      "name": "MIDA",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10772999450724962804",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "bell-in-hand-tavern",
+      "name": "Bell In Hand Tavern",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJHTF784Vw44kRgfkpGmXBtic",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJHTF784Vw44kRgfkpGmXBtic): priceLevel PRICE_LEVEL_MODERATE, range 20-30 USD"
+    },
+    {
+      "id": "temple-records",
+      "name": "Temple Records",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ3zLtMABx44kRyiiuwVkly_o",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ3zLtMABx44kRyiiuwVkly_o): priceLevel PRICE_LEVEL_EXPENSIVE, range 30-70 USD"
+    },
+    {
+      "id": "lorettas-last-call",
+      "name": "Loretta's Last Call",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6120895877070430204",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "popup-bagels-boston",
+      "name": "PopUp Bagels",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJBzWafpxx44kRyujzGGVmCnA",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJBzWafpxx44kRyujzGGVmCnA): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "amorino-boston",
+      "name": "Amorino",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=9870427295242691562",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4"
+    },
+    {
+      "id": "lakon-paris-patisserie",
+      "name": "Lakon Paris Patisserie",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJsSyyTgBx44kRlbadkHtFumI",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJsSyyTgBx44kRlbadkHtFumI): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "yume-wo-katare",
+      "name": "Yume Wo Katare",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJh4Imcz1344kRHbnltAwgLwI",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJh4Imcz1344kRHbnltAwgLwI): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "tonino",
+      "name": "Tonino",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJuQKfotF544kRwkLbQTz4oI8",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJuQKfotF544kRwkLbQTz4oI8): priceLevel PRICE_LEVEL_EXPENSIVE, range 40-90 USD"
+    },
+    {
+      "id": "tony-elaines",
+      "name": "Tony & Elaine's",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=124622393119745317",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "j-j-foleys-cafe",
+      "name": "J.J. Foley's Cafe",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=8339148991430557681",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_MODERATE"
+    },
+    {
+      "id": "bar-volpe",
+      "name": "Bar Volpe",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=13932539950382928807",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "levain-bakery-boston",
+      "name": "Levain Bakery",
+      "city": "boston",
+      "price": 2,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15585718917359738194",
+      "evidence": "Apple Maps place page PRICE_RANGE score 2 of 4; Google Places also lists priceLevel PRICE_LEVEL_INEXPENSIVE"
+    },
+    {
+      "id": "boston-sail-loft",
+      "name": "Boston Sail Loft",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJKz7ENohw44kR-Aq6LJoK9Sg",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJKz7ENohw44kR-Aq6LJoK9Sg): priceLevel PRICE_LEVEL_MODERATE, range 20-60 USD"
+    },
+    {
+      "id": "lincoln-tavern-restaurant",
+      "name": "Lincoln Tavern & Restaurant",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ6UDUh4l644kR9-SSfd-2yIk",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJ6UDUh4l644kR9-SSfd-2yIk): priceLevel PRICE_LEVEL_MODERATE, range 20-50 USD"
+    },
+    {
+      "id": "the-capital-grille-boston",
+      "name": "The Capital Grille",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15994651964592739571",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "row-34",
+      "name": "Row 34",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=15397591545189112047",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "greystone",
+      "name": "Greystone",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJUb3MF3J744kROcJs5HaNqN0",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJUb3MF3J744kROcJs5HaNqN0): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "1928-beacon-hill",
+      "name": "1928 Beacon Hill",
+      "city": "boston",
+      "price": 4,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=17312881588414887430",
+      "evidence": "Apple Maps place page PRICE_RANGE score 4 of 4"
+    },
+    {
+      "id": "yvonnes",
+      "name": "Yvonne's",
+      "city": "boston",
+      "price": 3,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJWceaK4Nw44kR3HDuPVX0acU",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJWceaK4Nw44kR3HDuPVX0acU): priceLevel PRICE_LEVEL_EXPENSIVE, range 50-100 USD"
+    },
+    {
+      "id": "yankee-lobster-co",
+      "name": "Yankee Lobster Co.",
+      "city": "boston",
+      "price": 2,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJbUFKb51644kR5AJ7c58g1JQ",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJbUFKb51644kR5AJ7c58g1JQ): priceLevel PRICE_LEVEL_MODERATE, range 20-50 USD"
+    },
+    {
+      "id": "ramsays-kitchen-by-gordon-ramsay",
+      "name": "Ramsay's Kitchen by Gordon Ramsay",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=6209730925545670567",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "rooftop-at-the-envoy",
+      "name": "Rooftop at The Envoy",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=3929723211550886268",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_VERY_EXPENSIVE"
+    },
+    {
+      "id": "regina-pizzeria",
+      "name": "Regina Pizzeria",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJb4wUsI5w44kRnERe7ywQaJA",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJb4wUsI5w44kRnERe7ywQaJA): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "bakey",
+      "name": "Bakey",
+      "city": "boston",
+      "price": 1,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJkQfdS31x44kRdGjEOB55XUY",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJkQfdS31x44kRdGjEOB55XUY): priceLevel PRICE_LEVEL_INEXPENSIVE, range 10-20 USD"
+    },
+    {
+      "id": "toro",
+      "name": "Toro",
+      "city": "boston",
+      "price": 3,
+      "source": "Apple Maps",
+      "url": "https://maps.apple.com/place?auid=10790991778495753381",
+      "evidence": "Apple Maps place page PRICE_RANGE score 3 of 4; Google Places also lists priceLevel PRICE_LEVEL_EXPENSIVE"
+    },
+    {
+      "id": "three-1-one",
+      "name": "Three 1 One",
+      "city": "boston",
+      "price": 4,
+      "source": "Google Places",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJnWDc3Bh744kRdAPopyBzyVk",
+      "evidence": "Google Places (https://www.google.com/maps/place/?q=place_id:ChIJnWDc3Bh744kRdAPopyBzyVk): priceLevel PRICE_LEVEL_VERY_EXPENSIVE, range 100-+ USD"
+    }
+  ]
+}

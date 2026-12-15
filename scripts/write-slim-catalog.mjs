@@ -94,7 +94,7 @@ function guideRow(guide) {
   ]
 }
 
-const CITY_ORDER = ['seattle', 'eastside', 'la', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'pullman', 'moscow']
+const CITY_ORDER = ['seattle', 'eastside', 'la', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman', 'moscow']
 
 function cityOfPlace(row) {
   return row[3] || 'seattle'
@@ -110,7 +110,7 @@ export function buildSlimParts() {
   const la = read('la.json')
   const sf = read('sf.json')
   const sd = read('sd.json')
-  const added = ['vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'palouse.json'].map(read)
+  const added = ['vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'boston.json', 'palouse.json'].map(read)
   const places = index.places.map(placeRow)
   for (const file of [eastside, la, sf, sd, ...added]) {
     for (const place of file.places) places.push(placeRow(place))

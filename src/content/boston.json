@@ -1,0 +1,5224 @@
+{
+  "updatedAt": "2026-12-14",
+  "places": [
+    {
+      "id": "krasi",
+      "city": "boston",
+      "name": "Krasi",
+      "neighborhood": "Back Bay",
+      "address": "48 Gloucester St, Boston, MA 02115",
+      "lat": 42.348684,
+      "lng": -71.0840593,
+      "cuisine": [
+        "Wine"
+      ],
+      "placeType": "bar",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.348684,-71.0840593&q=Krasi",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16201799692225485698",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "16201799692225485698",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Wine at Krasi",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 536-0230",
+      "website": "https://krasiboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "tatte-bakery-and-cafe",
+      "city": "boston",
+      "name": "Tatte Bakery and Cafe",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "160 Massachusetts Ave, Boston, MA  02115",
+      "lat": 42.346029,
+      "lng": -71.0869223,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "cafe",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.346029,-71.0869223&q=Tatte%20Bakery%20and%20Cafe",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6551445746346064624",
+      "guideSlugs": [
+        "bos-coffee-sweets"
+      ],
+      "muid": "6551445746346064624",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Tatte Bakery and Cafe",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 655-7800",
+      "website": "http://tattebakery.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "sunny-girl",
+      "city": "boston",
+      "name": "Sunny Girl",
+      "neighborhood": "North End",
+      "address": "252 Commercial St, Boston, MA  02109",
+      "lat": 42.3639876,
+      "lng": -71.0513745,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3639876,-71.0513745&q=Sunny%20Girl",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3487113390552839798",
+      "guideSlugs": [
+        "bos-north-end"
+      ],
+      "muid": "3487113390552839798",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at Sunny Girl",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 277-0356",
+      "website": "https://www.sunnygirlboston.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "eataly-boston",
+      "city": "boston",
+      "name": "Eataly",
+      "neighborhood": "Back Bay",
+      "address": "800 Boylston St, Boston, MA 02199",
+      "lat": 42.3480372,
+      "lng": -71.0830795,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3480372,-71.0830795&q=Eataly",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15313722909103149408",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "15313722909103149408",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Eataly",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 807-7300",
+      "website": "https://www.eataly.com/us_en/stores/boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "als-state-street-cafe",
+      "city": "boston",
+      "name": "Al's State Street Cafe",
+      "neighborhood": "Downtown",
+      "address": "114 State St, Boston, MA  02109",
+      "lat": 42.3592713,
+      "lng": -71.0548738,
+      "cuisine": [
+        "Cafe"
+      ],
+      "placeType": "cafe",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3592713,-71.0548738&q=Al's%20State%20Street%20Cafe",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4571528040312149090",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-coffee-sweets"
+      ],
+      "muid": "4571528040312149090",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cafe at Al's State Street Cafe",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 720-5555",
+      "website": "https://alscafes.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "trillium",
+      "city": "boston",
+      "name": "Trillium",
+      "neighborhood": "Seaport",
+      "address": "50 Thomson Pl, Boston, MA 02210",
+      "lat": 42.3519277,
+      "lng": -71.0472241,
+      "cuisine": [
+        "Brewery"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3519277,-71.0472241&q=Trillium",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2333896107089483573",
+      "guideSlugs": [
+        "bos-cocktails-bars",
+        "bos-seaport"
+      ],
+      "muid": "2333896107089483573",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brewery at Trillium",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 449-0083",
+      "website": "https://trilliumbrewing.com/pages/fort-point",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "zuma-boston",
+      "city": "boston",
+      "name": "Zuma",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "1 Dalton St, Boston, MA  02115",
+      "lat": 42.3458524,
+      "lng": -71.0841551,
+      "cuisine": [
+        "Japanese"
+      ],
+      "placeType": "bar",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3458524,-71.0841551&q=Zuma",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13770739450061773963",
+      "guideSlugs": [],
+      "muid": "13770739450061773963",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Japanese at Zuma",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 449-2500",
+      "website": "https://zumarestaurant.com/locations/boston/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bar-vlaha",
+      "city": "boston",
+      "name": "Bar Vlaha",
+      "neighborhood": "Brookline",
+      "address": "1653 Beacon St, Brookline, MA 02445",
+      "lat": 42.3387317,
+      "lng": -71.1365058,
+      "cuisine": [
+        "Greek"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3387317,-71.1365058&q=Bar%20Vlaha",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11954039021847293976",
+      "guideSlugs": [],
+      "muid": "11954039021847293976",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Greek at Bar Vlaha",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 906-8556",
+      "website": "https://www.barvlaha.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mamma-maria",
+      "city": "boston",
+      "name": "Mamma Maria",
+      "neighborhood": "North End",
+      "address": "3 North Square, Boston, MA  02113",
+      "lat": 42.3640457,
+      "lng": -71.0533261,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3640457,-71.0533261&q=Mamma%20Maria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9300574297828925242",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "9300574297828925242",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Mamma Maria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 523-0077",
+      "website": "https://www.mammamaria.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-bebop",
+      "city": "boston",
+      "name": "The Bebop",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "1116 Boylston St, Boston, MA 02215",
+      "lat": 42.346738,
+      "lng": -71.0887903,
+      "cuisine": [
+        "Pub"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.346738,-71.0887903&q=The%20Bebop",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3054023730473895420",
+      "guideSlugs": [
+        "bos-cocktails-bars"
+      ],
+      "muid": "3054023730473895420",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pub at The Bebop",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 250-4641",
+      "website": "https://www.thebebopboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "wa-shin",
+      "city": "boston",
+      "name": "Wa Shin",
+      "neighborhood": "Bay Village",
+      "address": "222 Stuart St, Boston, MA 02116",
+      "lat": 42.3503842,
+      "lng": -71.06843,
+      "cuisine": [
+        "Sushi"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3503842,-71.06843&q=Wa%20Shin",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13153187763326272612",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "13153187763326272612",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Wa Shin",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 289-9290",
+      "website": "https://washinboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "brewers-fork",
+      "city": "boston",
+      "name": "Brewer's Fork",
+      "neighborhood": "Charlestown",
+      "address": "7 Moulton St, Charlestown, MA 02129",
+      "lat": 42.3767033,
+      "lng": -71.0564885,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3767033,-71.0564885&q=Brewer's%20Fork",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2804195450811872922",
+      "guideSlugs": [],
+      "muid": "2804195450811872922",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Brewer's Fork",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 337-5703",
+      "website": "https://www.facebook.com/BrewersForkCharlestown",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "galleria-umberto-rosticceria",
+      "city": "boston",
+      "name": "Galleria Umberto Rosticceria",
+      "neighborhood": "North End",
+      "address": "289 Hanover St, Boston, MA  02113",
+      "lat": 42.363815,
+      "lng": -71.054298,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.363815,-71.054298&q=Galleria%20Umberto%20Rosticceria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3003627381570977175",
+      "guideSlugs": [
+        "bos-north-end"
+      ],
+      "muid": "3003627381570977175",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Galleria Umberto Rosticceria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-5709",
+      "website": "https://www.facebook.com/Umberto-Galleria-121498671193473",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "giacomos-ristorante",
+      "city": "boston",
+      "name": "Giacomo's Ristorante",
+      "neighborhood": "North End",
+      "address": "355 Hanover St, Boston, MA 02116",
+      "lat": 42.364615,
+      "lng": -71.0535062,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.364615,-71.0535062&q=Giacomo's%20Ristorante",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4190556979474402739",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "4190556979474402739",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Giacomo's Ristorante",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 523-9026",
+      "website": "https://www.giacomosboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "backbar",
+      "city": "boston",
+      "name": "backbar",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "7 Sanborn Ct, Somerville, MA 02143",
+      "lat": 42.379943,
+      "lng": -71.09442,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.379943,-71.09442&q=backbar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14781806309593475029",
+      "guideSlugs": [
+        "bos-cocktails-bars",
+        "bos-cambridge-somerville"
+      ],
+      "muid": "14781806309593475029",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at backbar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 249-3522",
+      "website": "https://www.facebook.com/backbarunion/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "taiyaki-nyc-boston",
+      "city": "boston",
+      "name": "Taiyaki NYC",
+      "neighborhood": "South Boston",
+      "address": "119 Seaport Blvd, Unit B",
+      "lat": 42.3509009,
+      "lng": -71.0447323,
+      "cuisine": [
+        "Ice cream"
+      ],
+      "placeType": "dessert",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3509009,-71.0447323&q=Taiyaki%20NYC",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15022112580396015268",
+      "guideSlugs": [
+        "bos-coffee-sweets"
+      ],
+      "muid": "15022112580396015268",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Ice cream at Taiyaki NYC",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 531-3514",
+      "website": "https://taiyakinyc.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lenox-sophia",
+      "city": "boston",
+      "name": "Lenox Sophia",
+      "neighborhood": "South Boston",
+      "address": "87 A St, South Boston, MA 02127",
+      "lat": 42.3424356,
+      "lng": -71.0546366,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3424356,-71.0546366&q=Lenox%20Sophia",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14344595367342374057",
+      "guideSlugs": [],
+      "muid": "14344595367342374057",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Lenox Sophia",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 597-2170",
+      "website": "https://www.lenoxsophia.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "buttermilk-bourbon",
+      "city": "boston",
+      "name": "Buttermilk & Bourbon",
+      "neighborhood": "Back Bay",
+      "address": "160 Commonwealth Ave, Boston, MA  02116",
+      "lat": 42.3513389,
+      "lng": -71.0783887,
+      "cuisine": [
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3513389,-71.0783887&q=Buttermilk%20%26%20Bourbon",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7857073508828901326",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "7857073508828901326",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Southern at Buttermilk & Bourbon",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 266-1122",
+      "website": "https://www.buttermilkbourbon.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "caffe-vittoria",
+      "city": "boston",
+      "name": "Caffé Vittoria",
+      "neighborhood": "North End",
+      "address": "290-296 Hanover St, Boston, MA 02113",
+      "lat": 42.3640997,
+      "lng": -71.0543432,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3640997,-71.0543432&q=Caff%C3%A9%20Vittoria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=750108248438005736",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "750108248438005736",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Caffé Vittoria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-7606",
+      "website": "https://www.caffevittoria.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bardos-bar-pizza",
+      "city": "boston",
+      "name": "Bardo's Bar Pizza",
+      "neighborhood": "South Boston",
+      "address": "10 Old Colony Ave, South Boston, MA 02127",
+      "lat": 42.337666,
+      "lng": -71.0565233,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.337666,-71.0565233&q=Bardo's%20Bar%20Pizza",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6689268116747250122",
+      "guideSlugs": [],
+      "muid": "6689268116747250122",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Bardo's Bar Pizza",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (781) 951-2029",
+      "website": "https://www.bardospizza.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mooo",
+      "city": "boston",
+      "name": "Mooo....",
+      "neighborhood": "Beacon Hill",
+      "address": "15 Beacon St, Boston, MA  02108",
+      "lat": 42.3582868,
+      "lng": -71.0620105,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3582868,-71.0620105&q=Mooo....",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12209821740763945918",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "12209821740763945918",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at Mooo....",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 670-2515",
+      "website": "https://www.mooorestaurant.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mike-pattys",
+      "city": "boston",
+      "name": "Mike & Patty’s",
+      "neighborhood": "Downtown",
+      "address": "12 Church St, Boston, MA  02116",
+      "lat": 42.3484966,
+      "lng": -71.0679245,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3484966,-71.0679245&q=Mike%20%26%20Patty%E2%80%99s",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7937563037251934820",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "7937563037251934820",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at Mike & Patty’s",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 423-3447",
+      "website": "https://www.mikeandpattys.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "long-bar-and-terrace",
+      "city": "boston",
+      "name": "Long Bar and Terrace",
+      "neighborhood": "Back Bay",
+      "address": "40 Trinity Pl, Boston, MA  02116",
+      "lat": 42.3485468,
+      "lng": -71.0747653,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3485468,-71.0747653&q=Long%20Bar%20and%20Terrace",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9852327901352297332",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "9852327901352297332",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Long Bar and Terrace",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 589-1402",
+      "website": "https://www.raffles.com/boston/dining/long-bar-and-terrace/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "moxies",
+      "city": "boston",
+      "name": "Moxies",
+      "neighborhood": "Seaport",
+      "address": "899 Congress St, Boston, MA  02210",
+      "lat": 42.3478481,
+      "lng": -71.0373187,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3478481,-71.0373187&q=Moxies",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17498252429267900201",
+      "guideSlugs": [
+        "bos-seaport"
+      ],
+      "muid": "17498252429267900201",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Moxies",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 580-3040",
+      "website": "https://moxies.com/restaurants/boston-seaport",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-friendly-toast",
+      "city": "boston",
+      "name": "The Friendly Toast",
+      "neighborhood": "Back Bay",
+      "address": "35 Stanhope Street,, Back Bay, MA 02116",
+      "lat": 42.3484006,
+      "lng": -71.0732176,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3484006,-71.0732176&q=The%20Friendly%20Toast",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9336983312653609812",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "9336983312653609812",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at The Friendly Toast",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 456-7849",
+      "website": "https://www.thefriendlytoast.com/back-bay-boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "pammys",
+      "city": "boston",
+      "name": "Pammy's",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "928 Massachusetts Ave, Cambridge, MA 02139",
+      "lat": 42.3683921,
+      "lng": -71.1091863,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3683921,-71.1091863&q=Pammy's",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5132598593199746352",
+      "guideSlugs": [
+        "bos-cambridge-somerville"
+      ],
+      "muid": "5132598593199746352",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Pammy's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 945-1761",
+      "website": "https://pammyscambridge.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mooncusser",
+      "city": "boston",
+      "name": "Mooncusser",
+      "neighborhood": "Back Bay",
+      "address": "304 Stuart St, Boston, MA 02116",
+      "lat": 42.3498409,
+      "lng": -71.0705794,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3498409,-71.0705794&q=Mooncusser",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11454201541939865648",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-seafood"
+      ],
+      "muid": "11454201541939865648",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Mooncusser",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 917-5193",
+      "website": "https://www.mooncusserboston.com/location/mooncusser-fish-house/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "carmelinas",
+      "city": "boston",
+      "name": "Carmelina's",
+      "neighborhood": "North End",
+      "address": "307 Hanover St, Boston, MA  02113",
+      "lat": 42.3639183,
+      "lng": -71.0542001,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3639183,-71.0542001&q=Carmelina's",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=650713044665906860",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "650713044665906860",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Carmelina's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 742-0020",
+      "website": "https://carmelinasboston.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "silver-dove-afternoon-tea",
+      "city": "boston",
+      "name": "Silver Dove Afternoon Tea",
+      "neighborhood": "Downtown",
+      "address": "24 Tremont St, Boston, MA  02108",
+      "lat": 42.3586887,
+      "lng": -71.0596906,
+      "cuisine": [
+        "Tea"
+      ],
+      "placeType": "cafe",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3586887,-71.0596906&q=Silver%20Dove%20Afternoon%20Tea",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5791692895937752211",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-coffee-sweets"
+      ],
+      "muid": "5791692895937752211",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Tea at Silver Dove Afternoon Tea",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 391-7259",
+      "website": "https://silverdovetea.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "prima",
+      "city": "boston",
+      "name": "Prima",
+      "neighborhood": "Charlestown",
+      "address": "10 City Square, Boston, MA 02129",
+      "lat": 42.3723092,
+      "lng": -71.0616673,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3723092,-71.0616673&q=Prima",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10644801790296382956",
+      "guideSlugs": [
+        "bos-italian"
+      ],
+      "muid": "10644801790296382956",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Prima",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 804-7400",
+      "website": "https://www.primaboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bovas-bakery",
+      "city": "boston",
+      "name": "Bova's Bakery",
+      "neighborhood": "North End",
+      "address": "134 Salem St, Boston, MA  02113",
+      "lat": 42.3651872,
+      "lng": -71.0555812,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3651872,-71.0555812&q=Bova's%20Bakery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12577835260477584464",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "12577835260477584464",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Bova's Bakery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 523-5601",
+      "website": "https://bovabakeryboston.net",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "kava-neo-taverna",
+      "city": "boston",
+      "name": "KAVA neo-taverna",
+      "neighborhood": "South End",
+      "address": "315 Shawmut Ave, Boston, MA  02118",
+      "lat": 42.3423568,
+      "lng": -71.0705513,
+      "cuisine": [
+        "Greek"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3423568,-71.0705513&q=KAVA%20neo-taverna",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1244284416229960448",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "1244284416229960448",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Greek at KAVA neo-taverna",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 356-1100",
+      "website": "https://www.kavaneotaverna.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "contessa",
+      "city": "boston",
+      "name": "Contessa",
+      "neighborhood": "Back Bay",
+      "address": "3 Newbury St, Boston, MA  02116",
+      "lat": 42.352838,
+      "lng": -71.071591,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.352838,-71.071591&q=Contessa",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16404246017210545055",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "16404246017210545055",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Contessa",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (212) 254-3000",
+      "website": "https://contessaristorante.com/boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-wig-shop",
+      "city": "boston",
+      "name": "The Wig Shop",
+      "neighborhood": "Downtown",
+      "address": "27 Temple Pl, Boston, MA  02111",
+      "lat": 42.3551968,
+      "lng": -71.0622594,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3551968,-71.0622594&q=The%20Wig%20Shop",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3679947410552108021",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-cocktails-bars"
+      ],
+      "muid": "3679947410552108021",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at The Wig Shop",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 338-6333",
+      "website": "https://www.wigshopboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "saigon-babylon",
+      "city": "boston",
+      "name": "Saigon Babylon",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "907 Main St, FL 5",
+      "lat": 42.3635681,
+      "lng": -71.0995004,
+      "cuisine": [
+        "Vietnamese"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3635681,-71.0995004&q=Saigon%20Babylon",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11607247518644610988",
+      "guideSlugs": [
+        "bos-cambridge-somerville"
+      ],
+      "muid": "11607247518644610988",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Vietnamese at Saigon Babylon",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 945-4509",
+      "website": "",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "hong-kong",
+      "city": "boston",
+      "name": "Hong Kong",
+      "neighborhood": "Downtown",
+      "address": "65 Chatham St, Boston, MA  02109",
+      "lat": 42.3596288,
+      "lng": -71.0538561,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3596288,-71.0538561&q=Hong%20Kong",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17627266600290352351",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-cocktails-bars"
+      ],
+      "muid": "17627266600290352351",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at Hong Kong",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-2226",
+      "website": "https://hongkongboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "trifecta",
+      "city": "boston",
+      "name": "Trifecta",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "1 Dalton St, Boston, MA  02115",
+      "lat": 42.3458644,
+      "lng": -71.0839883,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3458644,-71.0839883&q=Trifecta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9269957980481269828",
+      "guideSlugs": [
+        "bos-cocktails-bars"
+      ],
+      "muid": "9269957980481269828",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Trifecta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 936-4876",
+      "website": "https://www.fourseasons.com/onedalton/dining/lounges/trifecta/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bleacher-bar",
+      "city": "boston",
+      "name": "Bleacher Bar",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "82A Lansdowne St, Boston, MA 02215",
+      "lat": 42.3471028,
+      "lng": -71.096794,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3471028,-71.096794&q=Bleacher%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7083150810235506397",
+      "guideSlugs": [
+        "bos-cocktails-bars"
+      ],
+      "muid": "7083150810235506397",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at Bleacher Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 262-2424",
+      "website": "https://www.bleacherbarboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "flour-bakery-cafe",
+      "city": "boston",
+      "name": "Flour Bakery + Café",
+      "neighborhood": "Downtown",
+      "address": "1B Charles St, Boston, MA  02114",
+      "lat": 42.3542824,
+      "lng": -71.0664152,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "cafe",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3542824,-71.0664152&q=Flour%20Bakery%20%2B%20Caf%C3%A9",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=406003043391608928",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-coffee-sweets"
+      ],
+      "muid": "406003043391608928",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Flour Bakery + Café",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 449-0865",
+      "website": "https://flourbakery.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "kured",
+      "city": "boston",
+      "name": "Kured",
+      "neighborhood": "Beacon Hill",
+      "address": "83 Charles St, Boston, MA  02114",
+      "lat": 42.3584696,
+      "lng": -71.0705391,
+      "cuisine": [
+        "Sandwiches"
+      ],
+      "placeType": "deli",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3584696,-71.0705391&q=Kured",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5776255426773805977",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "5776255426773805977",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sandwiches at Kured",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 284-7169",
+      "website": "https://kured.co",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "spy-bar",
+      "city": "boston",
+      "name": "Spy Bar",
+      "neighborhood": "South End",
+      "address": "40 Berkeley St, Boston, MA  02116",
+      "lat": 42.3459111,
+      "lng": -71.070887,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3459111,-71.070887&q=Spy%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6288872277647797613",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "6288872277647797613",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Spy Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 982-7798",
+      "website": "http://www.spybar.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "neptune-oyster",
+      "city": "boston",
+      "name": "Neptune Oyster",
+      "neighborhood": "North End",
+      "address": "63 Salem St, Boston, MA 02113",
+      "lat": 42.3632495,
+      "lng": -71.0559936,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3632495,-71.0559936&q=Neptune%20Oyster",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9336411735257047134",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-seafood"
+      ],
+      "muid": "9336411735257047134",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Neptune Oyster",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 742-3474",
+      "website": "https://www.neptuneoyster.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-daily-catch",
+      "city": "boston",
+      "name": "The Daily Catch",
+      "neighborhood": "North End",
+      "address": "323 Hanover St, Boston, MA 02113",
+      "lat": 42.3640824,
+      "lng": -71.0539652,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3640824,-71.0539652&q=The%20Daily%20Catch",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14530885266601585615",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "14530885266601585615",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at The Daily Catch",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 523-8567",
+      "website": "https://thedailycatch.com/location/north-end/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lolita-tequila-bar",
+      "city": "boston",
+      "name": "Lolita Tequila Bar",
+      "neighborhood": "Back Bay",
+      "address": "271 Dartmouth St, Boston, MA  02116",
+      "lat": 42.350727,
+      "lng": -71.077393,
+      "cuisine": [
+        "Lounge"
+      ],
+      "placeType": "bar",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.350727,-71.077393&q=Lolita%20Tequila%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14145323562178139806",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "14145323562178139806",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Lounge at Lolita Tequila Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 369-5609",
+      "website": "https://www.lolitamexican.com/location/lolita-back-bay/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "cafe-sauvage",
+      "city": "boston",
+      "name": "Café Sauvage",
+      "neighborhood": "Back Bay",
+      "address": "25 Massachusetts Ave, Boston, MA  02115",
+      "lat": 42.3504934,
+      "lng": -71.0895707,
+      "cuisine": [
+        "Cafe"
+      ],
+      "placeType": "cafe",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3504934,-71.0895707&q=Caf%C3%A9%20Sauvage",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15174210739950472458",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "15174210739950472458",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cafe at Café Sauvage",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 226-4799",
+      "website": "https://cafesauvage.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "o-ya",
+      "city": "boston",
+      "name": "o ya",
+      "neighborhood": "Downtown",
+      "address": "9 East St, Boston, MA 02111",
+      "lat": 42.3514064,
+      "lng": -71.0569156,
+      "cuisine": [
+        "Japanese"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3514064,-71.0569156&q=o%20ya",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6315062042915398765",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "6315062042915398765",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Japanese at o ya",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 654-9900",
+      "website": "https://www.o-ya.restaurant",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-tam",
+      "city": "boston",
+      "name": "The Tam",
+      "neighborhood": "Downtown",
+      "address": "222 Tremont St, Boston, MA  02116",
+      "lat": 42.3515146,
+      "lng": -71.0646161,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3515146,-71.0646161&q=The%20Tam",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4316001081871288496",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-cocktails-bars"
+      ],
+      "muid": "4316001081871288496",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at The Tam",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 482-9182",
+      "website": "https://www.thetamboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "high-street-place-food-hall",
+      "city": "boston",
+      "name": "High Street Place Food Hall",
+      "neighborhood": "Downtown",
+      "address": "100 High St, Boston, MA  02110",
+      "lat": 42.3545124,
+      "lng": -71.0554934,
+      "cuisine": [
+        "Food hall"
+      ],
+      "placeType": "market",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3545124,-71.0554934&q=High%20Street%20Place%20Food%20Hall",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6261966841417229497",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "6261966841417229497",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Food hall at High Street Place Food Hall",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 729-3233",
+      "website": "https://www.highstreetplace.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "select-oyster-bar",
+      "city": "boston",
+      "name": "Select Oyster Bar",
+      "neighborhood": "Back Bay",
+      "address": "50 Gloucester St, Boston, MA  02115",
+      "lat": 42.3486212,
+      "lng": -71.0840401,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3486212,-71.0840401&q=Select%20Oyster%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5817984570758147028",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-seafood"
+      ],
+      "muid": "5817984570758147028",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Select Oyster Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 239-8064",
+      "website": "https://selectoyster.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "comfort-kitchen",
+      "city": "boston",
+      "name": "Comfort Kitchen",
+      "neighborhood": "Dorchester",
+      "address": "611 Columbia Rd, Dorchester, MA 02125",
+      "lat": 42.317436,
+      "lng": -71.0640937,
+      "cuisine": [
+        "Comfort food"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.317436,-71.0640937&q=Comfort%20Kitchen",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14681727633207697974",
+      "guideSlugs": [],
+      "muid": "14681727633207697974",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Comfort food at Comfort Kitchen",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 329-6910",
+      "website": "https://www.comfortkitchenbos.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "rare-steakhouse",
+      "city": "boston",
+      "name": "Rare Steakhouse",
+      "neighborhood": "Everett",
+      "address": "1 Broadway, Everett, MA 02149",
+      "lat": 42.3945386,
+      "lng": -71.0690975,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3945386,-71.0690975&q=Rare%20Steakhouse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3526915817835741855",
+      "guideSlugs": [],
+      "muid": "3526915817835741855",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at Rare Steakhouse",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 770-3300",
+      "website": "https://www.encorebostonharbor.com/dining-and-nightlife/dining/rare-steakhouse",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "blank-street",
+      "city": "boston",
+      "name": "Blank Street",
+      "neighborhood": "Back Bay",
+      "address": "647 Boylston St, Boston, MA  02116",
+      "lat": 42.3500805,
+      "lng": -71.0784139,
+      "cuisine": [
+        "Coffee"
+      ],
+      "placeType": "cafe",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3500805,-71.0784139&q=Blank%20Street",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6449188038542104569",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "6449188038542104569",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Coffee at Blank Street",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (929) 521-6898",
+      "website": "https://www.blankstreet.com/en-US/locations/boston/70-boylston-and-dartmouth",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bubble-bath",
+      "city": "boston",
+      "name": "Bubble Bath",
+      "neighborhood": "Back Bay",
+      "address": "408 Newbury St, Boston, MA  02115",
+      "lat": 42.3479699,
+      "lng": -71.088688,
+      "cuisine": [
+        "Wine"
+      ],
+      "placeType": "bar",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3479699,-71.088688&q=Bubble%20Bath",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9082805909266425949",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "9082805909266425949",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Wine at Bubble Bath",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "",
+      "website": "https://www.bubblebathboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "serene-republic-of-venice",
+      "city": "boston",
+      "name": "Serene Republic of Venice",
+      "neighborhood": "South End",
+      "address": "569 Columbus Ave, Boston, MA  02118",
+      "lat": 42.3409433,
+      "lng": -71.0816315,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3409433,-71.0816315&q=Serene%20Republic%20of%20Venice",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10748373561393979195",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "10748373561393979195",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Serene Republic of Venice",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 536-9500",
+      "website": "https://www.srvboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "grill-23-bar",
+      "city": "boston",
+      "name": "Grill 23 & Bar",
+      "neighborhood": "Back Bay",
+      "address": "161 Berkeley St, Boston, MA 02116",
+      "lat": 42.3494275,
+      "lng": -71.071899,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3494275,-71.071899&q=Grill%2023%20%26%20Bar",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13719511992460229335",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "13719511992460229335",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at Grill 23 & Bar",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 542-2255",
+      "website": "https://www.grill23.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "f1-arcade",
+      "city": "boston",
+      "name": "F1 Arcade",
+      "neighborhood": "Seaport",
+      "address": "87 Pier 4 Blvd, Boston, MA  02210",
+      "lat": 42.3507938,
+      "lng": -71.04433,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3507938,-71.04433&q=F1%20Arcade",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5502895363809977534",
+      "guideSlugs": [
+        "bos-cocktails-bars",
+        "bos-seaport"
+      ],
+      "muid": "5502895363809977534",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at F1 Arcade",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 675-3131",
+      "website": "https://f1arcade.com/us/boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "sarma",
+      "city": "boston",
+      "name": "Sarma",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "249 Pearl St, Somerville, MA 02145",
+      "lat": 42.3882193,
+      "lng": -71.0954824,
+      "cuisine": [
+        "Mediterranean"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3882193,-71.0954824&q=Sarma",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13365421912107789711",
+      "guideSlugs": [
+        "bos-cambridge-somerville"
+      ],
+      "muid": "13365421912107789711",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mediterranean at Sarma",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 764-4464",
+      "website": "https://www.sarmarestaurant.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "fox-the-knife",
+      "city": "boston",
+      "name": "Fox & the Knife",
+      "neighborhood": "South Boston",
+      "address": "28 W Broadway, South Boston, MA 02127",
+      "lat": 42.3426859,
+      "lng": -71.0565555,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3426859,-71.0565555&q=Fox%20%26%20the%20Knife",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=18111153211321280485",
+      "guideSlugs": [
+        "bos-italian"
+      ],
+      "muid": "18111153211321280485",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Fox & the Knife",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 766-8630",
+      "website": "https://www.foxandtheknife.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "la-famiglia-giorgios",
+      "city": "boston",
+      "name": "La Famiglia Giorgio's",
+      "neighborhood": "North End",
+      "address": "112 Salem St, Boston, MA  02113",
+      "lat": 42.3645412,
+      "lng": -71.0556328,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3645412,-71.0556328&q=La%20Famiglia%20Giorgio's",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11120196018842490496",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "11120196018842490496",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at La Famiglia Giorgio's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 367-6711",
+      "website": "https://www.lafamigliagiorgios.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "florina-pizzeria-paninoteca",
+      "city": "boston",
+      "name": "Florina Pizzeria & Paninoteca",
+      "neighborhood": "Beacon Hill",
+      "address": "16 Derne St, Beacon Hill, MA 02114",
+      "lat": 42.3595201,
+      "lng": -71.0634623,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3595201,-71.0634623&q=Florina%20Pizzeria%20%26%20Paninoteca",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11575218089293291093",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "11575218089293291093",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Florina Pizzeria & Paninoteca",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 936-4494",
+      "website": "http://www.florinapizza.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-paramount",
+      "city": "boston",
+      "name": "The Paramount",
+      "neighborhood": "Beacon Hill",
+      "address": "44 Charles St, Boston, MA  02114",
+      "lat": 42.3572846,
+      "lng": -71.0701827,
+      "cuisine": [
+        "Diner"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3572846,-71.0701827&q=The%20Paramount",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15898459754270423842",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "15898459754270423842",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Diner at The Paramount",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 720-1152",
+      "website": "http://www.paramountboston.com/location/the-paramount-beacon-hill-ma/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "greco",
+      "city": "boston",
+      "name": "Greco",
+      "neighborhood": "Back Bay",
+      "address": "225 Newbury St, Boston, MA  02116",
+      "lat": 42.3500706,
+      "lng": -71.0817039,
+      "cuisine": [
+        "Greek"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3500706,-71.0817039&q=Greco",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2294118881294847821",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "2294118881294847821",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Greek at Greco",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 589-1178",
+      "website": "https://grecotrulygreek.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "la-padrona",
+      "city": "boston",
+      "name": "La Padrona",
+      "neighborhood": "Back Bay",
+      "address": "38 Trinity Pl, Boston, MA  02116",
+      "lat": 42.3484868,
+      "lng": -71.0750956,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3484868,-71.0750956&q=La%20Padrona",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9763170348565321274",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "9763170348565321274",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at La Padrona",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 898-0010",
+      "website": "https://www.lapadronaboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-red-fox",
+      "city": "boston",
+      "name": "The Red Fox",
+      "neighborhood": "North End",
+      "address": "326 Commercial St, Boston, MA 02113",
+      "lat": 42.3654146,
+      "lng": -71.0512781,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3654146,-71.0512781&q=The%20Red%20Fox",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9762397696169577020",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "9762397696169577020",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at The Red Fox",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 693-6003",
+      "website": "https://www.redfoxnorthend.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "modern-underground-bar-grill",
+      "city": "boston",
+      "name": "Modern Underground Bar & Grill",
+      "neighborhood": "North End",
+      "address": "263 Hanover St, Boston, MA  02113",
+      "lat": 42.3633446,
+      "lng": -71.0548043,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3633446,-71.0548043&q=Modern%20Underground%20Bar%20%26%20Grill",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13862917924226972316",
+      "guideSlugs": [
+        "bos-north-end"
+      ],
+      "muid": "13862917924226972316",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Modern Underground Bar & Grill",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 756-1365",
+      "website": "https://modernpastry.com/pages/underground",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lukes-lobster-downtown-crossing",
+      "city": "boston",
+      "name": "Luke's Lobster Downtown Crossing",
+      "neighborhood": "Downtown",
+      "address": "290 Washington St, Boston, MA  02108",
+      "lat": 42.3574001,
+      "lng": -71.058177,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3574001,-71.058177&q=Luke's%20Lobster%20Downtown%20Crossing",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1796603103695963155",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-seafood"
+      ],
+      "muid": "1796603103695963155",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Luke's Lobster Downtown Crossing",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 317-4843",
+      "website": "http://lukeslobster.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "felipes-taqueria",
+      "city": "boston",
+      "name": "Felipe's Taqueria",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "21 Brattle St, Cambridge, MA 02138",
+      "lat": 42.3736289,
+      "lng": -71.1206041,
+      "cuisine": [
+        "Mexican"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3736289,-71.1206041&q=Felipe's%20Taqueria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16406771155523569385",
+      "guideSlugs": [
+        "bos-cambridge-somerville"
+      ],
+      "muid": "16406771155523569385",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mexican at Felipe's Taqueria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 354-9944",
+      "website": "https://www.felipesboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "crescent-ridge",
+      "city": "boston",
+      "name": "Crescent Ridge",
+      "neighborhood": "North End",
+      "address": "100 Hanover St, Boston, MA  02108",
+      "lat": 42.3620452,
+      "lng": -71.0575471,
+      "cuisine": [
+        "Ice cream"
+      ],
+      "placeType": "dessert",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3620452,-71.0575471&q=Crescent%20Ridge",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9662586102333406411",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "9662586102333406411",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Ice cream at Crescent Ridge",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (781) 784-2740",
+      "website": "https://crescentridge.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mikes-pastry",
+      "city": "boston",
+      "name": "Mike's Pastry",
+      "neighborhood": "North End",
+      "address": "300 Hanover St, Boston, MA  02113",
+      "lat": 42.3641924,
+      "lng": -71.0542488,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3641924,-71.0542488&q=Mike's%20Pastry",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9657046663617063278",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "9657046663617063278",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Mike's Pastry",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 742-3050",
+      "website": "https://www.mikespastry.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mistral",
+      "city": "boston",
+      "name": "Mistral",
+      "neighborhood": "South End",
+      "address": "223 Columbus Ave, Boston, MA  02116",
+      "lat": 42.3481693,
+      "lng": -71.0728633,
+      "cuisine": [
+        "French"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3481693,-71.0728633&q=Mistral",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11105442091103919055",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "11105442091103919055",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting French at Mistral",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 867-9300",
+      "website": "https://mistralbistro.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "capri",
+      "city": "boston",
+      "name": "Capri",
+      "neighborhood": "South End",
+      "address": "500 Harrison Ave, Boston, MA 02118",
+      "lat": 42.3421138,
+      "lng": -71.0658051,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3421138,-71.0658051&q=Capri",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7864179218874699161",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "7864179218874699161",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Capri",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 752-0500",
+      "website": "https://www.capriboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "james-hook-co",
+      "city": "boston",
+      "name": "James Hook & Co",
+      "neighborhood": "Downtown",
+      "address": "440 Atlantic Ave, Boston, MA  02110",
+      "lat": 42.3549366,
+      "lng": -71.0509121,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3549366,-71.0509121&q=James%20Hook%20%26%20Co",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15279051669514100108",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-seafood"
+      ],
+      "muid": "15279051669514100108",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at James Hook & Co",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 575-4301",
+      "website": "https://www.jameshooklobster.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "mida",
+      "city": "boston",
+      "name": "MIDA",
+      "neighborhood": "South End",
+      "address": "782 Tremont St, Boston, MA  02118",
+      "lat": 42.3389656,
+      "lng": -71.0804956,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3389656,-71.0804956&q=MIDA",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10772999450724962804",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-italian"
+      ],
+      "muid": "10772999450724962804",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at MIDA",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 936-3490",
+      "website": "https://midarestaurant.com/mida-boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bell-in-hand-tavern",
+      "city": "boston",
+      "name": "Bell In Hand Tavern",
+      "neighborhood": "Downtown",
+      "address": "45-55 Union St, Boston, MA 02108",
+      "lat": 42.3615565,
+      "lng": -71.0571027,
+      "cuisine": [
+        "Pub"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3615565,-71.0571027&q=Bell%20In%20Hand%20Tavern",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3403119637461869842",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-cocktails-bars"
+      ],
+      "muid": "3403119637461869842",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pub at Bell In Hand Tavern",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-2098",
+      "website": "https://www.thebellinhand.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "temple-records",
+      "city": "boston",
+      "name": "Temple Records",
+      "neighborhood": "Downtown",
+      "address": "17 Temple Pl, Boston, MA 02111",
+      "lat": 42.3553254,
+      "lng": -71.0624419,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3553254,-71.0624419&q=Temple%20Records",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10626045560246647527",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-cocktails-bars"
+      ],
+      "muid": "10626045560246647527",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at Temple Records",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 449-9003",
+      "website": "https://www.templerecordsbar.com/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lorettas-last-call",
+      "city": "boston",
+      "name": "Loretta's Last Call",
+      "neighborhood": "Fenway & Kenmore",
+      "address": "1 Lansdowne St, Boston, MA  02215",
+      "lat": 42.3472501,
+      "lng": -71.0945969,
+      "cuisine": [
+        "Southern"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3472501,-71.0945969&q=Loretta's%20Last%20Call",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6120895877070430204",
+      "guideSlugs": [],
+      "muid": "6120895877070430204",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Southern at Loretta's Last Call",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 421-9595",
+      "website": "https://www.lorettaslastcall.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "popup-bagels-boston",
+      "city": "boston",
+      "name": "PopUp Bagels",
+      "neighborhood": "Downtown",
+      "address": "70 Pier 4 Blvd, Ste 330",
+      "lat": 42.3501379,
+      "lng": -71.0434737,
+      "cuisine": [
+        "Bagels"
+      ],
+      "placeType": "bakery",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3501379,-71.0434737&q=PopUp%20Bagels",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4250207289808204806",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-coffee-sweets"
+      ],
+      "muid": "4250207289808204806",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bagels at PopUp Bagels",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (203) 297-8819",
+      "website": "https://www.popupbagels.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "amorino-boston",
+      "city": "boston",
+      "name": "Amorino",
+      "neighborhood": "Back Bay",
+      "address": "249 Newbury St, Boston, MA  02116",
+      "lat": 42.3497393,
+      "lng": -71.082809,
+      "cuisine": [
+        "Gelato"
+      ],
+      "placeType": "dessert",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3497393,-71.082809&q=Amorino",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9870427295242691562",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "9870427295242691562",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Gelato at Amorino",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 585-3185",
+      "website": "https://www.amorino.com/ww/stores/boston-newbury-street",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lakon-paris-patisserie",
+      "city": "boston",
+      "name": "Lakon Paris Patisserie",
+      "neighborhood": "Seaport",
+      "address": "113 Autumn Ln, Boston, MA  02210",
+      "lat": 42.3504251,
+      "lng": -71.0451669,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3504251,-71.0451669&q=Lakon%20Paris%20Patisserie",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2552216896837430786",
+      "guideSlugs": [
+        "bos-coffee-sweets",
+        "bos-seaport"
+      ],
+      "muid": "2552216896837430786",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Lakon Paris Patisserie",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (339) 213-9112",
+      "website": "https://lakonparis.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "yume-wo-katare",
+      "city": "boston",
+      "name": "Yume Wo Katare",
+      "neighborhood": "Cambridge & Somerville",
+      "address": "1923 Massachusetts Ave, Cambridge, MA 02140",
+      "lat": 42.3893931,
+      "lng": -71.1197021,
+      "cuisine": [
+        "Ramen"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3893931,-71.1197021&q=Yume%20Wo%20Katare",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5662449993998133736",
+      "guideSlugs": [
+        "bos-cambridge-somerville"
+      ],
+      "muid": "5662449993998133736",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Ramen at Yume Wo Katare",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 714-4008",
+      "website": "https://www.facebook.com/YumeWoKatare/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "tonino",
+      "city": "boston",
+      "name": "Tonino",
+      "neighborhood": "Jamaica Plain",
+      "address": "669A Centre St, Boston, MA 02130",
+      "lat": 42.3125117,
+      "lng": -71.1143711,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3125117,-71.1143711&q=Tonino",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14430628930535712911",
+      "guideSlugs": [
+        "bos-italian"
+      ],
+      "muid": "14430628930535712911",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Tonino",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 524-9217",
+      "website": "https://www.toninojp.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "tony-elaines",
+      "city": "boston",
+      "name": "Tony & Elaine's",
+      "neighborhood": "North End",
+      "address": "111 N Washington St, Boston, MA  02114",
+      "lat": 42.3655836,
+      "lng": -71.0581756,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3655836,-71.0581756&q=Tony%20%26%20Elaine's",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=124622393119745317",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-italian"
+      ],
+      "muid": "124622393119745317",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Tony & Elaine's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 580-0321",
+      "website": "https://www.tonyandelaines.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "j-j-foleys-cafe",
+      "city": "boston",
+      "name": "J.J. Foley's Cafe",
+      "neighborhood": "South End",
+      "address": "117 E Berkeley St, Boston, MA  02118",
+      "lat": 42.343614,
+      "lng": -71.06529,
+      "cuisine": [
+        "Pub"
+      ],
+      "placeType": "bar",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.343614,-71.06529&q=J.J.%20Foley's%20Cafe",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=8339148991430557681",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-cocktails-bars"
+      ],
+      "muid": "8339148991430557681",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pub at J.J. Foley's Cafe",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 728-9101",
+      "website": "https://www.jjfoleyscafe.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bar-volpe",
+      "city": "boston",
+      "name": "Bar Volpe",
+      "neighborhood": "South Boston",
+      "address": "170 W Broadway, Boston, MA  02127",
+      "lat": 42.340435,
+      "lng": -71.052897,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.340435,-71.052897&q=Bar%20Volpe",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13932539950382928807",
+      "guideSlugs": [
+        "bos-italian"
+      ],
+      "muid": "13932539950382928807",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Bar Volpe",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 865-7100",
+      "website": "https://www.barvolpe.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "levain-bakery-boston",
+      "city": "boston",
+      "name": "Levain Bakery",
+      "neighborhood": "Back Bay",
+      "address": "180 Newbury St, Boston, MA  02116",
+      "lat": 42.3502143,
+      "lng": -71.0792713,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3502143,-71.0792713&q=Levain%20Bakery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15585718917359738194",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "15585718917359738194",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Levain Bakery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 390-7799",
+      "website": "https://levainbakery.com/pages/boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "boston-sail-loft",
+      "city": "boston",
+      "name": "Boston Sail Loft",
+      "neighborhood": "Downtown",
+      "address": "80 Atlantic Ave, Boston, MA 02110",
+      "lat": 42.3625335,
+      "lng": -71.0507613,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3625335,-71.0507613&q=Boston%20Sail%20Loft",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2903753366617064840",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-seafood"
+      ],
+      "muid": "2903753366617064840",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Boston Sail Loft",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-7280",
+      "website": "https://www.thebostonsailloft.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "lincoln-tavern-restaurant",
+      "city": "boston",
+      "name": "Lincoln Tavern & Restaurant",
+      "neighborhood": "South Boston",
+      "address": "425 W Broadway, Boston, MA 02127",
+      "lat": 42.3363188,
+      "lng": -71.0476362,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3363188,-71.0476362&q=Lincoln%20Tavern%20%26%20Restaurant",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6854858618127562639",
+      "guideSlugs": [],
+      "muid": "6854858618127562639",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Lincoln Tavern & Restaurant",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 765-8636",
+      "website": "https://www.lincolnsouthboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "the-capital-grille-boston",
+      "city": "boston",
+      "name": "The Capital Grille",
+      "neighborhood": "Back Bay",
+      "address": "900 Boylston St, Boston, MA  02115",
+      "lat": 42.3477649,
+      "lng": -71.0852659,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3477649,-71.0852659&q=The%20Capital%20Grille",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15994651964592739571",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "15994651964592739571",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at The Capital Grille",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 262-8900",
+      "website": "https://www.thecapitalgrille.com/locations/ma/boston/boston/8047",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "row-34",
+      "city": "boston",
+      "name": "Row 34",
+      "neighborhood": "Seaport",
+      "address": "383 Congress St, Fort Point, MA 02210",
+      "lat": 42.3495569,
+      "lng": -71.047546,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3495569,-71.047546&q=Row%2034",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15397591545189112047",
+      "guideSlugs": [
+        "bos-seafood",
+        "bos-seaport"
+      ],
+      "muid": "15397591545189112047",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Row 34",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 553-5900",
+      "website": "https://www.row34.com/location/row34-seaport/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "greystone",
+      "city": "boston",
+      "name": "Greystone",
+      "neighborhood": "South End",
+      "address": "123 Appleton St, Boston, MA 02116",
+      "lat": 42.3452906,
+      "lng": -71.0745784,
+      "cuisine": [
+        "Cafe"
+      ],
+      "placeType": "cafe",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3452906,-71.0745784&q=Greystone",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4374412907710952113",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "4374412907710952113",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cafe at Greystone",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 350-4629",
+      "website": "https://www.greystonecafe.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "1928-beacon-hill",
+      "city": "boston",
+      "name": "1928 Beacon Hill",
+      "neighborhood": "Beacon Hill",
+      "address": "97 Mt Vernon St, Boston, MA  02108",
+      "lat": 42.3580583,
+      "lng": -71.0697354,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3580583,-71.0697354&q=1928%20Beacon%20Hill",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17312881588414887430",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "17312881588414887430",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at 1928 Beacon Hill",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 356-0900",
+      "website": "http://www.1928beaconhill.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "yvonnes",
+      "city": "boston",
+      "name": "Yvonne's",
+      "neighborhood": "Downtown",
+      "address": "2 Winter Pl, Boston, MA 02108",
+      "lat": 42.3554959,
+      "lng": -71.0613942,
+      "cuisine": [
+        "Supper club"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3554959,-71.0613942&q=Yvonne's",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12386616663722358879",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "12386616663722358879",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Supper club at Yvonne's",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 267-0047",
+      "website": "https://www.yvonnesboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "yankee-lobster-co",
+      "city": "boston",
+      "name": "Yankee Lobster Co.",
+      "neighborhood": "Seaport",
+      "address": "300 Northern Ave, Boston, MA 02210",
+      "lat": 42.3478555,
+      "lng": -71.0360344,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3478555,-71.0360344&q=Yankee%20Lobster%20Co.",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=8721465012704433610",
+      "guideSlugs": [
+        "bos-seafood",
+        "bos-seaport"
+      ],
+      "muid": "8721465012704433610",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Yankee Lobster Co.",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 345-9799",
+      "website": "https://www.yankeelobstercompany.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "ramsays-kitchen-by-gordon-ramsay",
+      "city": "boston",
+      "name": "Ramsay's Kitchen by Gordon Ramsay",
+      "neighborhood": "Back Bay",
+      "address": "774 Boylston St, Boston, MA  02199",
+      "lat": 42.3488563,
+      "lng": -71.0814496,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3488563,-71.0814496&q=Ramsay's%20Kitchen%20by%20Gordon%20Ramsay",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6209730925545670567",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-seafood"
+      ],
+      "muid": "6209730925545670567",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Ramsay's Kitchen by Gordon Ramsay",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (857) 289-0771",
+      "website": "https://www.gordonramsayrestaurants.com/en/us/ramsays-kitchen/locations/boston",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "rooftop-at-the-envoy",
+      "city": "boston",
+      "name": "Rooftop at The Envoy",
+      "neighborhood": "Seaport",
+      "address": "70 Sleeper St, Boston, MA 02210",
+      "lat": 42.3538083,
+      "lng": -71.0482153,
+      "cuisine": [
+        "Rooftop"
+      ],
+      "placeType": "bar",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3538083,-71.0482153&q=Rooftop%20at%20The%20Envoy",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3929723211550886268",
+      "guideSlugs": [
+        "bos-cocktails-bars",
+        "bos-seaport"
+      ],
+      "muid": "3929723211550886268",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Rooftop at Rooftop at The Envoy",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 338-3030",
+      "website": "https://www.envoyrooftop.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "regina-pizzeria",
+      "city": "boston",
+      "name": "Regina Pizzeria",
+      "neighborhood": "North End",
+      "address": "11 1/2 Thacher St, Boston, MA 02113",
+      "lat": 42.3654509,
+      "lng": -71.0569608,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3654509,-71.0569608&q=Regina%20Pizzeria",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14395772699224337051",
+      "guideSlugs": [
+        "bos-north-end"
+      ],
+      "muid": "14395772699224337051",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Regina Pizzeria",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 227-0765",
+      "website": "https://www.reginapizza.com/north_end.html",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "bakey",
+      "city": "boston",
+      "name": "Bakey",
+      "neighborhood": "Downtown",
+      "address": "151 Tremont St, Boston, MA  02111",
+      "lat": 42.354537,
+      "lng": -71.0634294,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": 1,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.354537,-71.0634294&q=Bakey",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7834565445317574058",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill",
+        "bos-coffee-sweets"
+      ],
+      "muid": "7834565445317574058",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Bakey",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 670-0114",
+      "website": "https://bakeybabka.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "saltie-girl-boston",
+      "city": "boston",
+      "name": "Saltie Girl",
+      "neighborhood": "Back Bay",
+      "address": "279 Dartmouth St, Boston, MA 02116",
+      "lat": 42.3511209,
+      "lng": -71.0775813,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3511209,-71.0775813&q=Saltie%20Girl",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15426216686127685131",
+      "guideSlugs": [
+        "bos-back-bay-south-end",
+        "bos-seafood"
+      ],
+      "muid": "15426216686127685131",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Saltie Girl",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 267-0691",
+      "website": "https://www.saltiegirl.com/location/saltie-girl-boston/",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "toro",
+      "city": "boston",
+      "name": "Toro",
+      "neighborhood": "South End",
+      "address": "1704 Washington St, Boston, MA 02118",
+      "lat": 42.3370127,
+      "lng": -71.0759677,
+      "cuisine": [
+        "Small plates"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3370127,-71.0759677&q=Toro",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10790991778495753381",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "10790991778495753381",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Small plates at Toro",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 676-0072",
+      "website": "https://www.toro-restaurant.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "halftime-king-of-pizza",
+      "city": "boston",
+      "name": "Halftime King Of Pizza",
+      "neighborhood": "West End",
+      "address": "115 Causeway St, Boston, MA  02114",
+      "lat": 42.36506,
+      "lng": -71.0615401,
+      "cuisine": [
+        "Pizza"
+      ],
+      "placeType": "restaurant",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.36506,-71.0615401&q=Halftime%20King%20Of%20Pizza",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13377401452974852817",
+      "guideSlugs": [
+        "bos-downtown-beacon-hill"
+      ],
+      "muid": "13377401452974852817",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Pizza at Halftime King Of Pizza",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 720-4578",
+      "website": "https://halftimepizzaboston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "three-1-one",
+      "city": "boston",
+      "name": "Three 1 One",
+      "neighborhood": "South End",
+      "address": "605 Tremont St, Ste G",
+      "lat": 42.3431695,
+      "lng": -71.0736696,
+      "cuisine": [
+        "Sushi"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3431695,-71.0736696&q=Three%201%20One",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3128119857119244772",
+      "guideSlugs": [
+        "bos-back-bay-south-end"
+      ],
+      "muid": "3128119857119244772",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Three 1 One",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (781) 831-0311",
+      "website": "https://311boston.com",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "modern-pastry-shop",
+      "city": "boston",
+      "name": "Modern Pastry Shop",
+      "neighborhood": "North End",
+      "address": "257 & 263 Hanover St, Boston, MA 02113",
+      "lat": 42.3633352,
+      "lng": -71.0547732,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "price": null,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3633352,-71.0547732&q=Modern%20Pastry%20Shop",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13172197647208507019",
+      "guideSlugs": [
+        "bos-north-end",
+        "bos-coffee-sweets"
+      ],
+      "muid": "13172197647208507019",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-12-14",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Modern Pastry Shop",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (617) 523-3783",
+      "website": "https://modernpastry.com",
+      "addedOn": "2026-12-14"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "bos-back-bay-south-end",
+      "title": "Back Bay & South End",
+      "dek": "30 places in Back Bay & South End, including Krasi, Eataly and Buttermilk & Bourbon.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "krasi",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "eataly-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "buttermilk-bourbon",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "long-bar-and-terrace",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-friendly-toast",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mooncusser",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "kava-neo-taverna",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "contessa",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "spy-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lolita-tequila-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cafe-sauvage",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "select-oyster-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bubble-bath",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "serene-republic-of-venice",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "grill-23-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "greco",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "la-padrona",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mistral",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "capri",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mida",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "amorino-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "j-j-foleys-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "levain-bakery-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-capital-grille-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "greystone",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "ramsays-kitchen-by-gordon-ramsay",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "saltie-girl-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "toro",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "three-1-one",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blank-street",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-north-end",
+      "title": "North End",
+      "dek": "17 places in North End, including Sunny Girl, Mamma Maria and Galleria Umberto Rosticceria.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "sunny-girl",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mamma-maria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "galleria-umberto-rosticceria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "giacomos-ristorante",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "caffe-vittoria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "carmelinas",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bovas-bakery",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "neptune-oyster",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-daily-catch",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "la-famiglia-giorgios",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-red-fox",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "modern-underground-bar-grill",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "crescent-ridge",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mikes-pastry",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tony-elaines",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "regina-pizzeria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "modern-pastry-shop",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-downtown-beacon-hill",
+      "title": "Downtown & Beacon Hill",
+      "dek": "24 places in Downtown & Beacon Hill, including Al's State Street Cafe, Wa Shin and Mooo.....",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "als-state-street-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "wa-shin",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mooo",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mike-pattys",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "silver-dove-afternoon-tea",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-wig-shop",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hong-kong",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "flour-bakery-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "kured",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "o-ya",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-tam",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "high-street-place-food-hall",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "florina-pizzeria-paninoteca",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-paramount",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lukes-lobster-downtown-crossing",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "james-hook-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bell-in-hand-tavern",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "temple-records",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "popup-bagels-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "boston-sail-loft",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "1928-beacon-hill",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yvonnes",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bakey",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "halftime-king-of-pizza",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-cocktails-bars",
+      "title": "Cocktails & Bars",
+      "dek": "18 Cocktails & Bars picks, including Krasi, Trillium and The Bebop.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "krasi",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "trillium",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-bebop",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "backbar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "long-bar-and-terrace",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-wig-shop",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "hong-kong",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "trifecta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bleacher-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "spy-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lolita-tequila-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-tam",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bubble-bath",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bell-in-hand-tavern",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "temple-records",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "j-j-foleys-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rooftop-at-the-envoy",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "f1-arcade",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-italian",
+      "title": "Italian",
+      "dek": "18 Italian picks, including Eataly, Mamma Maria and Giacomo's Ristorante.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "eataly-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mamma-maria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "giacomos-ristorante",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "caffe-vittoria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "carmelinas",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "prima",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "contessa",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-daily-catch",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "serene-republic-of-venice",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "fox-the-knife",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "la-famiglia-giorgios",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "la-padrona",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-red-fox",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "capri",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mida",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tonino",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "tony-elaines",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bar-volpe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-coffee-sweets",
+      "title": "Coffee & Sweets",
+      "dek": "17 Coffee & Sweets picks, including Tatte Bakery and Cafe, Al's State Street Cafe and Taiyaki NYC.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "tatte-bakery-and-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "als-state-street-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "taiyaki-nyc-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "silver-dove-afternoon-tea",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bovas-bakery",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "flour-bakery-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cafe-sauvage",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blank-street",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "crescent-ridge",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mikes-pastry",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "popup-bagels-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "amorino-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lakon-paris-patisserie",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "levain-bakery-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "greystone",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bakey",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "modern-pastry-shop",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-seafood",
+      "title": "Seafood",
+      "dek": "10 Seafood picks, including Mooncusser, Neptune Oyster and Select Oyster Bar.",
+      "group": "Cuisine",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "mooncusser",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "neptune-oyster",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "select-oyster-bar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lukes-lobster-downtown-crossing",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "james-hook-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "boston-sail-loft",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "row-34",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yankee-lobster-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "ramsays-kitchen-by-gordon-ramsay",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "saltie-girl-boston",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-seaport",
+      "title": "Seaport",
+      "dek": "7 places in Seaport, including Trillium, Moxies and F1 Arcade.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "trillium",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "moxies",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "f1-arcade",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "lakon-paris-patisserie",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "row-34",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yankee-lobster-co",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rooftop-at-the-envoy",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "bos-cambridge-somerville",
+      "title": "Cambridge & Somerville",
+      "dek": "6 places in Cambridge & Somerville, including backbar, Pammy's and Saigon Babylon.",
+      "group": "Neighborhoods",
+      "intro": "",
+      "updatedAt": "2026-12-14",
+      "ranked": false,
+      "city": "boston",
+      "entries": [
+        {
+          "placeId": "backbar",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "pammys",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "saigon-babylon",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "sarma",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "felipes-taqueria",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "yume-wo-katare",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

@@ -104,6 +104,7 @@ export function featuredSlugs(city: CityId): string[] {
     denver: ['den-boulder', 'den-denver', 'den-downtown-boulder', 'den-cherry-creek', 'den-highland', 'den-new-american'],
     chicago: ['chi-river-north', 'chi-west-loop', 'chi-fulton-market', 'chi-the-loop', 'chi-cocktails-bars', 'chi-new-american'],
     nashville: ['nash-downtown', 'nash-new-american', 'nash-southern-hot-chicken'],
+    boston: ['bos-back-bay-south-end', 'bos-north-end', 'bos-downtown-beacon-hill', 'bos-seaport', 'bos-cambridge-somerville', 'bos-cocktails-bars'],
     pullman: ['pul-game-day', 'pul-cafe'],
     moscow: ['best-of-moscow-id'],
     sandiego: ['sd-little-italy', 'sd-coronado', 'sd-la-jolla', 'sd-seafood', 'sd-mexican', 'sd-north-park'],

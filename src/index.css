@@ -6021,9 +6021,10 @@ html[data-pre-region='nyc'] .pre-top-r[data-r='nyc'],
 html[data-pre-region='denver'] .pre-top-r[data-r='denver'],
 html[data-pre-region='chicago'] .pre-top-r[data-r='chicago'],
 html[data-pre-region='nashville'] .pre-top-r[data-r='nashville'],
+html[data-pre-region='boston'] .pre-top-r[data-r='boston'],
 html[data-pre-region='pullman'] .pre-top-r[data-r='pullman'] { display: block; }
-html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'] { --header-offset: 69px; }
-@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'] { --header-offset: 121px; } }
+html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 69px; }
+@media (max-width: 639px) { html[data-prerender][data-pre-region='la'], html[data-prerender][data-pre-region='sandiego'], html[data-prerender][data-pre-region='vancouver'], html[data-prerender][data-pre-region='portland'], html[data-prerender][data-pre-region='nyc'], html[data-prerender][data-pre-region='denver'], html[data-prerender][data-pre-region='chicago'], html[data-prerender][data-pre-region='nashville'], html[data-prerender][data-pre-region='boston'] { --header-offset: 121px; } }
 html[data-prerender][data-pre-region='seattle'] { --header-offset: 77px; }
 @media (min-width: 1400px) and (max-width: 1405px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
 @media (max-width: 663px) { html[data-prerender][data-pre-region='seattle'] { --header-offset: 125px; } }
@@ -6055,6 +6056,7 @@ html[data-prerender='home'][data-area='nyc'] .pre-home-city[data-city='nyc'],
 html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver'],
 html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nashville'],
+html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow'] { display: block; }
 
