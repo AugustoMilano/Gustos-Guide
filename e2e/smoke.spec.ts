@@ -306,7 +306,11 @@ test.describe('controls', () => {
       return solid && flat
     })).toBe(true)
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('.site-header')!, '::before').backgroundColor)).toMatch(/255,\s*250,\s*243/)
-    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].every((node) => node.getAttribute('content') === '#FFFAF3'))).toBe(true)
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].every((node) => {
+      const media = node.getAttribute('media') || ''
+      const want = media.includes('dark') ? '#1E1B18' : '#FFFAF3'
+      return (node.getAttribute('content') || '').toUpperCase() === want
+    }))).toBe(true)
     await tap(page.locator('.back-to-top'))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(40)
     await scrollTo(page, 0)

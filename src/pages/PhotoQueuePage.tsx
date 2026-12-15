@@ -98,7 +98,7 @@ export function PhotoQueuePage() {
                     }}
                   />
                 </label>
-                {errors[place.id] ? <p className="mt-2 text-sm text-[#9d1c08]" role="alert">{errors[place.id]}</p> : null}
+                {errors[place.id] ? <p className="mt-2 text-sm text-[var(--color-danger)]" role="alert">{errors[place.id]}</p> : null}
               </li>
             ))}
           </ul>

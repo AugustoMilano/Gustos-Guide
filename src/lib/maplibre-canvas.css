@@ -28,13 +28,25 @@
 .maplibregl-ctrl-attrib {
   margin: 0 0 4px 4px;
   padding: 0 6px;
-  background: rgb(255 250 243 / 88%);
-  color: #181818;
+  background: rgb(var(--card-rgb, 255 250 243) / 88%);
+  color: var(--color-ink, #181818);
   font-size: 11px;
   line-height: 18px;
   pointer-events: auto;
 }
 
 .maplibregl-ctrl-attrib a {
-  color: #141f4d;
+  color: var(--color-link, #141f4d);
+}
+
+/* Leaflet paints a white attribution chip after the app CSS. Dark mode replaces that chip. */
+@media (prefers-color-scheme: dark) {
+  .leaflet-container .leaflet-control-attribution {
+    background: rgb(30 27 24 / 90%);
+    color: var(--color-ink, #f4efe8);
+  }
+
+  .leaflet-container .leaflet-control-attribution a {
+    color: var(--color-ink, #f4efe8);
+  }
 }

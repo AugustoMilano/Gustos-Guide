@@ -3,8 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Signing in · Gusto's Guide</title>
     <style>
+      :root { color-scheme: light dark; }
       body {
         margin: 0;
         min-height: 100vh;
@@ -23,6 +25,10 @@
       body { grid-template-rows: auto auto; align-content: center; }
       .late { visibility: hidden; text-align: center; animation: late 0s 8s forwards; }
       @keyframes late { to { visibility: visible; } }
+      @media (prefers-color-scheme: dark) {
+        body { background: #12100e; color: #f4efe8; }
+        a { color: #f4efe8; }
+      }
     </style>
   </head>
   <body>

@@ -53,7 +53,12 @@ function fallbackBounds(places: MapPlace[]) {
 export type MapBounds = { south: number; north: number; west: number; east: number }
 export type MapCamera = { lat: number; lng: number; zoom: number }
 
-const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
+const BASEMAP_LIGHT = 'https://tiles.openfreemap.org/styles/positron'
+const BASEMAP_DARK = 'https://tiles.openfreemap.org/styles/dark'
+
+function basemapStyle() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? BASEMAP_DARK : BASEMAP_LIGHT
+}
 
 const CITY_CENTER: Record<string, [number, number]> = {
   seattle: [47.6062, -122.3321],
@@ -138,7 +143,7 @@ function Basemap({ onReady }: { onReady?: () => void }) {
       try {
       const { maplibreGL } = await loadMapLibraries()
       if (cancelled) return
-      const created = maplibreGL({ style: BASEMAP_STYLE, preserveDrawingBuffer: true } as object)
+      const created = maplibreGL({ style: basemapStyle(), preserveDrawingBuffer: true } as object)
       // The bridge reads the Leaflet zoom inside a frame callback with no map check.
       // Opening a place mid-zoom used to throw after the map was already gone.
       const bridge = created as unknown as {
@@ -214,8 +219,20 @@ function Basemap({ onReady }: { onReady?: () => void }) {
     })
     observer.observe(map.getContainer())
 
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const onScheme = () => {
+      try {
+        const gl = (layer as { getMaplibreMap?: () => { setStyle?: (style: string) => void } } | null)?.getMaplibreMap?.()
+        gl?.setStyle?.(basemapStyle())
+      } catch {
+        // The map can already be gone when the scheme changes.
+      }
+    }
+    scheme.addEventListener('change', onScheme)
+
     return () => {
       cancelled = true
+      scheme.removeEventListener('change', onScheme)
       observer.disconnect()
       if (!layer) return
       try {
@@ -234,6 +251,11 @@ const COLORS: Record<VisitStatus | 'none', string> = {
   togo: '#FF5330',
   been: '#38BA46',
   none: '#141F4D',
+}
+
+function pinColor(status: VisitStatus | 'none') {
+  if (status === 'none' && window.matchMedia('(prefers-color-scheme: dark)').matches) return '#F4EFE8'
+  return COLORS[status]
 }
 
 function pinIcon(color: string, hot = false) {
@@ -339,7 +361,7 @@ function FitPins({
         const place = finite[cursor]
         const status = statuses[place.id] ?? 'none'
         const pin = marker([place.lat, place.lng], {
-          icon: pinIcon(COLORS[status], place.id === activeId),
+          icon: pinIcon(pinColor(status), place.id === activeId),
           title: place.name,
           keyboard: true,
           alt: place.name,
@@ -422,7 +444,7 @@ function FitPins({
     for (const [id, pin] of markers.current) {
       const status = statuses[id] ?? 'none'
       const hot = id === activeId
-      pin.setIcon(pinIcon(COLORS[status], hot))
+      pin.setIcon(pinIcon(pinColor(status), hot))
       pin.setZIndexOffset(hot ? 1000 : 0)
     }
     const pin = activeId ? markers.current.get(activeId) : undefined
