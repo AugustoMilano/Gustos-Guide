@@ -32,7 +32,7 @@ Yelp is the only outside rating. It stays a small gray line. No Tripadvisor, Fou
 
 ## Type
 
-Instrument Serif italic for names and titles. Instrument Sans for everything else.
+The city name stays on the system stack so the first paint does not wait on a font. Section titles and the wordmark use self-hosted Fraunces (variable, latin, `font-display: optional`).
 
 | Token | Size | Use |
 | --- | --- | --- |
@@ -54,15 +54,16 @@ Space tokens live on `html` in `src/index.css`.
 | Token | Value |
 | --- | --- |
 | `--radius-sm` | 12px badges and inputs |
-| `--radius-md` | 20px cards |
+| `--radius-md` | 20px fields; 24px content cards |
 | `--radius-lg` | 28px hero, map, sheets |
 | `--radius-pill` | chips, tags, icon buttons |
 
 Glass levels:
 
-- **Resting** (`--elev-1`): cards and rows. Soft navy shadow, no blur required.
+- **Resting** (`--elev-1`): cards and rows. Solid paper, a hairline, and a soft shadow. No backdrop blur on the card itself.
 - **Raised** (`--elev-2`): hover and the bell.
-- **Glass** (`--glass-fill`, `--glass-edge`, `--glass-sheen`): header, menus, sheets. Blur where the browser allows it; the solid cream fallback stays.
+- **Glass** (`--glass-fill`, `--glass-edge`, `--glass-sheen`): menus, sheets, and the phone tab bar. The sticky header stays an opaque bar so the status bar can sample it. Blur where the browser allows it; the solid fill stays as the fallback.
+- **Stage**: the city hero is navy with a coral light in the corner and a rounded bottom edge. Pullman keeps its crimson field.
 
 Springs stay at stiffness about 420 and damping about 32. Reduced motion removes the travel.
 

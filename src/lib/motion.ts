@@ -1,3 +1,10 @@
+/** Route paints cross-fade when the browser can, and stay instant when motion is reduced. */
+export function viewTransition(): { viewTransition: true } | undefined {
+  if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function') return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  return { viewTransition: true }
+}
+
 export function bounceMark(event: { currentTarget: HTMLElement }) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const button = event.currentTarget

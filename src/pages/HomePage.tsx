@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useTransition } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { NearMeCta } from '../components/NearMeCta.tsx'
 import { OpenNowCta } from '../components/OpenNowCta.tsx'
@@ -12,6 +13,7 @@ import { countPlaces } from '../lib/format.ts'
 import { isPlaceOpen } from '../lib/hours.ts'
 import { regionBoard } from '../lib/top25.ts'
 import { usePageMeta } from '../lib/meta.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { nightExamples, nightPlaceholder, planTitle } from '../lib/night-plan.ts'
 import { smartSearch } from '../lib/smart-search.ts'
 import { useApp } from '../state/AppState.tsx'
@@ -38,20 +40,31 @@ export function HomePage() {
   const { city, places, ready, failed } = useCityCatalog()
   const navigate = useNavigate()
   const [drafts, setDrafts] = useState<Partial<Record<CityId, string>>>({})
+  const [queries, setQueries] = useState<Partial<Record<CityId, string>>>({})
+  const [pending, startTransition] = useTransition()
   const draft = drafts[city] ?? ''
-  const setDraft = (value: string) => setDrafts((current) => ({ ...current, [city]: value }))
+  const query = (queries[city] ?? '').trim()
+  const setDraft = (value: string) => {
+    setDrafts((current) => ({ ...current, [city]: value }))
+    startTransition(() => setQueries((current) => ({ ...current, [city]: value })))
+  }
   const [night, setNight] = useState('')
   const title = planTitle()
   const examples = nightExamples(city)
   const placeholder = nightPlaceholder()
   // Per-city title and share card (C5); sub-areas use their region's card.
   usePageMeta(`${areaName(city)} · Gusto's Guide`, `${areaName(city)} restaurants and places.`, `./og/cities/${regionOf(city)}.png`)
-  const query = draft.trim()
+  const typed = draft.trim()
   const { gustoScore } = useApp()
   useEffect(() => { void ensureRegion(city) }, [city])
-  useEffect(() => { if (query.length >= 4) void ensureAllCities() }, [query])
+  useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
   useEffect(() => {
-    if (document.documentElement.dataset.prerender === 'home') delete document.documentElement.dataset.prerender
+    const root = document.documentElement
+    root.dataset.homeLive = '1'
+    if (root.dataset.prerender === 'home') delete root.dataset.prerender
+    return () => {
+      delete root.dataset.homeLive
+    }
   }, [city])
   // Same rule as the Tonight page: a place is open when its published hours say so right now.
   const openCount = useMemo(() => (ready ? places.filter((place) => isPlaceOpen(place, undefined, city)).length : 0), [places, ready, city])
@@ -61,40 +74,41 @@ export function HomePage() {
     [query, city, ready, gustoScore, catalog.places.length],
   )
   const featured = HOME_FEATURED[city]
+  const reduce = useReducedMotion()
 
   return (
     <main id="main" tabIndex={-1} className="home-main outline-none">
-      <section className="hero on-navy relative overflow-hidden">
-        <div className="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32">
-          <h1 className="max-w-3xl font-serif text-5xl italic leading-[1.05] text-on-hero sm:text-6xl">{areaName(city)}</h1>
-          <NearMeCta city={city}>
-            <OpenNowCta />
-          </NearMeCta>
-          <form className="mt-5" role="search" onSubmit={(event) => event.preventDefault()}>
-            <label className="field home-search" htmlFor="home-search">
-              <span className="text-on-hero">Search guides and places</span>
-              <input
-                id="home-search"
-                className="glass-input w-full"
-                value={draft}
-                autoComplete="off"
-                placeholder="Place or neighborhood"
-                onChange={(event) => setDraft(event.target.value)}
-              />
-            </label>
-          </form>
-        </div>
-      </section>
-      <div className="mx-auto max-w-6xl px-4 pt-8 pb-16">
-        {query && !ready ? (
-          <div className="mt-6 grid gap-2" aria-hidden="true">
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-16">
+        <NearMeCta city={city}>
+          <OpenNowCta />
+        </NearMeCta>
+        <form className="mt-4" role="search" onSubmit={(event) => event.preventDefault()}>
+          <label className="field home-search" htmlFor="home-search">
+            <span>Search guides and places</span>
+            <input
+              id="home-search"
+              className="glass-input w-full"
+              value={draft}
+              autoComplete="off"
+              placeholder="Place or neighborhood"
+              onChange={(event) => setDraft(event.target.value)}
+            />
+          </label>
+        </form>
+        {typed && !result ? (
+          <div className="mt-6 grid gap-2" aria-busy="true">
+            <p className="sr-only">Loading</p>
             <div className="skeleton home-pending" />
             <div className="skeleton home-pending" />
             <div className="skeleton home-pending" />
           </div>
-        ) : result ? <SmartResults query={query} result={result} /> : (
+        ) : typed && result ? (
+          <div aria-busy={pending}>
+            <SmartResults query={query} result={result} />
+          </div>
+        ) : (
           <>
-            <section aria-labelledby="plan-night">
+            <section className="home-plan" aria-labelledby="plan-night">
               <h2 id="plan-night" className="font-serif text-4xl italic">{title}</h2>
               <p className="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p>
               <div className="mt-4 max-w-xl">
@@ -107,7 +121,7 @@ export function HomePage() {
                   onSubmit={(value) => {
                     const next = value.trim()
                     if (!next) return
-                    navigate(cityPath(`/night?q=${encodeURIComponent(next)}`))
+                    navigate(cityPath(`/night?q=${encodeURIComponent(next)}`), viewTransition())
                   }}
                 />
               </div>
@@ -117,9 +131,25 @@ export function HomePage() {
               {failed ? <p className="mt-4">The guide list didn't load. <button type="button" className="btn" onClick={() => window.location.reload()}>Try again</button></p> : null}
               <div className="home-featured mt-4">
                 {featured.map((guide) => (
-                  <Link key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className="guide-card">
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">{countPlaces(guide.count)}</p>
-                    <h3 className="mt-2 font-serif text-3xl italic">{guide.title}</h3>
+                  <Link key={guide.slug} to={cityPath(`/guide/${guide.slug}`)} className={`guide-card${guide.photo ? ' guide-photo-card' : ''}`} viewTransition={!reduce}>
+                    {guide.photo ? (
+                      <span className="guide-photo">
+                        <img
+                          src={guide.photo.src}
+                          srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
+                          sizes="(max-width: 767px) 78vw, 30vw"
+                          alt=""
+                          width={400}
+                          height={300}
+                          decoding="async"
+                          loading="lazy"
+                        />
+                      </span>
+                    ) : null}
+                    <span className="guide-card-copy">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">{countPlaces(guide.count)}</p>
+                      <h3 className="mt-2 font-serif text-3xl italic" style={reduce ? undefined : { viewTransitionName: `guide-${guide.slug}` }}>{guide.title}</h3>
+                    </span>
                   </Link>
                 ))}
               </div>

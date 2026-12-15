@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { m, useReducedMotion } from 'framer-motion'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { areaTitle, areasFor, cityPath } from '../lib/city.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { useCityId } from '../lib/use-city-id.ts'
 
 const SPRING = { type: 'spring' as const, stiffness: 420, damping: 32 }
@@ -38,10 +39,10 @@ export function CitySwitcher({ inline = false }: { inline?: boolean } = {}) {
             aria-label={on ? `${item.name} home` : undefined}
             onClick={() => {
               if (on) {
-                navigate(home)
+                navigate(home, viewTransition())
                 return
               }
-              navigate(cityPath(profile ?? '/', item.id), inline ? { replace: true, state: { keepScroll: true } } : undefined)
+              navigate(cityPath(profile ?? '/', item.id), inline ? { replace: true, state: { keepScroll: true } } : viewTransition())
             }}
           >
             {on ? (

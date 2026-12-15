@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { clearRecent, readRecent, rememberSearch } from '../lib/recent-search.ts'
 import { smartSearch } from '../lib/smart-search.ts'
 import { useApp } from '../state/AppState.tsx'
+import { viewTransition } from '../lib/motion.ts'
 import { useCityId } from '../lib/use-city-id.ts'
 import type { GuideSummary, SlimPlace } from '../types.ts'
 import { MatchText } from './MatchText.tsx'
@@ -96,7 +97,7 @@ export function SearchField({
     setRecents(rememberSearch(query ? value : hit.label))
     setOpen(false)
     onChange('')
-    navigate(hit.href)
+    navigate(hit.href, viewTransition())
   }
 
   return (

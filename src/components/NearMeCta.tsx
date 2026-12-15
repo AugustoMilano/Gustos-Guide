@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ensureRegion } from '../content/load.ts'
 import { areaName, cityPath, regionOf, type CityId } from '../lib/city.ts'
 import { formatDistance, locate, nearestKm, saveNearMe, FAR_KM } from '../lib/near-me.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { placesForCity } from '../lib/use-city.ts'
 
 type Problem = { kind: 'denied' | 'unavailable' } | { kind: 'far'; km: number }
@@ -37,7 +38,7 @@ export function NearMeCta({ city, children }: { city: CityId; children?: ReactNo
       return
     }
     saveNearMe(result.spot)
-    navigate(cityPath('/explore'))
+    navigate(cityPath('/explore'), viewTransition())
   }
 
   let note = ''

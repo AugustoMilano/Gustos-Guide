@@ -1,7 +1,7 @@
 // Build the static city-home first paint: inlined featured cards in index.html
 // and a small HOME_FEATURED module the React home page reads without waiting
 // for the city catalog, so phones do not flash a blank or skeleton screen.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -28,6 +28,28 @@ const AREA_NAME = {
   pullman: 'Pullman, WA',
   moscow: 'Moscow, ID',
 }
+
+const GUIDE_FILE = {
+  seattle: 'src/content/guides.json',
+  eastside: 'src/content/eastside.json',
+  la: 'src/content/la.json',
+  sf: 'src/content/sf.json',
+  eastbay: 'src/content/sf.json',
+  peninsula: 'src/content/sf.json',
+  northbay: 'src/content/sf.json',
+  sandiego: 'src/content/sd.json',
+  vancouver: 'src/content/vancouver.json',
+  portland: 'src/content/portland.json',
+  nyc: 'src/content/nyc.json',
+  denver: 'src/content/denver.json',
+  chicago: 'src/content/chicago.json',
+  nashville: 'src/content/nashville.json',
+  boston: 'src/content/boston.json',
+  pullman: 'src/content/palouse.json',
+  moscow: 'src/content/palouse.json',
+}
+
+const PLACE_FILE = { ...GUIDE_FILE, seattle: 'src/content/places.json' }
 
 const CATALOG_FILE = {
   seattle: 'src/content/index.json',
@@ -61,6 +83,49 @@ function featuredSlugsFromSource(source) {
   return lists
 }
 
+function placeIndex(data) {
+  const list = Array.isArray(data) ? data : Array.isArray(data?.places) ? data.places : Object.values(data?.places || data)
+  const out = {}
+  for (const place of list) if (place && place.id) out[place.id] = place
+  return out
+}
+
+const fullGuides = {}
+const placeTables = {}
+
+function guidesFor(city) {
+  const file = GUIDE_FILE[city]
+  const data = (fullGuides[file] ??= loadJson(file))
+  return data.guides || data
+}
+
+function placesFor(city) {
+  const file = PLACE_FILE[city]
+  return (placeTables[file] ??= placeIndex(loadJson(file)))
+}
+
+function sizedPhoto(url) {
+  if (!url || !url.startsWith('/photos/')) return null
+  const stem = url.slice(8).replace(/\.(jpe?g|png|webp)$/i, '')
+  if (!existsSync(join(root, `public/photos/${stem}.400.webp`))) return null
+  const large = `public/photos/${stem}.720.webp`
+  return {
+    src: `/photos/${stem}.400.webp`,
+    src720: existsSync(join(root, large)) ? `/photos/${stem}.720.webp` : '',
+  }
+}
+
+function leadPhoto(guide, places) {
+  for (const entry of guide?.entries || []) {
+    const place = places[entry.placeId]
+    const photos = place?.photos?.length ? place.photos : place?.photo ? [place.photo] : []
+    const shot = photos.find((photo) => photo && photo.url && photo.source !== 'illustration' && !photo.isIllustration)
+    const file = sizedPhoto(shot?.url)
+    if (place && file) return { placeId: place.id, placeName: place.name, ...file }
+  }
+  return null
+}
+
 function homeFeatured(lists) {
   const catalogs = {}
   const out = {}
@@ -76,7 +141,8 @@ function homeFeatured(lists) {
       if (!guide) throw new Error(`featured guide missing: ${city} ${slug}`)
       const count = Array.isArray(guide.entries) ? guide.entries.length : guide.count
       if (!Number.isInteger(count) || count < 0) throw new Error(`featured count missing: ${city} ${slug}`)
-      return { slug, title: guide.title, count }
+      const full = guidesFor(city).find((item) => item.slug === slug)
+      return { slug, title: guide.title, count, photo: leadPhoto(full, placesFor(city)) }
     })
   }
   return out
@@ -105,14 +171,59 @@ function NEAR_CTA(city, name) {
   return `<div class="near-cta"><div class="near-cta-row"><a class="near-cta-btn" href="#/${city}/explore"><span class="near-cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22"><path d="M14 2 2 7l5 2 2 5 5-12Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="near-cta-copy"><strong>Near me</strong><small>Closest places first, on the map</small></span>${CHEVRON.replace('home-shortcut-arrow', 'near-cta-arrow')}</a>${OPEN_CTA(city)}</div><div class="near-cta-live" role="status" aria-live="polite"></div></div>`
 }
 
+function photoImg(photo) {
+  const srcset = photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
+  return `<img src="${photo.src}"${srcset} alt="" width="400" height="300" decoding="async" loading="lazy" />`
+}
+
+function stampCityPhotos(html, featured) {
+  const regions = [['Seattle', 'seattle'], ['Los Angeles', 'la'], ['San Francisco', 'sf'], ['San Diego', 'sandiego'], ['Vancouver', 'vancouver'], ['Portland', 'portland'], ['New York', 'nyc'], ['Denver/Boulder', 'denver'], ['Chicago', 'chicago'], ['Nashville', 'nashville'], ['Boston', 'boston'], ['Pullman, WA', 'pullman']]
+  return html.replace(/<button type="button" class="city-card">[\s\S]*?<\/button>/g, (button) => {
+    const open = (button.match(/<span\b/g) || []).length
+    const close = (button.match(/<\/span>/g) || []).length
+    const balanced = open > close
+      ? button.replace('<svg class="city-card-chevron"', `${'</span>'.repeat(open - close)}<svg class="city-card-chevron"`)
+      : button
+    const plain = balanced.includes('city-card-photo')
+      ? balanced
+          .replace(/<span class="city-card-main"><img class="city-card-photo"[^>]*>/, '')
+          .replace(/<\/span>(<svg class="city-card-chevron")/, '$1')
+      : balanced
+    const name = plain.match(/leading-none">([^<]+)</)?.[1]
+    const id = regions.find(([label]) => label === name)?.[1]
+    const photo = id ? featured[id]?.find((guide) => guide.photo)?.photo : null
+    if (!photo) return plain
+    const img = `<img class="city-card-photo" src="${photo.src}" alt="" width="72" height="72">`
+    return plain
+      .replace('<span class="min-w-0 text-left">', `<span class="city-card-main">${img}<span class="min-w-0 text-left">`)
+      .replace('<svg class="city-card-chevron"', '</span><svg class="city-card-chevron"')
+  })
+}
+
+function mosaicShots(featured) {
+  const shots = []
+  const seen = new Set()
+  for (const guide of featured) {
+    if (!guide.photo || seen.has(guide.photo.placeId)) continue
+    seen.add(guide.photo.placeId)
+    shots.push(guide)
+    if (shots.length === 3) break
+  }
+  return shots
+}
+
 function cityShell(city, name, featured) {
+  const shots = mosaicShots(featured)
+  const mosaic = shots.length
+    ? `<div class="hero-mosaic">${shots.map((guide) => `<a class="hero-shot" href="#/${city}/place/${escapeHtml(guide.photo.placeId)}"><span class="hero-shot-frame" style="background-image:url('${escapeHtml(guide.photo.src)}')"></span><span class="hero-shot-name">${escapeHtml(guide.photo.placeName)}</span></a>`).join('')}</div>`
+    : ''
   const cards = featured
-    .map(
-      (guide) =>
-        `<a href="#/${city}/guide/${escapeHtml(guide.slug)}" class="guide-card"><p class="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">${escapeHtml(countPlaces(guide.count))}</p><h3 class="mt-2 font-serif text-3xl italic">${escapeHtml(guide.title)}</h3></a>`,
-    )
+    .map((guide) => {
+      const frame = guide.photo ? `<span class="guide-photo">${photoImg(guide.photo)}</span>` : ''
+      return `<a href="#/${city}/guide/${escapeHtml(guide.slug)}" class="guide-card${guide.photo ? ' guide-photo-card' : ''}">${frame}<span class="guide-card-copy"><p class="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">${escapeHtml(countPlaces(guide.count))}</p><h3 class="mt-2 font-serif text-3xl italic">${escapeHtml(guide.title)}</h3></span></a>`
+    })
     .join('')
-  return `<div class="pre-home-city" data-city="${city}"><section class="hero on-navy relative overflow-hidden"><div class="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32"><h1 class="max-w-3xl font-serif text-5xl italic leading-[1.05] text-on-hero sm:text-6xl">${escapeHtml(name)}</h1>${NEAR_CTA(city, name)}<form class="mt-5" role="search" action="#/${city}"><label class="field home-search" for="pre-home-search-${city}"><span class="text-on-hero">Search guides and places</span><input id="pre-home-search-${city}" class="glass-input w-full" autocomplete="off" placeholder="Place or neighborhood" /></label></form></div></section><div class="mx-auto max-w-6xl px-4 pt-8 pb-16"><section aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
+  return `<div class="pre-home-city" data-city="${city}"><section class="hero hero-stage static-hero on-navy relative overflow-hidden"><div class="hero-layout"><div class="hero-copy"><p class="hero-kicker">Gusto's Guide</p><h1 class="display text-on-hero">${escapeHtml(name)}</h1></div>${mosaic}</div></section><div class="static-rest mx-auto max-w-6xl px-4 pt-8 pb-16"><section class="home-plan" aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
 }
 
 const CRITICAL_CSS = `/* City-home first paint: enough color and type to show the hero before the main stylesheet.
@@ -122,6 +233,8 @@ html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 main.pre-landing,main.pre-top,main.pre-place,main.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
+html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
+html[data-prerender='1'] .city-card-photo{width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;object-position:center}
 html[data-prerender='top'] main.pre-top{display:block}
 html[data-prerender='place'] main.pre-place{display:block}
 html[data-prerender='home'] main.pre-home{display:block}
@@ -142,8 +255,22 @@ html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nas
 html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
-html[data-prerender='home'] .hero{background:#141f4d;color:#fffaf3}
-html[data-prerender='home'] .hero-copy{padding-top:calc(var(--header-offset) + 1.15rem)}
+html[data-prerender='home'] .hero{background:radial-gradient(42rem 22rem at 100% -2rem,rgb(255 83 48 / .22),transparent 58%),linear-gradient(180deg,#141f4d 0%,#141f4d 8rem,#10183c 100%);color:#fffaf3;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
+html[data-prerender='home'] .hero-layout{display:grid;gap:1.25rem;max-width:72rem;margin-inline:auto;padding:calc(var(--header-offset) + .35rem) 1rem 2.25rem}
+html[data-prerender='home'] .hero-copy{padding:0;max-width:none}
+html[data-prerender='home'] h1.display{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(5.75rem,20vw,8.5rem);line-height:.88;letter-spacing:-.045em;margin:0}
+html[data-prerender='home'] .hero-kicker{margin:0 0 .35rem;color:#ffb09a;font-size:.75rem;font-weight:700}
+html[data-prerender='home'] .hero-mosaic{display:flex;gap:10px;margin-inline:-1rem;padding-inline:1rem;overflow-x:auto;scroll-snap-type:x mandatory}
+html[data-prerender='home'] .hero-shot{position:relative;display:flex;flex:0 0 72%;flex-direction:column;scroll-snap-align:start;overflow:hidden;border-radius:22px;background:var(--color-card);color:var(--color-ink);text-decoration:none}
+html[data-prerender='home'] .hero-shot-frame{display:block;width:100%;height:6.75rem;background-position:center;background-repeat:no-repeat;background-size:cover}
+html[data-prerender='home'] .hero-shot-name{padding:10px 12px 12px;font-weight:650;line-height:1.2}
+html[data-prerender='home'] .guide-photo{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0}
+html[data-prerender='home'] .guide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+html[data-prerender='home'] .guide-card-copy{display:block;padding:var(--card-pad)}
+html[data-prerender='home'] .static-rest{display:none}
+@media (min-width:900px){html[data-prerender='home'] .hero-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end}html[data-prerender='home'] .hero-mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;height:28rem;margin:0;padding:0;overflow:visible}html[data-prerender='home'] .hero-shot{flex:none;height:100%}html[data-prerender='home'] .hero-shot:first-child{grid-row:1 / span 2}html[data-prerender='home'] .hero-shot-frame{flex:1 1 auto;height:100%;min-height:0}}
+html[data-prerender='home'][data-area='pullman'] .hero{background:linear-gradient(160deg,#981e32 0%,#7a1828 62%,#4d5054 100%)}
+html[data-prerender='home'] .hero-stage .hero-copy{padding:0}
 html[data-prerender='home'] .font-serif,html[data-prerender='home'] h1,html[data-prerender='home'] h2,html[data-prerender='home'] h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.022em;line-height:1.12;margin:0}
 html[data-prerender='home'] .text-on-hero{color:#eee3d6}
 html[data-prerender='home'] .text-5xl{font-size:3rem;line-height:1.12}
@@ -171,6 +298,8 @@ html[data-prerender='home'] .mt-8{margin-top:2rem}
 html[data-prerender='home'] .guide-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:3.25rem;border:1px solid rgb(24 24 24 / 8%);background:var(--color-card);padding:var(--card-pad);border-radius:20px;box-shadow:0 10px 28px rgb(20 31 77 / 8%);color:inherit;text-decoration:none}
 html[data-prerender='home'] .home-featured,html[data-prerender='home'] .home-shortcuts{display:grid;align-items:stretch;gap:var(--gutter);grid-template-columns:minmax(0,1fr)}
 html[data-prerender='home'] .home-featured .guide-card{height:100%;min-height:9.5rem}
+html[data-prerender='home'] .home-plan{background:var(--color-card);border:1px solid rgb(24 24 24 / 8%);border-radius:28px;padding:24px;box-shadow:0 12px 32px rgb(20 31 77 / 8%)}
+html[data-prerender='home'] .home-search .glass-input{min-height:52px;border-radius:999px}
 html[data-prerender='home'] .home-shortcut{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;height:100%;min-height:var(--hit)}
 html[data-prerender='home'] .home-shortcut-arrow{flex:none;width:var(--icon-md);height:var(--icon-md);opacity:.7}
 html[data-prerender='home'] .field{display:flex;flex-direction:column;gap:.35rem}
@@ -202,10 +331,11 @@ html[data-prerender='home'] .open-cta-btn .near-cta-icon{width:40px;height:40px;
 }
 @media (min-width:64rem){
   html[data-prerender='home'] .home-featured{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[data-prerender='home'] .home-featured .guide-card:first-child{grid-column:span 2;min-height:12rem}
 }
 @media (prefers-color-scheme: dark){
   html[data-prerender]{--color-cream:#12100e;--color-ink:#f4efe8;--color-card:#1e1b18}
-  html[data-prerender='home'] .guide-card{border-color:rgb(244 239 232 / 12%);color:#f4efe8}
+  html[data-prerender='home'] .guide-card,html[data-prerender='home'] .home-plan{background:#262220;border-color:rgb(244 239 232 / 10%);color:#f4efe8}
   html[data-prerender='home'] .glass-input,html[data-prerender='home'] textarea{background:#1e1b18;color:#f4efe8;border-color:rgb(244 239 232 / 14%)}
   html[data-prerender='home'] .btn:not(.btn-coral){background:#1e1b18;color:#f4efe8;border-color:#f4efe8}
   html[data-prerender='home'] .open-cta-btn{background:#1e1b18;color:#f4efe8}
@@ -246,21 +376,46 @@ if ((featured.eastside ?? []).some((guide) => guide.slug === 'eastside-date-nigh
 const bellevue = featured.eastside.find((guide) => guide.slug === 'bellevue')
 if (!bellevue || bellevue.count !== 17) throw new Error('Bellevue Essentials must be 17 places on the Eastside home')
 
-const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
+const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  placeId: string\n  placeName: string\n  src: string\n  src720: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
 writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 
 const shells = Object.entries(AREA_NAME)
   .map(([city, name]) => cityShell(city, name, featured[city]))
   .join('')
-const homeMain = `<main class="home-main outline-none pre-home" aria-hidden="true">${shells}</main>`
+const homeMain = `<main class="home-main outline-none pre-home">${shells}</main>`
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
+// Keep the first-paint hero outside #root. React replaces everything inside the root,
+// which would throw away the title and make Lighthouse wait on the script for it.
+const shellStart = '<!--home-prerender-start-->'
+const shellEnd = '<!--home-prerender-end-->'
+const shellAt = html.indexOf(shellStart)
+const shellTo = html.indexOf(shellEnd)
+if (shellAt < 0 || shellTo < 0) throw new Error('home shell markers missing')
+const shell = html.slice(shellAt, shellTo + shellEnd.length)
+html = html.slice(0, shellAt) + html.slice(shellTo + shellEnd.length)
+const rootOpen = html.indexOf('<div id="root">')
+if (rootOpen < 0) throw new Error('root missing')
+html = html.slice(0, rootOpen) + shell + '\n    ' + html.slice(rootOpen)
+html = stampCityPhotos(html, featured)
 writeFileSync(join(root, 'index.html'), html)
 
-const fontSrc = join(root, 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')
+const heroes = {}
+for (const [city, list] of Object.entries(featured)) {
+  const photo = list.find((guide) => guide.photo)?.photo
+  if (photo) heroes[city] = photo.src
+}
+const statusPath = join(root, 'public/status.js')
+let status = readFileSync(statusPath, 'utf8')
+if (!status.includes('/*HOME_HEROES*/')) throw new Error('status.js missing HOME_HEROES')
+status = status.replace(/\/\*HOME_HEROES\*\/\{[\s\S]*?\}/, `/*HOME_HEROES*/${JSON.stringify(heroes)}`)
+writeFileSync(statusPath, status)
+
+const fontSrc = join(root, 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2')
 const fontDir = join(root, 'public/fonts')
 mkdirSync(fontDir, { recursive: true })
-writeFileSync(join(fontDir, 'instrument-serif-italic.woff2'), readFileSync(fontSrc))
+copyFileSync(fontSrc, join(fontDir, 'fraunces-latin.woff2'))
 
-console.log(`home prerender ok (${Object.keys(featured).length} cities)`)
+const withPhoto = Object.values(featured).flat().filter((guide) => guide.photo).length
+console.log(`home prerender ok (${Object.keys(featured).length} cities, ${withPhoto} photo cards)`)
