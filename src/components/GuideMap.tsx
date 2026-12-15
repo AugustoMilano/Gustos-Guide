@@ -69,6 +69,7 @@ const CITY_CENTER: Record<string, [number, number]> = {
   denver: [39.9, -105.1],
   chicago: [41.8781, -87.6298],
   nashville: [36.1627, -86.7816],
+  boston: [42.3601, -71.0589],
   pullman: [46.7298, -117.1817],
   moscow: [46.7324, -117.0002],
   sandiego: [32.7157, -117.1611],

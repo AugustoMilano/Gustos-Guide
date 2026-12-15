@@ -1,5 +1,5 @@
-export type CityId = 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'pullman' | 'moscow'
-export type RegionId = 'seattle' | 'la' | 'sf' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'pullman'
+export type CityId = 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+export type RegionId = 'seattle' | 'la' | 'sf' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman'
 
 export type City = {
   id: CityId
@@ -23,6 +23,7 @@ const AREAS: Record<CityId, City> = {
   denver: { id: 'denver', name: 'Denver/Boulder', ready: true },
   chicago: { id: 'chicago', name: 'Chicago', ready: true },
   nashville: { id: 'nashville', name: 'Nashville', ready: true },
+  boston: { id: 'boston', name: 'Boston', ready: true },
   pullman: { id: 'pullman', name: 'Pullman, WA', ready: true },
   moscow: { id: 'moscow', name: 'Moscow, ID', ready: true },
 }
@@ -50,6 +51,7 @@ export const REGIONS: Region[] = [
   { id: 'denver', name: 'Denver/Boulder', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo', areas: ['denver'] },
   { id: 'chicago', name: 'Chicago', detail: 'River North, West Loop, Fulton Market, the Loop', areas: ['chicago'] },
   { id: 'nashville', name: 'Nashville', detail: 'Downtown, The Gulch, 12 South, East Nashville', areas: ['nashville'] },
+  { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge', areas: ['boston'] },
   { id: 'pullman', name: 'Pullman, WA', detail: 'Pullman, WA and Moscow, ID', areas: ['pullman', 'moscow'] },
 ]
 
@@ -80,6 +82,7 @@ export function regionOf(city: CityId): RegionId {
   if (city === 'denver') return 'denver'
   if (city === 'chicago') return 'chicago'
   if (city === 'nashville') return 'nashville'
+  if (city === 'boston') return 'boston'
   if (city === 'pullman' || city === 'moscow') return 'pullman'
   if (BAY.has(city)) return 'sf'
   return 'seattle'
@@ -104,6 +107,7 @@ export function regionName(city: CityId): string {
   if (city === 'denver') return 'Denver/Boulder'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
+  if (city === 'boston') return 'Boston'
   if (city === 'pullman' || city === 'moscow') return 'Pullman, WA'
   if (BAY.has(city)) return 'San Francisco'
   return 'Seattle'
@@ -123,6 +127,7 @@ export function areaTitle(city: CityId): string {
   if (city === 'denver') return 'Denver/Boulder'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
+  if (city === 'boston') return 'Boston'
   if (city === 'pullman') return 'Pullman, WA'
   if (city === 'moscow') return 'Moscow, ID'
   return 'Seattle'
@@ -143,6 +148,7 @@ export function areaPhrase(city: CityId): string {
   if (city === 'denver') return 'Denver/Boulder'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
+  if (city === 'boston') return 'Boston'
   if (city === 'pullman') return 'Pullman, WA'
   if (city === 'moscow') return 'Moscow, ID'
   return 'Seattle'

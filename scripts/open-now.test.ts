@@ -26,7 +26,8 @@ assert.equal(placeZone(undefined), 'America/Los_Angeles')
 assert.equal(placeZone('denver'), 'America/Denver')
 assert.equal(placeZone('chicago'), 'America/Chicago')
 assert.equal(placeZone('nashville'), 'America/Chicago')
-assert.equal(Object.keys(CITY_ZONES).length, 16)
+assert.equal(placeZone('boston'), 'America/New_York')
+assert.equal(Object.keys(CITY_ZONES).length, 17)
 
 assert.deepEqual(zonedClock('America/Los_Angeles', TUE_10AM_PT), { day: 2, mins: 600 })
 assert.deepEqual(zonedClock('America/New_York', TUE_10AM_PT), { day: 2, mins: 780 })
@@ -40,9 +41,11 @@ assert.equal(isPlaceOpen(closedTue, TUE_10AM_PT, 'seattle'), false)
 assert.equal(placeHoursPhrase(lunch, TUE_10AM_PT, 'seattle'), 'Closed · opens 11am')
 assert.equal(placeHoursPhrase(closedTue, TUE_10AM_PT, 'seattle'), 'Closed · opens Wed 9am')
 
-// The same instant is 1 PM in New York: the NYC lunch spot is open there, not on Pacific time.
+// The same instant is 1 PM in New York and Boston: a lunch spot is open there, not on Pacific time.
 assert.equal(isPlaceOpen({ ...lunch, city: 'nyc' }, TUE_10AM_PT), true)
 assert.equal(isPlaceOpen(lunch, TUE_10AM_PT, 'nyc'), true)
+assert.equal(isPlaceOpen({ ...lunch, city: 'boston' }, TUE_10AM_PT), true)
+assert.equal(isPlaceOpen(lunch, TUE_10AM_PT, 'boston'), true)
 // A row's own city wins over the page's.
 assert.equal(isPlaceOpen({ ...lunch, city: 'seattle' }, TUE_10AM_PT, 'nyc'), false)
 

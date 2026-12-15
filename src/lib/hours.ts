@@ -86,6 +86,7 @@ export const CITY_ZONES: Record<string, string> = {
   denver: 'America/Denver',
   chicago: 'America/Chicago',
   nashville: 'America/Chicago',
+  boston: 'America/New_York',
 }
 
 export function placeZone(city: string | undefined): string {
