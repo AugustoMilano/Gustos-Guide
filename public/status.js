@@ -31,6 +31,28 @@
       preload.setAttribute('fetchpriority', 'high')
       document.head.appendChild(preload)
     }
+    // Promote the open city's hero from data-src. An inline script cannot do this:
+    // script-src is 'self' only. The head script runs before the hero exists, so watch
+    // until the parser inserts it. home-stage covers a later in-app city change.
+    var primeOpenHero = function () {
+      var img = document.querySelector('.pre-home-city[data-city="' + cityId + '"] .hero-city')
+      if (!img || img.getAttribute('src')) return !!img
+      var set = img.getAttribute('data-srcset')
+      var src = img.getAttribute('data-src')
+      if (set) img.setAttribute('srcset', set)
+      if (src) img.src = src
+      return !!img.getAttribute('src')
+    }
+    if (!primeOpenHero()) {
+      var heroWatch = new MutationObserver(function () {
+        if (primeOpenHero()) heroWatch.disconnect()
+      })
+      heroWatch.observe(document.documentElement, { childList: true, subtree: true })
+      document.addEventListener('DOMContentLoaded', function () {
+        primeOpenHero()
+        heroWatch.disconnect()
+      })
+    }
     document.addEventListener('DOMContentLoaded', function () {
       var hour = new Date().getHours()
       var title = hour < 11 ? 'Plan my morning' : hour < 17 ? 'Plan my afternoon' : 'Plan my night'

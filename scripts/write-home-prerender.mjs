@@ -394,8 +394,7 @@ writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 const shells = Object.entries(AREA_NAME)
   .map(([city, name]) => cityShell(city, name, featured[city]))
   .join('')
-const primeHero = `<script>(function(){var a=document.documentElement.dataset.area;if(!a)return;var img=document.querySelector('.pre-home-city[data-city="'+a+'"] .hero-city');if(!img||img.getAttribute('src'))return;var set=img.getAttribute('data-srcset');var src=img.getAttribute('data-src');if(set)img.setAttribute('srcset',set);if(src)img.src=src;})();</script>`
-const homeMain = `<div class="home-main outline-none pre-home">${shells}</div>${primeHero}`
+const homeMain = `<div class="home-main outline-none pre-home">${shells}</div>`
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
