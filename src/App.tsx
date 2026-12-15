@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType } from 'react'
 import { createHashRouter, Outlet, useLocation, useNavigate, type RouteObject } from 'react-router-dom'
 import { InstallSheetHost } from './components/AddToHome.tsx'
 import { CollectionErrorBoundary } from './components/CollectionErrorBoundary.tsx'
@@ -74,6 +74,11 @@ function ScrollManager() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
   }, [])
+  useLayoutEffect(() => {
+    const key = location.key && location.key !== 'default' ? location.key : `url:${location.pathname}${location.search}`
+    const saved = positions.current.get(key)
+    if ((saved?.y ?? 0) === 0 && isCityHome(location.pathname) && window.scrollY > 1) applyWindowScroll(0)
+  }, [location.pathname, location.search, location.key])
   useEffect(() => {
     // Hash visits that skip history.pushState all report key "default". Keying
     // those by the URL keeps one page's scroll from landing on the next.

@@ -121,7 +121,9 @@ export function Header() {
   const [trackedPath, setTrackedPath] = useState(location.pathname)
   if (trackedPath !== location.pathname) {
     setTrackedPath(location.pathname)
-    setOnHero(cityHome && window.scrollY < 64)
+    // window.scrollY still belongs to the page we are leaving. A city home
+    // opens on its hero; reading that leftover scroll paints the header cream for a frame.
+    setOnHero(cityHome)
   }
   const route = `${location.pathname}${location.search}`
   const { dock: subheader, concealed: subheaderConcealed } = useConcealOnScroll(menu || bell, route)
@@ -163,6 +165,16 @@ export function Header() {
       observer.disconnect()
     }
   }, [location.pathname, picker, showAreas, subheaderConcealed])
+
+  useLayoutEffect(() => {
+    const hero = [...document.querySelectorAll('.hero')].find((node) => node.getClientRects().length > 0)
+    const bar = document.querySelector('.site-header')
+    const heroBottom = hero?.getBoundingClientRect().bottom ?? 0
+    const barHeight = bar?.getBoundingClientRect().height ?? 0
+    const heroOn = heroBottom > barHeight * 0.45 || (cityHome && window.scrollY < 64)
+    setOnHero(heroOn)
+    setStatusBar(heroOn ? 'navy' : 'cream')
+  }, [location.pathname, cityHome])
 
   useEffect(() => {
     const onScroll = () => {
