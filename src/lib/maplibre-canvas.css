@@ -42,7 +42,7 @@
 /* Leaflet paints a white attribution chip after the app CSS. Dark mode replaces that chip. */
 @media (prefers-color-scheme: dark) {
   .leaflet-container .leaflet-control-attribution {
-    background: rgb(30 27 24 / 90%);
+    background: var(--dock, rgb(18 16 14 / 92%));
     color: var(--color-ink, #f4efe8);
   }
 
