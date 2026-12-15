@@ -18,13 +18,6 @@
     home.dataset.prerender = 'home'
     home.dataset.preRegion = homeRegion
     home.dataset.header = homeRegion === 'la' || homeRegion === 'sandiego' || homeRegion === 'vancouver' || homeRegion === 'portland' || homeRegion === 'nyc' || homeRegion === 'denver' || homeRegion === 'chicago' || homeRegion === 'nashville' || homeRegion === 'boston' ? 'single' : 'areas'
-    var font = document.createElement('link')
-    font.rel = 'preload'
-    font.as = 'font'
-    font.type = 'font/woff2'
-    font.href = './fonts/instrument-serif-italic.woff2'
-    font.crossOrigin = 'anonymous'
-    document.head.appendChild(font)
     document.addEventListener('DOMContentLoaded', function () {
       var hour = new Date().getHours()
       var title = hour < 11 ? 'Plan my morning' : hour < 17 ? 'Plan my afternoon' : 'Plan my night'

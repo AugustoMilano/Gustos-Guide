@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { InstallNudge } from '../components/AddToHome.tsx'
 import { NearMePicker } from '../components/NearMePicker.tsx'
 import { cityPath, readRegionMemory, REGIONS, writeRegionMemory, type RegionId } from '../lib/city.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { usePageMeta } from '../lib/meta.ts'
 
 const SPRING = { type: 'spring' as const, stiffness: 420, damping: 32 }
@@ -24,7 +25,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
     const regionAreas = REGIONS.find((item) => item.id === region)?.areas ?? ['seattle']
     const area = memory.region === region && regionAreas.includes(memory.area) ? memory.area : regionAreas[0]
     writeRegionMemory(area)
-    navigate(cityPath('/', area))
+    navigate(cityPath('/', area), viewTransition())
   }
 
   return (

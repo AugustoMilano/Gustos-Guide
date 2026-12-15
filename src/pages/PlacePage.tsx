@@ -21,6 +21,7 @@ import { cuisineLabel } from '../lib/cuisine-label.ts'
 import { placeNameClass } from '../lib/place-name.ts'
 import { PlaceMeta } from '../components/PlaceName.tsx'
 import { milesBetween, priceLabel, publicReference, shareUrl, yelpBizUrl } from '../lib/format.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { renderPlaceStory } from '../lib/story-card.ts'
 import { awardFor } from '../lib/top25.ts'
 import { bounceMark } from '../lib/motion.ts'
@@ -168,7 +169,7 @@ function PlaceDetail() {
       navigate(-1)
       return
     }
-    if (place) navigate(cityPath('/explore', placeCity(place)))
+    if (place) navigate(cityPath('/explore', placeCity(place)), viewTransition())
   }
 
   return (

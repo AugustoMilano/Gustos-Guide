@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AreaKicker } from '../components/AreaKicker.tsx'
 import { featuredSlugs, SmartResults } from '../components/SmartResults.tsx'
@@ -27,8 +27,10 @@ export function SearchPage() {
     setDraft(q)
   }, [q])
 
-  const query = draft.trim()
-  useEffect(() => { if (query.length >= 4) void ensureAllCities() }, [query])
+  const typed = draft.trim()
+  const query = useDeferredValue(typed)
+  const pending = typed !== query
+  useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
   const featured = useMemo(
     () => featuredSlugs(city).map((slug) => catalog.guides.find((guide) => guide.slug === slug)).filter((guide) => guide !== undefined),
     [city, catalog.guides.length],
@@ -68,7 +70,7 @@ export function SearchPage() {
           />
         </label>
       </form>
-      {!query && recents.length ? (
+      {!typed && recents.length ? (
         <section className="mt-4" aria-label="Recent searches">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-serif text-3xl italic">Recent</h2>
@@ -102,7 +104,14 @@ export function SearchPage() {
       </button>
       {error ? <p className="mt-2 text-sm" role="alert">{error}</p> : null}
       {origin ? <p className="mt-2 text-sm">Sorting places by distance from you.</p> : null}
-      {result ? <SmartResults query={query} result={result} onPick={() => setRecents(rememberSearch(query))} /> : (
+      {typed && !result ? (
+        <div className="mt-6 grid gap-2" aria-busy="true">
+          <p className="sr-only">Loading</p>
+          <div className="skeleton home-pending" />
+          <div className="skeleton home-pending" />
+          <div className="skeleton home-pending" />
+        </div>
+      ) : result ? <div aria-busy={pending}><SmartResults query={query} result={result} onPick={() => setRecents(rememberSearch(query))} /></div> : (
         <section className="mt-6" aria-label="Start with a guide">
           {featured.length ? (
             <>

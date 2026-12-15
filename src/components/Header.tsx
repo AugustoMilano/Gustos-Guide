@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
-import { dragSheet } from '../lib/motion.ts'
+import { dragSheet, viewTransition } from '../lib/motion.ts'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AddToHomeButton } from './AddToHome.tsx'
 import { accountAccessibleName, accountGreeting } from '../lib/account-label.ts'
@@ -288,7 +288,7 @@ export function Header() {
           value={query}
           onChange={setQuery}
           onSubmit={(next) => {
-            navigate(cityPath(`/search?q=${encodeURIComponent(next)}`, linkCity))
+            navigate(cityPath(`/search?q=${encodeURIComponent(next)}`, linkCity), viewTransition())
             setMenu(false)
           }}
           className="site-search ml-auto hidden w-44 shrink-0 xl:block min-[1400px]:w-60"
@@ -359,7 +359,7 @@ export function Header() {
             value={query}
             onChange={setQuery}
             onSubmit={(next) => {
-              navigate(cityPath(`/search?q=${encodeURIComponent(next)}`, linkCity))
+              navigate(cityPath(`/search?q=${encodeURIComponent(next)}`, linkCity), viewTransition())
               setMenu(false)
             }}
           />

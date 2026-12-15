@@ -7308,3 +7308,156 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
     filter: none;
   }
 }
+
+/* HOP-22. Paper surfaces and a lit navy stage. Photos stay unfiltered.
+   The header stays a solid bar: iOS samples that fill for the status bar. */
+#root {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(90rem 42rem at 110% -10rem, rgb(255 83 48 / 8%), transparent 58%),
+    radial-gradient(46rem 32rem at -12rem -4rem, rgb(20 31 77 / 6%), transparent 54%);
+}
+
+.home-main .hero {
+  background:
+    radial-gradient(42rem 22rem at 100% -2rem, rgb(255 83 48 / 22%), transparent 58%),
+    linear-gradient(180deg, #141f4d 0%, #141f4d 12rem, #10183c 100%);
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+}
+
+html[data-area='pullman'] .home-main .hero {
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+}
+
+.home-main .hero-copy {
+  padding-bottom: 2.75rem;
+}
+
+.home-main .home-search .glass-input,
+#page-search {
+  min-height: 52px;
+  border-radius: 999px;
+  padding-inline: 1.15rem;
+  background: var(--color-card);
+  box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / 10%);
+}
+
+.home-plan {
+  background: var(--color-card);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  padding: var(--space-5);
+  box-shadow:
+    0 12px 32px rgb(var(--shadow-rgb) / 8%),
+    inset 0 1px 0 var(--glass-inset);
+}
+
+.guide-card,
+.hit-card,
+.toc-card,
+.card,
+.vibe-card,
+.vote-card,
+.avatar-card,
+.review-headline,
+.city-card,
+.smart-hit {
+  background: var(--color-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgb(var(--ink-rgb) / 8%);
+  box-shadow:
+    0 1px 0 var(--glass-inset) inset,
+    0 12px 32px rgb(var(--shadow-rgb) / 8%);
+}
+
+.guide-card,
+.hit-card,
+.toc-card,
+.card,
+.city-card {
+  border-radius: 24px;
+}
+
+.city-card {
+  min-height: 96px;
+  padding: 1.25rem 1.35rem;
+}
+
+.home-featured .guide-card > p:first-child {
+  color: var(--color-tag);
+}
+
+@media (min-width: 64rem) {
+  .home-featured .guide-card:first-child {
+    grid-column: span 2;
+    min-height: 12rem;
+  }
+}
+
+.site-nav a[aria-current='page'] {
+  text-decoration: none;
+  border-radius: 999px;
+  background: rgb(255 83 48 / 12%);
+  box-shadow: inset 0 0 0 1px rgb(255 83 48 / 22%);
+}
+
+.site-header.on-hero .site-nav a[aria-current='page'] {
+  color: #fffaf3;
+  background: rgb(255 255 255 / 12%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+}
+
+.site-footer.bg-navy {
+  background:
+    radial-gradient(36rem 18rem at 0% 0%, rgb(255 83 48 / 22%), transparent 60%),
+    linear-gradient(180deg, #10183c 0%, #141f4d 42%, #141f4d 100%);
+}
+
+.site-footer .made-in {
+  background: transparent;
+  color: rgb(238 227 214 / 82%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in;
+  }
+}
+
+@keyframes vt-out {
+  to { opacity: 0; }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+  #root {
+    background-image:
+      radial-gradient(80rem 36rem at 110% -8rem, rgb(255 83 48 / 14%), transparent 55%),
+      radial-gradient(36rem 24rem at -8rem 0, rgb(244 239 232 / 4%), transparent 50%);
+  }
+
+  .guide-card,
+  .hit-card,
+  .toc-card,
+  .card,
+  .vibe-card,
+  .vote-card,
+  .avatar-card,
+  .review-headline,
+  .city-card,
+  .smart-hit,
+  .home-plan {
+    background: #262220;
+    border-color: rgb(244 239 232 / 10%);
+  }
+}

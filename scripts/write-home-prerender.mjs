@@ -1,7 +1,7 @@
 // Build the static city-home first paint: inlined featured cards in index.html
 // and a small HOME_FEATURED module the React home page reads without waiting
 // for the city catalog, so phones do not flash a blank or skeleton screen.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -112,7 +112,7 @@ function cityShell(city, name, featured) {
         `<a href="#/${city}/guide/${escapeHtml(guide.slug)}" class="guide-card"><p class="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">${escapeHtml(countPlaces(guide.count))}</p><h3 class="mt-2 font-serif text-3xl italic">${escapeHtml(guide.title)}</h3></a>`,
     )
     .join('')
-  return `<div class="pre-home-city" data-city="${city}"><section class="hero on-navy relative overflow-hidden"><div class="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32"><h1 class="max-w-3xl font-serif text-5xl italic leading-[1.05] text-on-hero sm:text-6xl">${escapeHtml(name)}</h1>${NEAR_CTA(city, name)}<form class="mt-5" role="search" action="#/${city}"><label class="field home-search" for="pre-home-search-${city}"><span class="text-on-hero">Search guides and places</span><input id="pre-home-search-${city}" class="glass-input w-full" autocomplete="off" placeholder="Place or neighborhood" /></label></form></div></section><div class="mx-auto max-w-6xl px-4 pt-8 pb-16"><section aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
+  return `<div class="pre-home-city" data-city="${city}"><section class="hero on-navy relative overflow-hidden"><div class="hero-copy relative mx-auto max-w-6xl px-4 pt-28 pb-8 sm:pt-32"><h1 class="max-w-3xl font-serif text-5xl italic leading-[1.05] text-on-hero sm:text-6xl">${escapeHtml(name)}</h1>${NEAR_CTA(city, name)}<form class="mt-5" role="search" action="#/${city}"><label class="field home-search" for="pre-home-search-${city}"><span class="text-on-hero">Search guides and places</span><input id="pre-home-search-${city}" class="glass-input w-full" autocomplete="off" placeholder="Place or neighborhood" /></label></form></div></section><div class="mx-auto max-w-6xl px-4 pt-8 pb-16"><section class="home-plan" aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
 }
 
 const CRITICAL_CSS = `/* City-home first paint: enough color and type to show the hero before the main stylesheet.
@@ -142,8 +142,9 @@ html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nas
 html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
-html[data-prerender='home'] .hero{background:#141f4d;color:#fffaf3}
-html[data-prerender='home'] .hero-copy{padding-top:calc(var(--header-offset) + 1.15rem)}
+html[data-prerender='home'] .hero{background:radial-gradient(42rem 22rem at 100% -2rem,rgb(255 83 48 / .22),transparent 58%),linear-gradient(180deg,#141f4d 0%,#141f4d 12rem,#10183c 100%);color:#fffaf3;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
+html[data-prerender='home'][data-area='pullman'] .hero{background:linear-gradient(160deg,#981e32 0%,#7a1828 62%,#4d5054 100%)}
+html[data-prerender='home'] .hero-copy{padding-top:calc(var(--header-offset) + 1.15rem);padding-bottom:2.75rem}
 html[data-prerender='home'] .font-serif,html[data-prerender='home'] h1,html[data-prerender='home'] h2,html[data-prerender='home'] h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-style:normal;font-weight:600;letter-spacing:-.022em;line-height:1.12;margin:0}
 html[data-prerender='home'] .text-on-hero{color:#eee3d6}
 html[data-prerender='home'] .text-5xl{font-size:3rem;line-height:1.12}
@@ -171,6 +172,8 @@ html[data-prerender='home'] .mt-8{margin-top:2rem}
 html[data-prerender='home'] .guide-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:3.25rem;border:1px solid rgb(24 24 24 / 8%);background:var(--color-card);padding:var(--card-pad);border-radius:20px;box-shadow:0 10px 28px rgb(20 31 77 / 8%);color:inherit;text-decoration:none}
 html[data-prerender='home'] .home-featured,html[data-prerender='home'] .home-shortcuts{display:grid;align-items:stretch;gap:var(--gutter);grid-template-columns:minmax(0,1fr)}
 html[data-prerender='home'] .home-featured .guide-card{height:100%;min-height:9.5rem}
+html[data-prerender='home'] .home-plan{background:var(--color-card);border:1px solid rgb(24 24 24 / 8%);border-radius:28px;padding:24px;box-shadow:0 12px 32px rgb(20 31 77 / 8%)}
+html[data-prerender='home'] .home-search .glass-input{min-height:52px;border-radius:999px}
 html[data-prerender='home'] .home-shortcut{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;height:100%;min-height:var(--hit)}
 html[data-prerender='home'] .home-shortcut-arrow{flex:none;width:var(--icon-md);height:var(--icon-md);opacity:.7}
 html[data-prerender='home'] .field{display:flex;flex-direction:column;gap:.35rem}
@@ -202,10 +205,11 @@ html[data-prerender='home'] .open-cta-btn .near-cta-icon{width:40px;height:40px;
 }
 @media (min-width:64rem){
   html[data-prerender='home'] .home-featured{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[data-prerender='home'] .home-featured .guide-card:first-child{grid-column:span 2;min-height:12rem}
 }
 @media (prefers-color-scheme: dark){
   html[data-prerender]{--color-cream:#12100e;--color-ink:#f4efe8;--color-card:#1e1b18}
-  html[data-prerender='home'] .guide-card{border-color:rgb(244 239 232 / 12%);color:#f4efe8}
+  html[data-prerender='home'] .guide-card,html[data-prerender='home'] .home-plan{background:#262220;border-color:rgb(244 239 232 / 10%);color:#f4efe8}
   html[data-prerender='home'] .glass-input,html[data-prerender='home'] textarea{background:#1e1b18;color:#f4efe8;border-color:rgb(244 239 232 / 14%)}
   html[data-prerender='home'] .btn:not(.btn-coral){background:#1e1b18;color:#f4efe8;border-color:#f4efe8}
   html[data-prerender='home'] .open-cta-btn{background:#1e1b18;color:#f4efe8}
@@ -257,10 +261,5 @@ let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
 writeFileSync(join(root, 'index.html'), html)
-
-const fontSrc = join(root, 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')
-const fontDir = join(root, 'public/fonts')
-mkdirSync(fontDir, { recursive: true })
-writeFileSync(join(fontDir, 'instrument-serif-italic.woff2'), readFileSync(fontSrc))
 
 console.log(`home prerender ok (${Object.keys(featured).length} cities)`)

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useTransition } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { NearMeCta } from '../components/NearMeCta.tsx'
 import { OpenNowCta } from '../components/OpenNowCta.tsx'
@@ -12,6 +12,7 @@ import { countPlaces } from '../lib/format.ts'
 import { isPlaceOpen } from '../lib/hours.ts'
 import { regionBoard } from '../lib/top25.ts'
 import { usePageMeta } from '../lib/meta.ts'
+import { viewTransition } from '../lib/motion.ts'
 import { nightExamples, nightPlaceholder, planTitle } from '../lib/night-plan.ts'
 import { smartSearch } from '../lib/smart-search.ts'
 import { useApp } from '../state/AppState.tsx'
@@ -38,18 +39,24 @@ export function HomePage() {
   const { city, places, ready, failed } = useCityCatalog()
   const navigate = useNavigate()
   const [drafts, setDrafts] = useState<Partial<Record<CityId, string>>>({})
+  const [queries, setQueries] = useState<Partial<Record<CityId, string>>>({})
+  const [pending, startTransition] = useTransition()
   const draft = drafts[city] ?? ''
-  const setDraft = (value: string) => setDrafts((current) => ({ ...current, [city]: value }))
+  const query = (queries[city] ?? '').trim()
+  const setDraft = (value: string) => {
+    setDrafts((current) => ({ ...current, [city]: value }))
+    startTransition(() => setQueries((current) => ({ ...current, [city]: value })))
+  }
   const [night, setNight] = useState('')
   const title = planTitle()
   const examples = nightExamples(city)
   const placeholder = nightPlaceholder()
   // Per-city title and share card (C5); sub-areas use their region's card.
   usePageMeta(`${areaName(city)} · Gusto's Guide`, `${areaName(city)} restaurants and places.`, `./og/cities/${regionOf(city)}.png`)
-  const query = draft.trim()
+  const typed = draft.trim()
   const { gustoScore } = useApp()
   useEffect(() => { void ensureRegion(city) }, [city])
-  useEffect(() => { if (query.length >= 4) void ensureAllCities() }, [query])
+  useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
   useEffect(() => {
     if (document.documentElement.dataset.prerender === 'home') delete document.documentElement.dataset.prerender
   }, [city])
@@ -86,15 +93,20 @@ export function HomePage() {
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-4 pt-8 pb-16">
-        {query && !ready ? (
-          <div className="mt-6 grid gap-2" aria-hidden="true">
+        {typed && !result ? (
+          <div className="mt-6 grid gap-2" aria-busy="true">
+            <p className="sr-only">Loading</p>
             <div className="skeleton home-pending" />
             <div className="skeleton home-pending" />
             <div className="skeleton home-pending" />
           </div>
-        ) : result ? <SmartResults query={query} result={result} /> : (
+        ) : result ? (
+          <div aria-busy={pending}>
+            <SmartResults query={query} result={result} />
+          </div>
+        ) : (
           <>
-            <section aria-labelledby="plan-night">
+            <section className="home-plan" aria-labelledby="plan-night">
               <h2 id="plan-night" className="font-serif text-4xl italic">{title}</h2>
               <p className="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p>
               <div className="mt-4 max-w-xl">
@@ -107,7 +119,7 @@ export function HomePage() {
                   onSubmit={(value) => {
                     const next = value.trim()
                     if (!next) return
-                    navigate(cityPath(`/night?q=${encodeURIComponent(next)}`))
+                    navigate(cityPath(`/night?q=${encodeURIComponent(next)}`), viewTransition())
                   }}
                 />
               </div>
