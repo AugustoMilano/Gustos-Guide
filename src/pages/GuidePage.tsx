@@ -57,7 +57,7 @@ function GuideLead({ slug, photo, reduce }: { slug: string; photo: HomeFeaturedP
         src={photo.src}
         srcSet={photo.src720 ? `${photo.src} 400w, ${photo.src720} 720w` : undefined}
         sizes="(max-width: 767px) 92vw, 40rem"
-        alt=""
+        alt={photo.alt || ''}
         width={400}
         height={300}
       />

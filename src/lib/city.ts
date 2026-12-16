@@ -20,7 +20,7 @@ const AREAS: Record<CityId, City> = {
   vancouver: { id: 'vancouver', name: 'Vancouver', ready: true },
   portland: { id: 'portland', name: 'Portland', ready: true },
   nyc: { id: 'nyc', name: 'New York', ready: true },
-  denver: { id: 'denver', name: 'Denver/Boulder', ready: true },
+  denver: { id: 'denver', name: 'Denver', ready: true },
   chicago: { id: 'chicago', name: 'Chicago', ready: true },
   nashville: { id: 'nashville', name: 'Nashville', ready: true },
   boston: { id: 'boston', name: 'Boston', ready: true },
@@ -48,7 +48,7 @@ export const REGIONS: Region[] = [
   { id: 'vancouver', name: 'Vancouver', detail: 'Downtown, Coal Harbour, Gastown, Granville Island', areas: ['vancouver'] },
   { id: 'portland', name: 'Portland', detail: 'Downtown, Pearl District, Nob Hill, Old Town', areas: ['portland'] },
   { id: 'nyc', name: 'New York', detail: 'Manhattan and Brooklyn', areas: ['nyc'] },
-  { id: 'denver', name: 'Denver/Boulder', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo', areas: ['denver'] },
+  { id: 'denver', name: 'Denver', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo', areas: ['denver'] },
   { id: 'chicago', name: 'Chicago', detail: 'River North, West Loop, Fulton Market, the Loop', areas: ['chicago'] },
   { id: 'nashville', name: 'Nashville', detail: 'Downtown, The Gulch, 12 South, East Nashville', areas: ['nashville'] },
   { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge', areas: ['boston'] },
@@ -104,7 +104,7 @@ export function regionName(city: CityId): string {
   if (city === 'vancouver') return 'Vancouver'
   if (city === 'portland') return 'Portland'
   if (city === 'nyc') return 'New York'
-  if (city === 'denver') return 'Denver/Boulder'
+  if (city === 'denver') return 'Denver'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
   if (city === 'boston') return 'Boston'
@@ -124,7 +124,7 @@ export function areaTitle(city: CityId): string {
   if (city === 'vancouver') return 'Vancouver'
   if (city === 'portland') return 'Portland'
   if (city === 'nyc') return 'New York'
-  if (city === 'denver') return 'Denver/Boulder'
+  if (city === 'denver') return 'Denver'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
   if (city === 'boston') return 'Boston'
@@ -145,7 +145,7 @@ export function areaPhrase(city: CityId): string {
   if (city === 'vancouver') return 'Vancouver'
   if (city === 'portland') return 'Portland'
   if (city === 'nyc') return 'New York'
-  if (city === 'denver') return 'Denver/Boulder'
+  if (city === 'denver') return 'Denver'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
   if (city === 'boston') return 'Boston'

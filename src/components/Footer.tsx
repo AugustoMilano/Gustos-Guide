@@ -12,7 +12,7 @@ function footerLine(city: CityId): string {
   if (city === 'vancouver') return 'Vancouver, from the places on this list.'
   if (city === 'portland') return 'Portland, from the places on this list.'
   if (city === 'nyc') return 'New York, from the places on this list.'
-  if (city === 'denver') return 'Denver and Boulder, from the places on this list.'
+  if (city === 'denver') return 'Denver, from the places on this list.'
   if (city === 'chicago') return 'Chicago, from the places on this list.'
   if (city === 'nashville') return 'Nashville, from the places on this list.'
   if (city === 'boston') return 'Boston, from the places on this list.'
@@ -27,7 +27,7 @@ export function Footer() {
   const city = useCityId()
   const { pathname } = useLocation()
   const line = isCityPicker(pathname)
-    ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver and Boulder, Chicago, Nashville, Boston, or Pullman and Moscow.'
+    ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver, Chicago, Nashville, Boston, or Pullman and Moscow.'
     : footerLine(city)
   return (
     <footer className="site-footer on-navy mt-16 bg-navy text-on-hero">

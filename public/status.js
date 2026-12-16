@@ -100,7 +100,7 @@
     de.dataset.preRegion = region
     de.dataset.header = region === 'la' || region === 'sandiego' || region === 'vancouver' || region === 'portland' || region === 'nyc' || region === 'denver' || region === 'chicago' || region === 'nashville' || region === 'boston' ? 'single' : 'areas'
     document.addEventListener('DOMContentLoaded', function () {
-      var areas = { seattle: 'Seattle', eastside: 'Seattle\u2019s Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'The East Bay', peninsula: 'The Peninsula', northbay: 'The North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver/Boulder', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' }
+      var areas = { seattle: 'Seattle', eastside: 'Seattle\u2019s Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'The East Bay', peninsula: 'The Peninsula', northbay: 'The North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' }
       var kicker = document.querySelector('.pre-top-area')
       if (kicker) kicker.textContent = areas[cityId]
       var ranks = document.querySelectorAll('.pre-top-rank')

@@ -133,7 +133,7 @@ export function HomePage() {
                           src={guide.photo.src}
                           srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
                           sizes="(max-width: 767px) 78vw, 30vw"
-                          alt=""
+                          alt={guide.photo.alt || ''}
                           width={400}
                           height={300}
                           decoding="async"

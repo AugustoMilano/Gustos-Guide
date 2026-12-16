@@ -53,7 +53,22 @@ else {
   else if (bellevue.count !== 17) problems.push(`Bellevue Essentials featured count is ${bellevue.count}, expected 17`)
   if (eastside.length !== 5) problems.push(`Eastside featured has ${eastside.length}, expected 5`)
 }
-for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver/Boulder', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
+for (const guides of Object.values(featured)) {
+  for (const guide of guides ?? []) {
+    const photo = guide.photo
+    if (!photo) continue
+    if (!photo.src) problems.push(`${guide.slug} photo missing src`)
+    // A guide cover is not a place: placeId may be omitted when alt is set.
+    if (!photo.placeId && !photo.alt) problems.push(`${guide.slug} cover has no place and no alt`)
+    if (photo.placeId && photo.alt) problems.push(`${guide.slug} photo credits a place and a cover alt`)
+  }
+}
+const pikePhoto = featured.seattle?.find((guide) => guide.slug === 'pike-place')?.photo
+if (!pikePhoto || pikePhoto.placeId || pikePhoto.placeName) problems.push('pike-place cover must not credit a place')
+else if (pikePhoto.src !== '/photos/guide-pike-place.400.webp' || pikePhoto.src720 !== '/photos/guide-pike-place.720.webp') problems.push(`pike-place cover src is ${pikePhoto.src}`)
+else if (pikePhoto.alt !== 'Pike Place Market sign at sunset') problems.push('pike-place cover alt')
+else if (!html.includes('alt="Pike Place Market sign at sunset"') || !html.includes('/photos/guide-pike-place.400.webp')) problems.push('home shell missing pike-place cover')
+for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
   if (!html.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
   if (!topHtml.includes(`>${name}</h1>`)) problems.push(`home shell missing heading ${name}`)
   for (const guide of featured[city] ?? []) {
