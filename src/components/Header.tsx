@@ -145,13 +145,8 @@ export function Header() {
     const apply = () => {
       const height = Math.ceil(bar.getBoundingClientRect().height)
       const next = `${height}px`
-      const rootStyle = document.documentElement.style
-      if (rootStyle.getPropertyValue('--header-offset') !== next) {
-        rootStyle.setProperty('--header-offset', next)
-      }
-      // The city photo is pinned to the open header. A later collapse must not slide it.
-      if (!subheaderConcealed && rootStyle.getPropertyValue('--hero-photo-top') !== next) {
-        rootStyle.setProperty('--hero-photo-top', next)
+      if (document.documentElement.style.getPropertyValue('--header-offset') !== next) {
+        document.documentElement.style.setProperty('--header-offset', next)
       }
     }
     // The subheader's height animates. Sample through the slide so main's padding
