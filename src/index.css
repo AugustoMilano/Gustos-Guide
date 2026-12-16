@@ -7769,6 +7769,19 @@ h1.display {
   }
 }
 
+/* Long city titles overflow the right edge on a phone. Shrink only enough to fit. */
+@media (max-width: 767px) {
+  .pre-home-city[data-city='vancouver'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.752)); }
+  .pre-home-city[data-city='denver'] h1.display { font-size: min(92px, calc((100vw - 32px) / 7.133)); }
+  .pre-home-city[data-city='peninsula'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.353)); }
+  .pre-home-city[data-city='pullman'] h1.display { font-size: min(92px, calc((100vw - 32px) / 3.921)); }
+  .pre-home-city[data-city='portland'] h1.display { font-size: min(92px, calc((100vw - 32px) / 3.845)); }
+  .pre-home-city[data-city='nashville'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.085)); }
+}
+@media (max-width: 414px) {
+  .pre-home-city[data-city='sf'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.167)); }
+}
+
 .hero-stage::after {
   content: '';
   position: absolute;
