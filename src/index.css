@@ -871,6 +871,14 @@ main ul.grid > li {
   aspect-ratio: 4 / 3;
 }
 
+/* A full-width 4:3 frame at 939px is about 680px tall. Cap it once the page is
+   that wide. Desktop columns are already shorter than this, so they stay put. */
+@media (min-width: 900px) {
+  .photo-frame:not(.is-compact) .place-art {
+    max-height: 32rem;
+  }
+}
+
 .photo-frame figcaption {
   padding: 0.35rem 0.5rem;
   font-size: 0.75rem;
@@ -3526,6 +3534,48 @@ h2.font-serif,
   }
 }
 
+/* Folded phones and the iPhone Duo (640–1023) with area tabs: the tabs take
+   their own row under the logo, so they cannot cover the back pill and Menu
+   stays on the logo row. Cities with one area keep the single row. Desktop
+   (1024 and up) is unchanged. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .header-bar:has(.city-switch-bar) {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .header-bar:has(.city-switch-bar) .header-sub {
+    order: 4;
+    flex: 1 0 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .header-bar:has(.city-switch-bar) .header-sub-slide {
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .header-bar:has(.city-switch-bar) .region-back {
+    flex: none;
+  }
+
+  .header-bar:has(.city-switch-bar) .city-switch-bar {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .header-bar:has(.city-switch-bar) .bell-btn,
+  .header-bar:has(.city-switch-bar) .menu-btn {
+    flex: none;
+  }
+}
+
 @media (max-width: 639px) {
   .header-bar {
     display: flex;
@@ -6075,6 +6125,11 @@ html[data-prerender][data-pre-region='sf'] { --header-offset: calc(87px + var(--
 html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(87px + var(--header-pad)); }
 @media (max-width: 807px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(134px + var(--header-pad)); } }
 @media (max-width: 639px) { html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(191px + var(--header-pad)); } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  html[data-prerender][data-pre-region='seattle'],
+  html[data-prerender][data-pre-region='sf'],
+  html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(137px + var(--header-pad)); }
+}
 
 /* Phone hero photo stays on the open header. These rules are not the live
    --header-offset, which shrinks when the city row hides, and they follow the
@@ -6082,16 +6137,21 @@ html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(87px + v
 html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(79px + var(--header-pad)); }
 @media (max-width: 639px) { html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(131px + var(--header-pad)); } }
 html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(87px + var(--header-pad)); }
-@media (max-width: 719px) { html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
 @media (max-width: 639px) { html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
 html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(87px + var(--header-pad)); }
-@media (max-width: 1027px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
-@media (max-width: 783px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(181px + var(--header-pad)); } }
-@media (max-width: 647px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(233px + var(--header-pad)); } }
+/* 1024–1027 still uses the previous wrapped San Francisco header. Wider desktops stay on one row. */
+@media (min-width: 1024px) and (max-width: 1027px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
 @media (max-width: 639px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
 html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(87px + var(--header-pad)); }
-@media (max-width: 807px) { html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
 @media (max-width: 639px) { html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
+/* Area tabs sit on a second header row from 640 to 1023, so the photo starts under that row. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  html[data-area='seattle'], html[data-area='eastside'],
+  html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'],
+  html[data-area='pullman'], html[data-area='moscow'] {
+    --hero-photo-top: calc(137px + var(--header-pad));
+  }
+}
 
 /* Static place hero (C1): status.js fills the photo once the place's own record lands, so the
    largest paint does not wait for the app. Same boxes as PlaceGallery > PhotoFrame. */
@@ -7604,6 +7664,16 @@ h1.display {
   }
 }
 
+/* Short landscape: the floating tab bar used to cover the photo and its credit.
+   End the hero above the dock, including the home-indicator inset. */
+@media (max-width: 767px) and (max-height: 640px) {
+  .home-main .hero,
+  .home-main .hero.hero-stage {
+    height: calc(100svh - 5.25rem - env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+  }
+}
+
 /* Phone magazine cover: the landmark sits in the photo's box, over the city
    title and under the eyebrow. Desktop keeps the picture at display:none and
    never promotes its srcset, so the webp is not requested. */
@@ -7637,23 +7707,79 @@ h1.display {
     pointer-events: none;
   }
 
-  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-layout {
+  .pre-home-city:has(.hero-cutout-picture) .hero-layout {
     z-index: auto;
   }
 
-  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-kicker {
+  .pre-home-city:has(.hero-cutout-picture) .hero-kicker {
     position: relative;
     z-index: 4;
   }
 
-  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) h1.display {
+  .pre-home-city:has(.hero-cutout-picture) h1.display {
     position: relative;
     z-index: 2;
   }
 
-  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-credit {
+  .pre-home-city:has(.hero-cutout-picture) .hero-credit {
     z-index: 4;
   }
+}
+
+/* Los Angeles title sits a touch high on the phone crop. Phones only. */
+@media (max-width: 753px) {
+  .pre-home-city[data-city='la'] h1.display {
+    transform: translateY(-4px);
+  }
+}
+
+/* New York, 430–767: wrap the title so the 'k' clears the WTC spire, and slide
+   the skyline with it. The photo and the cutout share object-position and,
+   from 715px, the same scale so the landmark stays registered. Below 430 the
+   phone focal is unchanged. */
+@media (min-width: 430px) and (max-width: 767px) {
+  .pre-home-city[data-city='nyc'] .hero-layout {
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: 16px;
+  }
+
+  .pre-home-city[data-city='nyc'] h1.display {
+    max-width: 4.2em;
+    font-size: 92px;
+    line-height: 0.88;
+  }
+
+  .pre-home-city[data-city='nyc'] img.hero-city,
+  .pre-home-city[data-city='nyc'] .hero-cutout {
+    object-position: calc(57.2px / (771.5px - 100vw) * 100%) 50%;
+  }
+}
+
+@media (min-width: 715px) and (max-width: 767px) {
+  .pre-home-city[data-city='nyc'] img.hero-city,
+  .pre-home-city[data-city='nyc'] .hero-cutout {
+    object-position: 100% 50%;
+  }
+
+  .pre-home-city[data-city='nyc'] img.hero-city,
+  .pre-home-city[data-city='nyc'] .hero-cutout-picture {
+    transform-origin: 0% 100%;
+    transform: translateX(calc(-90px - 1.12 * (100vw - 767px))) scale(1.12);
+  }
+}
+
+/* Long city titles overflow the right edge on a phone. Shrink only enough to fit. */
+@media (max-width: 767px) {
+  .pre-home-city[data-city='vancouver'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.752)); }
+  .pre-home-city[data-city='denver'] h1.display { font-size: min(92px, calc((100vw - 32px) / 7.133)); }
+  .pre-home-city[data-city='peninsula'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.353)); }
+  .pre-home-city[data-city='pullman'] h1.display { font-size: min(92px, calc((100vw - 32px) / 3.921)); }
+  .pre-home-city[data-city='portland'] h1.display { font-size: min(92px, calc((100vw - 32px) / 3.845)); }
+  .pre-home-city[data-city='nashville'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.085)); }
+}
+@media (max-width: 414px) {
+  .pre-home-city[data-city='sf'] h1.display { font-size: min(92px, calc((100vw - 32px) / 4.167)); }
 }
 
 .hero-stage::after {

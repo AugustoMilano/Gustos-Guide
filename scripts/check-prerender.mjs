@@ -73,7 +73,7 @@ for (const [id, photo] of Object.entries(cityPhotos)) {
 if (html.includes('class="hero-mosaic"') || html.includes('class="hero-shot"')) problems.push('city hero still uses the place mosaic')
 if (!html.includes('class="hero-city"')) problems.push('city hero missing full-bleed photo')
 if (!html.includes('class="hero-credit"')) problems.push('city hero missing photo credit')
-const cutoutCities = ['seattle', 'nyc', 'chicago']
+const cutoutCities = ['seattle', 'la', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'chicago', 'nashville', 'boston', 'pullman']
 if ((html.match(/class="hero-cutout"/g) ?? []).length !== cutoutCities.length) problems.push(`expected ${cutoutCities.length} hero cutouts`)
 for (const id of cutoutCities) {
   if (!cityPhotos[id].cutout) problems.push(`missing cutout field for ${id}`)
