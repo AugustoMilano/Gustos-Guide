@@ -6,7 +6,7 @@ export type CityPhoto = {
   src720: string
   focal: string
   focalMobile: string
-  /** Phone landmark aligned to the hero photo. Seattle, NYC, and Chicago only. */
+  /** Phone landmark aligned to the hero photo. Omitted for Eastside, Denver, and Moscow. */
   cutout?: string
   alt: string
   author: string

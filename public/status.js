@@ -31,7 +31,7 @@
       preload.setAttribute('fetchpriority', 'high')
       document.head.appendChild(preload)
     }
-    var homeCutouts = /*HOME_CUTOUTS*/{"seattle":"/photos/city-seattle-cutout.webp","nyc":"/photos/city-nyc-cutout.webp","chicago":"/photos/city-chicago-cutout.webp"}
+    var homeCutouts = /*HOME_CUTOUTS*/{"seattle":"/photos/city-seattle-cutout.webp","la":"/photos/city-la-cutout.webp","sf":"/photos/city-sf-cutout.webp","eastbay":"/photos/city-eastbay-cutout.webp","peninsula":"/photos/city-peninsula-cutout.webp","northbay":"/photos/city-northbay-cutout.webp","sandiego":"/photos/city-sandiego-cutout.webp","vancouver":"/photos/city-vancouver-cutout.webp","portland":"/photos/city-portland-cutout.webp","nyc":"/photos/city-nyc-cutout.webp","chicago":"/photos/city-chicago-cutout.webp","nashville":"/photos/city-nashville-cutout.webp","boston":"/photos/city-boston-cutout.webp","pullman":"/photos/city-pullman-cutout.webp"}
     var phoneHero = window.matchMedia('(max-width: 767px)').matches
     var cutoutHref = phoneHero ? homeCutouts[cityId] : ''
     if (cutoutHref) {
