@@ -31,9 +31,23 @@
       preload.setAttribute('fetchpriority', 'high')
       document.head.appendChild(preload)
     }
+    var homeCutouts = /*HOME_CUTOUTS*/{"seattle":"/photos/city-seattle-cutout.webp","nyc":"/photos/city-nyc-cutout.webp","chicago":"/photos/city-chicago-cutout.webp"}
+    var phoneHero = window.matchMedia('(max-width: 767px)').matches
+    var cutoutHref = phoneHero ? homeCutouts[cityId] : ''
+    if (cutoutHref) {
+      var preloadCut = document.createElement('link')
+      preloadCut.rel = 'preload'
+      preloadCut.as = 'image'
+      preloadCut.href = cutoutHref
+      preloadCut.setAttribute('media', '(max-width: 767px)')
+      preloadCut.setAttribute('fetchpriority', 'high')
+      document.head.appendChild(preloadCut)
+    }
     // Promote the open city's hero from data-src. An inline script cannot do this:
     // script-src is 'self' only. The head script runs before the hero exists, so watch
     // until the parser inserts it. home-stage covers a later in-app city change.
+    // The landmark cutout uses the same watch, and only on a phone, so desktop never
+    // requests it and the other cities' cutouts stay unset.
     var primeOpenHero = function () {
       var img = document.querySelector('.pre-home-city[data-city="' + cityId + '"] .hero-city')
       if (!img || img.getAttribute('src')) return !!img
@@ -43,13 +57,28 @@
       if (src) img.src = src
       return !!img.getAttribute('src')
     }
-    if (!primeOpenHero()) {
+    var primeOpenCutout = function () {
+      if (!phoneHero) return true
+      var shell = document.querySelector('.pre-home-city[data-city="' + cityId + '"]')
+      if (!shell) return false
+      var source = shell.querySelector('.hero-cutout-picture source')
+      if (!source) return true
+      if (!source.getAttribute('srcset')) {
+        var pending = source.getAttribute('data-srcset')
+        if (pending) source.setAttribute('srcset', pending)
+      }
+      return !!source.getAttribute('srcset')
+    }
+    var primeOpen = function () {
+      return primeOpenHero() && primeOpenCutout()
+    }
+    if (!primeOpen()) {
       var heroWatch = new MutationObserver(function () {
-        if (primeOpenHero()) heroWatch.disconnect()
+        if (primeOpen()) heroWatch.disconnect()
       })
       heroWatch.observe(document.documentElement, { childList: true, subtree: true })
       document.addEventListener('DOMContentLoaded', function () {
-        primeOpenHero()
+        primeOpen()
         heroWatch.disconnect()
       })
     }

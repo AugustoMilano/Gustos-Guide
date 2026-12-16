@@ -73,6 +73,19 @@ for (const [id, photo] of Object.entries(cityPhotos)) {
 if (html.includes('class="hero-mosaic"') || html.includes('class="hero-shot"')) problems.push('city hero still uses the place mosaic')
 if (!html.includes('class="hero-city"')) problems.push('city hero missing full-bleed photo')
 if (!html.includes('class="hero-credit"')) problems.push('city hero missing photo credit')
+const cutoutCities = ['seattle', 'nyc', 'chicago']
+if ((html.match(/class="hero-cutout"/g) ?? []).length !== cutoutCities.length) problems.push(`expected ${cutoutCities.length} hero cutouts`)
+for (const id of cutoutCities) {
+  if (!cityPhotos[id].cutout) problems.push(`missing cutout field for ${id}`)
+  else if (!html.includes(`data-srcset="${cityPhotos[id].cutout}"`)) problems.push(`hero missing ${id} cutout`)
+  else if (!html.includes(`data-city="${id}"`) || !html.includes('class="hero-cutout-picture"')) problems.push(`hero cutout wrapper missing for ${id}`)
+}
+for (const [id, photo] of Object.entries(cityPhotos)) {
+  if (!cutoutCities.includes(id) && photo.cutout) problems.push(`unexpected cutout for ${id}`)
+}
+if (cityPhotos.nyc.focalMobile !== '15% 50%') problems.push(`nyc focalMobile is ${cityPhotos.nyc.focalMobile}`)
+if (!html.includes('--focal-m:15% 50%')) problems.push('nyc phone focal missing from hero')
+if (!status.includes('/*HOME_CUTOUTS*/')) problems.push('status.js missing HOME_CUTOUTS')
 for (const id of ['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman']) {
   if (!html.includes(`class="city-card-photo" src="${cityPhotos[id].src720}"`)) problems.push(`picker missing ${id} city photo`)
 }
