@@ -75,7 +75,7 @@ export const CITY_CARDS = [
   { id: 'vancouver', name: 'Vancouver', detail: 'Downtown, Coal Harbour, Gastown, and Granville Island' },
   { id: 'portland', name: 'Portland', detail: 'Downtown, the Pearl District, Nob Hill, and Old Town' },
   { id: 'nyc', name: 'New York', detail: 'Manhattan and Brooklyn' },
-  { id: 'denver', name: 'Denver/Boulder', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo' },
+  { id: 'denver', name: 'Denver', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo' },
   { id: 'chicago', name: 'Chicago', detail: 'River North, West Loop, Fulton Market, the Loop' },
   { id: 'nashville', name: 'Nashville', detail: 'Downtown, The Gulch, 12 South, East Nashville' },
   { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge' },

@@ -19,12 +19,12 @@ import { canonicalUrl } from '../lib/site.ts'
 import type { Price } from '../types.ts'
 
 const TOP_REGIONS = ['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman'] as const satisfies readonly RegionId[]
-const TOP_LABEL: Record<RegionId, string> = { seattle: 'Seattle', la: 'Los Angeles', sf: 'San Francisco', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver/Boulder', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA' }
+const TOP_LABEL: Record<RegionId, string> = { seattle: 'Seattle', la: 'Los Angeles', sf: 'San Francisco', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA' }
 const TOP_INTRO: Partial<Record<RegionId, string>> = {
   vancouver: "Vancouver, ranked by Augusto's exact Gusto's Score.",
   portland: "Portland, ranked by Augusto's exact Gusto's Score.",
   nyc: "New York, ranked by Augusto's exact Gusto's Score.",
-  denver: "Denver and Boulder, ranked by Augusto's exact Gusto's Score.",
+  denver: "Denver, ranked by Augusto's exact Gusto's Score.",
   chicago: "Chicago, ranked by Augusto's exact Gusto's Score.",
   nashville: "Nashville, ranked by Augusto's exact Gusto's Score.",
   boston: "Boston, ranked by Augusto's exact Gusto's Score.",

@@ -21,7 +21,7 @@ const AREA_NAME = {
   vancouver: 'Vancouver',
   portland: 'Portland',
   nyc: 'New York',
-  denver: 'Denver/Boulder',
+  denver: 'Denver',
   chicago: 'Chicago',
   nashville: 'Nashville',
   boston: 'Boston',
@@ -131,7 +131,25 @@ function sizedPhoto(url) {
   }
 }
 
+// Guide cover, not a place photo. A guide.cover field wins; the map is the
+// fallback for covers that are not stored on the generated guide JSON.
+const GUIDE_COVERS = {
+  'pike-place': { src: '/photos/guide-pike-place.jpg', alt: 'Pike Place Market sign at sunset' },
+}
+
+function coverOf(guide) {
+  if (guide?.cover?.src) return guide.cover
+  return GUIDE_COVERS[guide?.slug] || null
+}
+
 function leadPhoto(guide, places) {
+  const cover = coverOf(guide)
+  if (cover) {
+    const file = sizedPhoto(cover.src)
+    if (!file) throw new Error(`guide cover missing 400.webp: ${guide?.slug} ${cover.src}`)
+    if (!cover.alt) throw new Error(`guide cover needs alt: ${guide?.slug}`)
+    return { alt: cover.alt, ...file }
+  }
   for (const entry of guide?.entries || []) {
     const place = places[entry.placeId]
     const photos = place?.photos?.length ? place.photos : place?.photo ? [place.photo] : []
@@ -189,11 +207,11 @@ function NEAR_CTA(city, name) {
 
 function photoImg(photo) {
   const srcset = photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
-  return `<img src="${photo.src}"${srcset} alt="" width="400" height="300" decoding="async" loading="lazy" />`
+  return `<img src="${photo.src}"${srcset} alt="${escapeHtml(photo.alt || '')}" width="400" height="300" decoding="async" loading="lazy" />`
 }
 
 function stampCityPhotos(html) {
-  const regions = [['Seattle', 'seattle'], ['Los Angeles', 'la'], ['San Francisco', 'sf'], ['San Diego', 'sandiego'], ['Vancouver', 'vancouver'], ['Portland', 'portland'], ['New York', 'nyc'], ['Denver/Boulder', 'denver'], ['Chicago', 'chicago'], ['Nashville', 'nashville'], ['Boston', 'boston'], ['Pullman, WA', 'pullman']]
+  const regions = [['Seattle', 'seattle'], ['Los Angeles', 'la'], ['San Francisco', 'sf'], ['San Diego', 'sandiego'], ['Vancouver', 'vancouver'], ['Portland', 'portland'], ['New York', 'nyc'], ['Denver', 'denver'], ['Chicago', 'chicago'], ['Nashville', 'nashville'], ['Boston', 'boston'], ['Pullman, WA', 'pullman']]
   return html.replace(/<button type="button" class="city-card">[\s\S]*?<\/button>/g, (button) => {
     const open = (button.match(/<span\b/g) || []).length
     const close = (button.match(/<\/span>/g) || []).length
@@ -293,7 +311,7 @@ html[data-prerender='home'] .hero-credit{position:absolute;z-index:2;right:.85re
 html[data-prerender='home'] .hero-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 html[data-prerender='home'] h1.display{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(5.75rem,20vw,8.5rem);line-height:.88;letter-spacing:-.045em;margin:0}
 html[data-prerender='home'] .hero-kicker{margin:0 0 .35rem;color:#ffb09a;font-size:.75rem;font-weight:700}
-@media (max-width:767px){html[data-prerender='home'] .hero-cutout-picture{display:block;position:absolute;z-index:3;pointer-events:none;top:var(--hero-photo-top, var(--header-offset));right:0;bottom:auto;left:0;width:100%;height:calc(100% - var(--hero-photo-top, var(--header-offset)));margin:0;padding:0;border:0}html[data-prerender='home'] .hero-cutout{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focal-m, center 50%);pointer-events:none}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-layout{z-index:auto}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-kicker{position:relative;z-index:4}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) h1.display{position:relative;z-index:2}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-credit{z-index:4}}@media (max-width:753px){html[data-prerender='home'] .pre-home-city[data-city='la'] h1.display{transform:translateY(-4px)}}@media (min-width:430px) and (max-width:767px){html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-layout{margin-left:0;margin-right:auto;padding-left:16px}html[data-prerender='home'] .pre-home-city[data-city='nyc'] h1.display{max-width:4.2em;font-size:92px;line-height:.88}html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout{object-position:calc(57.2px / (771.5px - 100vw) * 100%) 50%}}@media (min-width:715px) and (max-width:767px){html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout{object-position:100% 50%}html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout-picture{transform-origin:0% 100%;transform:translateX(calc(-90px - 1.12 * (100vw - 767px))) scale(1.12)}}@media (max-width:767px){.pre-home-city[data-city='vancouver'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.752))}.pre-home-city[data-city='denver'] h1.display{font-size:min(92px,calc((100vw - 32px) / 7.133))}.pre-home-city[data-city='peninsula'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.353))}.pre-home-city[data-city='pullman'] h1.display{font-size:min(92px,calc((100vw - 32px) / 3.921))}.pre-home-city[data-city='portland'] h1.display{font-size:min(92px,calc((100vw - 32px) / 3.845))}.pre-home-city[data-city='nashville'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.085))}}@media (max-width:414px){.pre-home-city[data-city='sf'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.167))}}
+@media (max-width:767px){html[data-prerender='home'] .hero-cutout-picture{display:block;position:absolute;z-index:3;pointer-events:none;top:var(--hero-photo-top, var(--header-offset));right:0;bottom:auto;left:0;width:100%;height:calc(100% - var(--hero-photo-top, var(--header-offset)));margin:0;padding:0;border:0}html[data-prerender='home'] .hero-cutout{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focal-m, center 50%);pointer-events:none}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-layout{z-index:auto}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-kicker{position:relative;z-index:4}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) h1.display{position:relative;z-index:2}html[data-prerender='home'] .pre-home-city:has(.hero-cutout-picture) .hero-credit{z-index:4}}@media (max-width:753px){html[data-prerender='home'] .pre-home-city[data-city='la'] h1.display{transform:translateY(-4px)}}@media (min-width:430px) and (max-width:767px){html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-layout{margin-left:0;margin-right:auto;padding-left:16px}html[data-prerender='home'] .pre-home-city[data-city='nyc'] h1.display{max-width:4.2em;font-size:92px;line-height:.88}html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout{object-position:calc(57.2px / (771.5px - 100vw) * 100%) 50%}}@media (min-width:715px) and (max-width:767px){html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout{object-position:100% 50%}html[data-prerender='home'] .pre-home-city[data-city='nyc'] img.hero-city,html[data-prerender='home'] .pre-home-city[data-city='nyc'] .hero-cutout-picture{transform-origin:0% 100%;transform:translateX(calc(-90px - 1.12 * (100vw - 767px))) scale(1.12)}}@media (max-width:767px){.pre-home-city[data-city='vancouver'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.752))}.pre-home-city[data-city='peninsula'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.353))}.pre-home-city[data-city='pullman'] h1.display{font-size:min(92px,calc((100vw - 32px) / 3.921))}.pre-home-city[data-city='portland'] h1.display{font-size:min(92px,calc((100vw - 32px) / 3.845))}.pre-home-city[data-city='nashville'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.085))}}@media (max-width:414px){.pre-home-city[data-city='sf'] h1.display{font-size:min(92px,calc((100vw - 32px) / 4.167))}}
 html[data-prerender='home'] .guide-photo{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0}
 html[data-prerender='home'] .guide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 html[data-prerender='home'] .guide-card-copy{display:block;padding:var(--card-pad)}
@@ -406,7 +424,7 @@ if ((featured.eastside ?? []).some((guide) => guide.slug === 'eastside-date-nigh
 const bellevue = featured.eastside.find((guide) => guide.slug === 'bellevue')
 if (!bellevue || bellevue.count !== 17) throw new Error('Bellevue Essentials must be 17 places on the Eastside home')
 
-const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  placeId: string\n  placeName: string\n  src: string\n  src720: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
+const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
 writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 
 const shells = Object.entries(AREA_NAME)

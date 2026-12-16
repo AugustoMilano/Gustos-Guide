@@ -83,6 +83,8 @@ export type Guide = {
   pinned?: boolean
   /** Omitted guides are Seattle. */
   city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+  /** Card and header photo that is not one of the places. No placeId. */
+  cover?: { src: string; alt: string }
   entries: GuideEntry[]
 }
 

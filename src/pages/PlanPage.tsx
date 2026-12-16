@@ -225,7 +225,7 @@ function whereQuestion(city: CityId): string {
   if (city === 'vancouver') return 'Where in Vancouver?'
   if (city === 'portland') return 'Where in Portland?'
   if (city === 'nyc') return 'Where in New York?'
-  if (city === 'denver') return 'Where in Denver or Boulder?'
+  if (city === 'denver') return 'Where in Denver?'
   if (city === 'chicago') return 'Where in Chicago?'
   if (city === 'nashville') return 'Where in Nashville?'
   if (city === 'boston') return 'Where in Boston?'

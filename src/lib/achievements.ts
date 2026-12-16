@@ -55,7 +55,7 @@ const AREAS: { id: string; title: string; cities: string[]; glyph: BadgeSpec['gl
   { id: 'vancouver', title: 'Vancouver', cities: ['vancouver'], glyph: 'mountain', enamel: 'teal' },
   { id: 'portland', title: 'Portland', cities: ['portland'], glyph: 'bridge', enamel: 'plum' },
   { id: 'nyc', title: 'New York', cities: ['nyc'], glyph: 'skyline', enamel: 'graphite', ink: '#ffd36b' },
-  { id: 'denver', title: 'Denver and Boulder', cities: ['denver'], glyph: 'mountain', enamel: 'ocean', ink: '#ffe9b8' },
+  { id: 'denver', title: 'Denver', cities: ['denver'], glyph: 'mountain', enamel: 'ocean', ink: '#ffe9b8' },
   { id: 'chicago', title: 'Chicago', cities: ['chicago'], glyph: 'skyline', enamel: 'sunrise' },
   { id: 'nashville', title: 'Nashville', cities: ['nashville'], glyph: 'skyline', enamel: 'jade' },
   { id: 'boston', title: 'Boston', cities: ['boston'], glyph: 'skyline', enamel: 'ocean' },
