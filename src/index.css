@@ -5965,6 +5965,13 @@ mark {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Space between the filter block and the first place card. The gap is margin on
+   the list, outside the filter fill, so it stays a real gap if those filters scroll
+   or stick and cards do not show through a transparent edge of the panel. */
+.explore-scroll > ul:not(:empty) {
+  margin-top: var(--space-5);
+}
 .explore-list .explore-filters { position: static; }
 @media (min-width: 768px) {
   .explore-list { overflow: hidden; }
@@ -7470,6 +7477,7 @@ html[data-area='pullman'] .home-main .hero {
 }
 
 .home-plan {
+  margin-top: var(--space-5);
   background: var(--color-card);
   border: 1px solid var(--hairline);
   border-radius: 28px;
