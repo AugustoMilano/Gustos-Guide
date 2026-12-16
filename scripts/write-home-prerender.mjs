@@ -90,11 +90,19 @@ function placeIndex(data) {
   return out
 }
 
+const CUTOUT_CITIES = ['seattle', 'nyc', 'chicago']
+
 const cityPhotos = loadJson('src/content/city-photos.json')
 for (const city of Object.keys(AREA_NAME)) {
   const photo = cityPhotos[city]
   if (!photo?.src || !photo.src720 || !photo.focal || !photo.focalMobile || !photo.alt || !photo.author || !photo.license || !photo.licenseUrl || !photo.sourceUrl) {
     throw new Error(`city photo incomplete: ${city}`)
+  }
+  const wantsCutout = CUTOUT_CITIES.includes(city)
+  if (wantsCutout && !photo.cutout) throw new Error(`cutout missing: ${city}`)
+  if (!wantsCutout && photo.cutout) throw new Error(`unexpected cutout: ${city}`)
+  if (photo.cutout && !existsSync(join(root, 'public', photo.cutout.replace(/^\//, '')))) {
+    throw new Error(`cutout file missing: ${city} ${photo.cutout}`)
   }
 }
 
@@ -208,25 +216,35 @@ function stampCityPhotos(html) {
   })
 }
 
+// 1x1 transparent gif. Desktop (and every hidden city) keeps this as the img src
+// so the landmark webp is not requested until a phone media match promotes it.
+const CUTOUT_FALLBACK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
 function cityHero(city) {
   const photo = cityPhotos[city]
   const srcset = `${photo.src720} 720w, ${photo.src} 1600w`
   // data-src, not src: the parser would otherwise fetch every city's photo.
   // status.js promotes the open city; home-stage does the same on navigation.
   const img = `<img class="hero-city" data-src="${escapeHtml(photo.src)}" data-srcset="${escapeHtml(srcset)}" sizes="100vw" alt="${escapeHtml(photo.alt)}" width="1600" height="900" style="--focal:${escapeHtml(photo.focal)};--focal-m:${escapeHtml(photo.focalMobile)}">`
+  // data-srcset, same reason: all 17 heroes are in the document. The source
+  // media blocks a desktop fetch even if srcset is set; status.js and home-stage
+  // set it only for the open city, and only when the viewport is a phone.
+  const cutout = photo.cutout
+    ? `<picture class="hero-cutout-picture" aria-hidden="true"><source media="(max-width: 767px)" data-srcset="${escapeHtml(photo.cutout)}"><img class="hero-cutout" alt="" aria-hidden="true" decoding="async" src="${CUTOUT_FALLBACK}" style="--focal-m:${escapeHtml(photo.focalMobile)}"></picture>`
+    : ''
   const credit = `<p class="hero-credit">Photo: <a href="${escapeHtml(photo.sourceUrl)}">${escapeHtml(photo.author)}</a> · <a href="${escapeHtml(photo.licenseUrl)}" rel="license">${escapeHtml(photo.license)}</a></p>`
-  return { img, credit }
+  return { img, cutout, credit }
 }
 
 function cityShell(city, name, featured) {
-  const { img, credit } = cityHero(city)
+  const { img, cutout, credit } = cityHero(city)
   const cards = featured
     .map((guide) => {
       const frame = guide.photo ? `<span class="guide-photo">${photoImg(guide.photo)}</span>` : ''
       return `<a href="#/${city}/guide/${escapeHtml(guide.slug)}" class="guide-card${guide.photo ? ' guide-photo-card' : ''}">${frame}<span class="guide-card-copy"><p class="text-xs font-bold uppercase tracking-[0.14em] tabular-nums">${escapeHtml(countPlaces(guide.count))}</p><h3 class="mt-2 font-serif text-3xl italic">${escapeHtml(guide.title)}</h3></span></a>`
     })
     .join('')
-  return `<div class="pre-home-city" data-city="${city}"><section class="hero hero-stage static-hero on-navy relative overflow-hidden">${img}<div class="hero-layout"><div class="hero-copy"><p class="hero-kicker">Gusto's Guide</p><h1 class="display text-on-hero">${escapeHtml(name)}</h1></div></div>${credit}</section><div class="static-rest mx-auto max-w-6xl px-4 pt-8 pb-16"><section class="home-plan" aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
+  return `<div class="pre-home-city" data-city="${city}"><section class="hero hero-stage static-hero on-navy relative overflow-hidden">${img}<div class="hero-layout"><div class="hero-copy"><p class="hero-kicker">Gusto's Guide</p><h1 class="display text-on-hero">${escapeHtml(name)}</h1></div></div>${cutout}${credit}</section><div class="static-rest mx-auto max-w-6xl px-4 pt-8 pb-16"><section class="home-plan" aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
 }
 
 const CRITICAL_CSS = `/* City-home first paint: enough color and type to show the hero before the main stylesheet.
@@ -269,6 +287,7 @@ html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullm
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
 html[data-prerender='home'] .hero{position:relative;display:flex;flex-direction:column;min-height:calc(var(--header-offset) + 22rem);overflow:hidden;background:#141f4d;color:#fffaf3;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
 html[data-prerender='home'] .hero-city{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:var(--focal, center 35%)}
+html[data-prerender='home'] .hero-cutout-picture{display:none}
 @media (max-width:767px){html[data-prerender='home'] .hero{height:calc(var(--hero-photo-top, var(--header-offset)) + 22rem)}html[data-prerender='home'] .hero-city{top:var(--hero-photo-top, var(--header-offset));bottom:auto;height:calc(100% - var(--hero-photo-top, var(--header-offset)));object-position:var(--focal-m, center 50%)}}
 html[data-prerender='home'] .hero-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgb(8 14 36 / 72%) 0%,rgb(8 14 36 / 10%) 46%,rgb(8 14 36 / 74%) 100%)}
 html[data-prerender='home'] .hero-layout{position:relative;z-index:2;display:grid;flex:1 1 auto;gap:1.25rem;max-width:72rem;margin-inline:auto;padding:calc(var(--header-offset) + .35rem) 1rem 2.75rem}
@@ -277,6 +296,7 @@ html[data-prerender='home'] .hero-credit{position:absolute;z-index:2;right:.85re
 html[data-prerender='home'] .hero-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 html[data-prerender='home'] h1.display{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:600;font-size:clamp(5.75rem,20vw,8.5rem);line-height:.88;letter-spacing:-.045em;margin:0}
 html[data-prerender='home'] .hero-kicker{margin:0 0 .35rem;color:#ffb09a;font-size:.75rem;font-weight:700}
+@media (max-width:767px){html[data-prerender='home'] .hero-cutout-picture{display:block;position:absolute;z-index:3;pointer-events:none;top:var(--hero-photo-top, var(--header-offset));right:0;bottom:auto;left:0;width:100%;height:calc(100% - var(--hero-photo-top, var(--header-offset)));margin:0;padding:0;border:0}html[data-prerender='home'] .hero-cutout{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focal-m, center 50%);pointer-events:none}html[data-prerender='home'] .pre-home-city:is([data-city='seattle'],[data-city='nyc'],[data-city='chicago']) .hero-layout{z-index:auto}html[data-prerender='home'] .pre-home-city:is([data-city='seattle'],[data-city='nyc'],[data-city='chicago']) .hero-kicker{position:relative;z-index:4}html[data-prerender='home'] .pre-home-city:is([data-city='seattle'],[data-city='nyc'],[data-city='chicago']) h1.display{position:relative;z-index:2}html[data-prerender='home'] .pre-home-city:is([data-city='seattle'],[data-city='nyc'],[data-city='chicago']) .hero-credit{z-index:4}}
 html[data-prerender='home'] .guide-photo{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:18px 18px 0 0}
 html[data-prerender='home'] .guide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 html[data-prerender='home'] .guide-card-copy{display:block;padding:var(--card-pad)}
@@ -415,11 +435,17 @@ html = stampCityPhotos(html)
 writeFileSync(join(root, 'index.html'), html)
 
 const heroes = {}
-for (const city of Object.keys(AREA_NAME)) heroes[city] = cityPhotos[city].src
+const cutouts = {}
+for (const city of Object.keys(AREA_NAME)) {
+  heroes[city] = cityPhotos[city].src
+  if (cityPhotos[city].cutout) cutouts[city] = cityPhotos[city].cutout
+}
 const statusPath = join(root, 'public/status.js')
 let status = readFileSync(statusPath, 'utf8')
 if (!status.includes('/*HOME_HEROES*/')) throw new Error('status.js missing HOME_HEROES')
+if (!status.includes('/*HOME_CUTOUTS*/')) throw new Error('status.js missing HOME_CUTOUTS')
 status = status.replace(/\/\*HOME_HEROES\*\/\{[\s\S]*?\}/, `/*HOME_HEROES*/${JSON.stringify(heroes)}`)
+status = status.replace(/\/\*HOME_CUTOUTS\*\/\{[\s\S]*?\}/, `/*HOME_CUTOUTS*/${JSON.stringify(cutouts)}`)
 writeFileSync(statusPath, status)
 
 const fontSrc = join(root, 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2')

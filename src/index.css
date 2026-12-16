@@ -7604,6 +7604,58 @@ h1.display {
   }
 }
 
+/* Phone magazine cover: the landmark sits in the photo's box, over the city
+   title and under the eyebrow. Desktop keeps the picture at display:none and
+   never promotes its srcset, so the webp is not requested. */
+.hero-cutout-picture {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hero-cutout-picture {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    top: var(--hero-photo-top, var(--header-offset));
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--hero-photo-top, var(--header-offset)));
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .hero-cutout {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focal-m, center 50%);
+    pointer-events: none;
+  }
+
+  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-layout {
+    z-index: auto;
+  }
+
+  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-kicker {
+    position: relative;
+    z-index: 4;
+  }
+
+  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) h1.display {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pre-home-city:is([data-city='seattle'], [data-city='nyc'], [data-city='chicago']) .hero-credit {
+    z-index: 4;
+  }
+}
+
 .hero-stage::after {
   content: '';
   position: absolute;

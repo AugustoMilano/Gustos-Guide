@@ -7,10 +7,37 @@ function primeCityHero(area: string) {
   if (!area || !(area in CITY_PHOTOS)) return
   const photo = CITY_PHOTOS[area as CityId]
   const img = document.querySelector<HTMLImageElement>(`.pre-home-city[data-city="${area}"] .hero-city`)
-  if (!img || img.getAttribute('src')) return
-  img.srcset = `${photo.src720} 720w, ${photo.src} 1600w`
-  img.sizes = '100vw'
-  img.src = photo.src
+  if (img && !img.getAttribute('src')) {
+    img.srcset = `${photo.src720} 720w, ${photo.src} 1600w`
+    img.sizes = '100vw'
+    img.src = photo.src
+  }
+  primeCityCutout(area)
+}
+
+/**
+ * Phone only. The cutout URL stays in data-srcset until this runs, so a desktop
+ * load never requests it, and a hidden city's landmark stays unloaded.
+ */
+function primeCityCutout(area: string) {
+  if (typeof window === 'undefined' || !window.matchMedia('(max-width: 767px)').matches) return
+  const source = document.querySelector<HTMLSourceElement>(`.pre-home-city[data-city="${area}"] .hero-cutout-picture source`)
+  if (!source || source.getAttribute('srcset')) return
+  const pending = source.getAttribute('data-srcset')
+  if (pending) source.srcset = pending
+}
+
+let phoneCutoutWatch = false
+
+function watchPhoneCutout() {
+  if (phoneCutoutWatch || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+  phoneCutoutWatch = true
+  const phone = window.matchMedia('(max-width: 767px)')
+  phone.addEventListener('change', () => {
+    if (!phone.matches) return
+    const area = document.documentElement.dataset.area ?? ''
+    if (area) primeCityCutout(area)
+  })
 }
 
 /**
@@ -28,6 +55,7 @@ export function syncHomeStage(pathname: string) {
     cougArea(area)
   }
   if (isCityHome(path)) {
+    watchPhoneCutout()
     primeCityHero(area)
     root.dataset.homeLive = '1'
   } else delete root.dataset.homeLive
