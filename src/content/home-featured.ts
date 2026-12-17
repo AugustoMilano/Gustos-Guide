@@ -65,10 +65,9 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "title": "Best Cocktail Bars",
       "count": 20,
       "photo": {
-        "placeId": "stampede-cocktail-club",
-        "placeName": "Stampede Cocktail Club",
-        "src": "/photos/stampede-cocktail-club-gusto-1.400.webp",
-        "src720": "/photos/stampede-cocktail-club-gusto-1.720.webp"
+        "alt": "Old Fashioned cocktail garnished with a cherry and orange peel",
+        "src": "/photos/guide-cocktail-bars.400.webp",
+        "src720": "/photos/guide-cocktail-bars.720.webp"
       }
     },
     {

@@ -68,6 +68,11 @@ if (!pikePhoto || pikePhoto.placeId || pikePhoto.placeName) problems.push('pike-
 else if (pikePhoto.src !== '/photos/guide-pike-place.400.webp' || pikePhoto.src720 !== '/photos/guide-pike-place.720.webp') problems.push(`pike-place cover src is ${pikePhoto.src}`)
 else if (pikePhoto.alt !== 'Pike Place Market sign at sunset') problems.push('pike-place cover alt')
 else if (!html.includes('alt="Pike Place Market sign at sunset"') || !html.includes('/photos/guide-pike-place.400.webp')) problems.push('home shell missing pike-place cover')
+const cocktailPhoto = featured.seattle?.find((guide) => guide.slug === 'cocktail-bars')?.photo
+if (!cocktailPhoto || cocktailPhoto.placeId || cocktailPhoto.placeName) problems.push('cocktail-bars cover must not credit a place')
+else if (cocktailPhoto.src !== '/photos/guide-cocktail-bars.400.webp' || cocktailPhoto.src720 !== '/photos/guide-cocktail-bars.720.webp') problems.push(`cocktail-bars cover src is ${cocktailPhoto.src}`)
+else if (cocktailPhoto.alt !== 'Old Fashioned cocktail garnished with a cherry and orange peel') problems.push('cocktail-bars cover alt')
+else if (!html.includes('alt="Old Fashioned cocktail garnished with a cherry and orange peel"') || !html.includes('/photos/guide-cocktail-bars.400.webp')) problems.push('home shell missing cocktail-bars cover')
 for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
   if (!html.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
   if (!topHtml.includes(`>${name}</h1>`)) problems.push(`home shell missing heading ${name}`)
