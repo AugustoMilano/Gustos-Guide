@@ -135,6 +135,7 @@ function sizedPhoto(url) {
 // fallback for covers that are not stored on the generated guide JSON.
 const GUIDE_COVERS = {
   'pike-place': { src: '/photos/guide-pike-place.jpg', alt: 'Pike Place Market sign at sunset' },
+  'cocktail-bars': { src: '/photos/guide-cocktail-bars.jpg', alt: 'Old Fashioned cocktail garnished with a cherry and orange peel' },
 }
 
 function coverOf(guide) {
