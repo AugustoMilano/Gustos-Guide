@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { isNativeApp } from './native.ts'
 
 /** Chrome's install event (Android, desktop Chrome and Edge). Not in the DOM typings yet. */
 export type InstallPromptEvent = Event & {
@@ -21,6 +22,7 @@ function emit() {
 export function isStandalone(): boolean {
   if (typeof window === 'undefined') return false
   return (
+    isNativeApp() ||
     window.matchMedia('(display-mode: standalone)').matches ||
     window.matchMedia('(display-mode: fullscreen)').matches ||
     window.matchMedia('(display-mode: minimal-ui)').matches ||

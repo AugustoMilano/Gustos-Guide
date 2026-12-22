@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { authCallbackUrl, rememberAuthReturn } from '../lib/auth-callback.ts'
+import { isNativeApp } from '../lib/native.ts'
 
 const PLACE_BUCKET = 'place-photos'
 const OWNER_BUCKET = 'owner-photos'
@@ -134,11 +135,16 @@ export async function verifyEmailCode(client: SupabaseClient, email: string, cod
 
 export async function signInWithProvider(client: SupabaseClient, provider: AuthProviderName): Promise<void> {
   rememberAuthReturn()
-  const { error } = await client.auth.signInWithOAuth({
+  const native = isNativeApp()
+  const { data, error } = await client.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: authCallbackUrl() },
+    options: { redirectTo: authCallbackUrl(), skipBrowserRedirect: native },
   })
   if (error) throw error
+  if (native && data.url) {
+    const { openAuthPage } = await import('../lib/native-links.ts')
+    await openAuthPage(data.url)
+  }
 }
 
 export async function previewInvite(client: SupabaseClient, token: string): Promise<{ kind: string; title: string } | null> {

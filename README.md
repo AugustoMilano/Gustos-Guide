@@ -77,6 +77,17 @@ npm run preview
 
 `npm run content` regenerates the Seattle files in `src/content/` from `data/`. The Eastside, Los Angeles, and later cities are maintained as their own catalog files.
 
+### iOS app
+
+The iOS app is a [Capacitor](https://capacitorjs.com) shell around the same build. It needs Xcode.
+
+```bash
+npm run build:ios   # build, copy to dist-ios without photos, cap sync ios
+npm run open:ios    # open ios/App in Xcode, then run on a simulator or phone
+```
+
+The app bundles the code, catalogs, and icons. Photos and `/api/*` load from gustosguide.com through `ios/App/App/RemoteFallbackHandler.swift`, which keeps a disk cache so pages opened once still show photos offline. Sign-in returns to `gustosguide://auth/callback`, and `gustosguide://open#/seattle` opens a guide page. Set a signing team in Xcode before running on a phone.
+
 ## Project structure
 
 ```
