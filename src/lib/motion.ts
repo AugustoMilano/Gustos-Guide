@@ -48,18 +48,27 @@ export function dragSheet(
   }
 
   const snapBack = () => {
-    if (reduce || !panel.style.transform) {
+    const shifted = travel > 0 && Boolean(panel.style.transform) && panel.style.transform !== 'translateY(0px)'
+    if (reduce || !shifted) {
       clearMotion()
       return
     }
     panel.style.transition = SHEET_SPRING
     panel.style.transform = 'translateY(0px)'
-    const done = (ev: TransitionEvent) => {
-      if (ev.target !== panel || ev.propertyName !== 'transform') return
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
       panel.removeEventListener('transitionend', done)
+      window.clearTimeout(timer)
       clearMotion()
     }
+    const done = (ev: TransitionEvent) => {
+      if (ev.target !== panel || ev.propertyName !== 'transform') return
+      finish()
+    }
     panel.addEventListener('transitionend', done)
+    const timer = window.setTimeout(finish, 560)
   }
 
   const move = (ev: PointerEvent) => {

@@ -433,7 +433,7 @@ writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 const shells = Object.entries(AREA_NAME)
   .map(([city, name]) => cityShell(city, name, featured[city]))
   .join('')
-const homeMain = `<div class="home-main outline-none pre-home">${shells}</div>`
+const homeMain = `<div class="home-main outline-none pre-home" tabindex="-1">${shells}</div>`
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
