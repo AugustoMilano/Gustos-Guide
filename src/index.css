@@ -635,6 +635,7 @@ main ul.grid > li {
 
 .toc-rank {
   margin-right: 0.3rem;
+  color: var(--color-tag);
 }
 
 .guide-card:hover,
@@ -1307,6 +1308,10 @@ main ul.grid > li {
   gap: 8px;
   max-width: 100%;
   grid-column: 1 / -1;
+}
+
+.top-price-slot {
+  min-height: var(--chip-h);
 }
 
 .guide-filters {
@@ -2568,8 +2573,10 @@ input[type='time'] {
 
 .sheet-grab {
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 0.55rem 0 0.2rem;
+  min-height: var(--hit);
+  padding: 0;
   touch-action: none;
   cursor: grab;
 }
@@ -4012,6 +4019,7 @@ img.is-pending,
 .fork-lg .fork-caption { font-size: 10px; }
 
 .fork-badge.fork-navy { color: #ff5330; }
+.fork-badge.fork-navy .fork-caption { color: var(--color-tag); }
 
 .fork-on-photo {
   position: absolute;
@@ -4170,7 +4178,8 @@ img.is-pending,
 }
 
 .guide-entry {
-  scroll-margin-top: calc(var(--header-offset) + 0.75rem);
+  /* Clear the sticky header and the guide filter bar (~58–61px) when a card is focused or jumped to. */
+  scroll-margin-top: calc(var(--header-offset) + var(--chip-h) + var(--space-5));
   padding: var(--space-5);
   min-width: 0;
   max-width: 100%;
@@ -5351,6 +5360,7 @@ mark {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-align: right;
+  color: var(--color-tag);
 }
 
 /* Achievements */
@@ -6944,6 +6954,12 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
   .pre-top-r > div.flex-wrap > * { flex: none; }
 }
 .top-progress { color: #5b4a3a; }
+@media (prefers-color-scheme: dark) {
+  .top-progress { color: var(--color-muted); }
+  .rank-slot,
+  .toc-rank,
+  .fork-badge.fork-navy .fork-caption { color: #ff5330; }
+}
 /* "In this guide" strip: no entrance animation and no per-card backdrop blur. WebKit could leave the
    cards mid-fade (or unpainted) inside the sideways scroller. The right edge fades so the peeking
    card reads as "more this way" instead of a name cut mid-word. */
@@ -6968,7 +6984,7 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
     position: absolute;
     top: 10px;
     left: 10px;
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: 14px;
     background: rgb(var(--card-rgb) / 92%);
     box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 22%);

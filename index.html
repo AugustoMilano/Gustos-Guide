@@ -39,6 +39,8 @@ html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-re
 @media (min-width:640px) and (max-width:1023px){html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(137px + var(--header-pad))}}
 @media (max-width:639px){html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville'],html[data-prerender][data-pre-region='boston']{--header-offset:calc(131px + var(--header-pad))}html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(191px + var(--header-pad))}}
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+.skip{position:absolute;left:1rem;top:.5rem;z-index:80;transform:translateY(-150%);background:#ff5330;color:#181818;border:2px solid #181818;padding:.55rem .8rem;font-weight:700}
+.skip:focus{transform:none}
 main.pre-landing,main.pre-top,main.pre-place,.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
 html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
@@ -168,6 +170,16 @@ html[data-prerender='home'] .open-cta-btn .near-cta-icon{width:40px;height:40px;
   <body>
     <!-- Real element (not a pseudo) at the viewport top. iPadOS Safari samples this, not theme-color. -->
     <div id="top-chrome" class="top-chrome" aria-hidden="true"></div>
+    <button type="button" class="skip" id="skip-to-content">Skip to content</button>
+    <script>
+      document.getElementById('skip-to-content').addEventListener('click', function () {
+        var main = document.getElementById('main') || document.querySelector('main')
+        if (!main) return
+        main.focus()
+        main.scrollIntoView()
+      })
+    </script>
+    
     
     
     

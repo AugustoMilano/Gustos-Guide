@@ -290,17 +290,6 @@ function Shell() {
       <HomeStage />
       <ScrollManager />
       <EdgeBack />
-      <button
-        type="button"
-        className="skip"
-        onClick={() => {
-          const main = document.getElementById('main')
-          main?.focus()
-          main?.scrollIntoView()
-        }}
-      >
-        Skip to content
-      </button>
       <Header />
       <Suspense fallback={<PageSkeleton />}>
         {legal ? (

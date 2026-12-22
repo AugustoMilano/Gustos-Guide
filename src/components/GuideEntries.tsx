@@ -88,7 +88,7 @@ export function GuideStrip({
                   <div className="toc-badge">
                     <ScoreBadge score={score} size="sm" />
                   </div>
-                  <h3 className={placeNameClass(place.name, 'toc-title mt-2 min-h-[2.6rem] italic leading-tight')}>{number != null ? <span className="toc-rank text-coral not-italic">{number}</span> : null}{place.name}</h3>
+                  <h3 className={placeNameClass(place.name, 'toc-title mt-2 min-h-[2.6rem] italic leading-tight')}>{number != null ? <span className="toc-rank not-italic">{number}</span> : null}{place.name}</h3>
                   <span className="place-row-sub mt-2">
                     <PlaceMeta parts={[place.neighborhood, cuisineLabel(place.cuisine[0] ?? ''), priceLabel(place.price)]} className="line-clamp-2 min-h-[2rem] text-xs font-bold tracking-wide uppercase" />
                     <GoldenFork placeId={place.id} inline />
@@ -233,7 +233,7 @@ export function GuideEntryCard({
     <div className="min-w-0">
       <div className="entry-head">
         <h3 className={placeNameClass(place.name, 'max-w-full italic leading-[1.15]')}>
-          {number != null ? <span className="rank-slot text-coral not-italic">{number}</span> : null}
+          {number != null ? <span className="rank-slot not-italic">{number}</span> : null}
           <MorphLink to={cityPath(`/place/${place.id}`)} prefetch={prefetchPlacePage}>{place.name}</MorphLink>
         </h3>
         <span className="score-col">
@@ -277,7 +277,7 @@ export function GuideEntryCard({
   }
   const hotClass = hot ? ' is-hot' : ''
   const compact = (
-    <article id={`entry-${place.id}`} className={`guide-entry scroll-mt-24 border-t border-ink/10${hotClass}`} {...point}>
+    <article id={`entry-${place.id}`} className={`guide-entry border-t border-ink/10${hotClass}`} {...point}>
       {title}
       <figure className="mt-3 w-24">
         <Link to={cityPath(`/place/${place.id}`)} className="block" aria-label={place.name} viewTransition={!reduceMotion}>
@@ -312,7 +312,7 @@ export function GuideEntryCard({
   const stagger = Math.min(index, 6) * 0.05
   if (artOnly) return index === 0 ? compact : <Reveal delay={stagger}>{compact}</Reveal>
   const body = (
-    <article id={`entry-${place.id}`} className={`guide-entry scroll-mt-24 border-t border-ink/10${hotClass}`} {...point}>
+    <article id={`entry-${place.id}`} className={`guide-entry border-t border-ink/10${hotClass}`} {...point}>
       <div className="guide-entry-frame">
         <div className="guide-entry-layout">
           {image}
