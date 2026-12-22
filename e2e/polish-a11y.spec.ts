@@ -61,6 +61,7 @@ test.describe('Tuesday polish and accessibility', () => {
     const entry = page.locator('article.guide-entry').nth(2)
     await expect(entry).toBeVisible()
     await entry.evaluate((node) => node.scrollIntoView({ block: 'start' }))
+    await page.waitForTimeout(400)
     const clear = await page.evaluate(() => {
       const card = document.querySelectorAll('article.guide-entry')[2]!.getBoundingClientRect()
       const dock = document.querySelector('.guide-filter-dock')!.getBoundingClientRect()
@@ -78,7 +79,8 @@ test.describe('Tuesday polish and accessibility', () => {
     expect(backBox?.height ?? 0).toBeGreaterThanOrEqual(44)
 
     await page.goto('/#/seattle/my', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByRole('heading', { name: 'My guides' })).toBeVisible()
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click()
     const grab = page.locator('.modal-panel .sheet-grab')
     await expect(grab).toBeVisible()
     const grabBox = await grab.boundingBox()
@@ -88,26 +90,45 @@ test.describe('Tuesday polish and accessibility', () => {
   })
 
   test('sheet drag resets on pointercancel, snaps back, and dismisses on a flick', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/#/seattle/my', { waitUntil: 'domcontentloaded' })
-    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByRole('heading', { name: 'My guides' })).toBeVisible()
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click()
     const panel = page.locator('.modal-panel')
     const grab = page.locator('.modal-panel .sheet-grab')
     await expect(grab).toBeVisible()
-    const box = (await grab.boundingBox())!
 
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 48, { steps: 6 })
-    await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true })))
-    await page.mouse.up()
+    const drag = async (dy: number, end: 'up' | 'cancel', slow: boolean) => {
+      const start = await grab.evaluate((node) => {
+        const rect = node.getBoundingClientRect()
+        const x = rect.left + rect.width / 2
+        const y = rect.top + rect.height / 2
+        node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, clientX: x, clientY: y, pointerId: 1 }))
+        return { x, y }
+      })
+      const steps = slow ? 6 : 1
+      for (let step = 1; step <= steps; step += 1) {
+        const y = start.y + (dy * step) / steps
+        await page.evaluate(({ x, y }) => {
+          window.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, button: 0, clientX: x, clientY: y, pointerId: 1 }))
+        }, { x: start.x, y })
+        if (slow) await page.waitForTimeout(50)
+      }
+      if (end === 'cancel') {
+        await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1 })))
+      } else {
+        await page.evaluate(({ x, y }) => {
+          window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, button: 0, clientX: x, clientY: y, pointerId: 1 }))
+        }, { x: start.x, y: start.y + dy })
+      }
+    }
+
+    await drag(48, 'cancel', false)
     await expect(panel).toBeVisible()
     await expect.poll(async () => panel.evaluate((el) => getComputedStyle(el).transform)).toMatch(/none|matrix\(1, 0, 0, 1, 0, 0\)/)
 
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 36, { steps: 4 })
-    await page.mouse.up()
+    await drag(36, 'up', true)
     await expect(panel).toBeVisible()
     const mid = await panel.evaluate((el) => ({
       transform: getComputedStyle(el).transform,
@@ -116,10 +137,7 @@ test.describe('Tuesday polish and accessibility', () => {
     expect(mid.transition === 'none' || mid.transition.includes('transform') || mid.transform.includes('matrix')).toBe(true)
     await expect.poll(async () => panel.evaluate((el) => getComputedStyle(el).transform)).toMatch(/none|matrix\(1, 0, 0, 1, 0, 0\)/)
 
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 28, { steps: 1 })
-    await page.mouse.up()
+    await drag(28, 'up', false)
     await expect(panel).toHaveCount(0)
   })
 
@@ -127,6 +145,7 @@ test.describe('Tuesday polish and accessibility', () => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.emulateMedia({ colorScheme: 'light' })
     await page.goto('/#/seattle/guide/best-pizza', { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Guide order' }).click()
     await expect(page.locator('.rank-slot').first()).toBeVisible()
     const light = await page.evaluate(() => {
       const sample = (sel: string) => {
@@ -150,22 +169,39 @@ test.describe('Tuesday polish and accessibility', () => {
     expect(light.rank).toBeTruthy()
     expect(contrast(light.rank!.color, light.rank!.bg)).toBeGreaterThanOrEqual(4.5)
     if (light.toc) expect(contrast(light.toc.color, light.toc.bg)).toBeGreaterThanOrEqual(4.5)
-    if (light.caption) expect(contrast(light.caption.color, light.caption.bg)).toBeGreaterThanOrEqual(4.5)
+    await page.goto('/#/seattle/top', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('.top-row').first()).toBeVisible({ timeout: 10_000 })
+    await page.locator('.top-row').first().click()
+    await expect(page.locator('.fork-navy .fork-caption').first()).toBeVisible({ timeout: 10_000 })
+    const lightCaption = await page.locator('.fork-navy .fork-caption').first().evaluate((el) => {
+      const style = getComputedStyle(el)
+      let bg = style.backgroundColor
+      let node: HTMLElement | null = el
+      while (node && (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) {
+        node = node.parentElement
+        bg = node ? getComputedStyle(node).backgroundColor : bg
+      }
+      return { color: style.color, bg }
+    })
+    expect(contrast(lightCaption.color, lightCaption.bg)).toBeGreaterThanOrEqual(4.5)
 
     await page.emulateMedia({ colorScheme: 'dark' })
-    await page.goto('/#/pullman/top', { waitUntil: 'domcontentloaded' })
+    await page.goto('/#/seattle/top', { waitUntil: 'domcontentloaded' })
     const progress = page.locator('.top-progress')
-    if (await progress.count()) {
-      const dark = await progress.evaluate((el) => {
-        const style = getComputedStyle(el)
-        return { color: style.color, bg: getComputedStyle(document.getElementById('root')!).backgroundColor }
-      })
-      expect(contrast(dark.color, dark.bg)).toBeGreaterThanOrEqual(4.5)
-    } else {
-      await page.goto('/#/seattle/top', { waitUntil: 'domcontentloaded' })
-      await page.emulateMedia({ colorScheme: 'dark' })
-      const darkRank = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-muted'))
-      expect(darkRank.trim().length).toBeGreaterThan(0)
-    }
+    await expect(progress).toBeVisible({ timeout: 10_000 })
+    const dark = await progress.evaluate((el) => {
+      const style = getComputedStyle(el)
+      return { color: style.color, bg: getComputedStyle(document.getElementById('root')!).backgroundColor }
+    })
+    expect(contrast(dark.color, dark.bg)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  test('phone city home still tabs to Skip first, in dark mode', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('/#/seattle', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('h1.display', { hasText: 'Seattle' })).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.skip')).toBeFocused()
   })
 })

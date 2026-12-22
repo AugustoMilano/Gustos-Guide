@@ -2575,7 +2575,9 @@ input[type='time'] {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--hit);
+  box-sizing: border-box;
+  min-height: 44px;
+  height: 44px;
   padding: 0;
   touch-action: none;
   cursor: grab;
