@@ -1,3 +1,5 @@
+import { isNativeApp, NATIVE_AUTH_CALLBACK } from './native.ts'
+
 const RETURN_KEY = 'gusto.auth.return'
 const ERROR_KEY = 'gusto.auth.error'
 const PENDING_KEY = 'gusto.auth.pending'
@@ -21,6 +23,7 @@ const AUTH_KEYS = [
 let holdRouter = false
 
 export function authCallbackUrl(): string {
+  if (isNativeApp()) return NATIVE_AUTH_CALLBACK
   return `${window.location.origin}/auth/callback`
 }
 
