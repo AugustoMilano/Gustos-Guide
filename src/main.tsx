@@ -9,34 +9,6 @@ import { startInstallWatch } from './lib/install.ts'
 import { AppProvider } from './state/AppState.tsx'
 import './index.css'
 
-function shown(node: Element | null): node is HTMLElement {
-  if (!(node instanceof HTMLElement)) return false
-  const style = getComputedStyle(node)
-  if (style.display === 'none' || style.visibility === 'hidden') return false
-  return node.getClientRects().length > 0
-}
-
-function skipTarget(): HTMLElement | null {
-  const main = document.getElementById('main')
-  if (shown(main)) return main
-  const home = document.querySelector('.pre-home')
-  if (shown(home)) return home
-  for (const node of document.querySelectorAll('main, .home-main')) {
-    if (shown(node)) return node
-  }
-  return null
-}
-
-// The skip button is static HTML so it stays the first Tab stop. The handler lives in this
-// bundle because production CSP blocks inline scripts.
-document.getElementById('skip-to-content')?.addEventListener('click', () => {
-  const dest = skipTarget()
-  if (!dest) return
-  if (!dest.hasAttribute('tabindex')) dest.tabIndex = -1
-  dest.focus()
-  dest.scrollIntoView()
-})
-
 // Before anything renders, so an early install event is never missed.
 startInstallWatch()
 

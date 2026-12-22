@@ -454,6 +454,8 @@ const skipAt = html.indexOf('id="skip-to-content"')
 const prerenderAt = html.indexOf('<!--home-prerender-start-->')
 if (skipAt < 0 || prerenderAt < 0 || skipAt > prerenderAt) throw new Error('Skip to content must come before the pre-rendered hero')
 if (/<script(?![^>]*\bsrc=)/i.test(html)) throw new Error('index.html must not ship an inline script; CSP blocks it')
+const statusSource = readFileSync(join(root, 'public/status.js'), 'utf8')
+if (!statusSource.includes("closest('#skip-to-content')")) throw new Error('status.js must activate Skip to content before the app bundle')
 html = stampCityPhotos(html)
 writeFileSync(join(root, 'index.html'), html)
 

@@ -46,6 +46,31 @@ test.describe('Tuesday polish and accessibility', () => {
     expect(cspErrors).toEqual([])
   })
 
+  test('Skip to content works before the app bundle runs', async ({ page }) => {
+    const cspErrors: string[] = []
+    page.on('console', (msg) => {
+      const text = msg.text()
+      if (/content security policy|refused to execute inline script|unsafe-inline/i.test(text)) cspErrors.push(text)
+    })
+    page.on('pageerror', (error) => {
+      if (/content security policy|inline script/i.test(error.message)) cspErrors.push(error.message)
+    })
+    await page.route((url) => {
+      const path = url.pathname
+      return path === '/src/main.tsx' || (path.startsWith('/assets/') && path.endsWith('.js'))
+    }, (route) => route.abort())
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/#/seattle', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('h1.display', { hasText: 'Seattle' })).toBeVisible()
+    await expect(page.locator('.pre-home')).toBeVisible()
+    await expect(page.locator('main#main')).toBeHidden()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#skip-to-content')).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.pre-home')).toBeFocused()
+    expect(cspErrors).toEqual([])
+  })
+
   test('Top 25 keeps the price filter slot stable while scores load', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.route('**/slim-city-*.json', async (route) => {
