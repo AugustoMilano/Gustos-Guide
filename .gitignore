@@ -39,3 +39,6 @@ dist-ssr
 # Local Pages Function secrets (owner sign-in). Never commit.
 .dev.vars
 .dev.vars.*
+
+# iOS app web bundle (scripts/write-ios-web.mjs)
+/dist-ios
