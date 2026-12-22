@@ -277,6 +277,8 @@ html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-re
 @media (min-width:640px) and (max-width:1023px){html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(137px + var(--header-pad))}}
 @media (max-width:639px){html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville'],html[data-prerender][data-pre-region='boston']{--header-offset:calc(131px + var(--header-pad))}html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(191px + var(--header-pad))}}
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+.skip{position:absolute;left:1rem;top:.5rem;z-index:80;transform:translateY(-150%);background:#ff5330;color:#181818;border:2px solid #181818;padding:.55rem .8rem;font-weight:700}
+.skip:focus{transform:none}
 main.pre-landing,main.pre-top,main.pre-place,.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
 html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
@@ -431,7 +433,7 @@ writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
 const shells = Object.entries(AREA_NAME)
   .map(([city, name]) => cityShell(city, name, featured[city]))
   .join('')
-const homeMain = `<div class="home-main outline-none pre-home">${shells}</div>`
+const homeMain = `<div class="home-main outline-none pre-home" tabindex="-1">${shells}</div>`
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
@@ -447,6 +449,13 @@ html = html.slice(0, shellAt) + html.slice(shellTo + shellEnd.length)
 const rootOpen = html.indexOf('<div id="root">')
 if (rootOpen < 0) throw new Error('root missing')
 html = html.slice(0, rootOpen) + shell + '\n    ' + html.slice(rootOpen)
+if (!html.includes('id="skip-to-content"')) throw new Error('skip link missing from index.html')
+const skipAt = html.indexOf('id="skip-to-content"')
+const prerenderAt = html.indexOf('<!--home-prerender-start-->')
+if (skipAt < 0 || prerenderAt < 0 || skipAt > prerenderAt) throw new Error('Skip to content must come before the pre-rendered hero')
+if (/<script(?![^>]*\bsrc=)/i.test(html)) throw new Error('index.html must not ship an inline script; CSP blocks it')
+const statusSource = readFileSync(join(root, 'public/status.js'), 'utf8')
+if (!statusSource.includes("closest('#skip-to-content')")) throw new Error('status.js must activate Skip to content before the app bundle')
 html = stampCityPhotos(html)
 writeFileSync(join(root, 'index.html'), html)
 

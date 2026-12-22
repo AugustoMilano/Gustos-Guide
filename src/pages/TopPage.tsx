@@ -8,7 +8,7 @@ import { PlaceThumb } from '../components/PlaceThumb.tsx'
 import { PlaceName } from '../components/PlaceName.tsx'
 import { PriceFilter } from '../components/PriceFilter.tsx'
 import { ShareCardButton } from '../components/ShareCardButton.tsx'
-import { catalogPhase, ensureRegion, subscribeCatalog } from '../content/load.ts'
+import { catalogPhase, ensureRegion, regionReady, subscribeCatalog } from '../content/load.ts'
 import { cityPath, regionName, regionOf, type RegionId } from '../lib/city.ts'
 import { usePageMeta } from '../lib/meta.ts'
 import { regionBoard, type TopRow } from '../lib/top25.ts'
@@ -43,6 +43,7 @@ export function TopPage() {
   useSyncExternalStore(subscribeCatalog, catalogPhase, catalogPhase)
   useEffect(() => { void ensureRegion(city) }, [city])
   const region = regionOf(city)
+  const ready = regionReady(region)
   const board = regionBoard(region, app.gustoScore)
   const [prices, setPrices] = useState<Price[]>([])
   const [unknownPrice, setUnknownPrice] = useState(false)
@@ -83,13 +84,17 @@ export function TopPage() {
                 : TOP_INTRO[region]}
         {' '}Restaurants only, one per brand. Owner scores only; a place with no score stays off the list.
       </p>
-      {board.scored > 0 ? (
-        <div className="mt-4">
-          <PriceFilter
-            choice={{ prices, unknown: unknownPrice }}
-            showUnknown={hasUnknownPrice(board.shown.map((row) => row.place))}
-            onChange={(next) => { setPrices(next.prices); setUnknownPrice(next.unknown) }}
-          />
+      {!ready || board.scored > 0 ? (
+        <div className="top-price-slot mt-4">
+          {board.scored > 0 ? (
+            <PriceFilter
+              choice={{ prices, unknown: unknownPrice }}
+              showUnknown={hasUnknownPrice(board.shown.map((row) => row.place))}
+              onChange={(next) => { setPrices(next.prices); setUnknownPrice(next.unknown) }}
+            />
+          ) : (
+            <div className="price-filter" aria-hidden="true" />
+          )}
         </div>
       ) : null}
       <div className="top-jumps mt-4 flex flex-wrap gap-2">

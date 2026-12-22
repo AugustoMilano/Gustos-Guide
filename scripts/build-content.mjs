@@ -616,7 +616,7 @@ const launch = rawPlaces.filter(isLaunch).map((place) => {
   const next = {
     id,
     muid: String(place.muid),
-    name: place.name,
+    name: String(place.name).trim(),
     neighborhood: place.neighborhood || 'Seattle',
     address: place.address,
     lat: place.lat,

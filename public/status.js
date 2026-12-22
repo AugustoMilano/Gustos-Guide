@@ -5,6 +5,35 @@
     location.replace(apex.toString())
     return
   }
+  // Skip is static HTML and the first Tab stop. This file runs in <head>, before
+  // the delayed app bundle, and production CSP allows the same-origin script.
+  var skipShown = function (node) {
+    if (!node || node.nodeType !== 1) return false
+    var style = getComputedStyle(node)
+    if (style.display === 'none' || style.visibility === 'hidden') return false
+    return node.getClientRects().length > 0
+  }
+  var skipTarget = function () {
+    var main = document.getElementById('main')
+    if (skipShown(main)) return main
+    var home = document.querySelector('.pre-home')
+    if (skipShown(home)) return home
+    var nodes = document.querySelectorAll('main, .home-main')
+    for (var i = 0; i < nodes.length; i++) {
+      if (skipShown(nodes[i])) return nodes[i]
+    }
+    return null
+  }
+  document.addEventListener('click', function (event) {
+    var node = event.target
+    if (!node || typeof node.closest !== 'function') return
+    if (!node.closest('#skip-to-content')) return
+    var dest = skipTarget()
+    if (!dest) return
+    if (!dest.hasAttribute('tabindex')) dest.tabIndex = -1
+    dest.focus()
+    dest.scrollIntoView()
+  })
   var path = (location.hash.replace(/^#/, '') || '/').split('?')[0].replace(/\/$/, '') || '/'
   var homes = { '/': 1, '/seattle': 1, '/eastside': 1, '/la': 1, '/sf': 1, '/eastbay': 1, '/peninsula': 1, '/northbay': 1, '/sandiego': 1, '/vancouver': 1, '/portland': 1, '/nyc': 1, '/denver': 1, '/chicago': 1, '/nashville': 1, '/boston': 1, '/pullman': 1, '/moscow': 1 }
   var navy = homes[path] === 1
