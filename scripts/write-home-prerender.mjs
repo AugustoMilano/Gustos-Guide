@@ -453,6 +453,7 @@ if (!html.includes('id="skip-to-content"')) throw new Error('skip link missing f
 const skipAt = html.indexOf('id="skip-to-content"')
 const prerenderAt = html.indexOf('<!--home-prerender-start-->')
 if (skipAt < 0 || prerenderAt < 0 || skipAt > prerenderAt) throw new Error('Skip to content must come before the pre-rendered hero')
+if (/<script(?![^>]*\bsrc=)/i.test(html)) throw new Error('index.html must not ship an inline script; CSP blocks it')
 html = stampCityPhotos(html)
 writeFileSync(join(root, 'index.html'), html)
 

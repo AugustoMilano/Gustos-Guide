@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from './fixtures'
 
 function contrast(fg: string, bg: string) {
@@ -23,12 +24,26 @@ function contrast(fg: string, bg: string) {
 
 test.describe('Tuesday polish and accessibility', () => {
   test('Skip to content is the first Tab stop on a city home', async ({ page }) => {
+    const cspErrors: string[] = []
+    page.on('console', (msg) => {
+      const text = msg.text()
+      if (/content security policy|refused to execute inline script|unsafe-inline/i.test(text)) cspErrors.push(text)
+    })
+    page.on('pageerror', (error) => {
+      if (/content security policy|inline script/i.test(error.message)) cspErrors.push(error.message)
+    })
+    const shipped = readFileSync('index.html', 'utf8')
+    expect(shipped).not.toMatch(/<script(?![^>]*\bsrc=)/i)
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/#/seattle', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('h1.display', { hasText: 'Seattle' })).toBeVisible()
+    await expect(page.locator('main#main')).toBeVisible()
     await page.keyboard.press('Tab')
-    await expect(page.locator('.skip')).toBeFocused()
-    await expect(page.locator('.skip')).toHaveText('Skip to content')
+    await expect(page.locator('#skip-to-content')).toBeFocused()
+    await expect(page.locator('#skip-to-content')).toHaveText('Skip to content')
+    await page.keyboard.press('Enter')
+    await expect(page.locator('main#main')).toBeFocused()
+    expect(cspErrors).toEqual([])
   })
 
   test('Top 25 keeps the price filter slot stable while scores load', async ({ page }) => {
