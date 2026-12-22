@@ -21,6 +21,7 @@ export function bounceMark(event: { currentTarget: HTMLElement }) {
 const SHEET_SPRING = 'transform 520ms cubic-bezier(0.2, 1.15, 0.3, 1)'
 const DISMISS_PX = 80
 const DISMISS_VELOCITY = 0.45
+const sheetDragGen = new WeakMap<HTMLElement, number>()
 
 export function dragSheet(
   event: { button: number; clientY: number },
@@ -28,6 +29,8 @@ export function dragSheet(
   onClose: () => void,
 ) {
   if (event.button !== 0 || !panel) return
+  const gen = (sheetDragGen.get(panel) ?? 0) + 1
+  sheetDragGen.set(panel, gen)
   const startY = event.clientY
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let lastY = startY
@@ -61,6 +64,7 @@ export function dragSheet(
       settled = true
       panel.removeEventListener('transitionend', done)
       window.clearTimeout(timer)
+      if (sheetDragGen.get(panel) !== gen) return
       clearMotion()
     }
     const done = (ev: TransitionEvent) => {
