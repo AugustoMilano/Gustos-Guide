@@ -2,9 +2,10 @@ import { StrictMode } from 'react'
 import { LazyMotion } from 'framer-motion'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
+import './lib/auth-boot.ts'
 import { router } from './App.tsx'
 import { AuthRouterGate } from './components/AuthRouterGate.tsx'
-import { settleAuthUrl, watchAuthHash } from './lib/auth-callback.ts'
+import { watchAuthHash } from './lib/auth-callback.ts'
 import { startInstallWatch } from './lib/install.ts'
 import { AppProvider } from './state/AppState.tsx'
 import './index.css'
@@ -96,7 +97,6 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && window.location.host
 const loadMotionFeatures = () => import('./lib/motion-features.ts').then((module) => module.default)
 
 if (window.location.hostname !== 'www.gustosguide.com') {
-  settleAuthUrl()
   watchAuthHash()
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
