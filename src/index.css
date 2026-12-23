@@ -8023,3 +8023,62 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   from { transform: translateY(16px); }
   to { transform: none; }
 }
+
+/* Product UX: explore sort, recently viewed, night-plan share.
+   Isolated here so later glass layers can sit on top without rewriting these rules. */
+.explore-sort {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+}
+.explore-sort::-webkit-scrollbar { display: none; }
+.explore-sort .sort-chip {
+  flex: none;
+  min-height: var(--chip-h);
+  min-width: var(--hit);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  background: var(--color-card);
+}
+.explore-sort .sort-chip[aria-pressed='true'] {
+  background: var(--color-navy);
+  color: var(--color-on-hero);
+}
+.explore-sort .sort-chip[aria-busy='true'] { opacity: 0.7; }
+
+.recent-viewed-card {
+  min-height: var(--hit);
+  color: inherit;
+  text-decoration: none;
+}
+.recent-viewed-row { margin-inline: calc(var(--page-pad) * -1); padding-inline: var(--page-pad); }
+
+.night-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.night-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.night-share .btn { min-height: var(--hit); min-width: var(--hit); }
+.night-share-status { margin: 0; font-weight: 700; }
+
+@media (prefers-color-scheme: dark) {
+  .explore-sort .sort-chip {
+    border-color: var(--color-ink);
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  .explore-sort .sort-chip[aria-pressed='true'] {
+    background: var(--color-navy);
+    color: var(--color-on-hero);
+  }
+}
