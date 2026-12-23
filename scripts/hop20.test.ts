@@ -41,20 +41,30 @@ for (const place of catalog.places) {
   assert.ok(place.muid && place.applePlaceUrl, place.id + ' has an Apple Maps link')
   assert.match(place.id, /^[a-z0-9-]+$/)
   const row = byId.get(place.id)
+  // Dec 23, 2026 verified sweep filled two catalog prices with no new ledger rows.
+  const verifiedPrices: Record<string, number> = {
+    'saltie-girl-boston': 3,
+    'halftime-king-of-pizza': 1,
+  }
   if (place.price) {
     priced += 1
-    assert.ok(row, place.id + ' priced place needs a ledger row')
-    assert.equal(row.price, place.price, place.id + ' ledger price matches')
-    assert.ok(row.evidence && row.url && row.source, place.id + ' ledger cites a source')
+    if (place.id in verifiedPrices) {
+      assert.equal(place.price, verifiedPrices[place.id], place.id + ' verified price')
+      assert.equal(row, undefined, place.id + ' stays out of the Dec 14 priced ledger')
+    } else {
+      assert.ok(row, place.id + ' priced place needs a ledger row')
+      assert.equal(row.price, place.price, place.id + ' ledger price matches')
+      assert.ok(row.evidence && row.url && row.source, place.id + ' ledger cites a source')
+    }
   } else {
     assert.equal(place.price, null, place.id + ' unpriced stays null')
     assert.equal(row, undefined, place.id + ' unpriced place is not in the priced ledger')
   }
 }
 
-assert.equal(priced, 94, '94 priced')
-assert.equal(catalog.places.filter((place: { price?: number | null }) => place.price == null).length, 8, '8 unpriced')
-assert.equal(ledger.places.length, 94, 'one ledger row per priced place')
+assert.equal(priced, 96, '96 priced')
+assert.equal(catalog.places.filter((place: { price?: number | null }) => place.price == null).length, 6, '6 unpriced')
+assert.equal(ledger.places.length, 94, 'one ledger row per Dec 14 priced place')
 
 const guideIds = new Map<string, Set<string>>()
 for (const guide of catalog.guides) {

@@ -66,7 +66,7 @@
         "Southern"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -145,7 +145,7 @@
         "Brunch"
       ],
       "placeType": "bakery",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -471,7 +471,7 @@
         "Pub"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -593,7 +593,7 @@
         "Southern"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -656,7 +656,7 @@
         "Beer"
       ],
       "placeType": "bar",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -775,7 +775,7 @@
         "Italian"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 2,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -854,7 +854,7 @@
         "Southern"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -909,7 +909,7 @@
         "Southern"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 1,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [
@@ -985,7 +985,7 @@
         "American"
       ],
       "placeType": "restaurant",
-      "price": null,
+      "price": 4,
       "oneLiner": "",
       "perfectFor": [],
       "periods": [

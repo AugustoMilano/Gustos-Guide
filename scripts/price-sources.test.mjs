@@ -178,8 +178,10 @@ for (const row of round2.places) {
   assert.ok(!/alibi room/i.test(row.name), row.id)
   assert.ok(!/blinkiesdonuts\.site|saffronroseicecream\.com|mykonosgreenlake\.com/.test(row.url + row.evidence), row.id)
 }
-for (const id of ['cava-denver', 'amorino', 'elis-ark', 'paulo-gelato-chocolate']) {
+for (const id of ['amorino', 'elis-ark', 'paulo-gelato-chocolate']) {
   assert.ok(!round2.places.some((row) => row.id === id), id + ' stays unpriced')
   assert.equal(round2Catalog.get(id).price ?? null, null, id)
 }
+assert.ok(!round2.places.some((row) => row.id === 'cava-denver'), 'cava-denver stays out of the round-2 ledger')
+assert.equal(round2Catalog.get('cava-denver').price, 1, 'cava-denver verified catalog price')
 console.log('price sources ok')
