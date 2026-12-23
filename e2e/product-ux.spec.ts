@@ -7,6 +7,26 @@ const VIEWPORTS = [
 
 const SCHEMES = ['light', 'dark'] as const
 
+function watchErrors(page: import('@playwright/test').Page) {
+  const issues: string[] = []
+  page.on('pageerror', (error) => issues.push(String(error)))
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return
+    const text = message.text()
+    // Vite does not serve the Pages Function; the night page falls back to the keyword planner.
+    if (/Failed to load resource: the server responded with a status of 404/.test(text)) return
+    issues.push(text)
+  })
+  page.on('response', (response) => {
+    const url = response.url()
+    if (!url.startsWith('http://127.0.0.1:4179')) return
+    if (response.status() < 400) return
+    if (url.includes('/api/plan-night')) return
+    issues.push(`http ${response.status()} ${url.replace('http://127.0.0.1:4179', '')}`)
+  })
+  return issues
+}
+
 async function openExploreList(page: import('@playwright/test').Page) {
   await page.goto('/#/seattle/explore')
   await page.locator('.explore-list').waitFor()
@@ -20,7 +40,18 @@ for (const viewport of VIEWPORTS) {
     test.describe(`${viewport.name} ${scheme}`, () => {
       test.use({ viewport: { width: viewport.width, height: viewport.height }, colorScheme: scheme })
 
+      test('support page is a live help document', async ({ page }) => {
+        const issues = watchErrors(page)
+        await page.goto('/support', { waitUntil: 'domcontentloaded' })
+        await expect(page.getByRole('heading', { level: 1, name: 'Support' })).toBeVisible()
+        await expect(page.getByText('Near me asks for your location only when you tap it.')).toBeVisible()
+        await expect(page.getByText('hello@gustosguide.com').first()).toBeVisible()
+        await expect(page.getByRole('link', { name: '/privacy/' })).toBeVisible()
+        expect(issues, issues.join('\n')).toEqual([])
+      })
+
       test('explore sort control reorders the list', async ({ page }) => {
+        const issues = watchErrors(page)
         await openExploreList(page)
         const score = page.getByRole('button', { name: "Gusto's Score, highest first" })
         await expect(score).toBeVisible()
@@ -45,9 +76,11 @@ for (const viewport of VIEWPORTS) {
 
         await page.getByRole('button', { name: 'Distance, closest first' }).click()
         await expect(page.getByRole('status').filter({ hasText: /location|usual order|too far/i })).toBeVisible({ timeout: 12_000 })
+        expect(issues, issues.join('\n')).toEqual([])
       })
 
       test('recently viewed stays hidden until a place is opened, then opens that place', async ({ page }) => {
+        const issues = watchErrors(page)
         await page.goto('/#/seattle')
         await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0)
         await page.goto('/#/seattle/place/canlis')
@@ -58,9 +91,11 @@ for (const viewport of VIEWPORTS) {
         await expect(row).toBeVisible()
         await row.getByRole('link', { name: /Canlis/ }).click()
         await expect(page).toHaveURL(/\/seattle\/place\/canlis$/)
+        expect(issues, issues.join('\n')).toEqual([])
       })
 
       test('a generated night plan can be shared and restored from the URL', async ({ page, context, browserName }) => {
+        const issues = watchErrors(page)
         if (browserName === 'chromium') {
           await context.grantPermissions(['clipboard-read', 'clipboard-write'])
         }
@@ -91,6 +126,7 @@ for (const viewport of VIEWPORTS) {
         await expect(page.locator('[data-night-stop]').first()).toBeVisible()
         const restored = await page.locator('[data-night-stop] .font-serif').allTextContents()
         expect(restored).toEqual(names)
+        expect(issues, issues.join('\n')).toEqual([])
       })
     })
   }

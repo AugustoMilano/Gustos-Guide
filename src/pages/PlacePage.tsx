@@ -24,6 +24,7 @@ import { milesBetween, priceLabel, publicReference, shareUrl, yelpBizUrl } from 
 import { viewTransition } from '../lib/motion.ts'
 import { renderPlaceStory } from '../lib/story-card.ts'
 import { awardFor } from '../lib/top25.ts'
+import { hapticImpact } from '../lib/haptics.ts'
 import { bounceMark } from '../lib/motion.ts'
 import { usePageMeta } from '../lib/meta.ts'
 import { originCanonical } from '../lib/site.ts'
@@ -226,7 +227,7 @@ function PlaceDetail() {
             {place.website ? <a className="btn text-sm" href={place.website}>Website</a> : null}
             {place.phone ? <a className="btn text-sm" href={`tel:${place.phone}`}>Call</a> : null}
             {place.yelpSlug ? <a className="btn text-sm" href={yelpBizUrl(place.yelpSlug)}>Yelp</a> : null}
-            <button type="button" className={`btn status-mark text-sm ${app.statuses[place.id] === 'togo' ? 'btn-coral' : ''}`} aria-pressed={app.statuses[place.id] === 'togo'} onClick={(event) => { if (!app.user) { setSignIn(true); return } bounceMark(event); app.setStatus(place.id, 'togo') }}>To go</button>
+            <button type="button" className={`btn status-mark text-sm ${app.statuses[place.id] === 'togo' ? 'btn-coral' : ''}`} aria-pressed={app.statuses[place.id] === 'togo'} onClick={(event) => { hapticImpact(); if (!app.user) { setSignIn(true); return } bounceMark(event); app.setStatus(place.id, 'togo') }}>To go</button>
             <button type="button" className={`btn status-mark text-sm ${been ? 'btn-leaf' : ''}`} aria-pressed={been} onClick={(event) => { if (!app.user) { setSignIn(true); return } bounceMark(event); app.setStatus(place.id, 'been') }}>Been</button>
             <ShareButton title={place.name} url={shareUrl(place.id)} />
             <StoryShareButton

@@ -85,14 +85,15 @@ function clientRewrite(pathname: string): string | null {
   return null
 }
 
-// /terms and /privacy are real HTML files. Rewrite the extensionless path
+// /terms, /privacy, and /support are real HTML files. Rewrite the extensionless path
 // before Vite's SPA fallback so dev and preview serve the same documents
-// Cloudflare Pages serves from terms/index.html and privacy/index.html.
+// Cloudflare Pages serves from terms/index.html, privacy/index.html, and support/index.html.
 const legalPaths: Connect.NextHandleFunction = (req, res, next) => {
   const [path, query] = (req.url || '').split('?')
   const search = query ? `?${query}` : ''
   if (path === '/terms' || path === '/terms/') req.url = `/terms/index.html${search}`
   if (path === '/privacy' || path === '/privacy/') req.url = `/privacy/index.html${search}`
+  if (path === '/support' || path === '/support/') req.url = `/support/index.html${search}`
   // public/auth/callback/index.html is the OAuth landing page. Vite's SPA
   // fallback would serve the app here, and relative /assets/ would 404.
   if (path === '/auth/callback' || path === '/auth/callback/') req.url = `/auth/callback/index.html${search}`

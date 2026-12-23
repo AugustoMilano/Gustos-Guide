@@ -31,7 +31,7 @@ export function OwnerPage() {
 
   if (!app.ownerChecked) {
     return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none" aria-busy="true">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none owner-page" aria-busy="true">
         <h1 className="font-serif text-5xl italic">Owner</h1>
         <p className="mt-3 text-sm">Checking…</p>
       </main>
@@ -40,7 +40,7 @@ export function OwnerPage() {
 
   if (app.ownerSignedIn) {
     return (
-      <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none" data-owner="1">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none owner-page" data-owner="1">
         <h1 className="font-serif text-5xl italic">Owner</h1>
         <p className="mt-3 text-sm" role="status">Signed in as the owner on this browser for 30 days.</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -54,7 +54,7 @@ export function OwnerPage() {
   }
 
   return (
-    <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none">
+    <main id="main" tabIndex={-1} className="mx-auto max-w-md px-4 pt-28 pb-16 outline-none owner-page">
       <h1 className="font-serif text-5xl italic">Owner</h1>
       {!app.ownerConfigured ? (
         <p className="mt-3 text-sm" role="status">Owner sign-in is not set up on this deploy yet.</p>

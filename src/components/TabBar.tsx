@@ -9,6 +9,7 @@ function springTo(value: Animatable, target: number) {
   void import('framer-motion').then(({ animate }) => { animate(value as never, target, SNAP as never) })
 }
 import { barePath, cityPath } from '../lib/city.ts'
+import { hapticSelection } from '../lib/haptics.ts'
 import { loadMapLibraries } from '../lib/load-maplibre.ts'
 import { useApp } from '../state/AppState.tsx'
 
@@ -153,7 +154,10 @@ export function TabBar() {
     if (!cancel) {
       skipClick.current = true
       window.setTimeout(() => { skipClick.current = false }, 400)
-      if (index !== active || !tabs[index].on) navigate(cityPath(tabs[index].to), { viewTransition: !reduce })
+      if (index !== active || !tabs[index].on) {
+        hapticSelection()
+        navigate(cityPath(tabs[index].to), { viewTransition: !reduce })
+      }
     }
   }
 
@@ -217,6 +221,7 @@ export function TabBar() {
             onClick={(event) => {
               // A press already navigated on release; keyboard and assistive clicks come through here.
               if (skipClick.current) event.preventDefault()
+              else if (!tab.on) hapticSelection()
             }}
           >
             <svg viewBox="0 0 24 24" className="lg-icon" aria-hidden="true">

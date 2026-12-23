@@ -1,6 +1,6 @@
 # Deploy
 
-The published site is Cloudflare Pages, project `gustos-guide`. The public address is https://gustosguide.com (www redirects to the apex in the browser). https://gustos-guide.pages.dev still serves the same build. The app is a static Vite build. Guide routes live in the URL hash (`#/explore`), so a host does not need an SPA rewrite. `/terms` and `/privacy` are real HTML files.
+The published site is Cloudflare Pages, project `gustos-guide`. The public address is https://gustosguide.com (www redirects to the apex in the browser). https://gustos-guide.pages.dev still serves the same build. The app is a static Vite build. Guide routes live in the URL hash (`#/explore`), so a host does not need an SPA rewrite. `/terms`, `/privacy`, and `/support` are real HTML files.
 
 ## Cloudflare Pages (direct upload)
 
@@ -13,7 +13,7 @@ npm run deploy:cf
 
 `deploy:cf` runs `wrangler pages deploy dist --project-name gustos-guide`.
 
-`npm run build` checks copy, writes the Terms and Privacy pages, writes `public/sitemap.xml` and Open Graph cards, typechecks, builds, then stamps `dist/sw.js`. The sitemap, canonical URLs, and `robots.txt` use `https://gustosguide.com`. Set `SITE_URL` before the build only if a preview should list a different origin.
+`npm run build` checks copy, writes the Terms, Privacy, and Support pages, writes `public/sitemap.xml` and Open Graph cards, typechecks, builds, then stamps `dist/sw.js`. The sitemap, canonical URLs, and `robots.txt` use `https://gustosguide.com`. Set `SITE_URL` before the build only if a preview should list a different origin.
 
 The service-worker cache name is the commit that was built. In a git checkout, `scripts/stamp-sw.mjs` reads `git rev-parse HEAD`. A source archive has no `.git` directory, so set `GUSTO_BUILD_SHA` to that commit's full 40-character hex SHA before `npm run build`. When `GUSTO_BUILD_SHA` is set, git is not called. A blank value falls back to git. A short SHA, `HEAD`, or any other non-hex value stops the build. If the variable is unset and git cannot be read, the build stops. The script does not invent a SHA and does not need a git binary on the archive path.
 

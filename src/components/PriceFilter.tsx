@@ -1,4 +1,5 @@
 import { priceLabel } from '../lib/format.ts'
+import { hapticSelection } from '../lib/haptics.ts'
 import { PRICE_TIERS, type PriceChoice } from '../lib/price-filter.ts'
 import type { Price } from '../types.ts'
 
@@ -12,6 +13,7 @@ export function PriceFilter({
   onChange: (next: PriceChoice) => void
 }) {
   function toggle(price: Price) {
+    hapticSelection()
     const prices = choice.prices.includes(price)
       ? choice.prices.filter((item) => item !== price)
       : [...choice.prices, price]
@@ -36,7 +38,10 @@ export function PriceFilter({
           type="button"
           className="chip"
           aria-pressed={choice.unknown}
-          onClick={() => onChange({ prices: choice.prices, unknown: !choice.unknown })}
+          onClick={() => {
+            hapticSelection()
+            onChange({ prices: choice.prices, unknown: !choice.unknown })
+          }}
         >
           No price
         </button>

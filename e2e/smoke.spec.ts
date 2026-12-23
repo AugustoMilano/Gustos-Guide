@@ -58,6 +58,7 @@ const STATIC = [
   '/u/mina',
   '/terms',
   '/privacy',
+  '/support',
   '/no-such-page',
   '/place/not-on-the-list',
 ]
@@ -178,6 +179,7 @@ test.describe('routes', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https:\/\/gustosguide\.com\//)
     await expect(page.locator('footer a[href="/terms/"]')).toBeVisible()
     await expect(page.locator('footer a[href="/privacy/"]')).toBeVisible()
+    await expect(page.locator('footer a[href="/support/"]')).toBeVisible()
     await page.getByRole('button', { name: /^Notifications/ }).click({ force: true })
     const panel = page.locator('#notifications-panel')
     await expect(panel).toBeVisible()
@@ -219,6 +221,9 @@ test.describe('routes', () => {
     await page.goto('/privacy', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible()
     await expect(page.getByText('does not sell your data')).toBeVisible()
+    await page.goto('/support', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { level: 1, name: 'Support' })).toBeVisible()
+    await expect(page.getByText('hello@gustosguide.com').first()).toBeVisible()
   })
 
   test('static pages', async ({ page }) => {

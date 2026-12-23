@@ -4,6 +4,7 @@ import { ensureAllCities } from '../content/load.ts'
 import { REGIONS, cityPath, writeRegionMemory, type CityId } from '../lib/city.ts'
 import { viewTransition } from '../lib/motion.ts'
 import { rememberExploreDistanceSort } from '../lib/explore-memory.ts'
+import { hapticImpact } from '../lib/haptics.ts'
 import { closestCity, locate, saveNearMe } from '../lib/near-me.ts'
 import { placesForCity } from '../lib/use-city.ts'
 
@@ -21,6 +22,7 @@ export function NearMePicker() {
 
   async function go() {
     if (locating) return
+    hapticImpact()
     setProblem(null)
     setLocating(true)
     const result = await locate()

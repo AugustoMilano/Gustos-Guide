@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { shareLink } from '../lib/share.ts'
 
 /** Share a generated night plan. Native sheet when the browser has one; otherwise copy the link. */
 export function NightShareButton({ title, url }: { title: string; url: string }) {
@@ -6,20 +7,9 @@ export function NightShareButton({ title, url }: { title: string; url: string })
 
   async function share() {
     setStatus('')
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title, url })
-        return
-      } catch (reason) {
-        if (reason instanceof DOMException && reason.name === 'AbortError') return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setStatus('Link copied')
-    } catch {
-      setStatus('Copy the link')
-    }
+    const result = await shareLink(title, url)
+    if (result === 'shared' || result === 'aborted') return
+    setStatus(result === 'copied' ? 'Link copied' : 'Copy the link')
     window.setTimeout(() => setStatus(''), 2400)
   }
 

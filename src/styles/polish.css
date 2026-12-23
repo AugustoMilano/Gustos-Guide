@@ -1,5 +1,13 @@
 /* Polish layer: loaded after index.css, so these rules win on equal specificity. */
 
+/* Keep the owner form and sticky chrome clear of the Dynamic Island and home indicator. */
+.owner-page {
+  padding-top: calc(var(--header-offset) + 1rem);
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
 /* ---------- Motion tokens ---------- */
 :root {
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

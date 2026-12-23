@@ -11,10 +11,10 @@ export function canonicalUrl(hash?: string): string {
   return `${SITE_ORIGIN}/${fragment}`
 }
 
-export function directLegalSlug(): 'terms' | 'privacy' | null {
+export function directLegalSlug(): 'terms' | 'privacy' | 'support' | null {
   if (typeof window === 'undefined') return null
   const path = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '')
-  if (path === '/terms' || path === '/privacy') return path.slice(1) as 'terms' | 'privacy'
+  if (path === '/terms' || path === '/privacy' || path === '/support') return path.slice(1) as 'terms' | 'privacy' | 'support'
   return null
 }
 

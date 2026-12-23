@@ -19,6 +19,7 @@ import { placeNameClass } from '../lib/place-name.ts'
 import { MapLinks } from './MapLinks.tsx'
 import { demoFriendsEnabled } from '../lib/demo.ts'
 import { countPlaces, priceLabel, publicReference, yelpBizUrl } from '../lib/format.ts'
+import { hapticImpact } from '../lib/haptics.ts'
 import { bounceMark } from '../lib/motion.ts'
 import type { GuideEntry, SlimPlace, VisitStatus } from '../types.ts'
 
@@ -41,7 +42,7 @@ function StatusPills({
   const size = mini ? 'btn-mini' : 'text-sm'
   return (
     <span className={mini ? 'status-pair' : 'inline-flex gap-2'}>
-      <button type="button" className={`btn status-mark ${size} ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { bounceMark(event); onToggle('togo') }}>
+      <button type="button" className={`btn status-mark ${size} ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { hapticImpact(); bounceMark(event); onToggle('togo') }}>
         To go
       </button>
       <button type="button" className={`btn status-mark ${size} ${status === 'been' ? 'btn-leaf' : ''}`} aria-pressed={status === 'been'} onClick={(event) => { bounceMark(event); onToggle('been') }}>
@@ -264,7 +265,7 @@ export function GuideEntryCard({
         {place.yelpSlug ? <a className="btn text-sm" href={yelpBizUrl(place.yelpSlug)}>Yelp</a> : null}
         <MapLinks place={place} />
         {place.phone ? <a className="btn text-sm" href={`tel:${place.phone}`}>Call</a> : null}
-        <button type="button" className={`btn status-mark text-sm ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('togo') }}>To go</button>
+        <button type="button" className={`btn status-mark text-sm ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { hapticImpact(); if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('togo') }}>To go</button>
         <button type="button" className={`btn status-mark text-sm ${status === 'been' ? 'btn-leaf' : ''}`} aria-pressed={status === 'been'} onClick={(event) => { if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('been') }}>Been</button>
       </div>
     </div>
@@ -304,7 +305,7 @@ export function GuideEntryCard({
         {place.yelpSlug ? <a className="btn text-sm" href={yelpBizUrl(place.yelpSlug)}>Yelp</a> : null}
         <MapLinks place={place} />
         {place.phone ? <a className="btn text-sm" href={`tel:${place.phone}`}>Call</a> : null}
-        <button type="button" className={`btn status-mark text-sm ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('togo') }}>To go</button>
+        <button type="button" className={`btn status-mark text-sm ${status === 'togo' ? 'btn-coral' : ''}`} aria-pressed={status === 'togo'} onClick={(event) => { hapticImpact(); if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('togo') }}>To go</button>
         <button type="button" className={`btn status-mark text-sm ${status === 'been' ? 'btn-leaf' : ''}`} aria-pressed={status === 'been'} onClick={(event) => { if (!signedIn) { onNeedSignIn(); return } bounceMark(event); onToggle('been') }}>Been</button>
       </div>
     </article>

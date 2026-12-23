@@ -1,23 +1,13 @@
 import { useState } from 'react'
+import { shareLink } from '../lib/share.ts'
 
 export function ShareButton({ title, url, className = 'btn text-sm' }: { title: string; url: string; className?: string }) {
   const [label, setLabel] = useState('Share')
 
   async function share() {
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title, url })
-        return
-      } catch (reason) {
-        if (reason instanceof DOMException && reason.name === 'AbortError') return
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setLabel('Copied')
-    } catch {
-      setLabel('Copy the link')
-    }
+    const result = await shareLink(title, url)
+    if (result === 'shared' || result === 'aborted') return
+    setLabel(result === 'copied' ? 'Copied' : 'Copy the link')
     window.setTimeout(() => setLabel('Share'), 1600)
   }
 

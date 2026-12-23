@@ -1,5 +1,5 @@
 export type LegalDoc = {
-  slug: 'terms' | 'privacy'
+  slug: 'terms' | 'privacy' | 'support'
   title: string
   description: string
   paragraphs: string[]
@@ -32,8 +32,22 @@ export const privacy: LegalDoc = {
     'People you invite can see the lists, plans, and comments you share with them. Photos you add to a place are visible to friends.',
     'To delete your account and the lists, statuses, plans, comments, and photos tied to it, email hello@gustosguide.com.',
     'The map is drawn by OpenStreetMap and OpenFreeMap. Those services see the map request from your browser. They do not receive your account.',
+    'Near me asks for your location only when you tap it. The guide uses that spot on this device to sort places by distance. It is not tied to your account.',
     'The rules for using the guide are on /terms.',
   ],
 }
 
-export const legalDocs = [terms, privacy]
+export const support: LegalDoc = {
+  slug: 'support',
+  title: 'Support',
+  description: 'How to use Gusto’s Guide on the web and on iPhone, and how to get help.',
+  paragraphs: [
+    'Gusto’s Guide is a food guide for the web and for iPhone. The same lists, scores, and maps are on gustosguide.com and in the iOS app.',
+    'Near me asks for your location only when you tap it. The guide then sorts places by distance on this device. If location is off, turn it on in the browser or in iPhone Settings, or browse the map without it.',
+    'To go and Been are the saved marks. Sign in to keep them with your account. Without an account, a name you type stays on that device.',
+    'On iPhone, Share opens the share sheet. On the web, Share copies the link when the browser has no share sheet.',
+    'Questions go to hello@gustosguide.com. How the account data is stored is on /privacy. The rules for using the guide are on /terms.',
+  ],
+}
+
+export const legalDocs = [terms, privacy, support]

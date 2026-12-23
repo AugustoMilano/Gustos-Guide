@@ -3,14 +3,14 @@ import { SITE_ORIGIN } from '../lib/site.ts'
 import { usePageMeta } from '../lib/meta.ts'
 
 function RichText({ text }: { text: string }) {
-  const parts = text.split(/(hello@gustosguide\.com|\/privacy|\/terms)/g)
+  const parts = text.split(/(hello@gustosguide\.com|\/privacy|\/terms|\/support)/g)
   return (
     <p>
       {parts.map((part, index) => {
         if (part === 'hello@gustosguide.com') {
           return <a key={index} href="mailto:hello@gustosguide.com">{part}</a>
         }
-        if (part === '/privacy' || part === '/terms') {
+        if (part === '/privacy' || part === '/terms' || part === '/support') {
           return <a key={index} href={`${part}/`}>{part}/</a>
         }
         return part
