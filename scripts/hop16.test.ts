@@ -22,15 +22,32 @@ for (const place of catalog.places) {
   assert.ok(place.muid && place.applePlaceUrl, place.id + ' has an Apple Maps link')
   const row = byId.get(place.id)
   assert.ok(row, place.id + ' has a ledger row')
+  // Dec 23, 2026 verified sweep filled catalog prices Apple Maps had left blank.
+  const verifiedPrices: Record<string, number> = {
+    monells: 1,
+    'the-butter-milk-ranch': 2,
+    'the-stillery': 2,
+    pucketts: 2,
+    'southern-grist-brewing-co': 2,
+    'st-vito-focacceria': 2,
+    'princes-hot-chicken': 1,
+    'hattie-bs-hot-chicken': 1,
+    'the-twelve-thirty-club': 4,
+  }
   if (place.price) {
-    assert.equal(row.source, 'Apple Maps', place.id + ' price needs a ledger source')
-    assert.equal(row.price, place.price, place.id + ' ledger price matches')
-    assert.match(row.evidence ?? '', /PRICE_RANGE score [1-4] of 4/)
+    if (place.id in verifiedPrices) {
+      assert.equal(place.price, verifiedPrices[place.id], place.id + ' verified price')
+      assert.equal(row.price, null, place.id + ' remains unpriced in the Apple Maps ledger')
+    } else {
+      assert.equal(row.source, 'Apple Maps', place.id + ' price needs a ledger source')
+      assert.equal(row.price, place.price, place.id + ' ledger price matches')
+      assert.match(row.evidence ?? '', /PRICE_RANGE score [1-4] of 4/)
+    }
   } else {
     assert.equal(row.price, null, place.id + ' unpriced in ledger too')
   }
 }
-assert.equal(catalog.places.filter((place: { price?: number }) => place.price).length, 7, '7 priced')
+assert.equal(catalog.places.filter((place: { price?: number }) => place.price).length, 16, '16 priced')
 for (const guide of catalog.guides) {
   assert.equal(guide.city, 'nashville')
   for (const entry of guide.entries) assert.ok(seen.has(entry.placeId), guide.slug + ' lists ' + entry.placeId)
