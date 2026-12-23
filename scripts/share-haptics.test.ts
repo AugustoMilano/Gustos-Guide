@@ -61,6 +61,39 @@ test('hapticSelection starts, ticks, then ends on native', async () => {
   }
 })
 
+test('overlapping hapticSelection taps each keep their tick', async () => {
+  let generator = false
+  let ticks = 0
+  const wait = () => new Promise((resolve) => setTimeout(resolve, 15))
+  setNative(true)
+  setHapticsPluginLoader(async () => ({
+    Haptics: {
+      impact: async () => undefined,
+      selectionStart: async () => {
+        await wait()
+        generator = true
+      },
+      selectionChanged: async () => {
+        await wait()
+        if (generator) ticks += 1
+      },
+      selectionEnd: async () => {
+        generator = false
+      },
+    },
+    ImpactStyle: { Light: 'LIGHT' },
+  }) as never)
+  try {
+    hapticSelection()
+    hapticSelection()
+    await new Promise((resolve) => setTimeout(resolve, 120))
+    assert.equal(ticks, 2)
+  } finally {
+    setNative(false)
+    setHapticsPluginLoader(null)
+  }
+})
+
 test('hapticSelection swallows native plugin errors', async () => {
   setNative(true)
   setHapticsPluginLoader(async () => ({
