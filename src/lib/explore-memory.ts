@@ -79,3 +79,22 @@ export function saveExploreMemory(city: string, memory: ExploreMemory) {
     // Private mode: this view still works until the page closes.
   }
 }
+
+/** City-home and city-picker Near me promise closest places first on the map. */
+export function rememberExploreDistanceSort(city: string) {
+  const current = readExploreMemory(city)
+  saveExploreMemory(city, {
+    cuisine: current?.cuisine ?? 'any',
+    neighborhood: current?.neighborhood ?? 'any',
+    prices: current?.prices ?? [],
+    unknown: current?.unknown ?? false,
+    band: current?.band ?? 'any',
+    visit: current?.visit ?? 'any',
+    sort: 'distance',
+    detent: current?.detent ?? 'peek',
+    pinnedId: current?.pinnedId ?? null,
+    scroll: current?.scroll ?? 0,
+    area: current?.area ?? null,
+    camera: current?.camera ?? null,
+  })
+}

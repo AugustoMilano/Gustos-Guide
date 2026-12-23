@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ensureAllCities } from '../content/load.ts'
 import { REGIONS, cityPath, writeRegionMemory, type CityId } from '../lib/city.ts'
 import { viewTransition } from '../lib/motion.ts'
+import { rememberExploreDistanceSort } from '../lib/explore-memory.ts'
 import { closestCity, locate, saveNearMe } from '../lib/near-me.ts'
 import { placesForCity } from '../lib/use-city.ts'
 
@@ -42,6 +43,7 @@ export function NearMePicker() {
       return
     }
     saveNearMe(result.spot)
+    rememberExploreDistanceSort(match.city)
     writeRegionMemory(match.city)
     navigate(cityPath('/explore', match.city), viewTransition())
   }

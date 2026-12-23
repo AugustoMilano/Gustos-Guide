@@ -20,7 +20,7 @@ import {
   type NightIntent,
   type NightResult,
 } from '../lib/night-plan.ts'
-import { decodeNightStops, nightShareUrl, NIGHT_STOPS_PARAM, planFromSharedStops } from '../lib/night-share.ts'
+import { decodeNightMode, decodeNightStops, nightShareUrl, NIGHT_MODE_PARAM, NIGHT_STOPS_PARAM, planFromSharedStops } from '../lib/night-share.ts'
 import { useApp } from '../state/AppState.tsx'
 import { useCityCatalog } from '../lib/use-city.ts'
 
@@ -38,6 +38,7 @@ export function NightPage() {
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
   const stopsKey = params.get(NIGHT_STOPS_PARAM) ?? ''
+  const modeKey = params.get(NIGHT_MODE_PARAM) ?? ''
   const [draft, setDraft] = useState(q)
   const [active, setActive] = useState<string | null>(null)
   const [modelIntent, setModelIntent] = useState<NightIntent | null>(null)
@@ -51,19 +52,22 @@ export function NightPage() {
     setDraft(q)
   }, [q])
 
-  const planned = useMemo(() => {
+  const restoredShared = useMemo(() => {
     if (!ready) return null
     const stops = decodeNightStops(stopsKey)
-    if (stops.length) {
-      const restored = planFromSharedStops(stops, city, places, q)
-      if (restored) return { usedModel: false, plan: restored }
-    }
+    if (!stops.length) return null
+    return planFromSharedStops(stops, city, places, q, decodeNightMode(modeKey))
+  }, [ready, stopsKey, city, places, q, modeKey])
+
+  const planned = useMemo(() => {
+    if (!ready) return null
+    if (restoredShared) return { usedModel: false, plan: restoredShared }
     if (!q.trim()) return null
     const local = parseNightQuery(q, places)
     const picked = selectIntent(local, modelFor === q ? modelIntent : null)
     const plan = planNight(q, city, places, guides, gustoScore, new Date(), picked.intent)
     return { usedModel: picked.usedModel, plan }
-  }, [ready, q, places, city, guides, gustoScore, modelFor, modelIntent, stopsKey])
+  }, [ready, q, places, city, guides, gustoScore, modelFor, modelIntent, restoredShared])
 
   const signature = planned?.plan.picks.map((pick) => pick.place.id).join('|') ?? ''
   const planRef = useRef<NightResult | null>(null)
@@ -87,7 +91,7 @@ export function NightPage() {
   }, [signature])
 
   useEffect(() => {
-    if (!ready || !q.trim() || stopsKey) return
+    if (!ready || !q.trim() || restoredShared) return
     const controller = new AbortController()
     const timer = window.setTimeout(() => controller.abort(), 4500)
     const placesNow = places
@@ -121,7 +125,7 @@ export function NightPage() {
     }
     // places is a fresh array each render; the catalog behind `ready` is what matters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, city, ready, stopsKey])
+  }, [q, city, ready, restoredShared])
 
   const plan = planned?.plan ?? null
 
@@ -155,7 +159,7 @@ export function NightPage() {
             {plan.picks.length ? (
               <NightShareButton
                 title={`${plan.summary} · Gusto's Guide`}
-                url={nightShareUrl(city, q, plan.picks.map((pick) => pick.place.id))}
+                url={nightShareUrl(city, q, plan.picks.map((pick) => pick.place.id), plan.mode === 'itinerary' ? 'itinerary' : 'list')}
               />
             ) : null}
           </div>

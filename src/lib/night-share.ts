@@ -6,6 +6,13 @@ import { canonicalUrl } from './site.ts'
 import type { SlimPlace } from '../types.ts'
 
 export const NIGHT_STOPS_PARAM = 'stops'
+export const NIGHT_MODE_PARAM = 'mode'
+export type NightShareMode = 'list' | 'itinerary'
+
+export function decodeNightMode(raw: string | null | undefined): NightShareMode | null {
+  return raw === 'list' || raw === 'itinerary' ? raw : null
+}
+
 const MAX_STOPS = 8
 const MAX_SLUG = 80
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -59,6 +66,7 @@ export function planFromSharedStops(
   city: CityId,
   places: readonly SlimPlace[],
   query = '',
+  mode: NightShareMode | null = null,
 ): NightResult | null {
   const byId = new Map(places.filter((place) => !place.closed && asCityId(place.city) === city).map((place) => [place.id, place]))
   const picks: NightPick[] = []
@@ -74,15 +82,18 @@ export function planFromSharedStops(
     })
   }
   if (!picks.length) return null
+  const sharedMode: NightShareMode = mode ?? (picks.length > 1 ? 'itinerary' : 'list')
   const legs: NightLeg[] = []
-  for (let index = 1; index < picks.length; index += 1) {
-    legs.push(walkLeg(milesBetween(picks[index - 1].place, picks[index].place)))
+  if (sharedMode === 'itinerary') {
+    for (let index = 1; index < picks.length; index += 1) {
+      legs.push(walkLeg(milesBetween(picks[index - 1].place, picks[index].place)))
+    }
   }
   const area = areaPhrase(city)
   const prompt = query.trim().slice(0, 80)
   const summary = prompt ? `Shared plan: ${prompt}` : `Shared plan in ${area}.`
   return {
-    mode: picks.length > 1 ? 'itinerary' : 'list',
+    mode: sharedMode === 'itinerary' && picks.length > 1 ? 'itinerary' : 'list',
     picks,
     legs,
     gaps: [],
@@ -90,28 +101,30 @@ export function planFromSharedStops(
   }
 }
 
-export function nightShareSearch(query: string, ids: readonly string[]): string {
+export function nightShareSearch(query: string, ids: readonly string[], mode: NightShareMode = 'list'): string {
   const params = new URLSearchParams()
   const q = query.trim().slice(0, 400)
   if (q) params.set('q', q)
   const stops = encodeNightStops(ids)
   if (stops) params.set(NIGHT_STOPS_PARAM, stops)
+  if (stops) params.set(NIGHT_MODE_PARAM, mode)
   const search = params.toString()
   return search ? `?${search}` : ''
 }
 
-export function nightSharePath(city: CityId, query: string, ids: readonly string[]): string {
-  return `${cityPath('/night', city)}${nightShareSearch(query, ids)}`
+export function nightSharePath(city: CityId, query: string, ids: readonly string[], mode: NightShareMode = 'list'): string {
+  return `${cityPath('/night', city)}${nightShareSearch(query, ids, mode)}`
 }
 
-export function nightShareUrl(city: CityId, query: string, ids: readonly string[]): string {
-  return canonicalUrl(`#${nightSharePath(city, query, ids)}`)
+export function nightShareUrl(city: CityId, query: string, ids: readonly string[], mode: NightShareMode = 'list'): string {
+  return canonicalUrl(`#${nightSharePath(city, query, ids, mode)}`)
 }
 
-export function readNightShare(search: string): { q: string; stops: string[] } {
+export function readNightShare(search: string): { q: string; stops: string[]; mode: NightShareMode | null } {
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
   return {
     q: (params.get('q') ?? '').slice(0, 400),
     stops: decodeNightStops(params.get(NIGHT_STOPS_PARAM)),
+    mode: decodeNightMode(params.get(NIGHT_MODE_PARAM)),
   }
 }

@@ -86,7 +86,7 @@ for (const viewport of VIEWPORTS) {
         } else {
           const hrefs = await stops.evaluateAll((nodes) => nodes.map((node) => (node as HTMLAnchorElement).getAttribute('href') ?? ''))
           const ids = hrefs.map((href) => href.split('/place/')[1]).filter(Boolean)
-          await page.goto(`/#/seattle/night?stops=${ids.join(',')}`)
+          await page.goto(`/#/seattle/night?stops=${ids.join(',')}&mode=list`)
         }
         await expect(page.locator('[data-night-stop]').first()).toBeVisible()
         const restored = await page.locator('[data-night-stop] .font-serif').allTextContents()
