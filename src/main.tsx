@@ -10,6 +10,7 @@ import { startInstallWatch } from './lib/install.ts'
 import { isNativeApp } from './lib/native.ts'
 import { AppProvider } from './state/AppState.tsx'
 import './index.css'
+import './styles/polish.css'
 
 // Before anything renders, so an early install event is never missed.
 startInstallWatch()

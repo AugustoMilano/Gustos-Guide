@@ -201,8 +201,8 @@ test.describe('routes', () => {
       }
     })
     expect(colors.bg).toBe('rgb(255, 250, 243)')
-    expect(colors.color).toBe('rgb(24, 24, 24)')
-    expect(colors.closeColor).toBe('rgb(24, 24, 24)')
+    expect(colors.color).toBe('rgb(29, 25, 22)')
+    expect(colors.closeColor).toBe('rgb(29, 25, 22)')
     expect(colors.closeWidth).toBeGreaterThanOrEqual(44)
     expect(colors.closeHeight).toBeGreaterThanOrEqual(44)
     if (page.viewportSize()!.width < 768) {
