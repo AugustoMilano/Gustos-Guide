@@ -2,6 +2,8 @@
 // script. Fail the build if that copy drifts from REGIONS or the landing copy in CitiesPage.
 import { readFileSync } from 'node:fs'
 const html = readFileSync('index.html', 'utf8')
+const homeShell = readFileSync('public/home-shell.js', 'utf8').replaceAll('\\"', '"')
+const shipped = `${html}\n${homeShell}`
 const city = readFileSync('src/lib/city.ts', 'utf8')
 const page = readFileSync('src/pages/CitiesPage.tsx', 'utf8')
 const block = city.slice(city.indexOf('REGIONS'), city.indexOf('export const ACTIVE_CITY'))
@@ -19,7 +21,7 @@ if (regions.length !== (html.match(/class="city-card"/g) ?? []).length) problems
 // Top 25 intro copy (fix77): every sentence in TopPage must appear verbatim in the static shell.
 const top = readFileSync('src/pages/TopPage.tsx', 'utf8')
 const unesc = (s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-const topHtml = unesc(html)
+const topHtml = unesc(shipped)
 const topCopy = [...top.matchAll(/"([^"]*ranked by Augusto[^"]*)"/g)].map((m) => m[1])
 topCopy.push('Restaurants only, one per brand. Owner scores only; a place with no score stays off the list.', 'Golden Fork · 2026')
 if (topCopy.length !== regions.length + 2) problems.push(`expected ${regions.length} Top intros, found ${topCopy.length - 2}`)
@@ -39,7 +41,12 @@ if (!status.includes("dataset.prerender = 'home'")) problems.push("status.js mis
 if (!html.includes('class="home-main outline-none pre-home"') && !html.includes("class='home-main outline-none pre-home'")) {
   if (!html.includes('pre-home')) problems.push('index.html missing pre-home shell')
 }
+if (!html.includes('src="./home-shell.js"')) problems.push('index.html missing home-shell.js')
+if (html.includes('class="pre-home-city"')) problems.push('index.html still inlines city home shells')
 if (!html.includes('id="pre-home-css"')) problems.push('index.html missing critical home CSS')
+if (html.length > 50000) problems.push(`index.html is ${html.length} bytes, expected under 50000`)
+if (/<script(?![^>]*\bsrc=)/i.test(html)) problems.push('index.html ships an inline script')
+if (/\n[ \t]*\n[ \t]*\n/.test(html)) problems.push('index.html has repeated blank lines')
 const featuredSource = readFileSync('src/content/home-featured.ts', 'utf8')
 const featuredJson = featuredSource.slice(featuredSource.indexOf('{', featuredSource.indexOf('HOME_FEATURED')))
 const featured = JSON.parse(featuredJson)
@@ -67,44 +74,44 @@ const pikePhoto = featured.seattle?.find((guide) => guide.slug === 'pike-place')
 if (!pikePhoto || pikePhoto.placeId || pikePhoto.placeName) problems.push('pike-place cover must not credit a place')
 else if (pikePhoto.src !== '/photos/guide-pike-place.400.webp' || pikePhoto.src720 !== '/photos/guide-pike-place.720.webp') problems.push(`pike-place cover src is ${pikePhoto.src}`)
 else if (pikePhoto.alt !== 'Pike Place Market sign at sunset') problems.push('pike-place cover alt')
-else if (!html.includes('alt="Pike Place Market sign at sunset"') || !html.includes('/photos/guide-pike-place.400.webp')) problems.push('home shell missing pike-place cover')
+else if (!shipped.includes('alt="Pike Place Market sign at sunset"') || !shipped.includes('/photos/guide-pike-place.400.webp')) problems.push('home shell missing pike-place cover')
 const cocktailPhoto = featured.seattle?.find((guide) => guide.slug === 'cocktail-bars')?.photo
 if (!cocktailPhoto || cocktailPhoto.placeId || cocktailPhoto.placeName) problems.push('cocktail-bars cover must not credit a place')
 else if (cocktailPhoto.src !== '/photos/guide-cocktail-bars.400.webp' || cocktailPhoto.src720 !== '/photos/guide-cocktail-bars.720.webp') problems.push(`cocktail-bars cover src is ${cocktailPhoto.src}`)
 else if (cocktailPhoto.alt !== 'Old Fashioned cocktail garnished with a cherry and orange peel') problems.push('cocktail-bars cover alt')
-else if (!html.includes('alt="Old Fashioned cocktail garnished with a cherry and orange peel"') || !html.includes('/photos/guide-cocktail-bars.400.webp')) problems.push('home shell missing cocktail-bars cover')
+else if (!shipped.includes('alt="Old Fashioned cocktail garnished with a cherry and orange peel"') || !shipped.includes('/photos/guide-cocktail-bars.400.webp')) problems.push('home shell missing cocktail-bars cover')
 for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
-  if (!html.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
+  if (!shipped.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
   if (!topHtml.includes(`>${name}</h1>`)) problems.push(`home shell missing heading ${name}`)
   for (const guide of featured[city] ?? []) {
     if (!topHtml.includes(`>${guide.title}</h3>`)) problems.push(`home shell missing ${city} ${guide.title}`)
-    if (!html.includes(`${guide.count} ${guide.count === 1 ? 'place' : 'places'}`)) problems.push(`home shell missing count for ${guide.slug}`)
+    if (!shipped.includes(`${guide.count} ${guide.count === 1 ? 'place' : 'places'}`)) problems.push(`home shell missing count for ${guide.slug}`)
   }
 }
 const cityPhotos = JSON.parse(readFileSync('src/content/city-photos.json', 'utf8'))
 const photoIds = Object.keys(cityPhotos)
 if (photoIds.length !== 17) problems.push(`expected 17 city photos, found ${photoIds.length}`)
 for (const [id, photo] of Object.entries(cityPhotos)) {
-  if (!html.includes(`data-city="${id}"`)) problems.push(`home shell missing ${id}`)
-  if (!html.includes(photo.src)) problems.push(`hero missing ${id} photo`)
-  if (!html.includes(photo.author)) problems.push(`hero missing credit for ${id}`)
-  if (!html.includes(photo.licenseUrl)) problems.push(`hero missing license link for ${id}`)
+  if (!shipped.includes(`data-city="${id}"`)) problems.push(`home shell missing ${id}`)
+  if (!shipped.includes(photo.src)) problems.push(`hero missing ${id} photo`)
+  if (!shipped.includes(photo.author)) problems.push(`hero missing credit for ${id}`)
+  if (!shipped.includes(photo.licenseUrl)) problems.push(`hero missing license link for ${id}`)
 }
-if (html.includes('class="hero-mosaic"') || html.includes('class="hero-shot"')) problems.push('city hero still uses the place mosaic')
-if (!html.includes('class="hero-city"')) problems.push('city hero missing full-bleed photo')
-if (!html.includes('class="hero-credit"')) problems.push('city hero missing photo credit')
+if (shipped.includes('class="hero-mosaic"') || shipped.includes('class="hero-shot"')) problems.push('city hero still uses the place mosaic')
+if (!shipped.includes('class="hero-city"')) problems.push('city hero missing full-bleed photo')
+if (!shipped.includes('class="hero-credit"')) problems.push('city hero missing photo credit')
 const cutoutCities = ['seattle', 'la', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'chicago', 'nashville', 'boston', 'pullman']
-if ((html.match(/class="hero-cutout"/g) ?? []).length !== cutoutCities.length) problems.push(`expected ${cutoutCities.length} hero cutouts`)
+if ((shipped.match(/class="hero-cutout"/g) ?? []).length !== cutoutCities.length) problems.push(`expected ${cutoutCities.length} hero cutouts`)
 for (const id of cutoutCities) {
   if (!cityPhotos[id].cutout) problems.push(`missing cutout field for ${id}`)
-  else if (!html.includes(`data-srcset="${cityPhotos[id].cutout}"`)) problems.push(`hero missing ${id} cutout`)
-  else if (!html.includes(`data-city="${id}"`) || !html.includes('class="hero-cutout-picture"')) problems.push(`hero cutout wrapper missing for ${id}`)
+  else if (!shipped.includes(`data-srcset="${cityPhotos[id].cutout}"`)) problems.push(`hero missing ${id} cutout`)
+  else if (!shipped.includes(`data-city="${id}"`) || !shipped.includes('class="hero-cutout-picture"')) problems.push(`hero cutout wrapper missing for ${id}`)
 }
 for (const [id, photo] of Object.entries(cityPhotos)) {
   if (!cutoutCities.includes(id) && photo.cutout) problems.push(`unexpected cutout for ${id}`)
 }
 if (cityPhotos.nyc.focalMobile !== '15% 50%') problems.push(`nyc focalMobile is ${cityPhotos.nyc.focalMobile}`)
-if (!html.includes('--focal-m:15% 50%')) problems.push('nyc phone focal missing from hero')
+if (!shipped.includes('--focal-m:15% 50%')) problems.push('nyc phone focal missing from hero')
 if (!status.includes('/*HOME_CUTOUTS*/')) problems.push('status.js missing HOME_CUTOUTS')
 for (const id of ['seattle', 'la', 'sf', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman']) {
   if (!html.includes(`class="city-card-photo" src="${cityPhotos[id].src720}"`)) problems.push(`picker missing ${id} city photo`)

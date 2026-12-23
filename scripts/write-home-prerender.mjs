@@ -1,13 +1,24 @@
 // Build the static city-home first paint: inlined featured cards in index.html
 // and a small HOME_FEATURED module the React home page reads without waiting
 // for the city catalog, so phones do not flash a blank or skeleton screen.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel) => readFileSync(join(root, rel), 'utf8')
 const loadJson = (rel) => JSON.parse(read(rel))
+
+function writeIfChanged(rel, next) {
+  const path = join(root, rel)
+  const body = typeof next === 'string' ? next : Buffer.from(next)
+  if (existsSync(path)) {
+    const prev = readFileSync(path)
+    if (typeof next === 'string' ? prev.toString('utf8') === next : prev.equals(body)) return false
+  }
+  writeFileSync(path, body)
+  return true
+}
 
 const AREA_NAME = {
   seattle: 'Seattle',
@@ -266,10 +277,7 @@ function cityShell(city, name, featured) {
   return `<div class="pre-home-city" data-city="${city}"><section class="hero hero-stage static-hero on-navy relative overflow-hidden">${img}<div class="hero-layout"><div class="hero-copy"><p class="hero-kicker">Gusto's Guide</p><h1 class="display text-on-hero">${escapeHtml(name)}</h1></div></div>${cutout}${credit}</section><div class="static-rest mx-auto max-w-6xl px-4 pt-8 pb-8"><section class="home-plan" aria-labelledby="pre-plan-${city}"><h2 id="pre-plan-${city}" class="font-serif text-4xl italic pre-plan-title">Plan my night</h2><p class="mt-2 max-w-xl text-sm">Say what you want, or the stops in order. Picks stay inside this guide.</p><div class="mt-4 max-w-xl"><form action="#/${city}/night"><label class="field" for="pre-home-night-${city}"><span>What sounds good?</span><textarea id="pre-home-night-${city}" class="pre-plan-input" rows="3" autocomplete="off" maxlength="400" placeholder="drinks, then dinner, then dessert"></textarea></label><button type="submit" class="btn btn-coral mt-3">Plan it</button></form></div></section><section class="mt-8" aria-labelledby="pre-featured-${city}"><h2 id="pre-featured-${city}" class="font-serif text-4xl italic">Featured guides</h2><div class="home-featured mt-4">${cards}</div></section><section class="home-shortcuts mt-6" aria-label="Tonight and Top 25"><a href="#/${city}/tonight" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Open now</p><h2 class="mt-2 font-serif text-3xl italic">Tonight</h2></span>${CHEVRON}</a><a href="#/${city}/top" class="guide-card home-shortcut"><span class="home-shortcut-copy"><p class="text-xs font-bold uppercase tracking-[0.14em]">Ranked</p><h2 class="mt-2 font-serif text-3xl italic">Top 25</h2></span>${CHEVRON}</a></section><p class="mt-8"><a href="#/${city}/guides" class="btn btn-coral">Browse all guides</a></p></div></div>`
 }
 
-const CRITICAL_CSS = `/* City-home first paint: enough color and type to show the hero before the main stylesheet.
-   Same system type as the app (index.css --font-serif), so the React page that replaces this paints
-   the same sizes: no font swap, no larger text block, and no late Largest Contentful Paint. */
-html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181818;--color-coral:#ff5330;--color-card:#fffaf3;--gutter:12px;--card-pad:16px;--icon-md:24px;--hit:44px;--header-pad:max(8px, env(safe-area-inset-top, 0px));--header-offset:5.25rem}
+const CRITICAL_CSS = `html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181818;--color-coral:#ff5330;--color-card:#fffaf3;--gutter:12px;--card-pad:16px;--icon-md:24px;--hit:44px;--header-pad:max(8px, env(safe-area-inset-top, 0px));--header-offset:5.25rem}
 html[data-prerender='1']{--header-offset:calc(69px + var(--header-pad))}
 html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville'],html[data-prerender][data-pre-region='boston']{--header-offset:calc(79px + var(--header-pad))}
 html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(87px + var(--header-pad))}
@@ -412,11 +420,16 @@ function upsertHeadStyle(html) {
 function upsertHomeShell(html, inner) {
   const start = '<!--home-prerender-start-->'
   const end = '<!--home-prerender-end-->'
-  const block = `${start}${inner}${end}`
-  if (html.includes(start) && html.includes(end)) return replaceBlock(html, start, end, inner)
-  const needle = '</main></div>\n    <script type="module"'
-  if (!html.includes(needle)) throw new Error('index.html root close not found')
-  return html.replace(needle, `</main>${block}</div>\n    <script type="module"`)
+  // Drop any previous shell, the boot script, and the blank lines the old rewrite
+  // accumulated between Skip and #root. Then write one canonical block.
+  html = html.replace(/\n?[ \t]*<!--home-prerender-start-->[\s\S]*?<!--home-prerender-end-->/, '')
+  html = html.replace(/\n?[ \t]*<script src="\.\/home-shell\.js"><\/script>/, '')
+  const skipClose = html.indexOf('</button>', html.indexOf('id="skip-to-content"'))
+  const rootOpen = html.indexOf('<div id="root">')
+  if (skipClose < 0 || rootOpen < 0 || skipClose > rootOpen) throw new Error('skip link or root missing')
+  const before = html.slice(0, skipClose + '</button>'.length)
+  const after = html.slice(rootOpen)
+  return `${before}\n    ${start}${inner}${end}\n    ${after}`
 }
 
 const lists = featuredSlugsFromSource(read('src/components/SmartResults.tsx'))
@@ -428,27 +441,32 @@ const bellevue = featured.eastside.find((guide) => guide.slug === 'bellevue')
 if (!bellevue || bellevue.count !== 17) throw new Error('Bellevue Essentials must be 17 places on the Eastside home')
 
 const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
-writeFileSync(join(root, 'src/content/home-featured.ts'), ts)
+writeIfChanged('src/content/home-featured.ts', ts)
 
-const shells = Object.entries(AREA_NAME)
-  .map(([city, name]) => cityShell(city, name, featured[city]))
-  .join('')
-const homeMain = `<div class="home-main outline-none pre-home" tabindex="-1">${shells}</div>`
+const shells = Object.fromEntries(
+  Object.entries(AREA_NAME).map(([city, name]) => [city, cityShell(city, name, featured[city])]),
+)
+// City shells live in home-shell.js so the first document stays small. The empty
+// host stays outside #root: React replaces the root, and Lighthouse would otherwise
+// wait on the app script for the city title.
+const homeMain = `<div class="home-main outline-none pre-home" tabindex="-1"></div>\n    <script src="./home-shell.js"></script>`
+const homeShellJs = `// Generated by scripts/write-home-prerender.mjs. Do not edit.
+;(function () {
+  var shells = ${JSON.stringify(shells)}
+  var host = document.querySelector('.pre-home')
+  if (!host || host.firstChild) return
+  // Keep every city in the host. The live home hero is this static shell, and
+  // in-app city switches only flip data-area; they do not reload the document.
+  var html = ''
+  for (var city in shells) html += shells[city]
+  host.innerHTML = html
+})()
+`
+writeIfChanged('public/home-shell.js', homeShellJs)
+
 let html = read('index.html')
 html = upsertHeadStyle(html)
 html = upsertHomeShell(html, homeMain)
-// Keep the first-paint hero outside #root. React replaces everything inside the root,
-// which would throw away the title and make Lighthouse wait on the script for it.
-const shellStart = '<!--home-prerender-start-->'
-const shellEnd = '<!--home-prerender-end-->'
-const shellAt = html.indexOf(shellStart)
-const shellTo = html.indexOf(shellEnd)
-if (shellAt < 0 || shellTo < 0) throw new Error('home shell markers missing')
-const shell = html.slice(shellAt, shellTo + shellEnd.length)
-html = html.slice(0, shellAt) + html.slice(shellTo + shellEnd.length)
-const rootOpen = html.indexOf('<div id="root">')
-if (rootOpen < 0) throw new Error('root missing')
-html = html.slice(0, rootOpen) + shell + '\n    ' + html.slice(rootOpen)
 if (!html.includes('id="skip-to-content"')) throw new Error('skip link missing from index.html')
 const skipAt = html.indexOf('id="skip-to-content"')
 const prerenderAt = html.indexOf('<!--home-prerender-start-->')
@@ -457,7 +475,7 @@ if (/<script(?![^>]*\bsrc=)/i.test(html)) throw new Error('index.html must not s
 const statusSource = readFileSync(join(root, 'public/status.js'), 'utf8')
 if (!statusSource.includes("closest('#skip-to-content')")) throw new Error('status.js must activate Skip to content before the app bundle')
 html = stampCityPhotos(html)
-writeFileSync(join(root, 'index.html'), html)
+writeIfChanged('index.html', html)
 
 const heroes = {}
 const cutouts = {}
@@ -471,12 +489,12 @@ if (!status.includes('/*HOME_HEROES*/')) throw new Error('status.js missing HOME
 if (!status.includes('/*HOME_CUTOUTS*/')) throw new Error('status.js missing HOME_CUTOUTS')
 status = status.replace(/\/\*HOME_HEROES\*\/\{[\s\S]*?\}/, `/*HOME_HEROES*/${JSON.stringify(heroes)}`)
 status = status.replace(/\/\*HOME_CUTOUTS\*\/\{[\s\S]*?\}/, `/*HOME_CUTOUTS*/${JSON.stringify(cutouts)}`)
-writeFileSync(statusPath, status)
+writeIfChanged('public/status.js', status)
 
 const fontSrc = join(root, 'node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2')
 const fontDir = join(root, 'public/fonts')
 mkdirSync(fontDir, { recursive: true })
-copyFileSync(fontSrc, join(fontDir, 'fraunces-latin.woff2'))
+writeIfChanged('public/fonts/fraunces-latin.woff2', readFileSync(fontSrc))
 
 const withPhoto = Object.values(featured).flat().filter((guide) => guide.photo).length
 console.log(`home prerender ok (${Object.keys(featured).length} cities, ${withPhoto} photo cards)`)
