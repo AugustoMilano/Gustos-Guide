@@ -135,7 +135,7 @@
 .glass-icon,
 .chip,
 .sort-chip,
-.btn:not(.btn-coral):not(.btn-navy):not(.btn-leaf):not(.btn-x) {
+.btn:not(.btn-coral, .btn-navy, .btn-leaf, .btn-x, .btn-pressed, :disabled) {
   border-color: var(--rim-line);
   box-shadow:
     0 6px 18px rgb(var(--shadow-rgb) / 8%),
@@ -358,7 +358,25 @@ html:has(.modal-backdrop) .lg-dock {
   }
 
   .site-header.on-hero .header-bar { background: var(--color-navy); }
+  html[data-area='pullman'] .site-header.on-hero .header-bar { background: #981e32; }
   .site-header::after { display: none; }
+
+  .modal-backdrop {
+    background: rgb(20 31 77 / 72%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header .header-bar,
+  .menu-sheet,
+  .site-header.on-hero .menu-sheet {
+    background: var(--color-card);
+  }
+
+  .site-header.on-hero .header-bar { background: var(--color-navy); }
+  html[data-area='pullman'] .site-header.on-hero .header-bar { background: #981e32; }
 }
 
 @media (prefers-contrast: more) {
