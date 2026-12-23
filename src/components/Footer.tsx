@@ -26,17 +26,17 @@ function footerLine(city: CityId): string {
 export function Footer() {
   const city = useCityId()
   const { pathname } = useLocation()
-  const line = isCityPicker(pathname)
-    ? 'Seattle, Los Angeles, San Francisco with the East Bay, the Peninsula, and the North Bay, San Diego, Vancouver, Portland, New York, Denver, Chicago, Nashville, Boston, or Pullman and Moscow.'
-    : footerLine(city)
+  const picker = isCityPicker(pathname)
   return (
-    <footer className="site-footer on-navy mt-16 bg-navy text-on-hero">
+    <footer className={`site-footer on-navy bg-navy text-on-hero${picker ? ' footer-picker' : ' mt-8'}`}>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="font-serif text-6xl italic leading-none sm:text-8xl">Go eat.</p>
-          <p className="mt-4 max-w-md text-on-hero">
-            {line}
-          </p>
+          {picker ? null : (
+            <p className="mt-4 max-w-md text-on-hero">
+              {footerLine(city)}
+            </p>
+          )}
         </div>
         <div>
           <p className="text-xs font-bold tracking-[0.14em] uppercase">Around the guide</p>
