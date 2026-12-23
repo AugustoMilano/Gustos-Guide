@@ -1,3 +1,4 @@
+import { hapticSelection } from '../lib/haptics.ts'
 import { priceSortAria, priceSortLabel, type ExploreSort } from '../lib/explore-sort.ts'
 
 export function ExploreSortControl({
@@ -16,9 +17,13 @@ export function ExploreSortControl({
   onNewest: () => void
 }) {
   const priceOn = sort === 'price-asc' || sort === 'price-desc'
+  const tap = (run: () => void) => {
+    hapticSelection()
+    run()
+  }
   return (
     <div className="explore-sort panel-pad" role="group" aria-label="Sort places">
-      <button type="button" className="sort-chip" data-sort="score" aria-pressed={sort === 'score' ? 'true' : 'false'} aria-label="Gusto's Score, highest first" onClick={onScore}>
+      <button type="button" className="sort-chip" data-sort="score" aria-pressed={sort === 'score' ? 'true' : 'false'} aria-label="Gusto's Score, highest first" onClick={() => tap(onScore)}>
         Score
       </button>
       <button
@@ -28,7 +33,7 @@ export function ExploreSortControl({
         aria-pressed={sort === 'distance' ? 'true' : 'false'}
         aria-busy={locating || undefined}
         aria-label="Distance, closest first"
-        onClick={onDistance}
+        onClick={() => tap(onDistance)}
       >
         {locating ? 'Locating' : 'Distance'}
       </button>
@@ -38,11 +43,11 @@ export function ExploreSortControl({
         data-sort="price"
         aria-pressed={priceOn ? 'true' : 'false'}
         aria-label={priceSortAria(sort)}
-        onClick={onPrice}
+        onClick={() => tap(onPrice)}
       >
         {priceSortLabel(sort)}
       </button>
-      <button type="button" className="sort-chip" data-sort="newest" aria-pressed={sort === 'newest' ? 'true' : 'false'} aria-label="Newest, most recently added first" onClick={onNewest}>
+      <button type="button" className="sort-chip" data-sort="newest" aria-pressed={sort === 'newest' ? 'true' : 'false'} aria-label="Newest, most recently added first" onClick={() => tap(onNewest)}>
         Newest
       </button>
     </div>

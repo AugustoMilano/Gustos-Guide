@@ -326,6 +326,7 @@ export const router = createHashRouter([
       screen('owner', () => import('./pages/OwnerPage.tsx').then((m) => ({ Component: m.OwnerPage }))),
       { path: 'terms', element: <LegalPage slug="terms" /> },
       { path: 'privacy', element: <LegalPage slug="privacy" /> },
+      { path: 'support', element: <LegalPage slug="support" /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -33,7 +33,7 @@ flowchart LR
   app --> tiles["OpenFreeMap"]
 ```
 
-Guide routes live in the hash (`#/explore`), so the host serves the static `dist/` folder. `/terms` and `/privacy` are real HTML files. `wrangler.jsonc` binds Workers AI as `AI` for the night planner. Publishing steps are in [DEPLOY.md](DEPLOY.md).
+Guide routes live in the hash (`#/explore`), so the host serves the static `dist/` folder. `/terms`, `/privacy`, and `/support` are real HTML files. `wrangler.jsonc` binds Workers AI as `AI` for the night planner. Publishing steps are in [DEPLOY.md](DEPLOY.md).
 
 ## Engineering notes
 

@@ -91,6 +91,7 @@ const share = new Set([
   `${site}/`,
   `${site}/terms/`,
   `${site}/privacy/`,
+  `${site}/support/`,
 ])
 for (const place of [...index.places, ...eastside.places, ...la.places, ...sf.places, ...sd.places, ...addedPlaces]) {
   share.add(`${site}/share/place/${encodeURIComponent(place.id)}/`)

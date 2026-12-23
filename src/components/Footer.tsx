@@ -76,6 +76,7 @@ export function Footer() {
           <p className="footer-legal flex flex-wrap gap-x-2">
             <a href="/terms/">Terms</a>
             <a href="/privacy/">Privacy</a>
+            <a href="/support/">Support</a>
           </p>
           <p>
             Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://openfreemap.org">OpenFreeMap</a>

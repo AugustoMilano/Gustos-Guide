@@ -17,6 +17,7 @@ import { areaName as cityName, areaPhrase, areaTitle, cityPath, regionOf } from 
 import { useCityCatalog } from '../lib/use-city.ts'
 import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } from '../lib/hours.ts'
 import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
+import { hapticImpact, hapticSelection } from '../lib/haptics.ts'
 import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
 import { countPlaces } from '../lib/format.ts'
 import { sortExplorePlaces, type ExploreSort } from '../lib/explore-sort.ts'
@@ -134,6 +135,7 @@ export function ExplorePage() {
   }
 
   async function toggleNear() {
+    hapticImpact()
     if (near) {
       setNear(null)
       saveNearMe(null)
@@ -350,10 +352,10 @@ export function ExplorePage() {
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M14 2 2 7l5 2 2 5 5-12Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
               {locating ? 'Locating' : 'Near me'}
             </button>
-            <button type="button" className="chip glass-chip" aria-pressed={openNow ? 'true' : 'false'} onClick={toggleOpenNow}>
+            <button type="button" className="chip glass-chip" aria-pressed={openNow ? 'true' : 'false'} onClick={() => { hapticSelection(); toggleOpenNow() }}>
               Open now
             </button>
-            <button type="button" className="chip glass-chip" data-surprise onClick={surpriseMe}>
+            <button type="button" className="chip glass-chip" data-surprise onClick={() => { hapticSelection(); surpriseMe() }}>
               Surprise me
             </button>
           </div>
@@ -375,12 +377,12 @@ export function ExplorePage() {
           {showWant || showFriends ? (
           <div className="explore-quick panel-pad" role="group" aria-label="Quick picks">
             {showWant ? (
-              <button type="button" className="chip glass-chip" aria-pressed={visit === 'togo' ? 'true' : 'false'} data-chip="want-to-go" onClick={() => { setVisit(visit === 'togo' ? 'any' : 'togo'); resetArea() }}>
+              <button type="button" className="chip glass-chip" aria-pressed={visit === 'togo' ? 'true' : 'false'} data-chip="want-to-go" onClick={() => { hapticSelection(); setVisit(visit === 'togo' ? 'any' : 'togo'); resetArea() }}>
                 Want to go{wantCount ? ' · ' + wantCount : ''}
               </button>
             ) : null}
             {showFriends ? (
-              <button type="button" className="chip glass-chip" aria-pressed={friendsOnly ? 'true' : 'false'} data-chip="friends-picks" onClick={() => { setFriendsOnly(!friendsOnly); resetArea() }}>
+              <button type="button" className="chip glass-chip" aria-pressed={friendsOnly ? 'true' : 'false'} data-chip="friends-picks" onClick={() => { hapticSelection(); setFriendsOnly(!friendsOnly); resetArea() }}>
                 Friends' picks · {friendIds.size}
               </button>
             ) : null}
@@ -404,11 +406,11 @@ export function ExplorePage() {
           <form id="explore-filters" className={`explore-filters panel-pad grid grid-cols-2 gap-2 py-3 ${filtersOpen ? '' : 'max-md:hidden'}`} aria-label="Map filters">
             <div className="field">
               <span id={cuisineLabelId}>Cuisine</span>
-              <CuisinePicker labelId={cuisineLabelId} value={cuisine} options={cuisines} onChange={(next) => { setCuisine(next); resetArea() }} />
+              <CuisinePicker labelId={cuisineLabelId} value={cuisine} options={cuisines} onChange={(next) => { hapticSelection(); setCuisine(next); resetArea() }} />
             </div>
             <div className="field">
               <span id={neighborhoodLabelId}>Neighborhood</span>
-              <CuisinePicker labelId={neighborhoodLabelId} value={neighborhood} options={neighborhoods} searchLabel="Find a neighborhood" emptyLabel="No neighborhoods match." onChange={(next) => { setNeighborhood(next); resetArea() }} />
+              <CuisinePicker labelId={neighborhoodLabelId} value={neighborhood} options={neighborhoods} searchLabel="Find a neighborhood" emptyLabel="No neighborhoods match." onChange={(next) => { hapticSelection(); setNeighborhood(next); resetArea() }} />
             </div>
             <PriceFilter
               choice={{ prices, unknown: unknownPrice }}
@@ -417,11 +419,11 @@ export function ExplorePage() {
             />
             <div className="field">
               <span id={scoreLabelId}>Gusto's Score</span>
-              <CuisinePicker labelId={scoreLabelId} value={band} choices={BANDS.map((item) => ({ value: item.id, label: item.label }))} searchLabel="Find a score" emptyLabel="No scores match." onChange={(next) => { setBand(next); resetArea() }} />
+              <CuisinePicker labelId={scoreLabelId} value={band} choices={BANDS.map((item) => ({ value: item.id, label: item.label }))} searchLabel="Find a score" emptyLabel="No scores match." onChange={(next) => { hapticSelection(); setBand(next); resetArea() }} />
             </div>
             <div className="field">
               <span id={visitLabelId}>To go / Been</span>
-              <CuisinePicker labelId={visitLabelId} value={visit} choices={VISITS} searchLabel="Find a status" emptyLabel="No statuses match." onChange={(next) => { setVisit(next); resetArea() }} />
+              <CuisinePicker labelId={visitLabelId} value={visit} choices={VISITS} searchLabel="Find a status" emptyLabel="No statuses match." onChange={(next) => { hapticSelection(); setVisit(next); resetArea() }} />
             </div>
           </form>
           {pending && phoneSheet && detent === 'full' ? (

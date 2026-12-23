@@ -18,6 +18,7 @@ function rich(text) {
     .replaceAll('hello@gustosguide.com', '<a href="mailto:hello@gustosguide.com">hello@gustosguide.com</a>')
     .replaceAll('/privacy', '<a href="/privacy/">/privacy/</a>')
     .replaceAll('/terms', '<a href="/terms/">/terms/</a>')
+    .replaceAll('/support', '<a href="/support/">/support/</a>')
 }
 
 function page(doc) {
