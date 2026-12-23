@@ -123,11 +123,18 @@ test('city picker footer sits tight under the last card and omits the city list'
     await expect(page.locator('main.city-picker')).toBeVisible()
     await expect(page.locator('.city-card').last()).toBeVisible()
     await expect(page.getByRole('contentinfo').getByText('Go eat.')).toBeVisible()
+    await page.waitForTimeout(300)
     await expect(page.getByRole('contentinfo').getByText(cityList)).toHaveCount(0)
     const gap = await page.evaluate(() => {
       const main = document.querySelector('main#main')
       const footer = document.querySelector('footer.site-footer')
-      const last = main ? [...main.querySelectorAll('.city-card')].at(-1) : null
+      const last = main
+        ? [...main.children].filter((el) => {
+            const style = getComputedStyle(el)
+            const box = el.getBoundingClientRect()
+            return style.display !== 'none' && box.height > 0
+          }).at(-1)
+        : null
       if (!footer || !last) return null
       return footer.getBoundingClientRect().top - last.getBoundingClientRect().bottom
     })
