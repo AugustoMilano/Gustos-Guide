@@ -1,4 +1,5 @@
 import type { Price } from '../types.ts'
+import { isExploreSort, type ExploreSort } from './explore-sort.ts'
 import type { Detent } from './use-bottom-sheet.ts'
 
 export type ExploreArea = { south: number; north: number; west: number; east: number }
@@ -11,6 +12,7 @@ export type ExploreMemory = {
   unknown: boolean
   band: string
   visit: string
+  sort: ExploreSort
   detent: Detent
   pinnedId: string | null
   scroll: number
@@ -58,6 +60,7 @@ export function readExploreMemory(city: string): ExploreMemory | null {
       unknown: raw.unknown === true,
       band: typeof raw.band === 'string' ? raw.band : 'any',
       visit: typeof raw.visit === 'string' ? raw.visit : 'any',
+      sort: isExploreSort(raw.sort) ? raw.sort : 'guide',
       detent,
       pinnedId: typeof raw.pinnedId === 'string' ? raw.pinnedId : null,
       scroll: typeof raw.scroll === 'number' && raw.scroll > 0 ? raw.scroll : 0,
