@@ -3,13 +3,20 @@ import { isNativeApp } from './native.ts'
 type HapticsModule = typeof import('@capacitor/haptics')
 
 let loading: Promise<HapticsModule | null> | null = null
+let loadPlugin = (): Promise<HapticsModule> => import('@capacitor/haptics')
 
 async function nativeHaptics(): Promise<HapticsModule | null> {
   if (!isNativeApp()) return null
   if (!loading) {
-    loading = import('@capacitor/haptics').catch(() => null)
+    loading = loadPlugin().catch(() => null)
   }
   return loading
+}
+
+/** Unit tests stub the native plugin through this loader. */
+export function setHapticsPluginLoader(loader: (() => Promise<HapticsModule>) | null): void {
+  loadPlugin = loader ?? (() => import('@capacitor/haptics'))
+  loading = null
 }
 
 /** Light tap. No-ops on the website and when the native plugin is missing. */
@@ -24,9 +31,13 @@ export function hapticImpact(): void {
 export function hapticSelection(): void {
   void nativeHaptics().then(async (plugin) => {
     if (!plugin) return
-    // Capacitor ignores selectionChanged until a selection has started.
-    await plugin.Haptics.selectionStart()
-    await plugin.Haptics.selectionChanged()
-    await plugin.Haptics.selectionEnd()
+    try {
+      // Capacitor ignores selectionChanged until a selection has started.
+      await plugin.Haptics.selectionStart()
+      await plugin.Haptics.selectionChanged()
+      await plugin.Haptics.selectionEnd()
+    } catch {
+      // Native plugin errors stay silent.
+    }
   }).catch(() => undefined)
 }
