@@ -73,7 +73,7 @@ export function HomePage() {
 
   return (
     <main id="main" tabIndex={-1} className="home-main outline-none">
-      <div className="mx-auto max-w-6xl px-4 pt-4 pb-16">
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-8">
         <NearMeCta city={city}>
           <OpenNowCta />
         </NearMeCta>

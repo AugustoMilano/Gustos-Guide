@@ -115,3 +115,37 @@ test('city picker, Seattle urls, and Los Angeles', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(8)
   expect(issues, issues.join('\n')).toEqual([])
 })
+
+test('city picker footer sits tight under the last card and omits the city list', async ({ page }) => {
+  const cityList = 'Seattle, Los Angeles, San Francisco with the East Bay'
+  for (const path of ['/#/', '/#/cities']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('main.city-picker')).toBeVisible()
+    await expect(page.locator('.city-card').last()).toBeVisible()
+    await expect(page.getByRole('contentinfo').getByText('Go eat.')).toBeVisible()
+    await expect(page.getByRole('contentinfo').getByText(cityList)).toHaveCount(0)
+    const gap = await page.evaluate(() => {
+      const main = document.querySelector('main#main')
+      const footer = document.querySelector('footer.site-footer')
+      const last = main ? [...main.querySelectorAll('.city-card')].at(-1) : null
+      if (!footer || !last) return null
+      return footer.getBoundingClientRect().top - last.getBoundingClientRect().bottom
+    })
+    expect(gap, `${path} gap ${gap}`).not.toBeNull()
+    expect(gap!).toBeGreaterThanOrEqual(24)
+    expect(gap!).toBeLessThanOrEqual(40)
+  }
+
+  await page.goto('/#/seattle', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('contentinfo').getByText('Seattle, from the first coffee to the last stool.')).toBeVisible()
+  await expect(page.getByRole('contentinfo').getByText(cityList)).toHaveCount(0)
+  const seattleGap = await page.evaluate(() => {
+    const last = [...document.querySelectorAll('main#main a, main#main button')].filter((el) => (el.textContent ?? '').includes('Browse all guides')).at(-1)
+    const footer = document.querySelector('footer.site-footer')
+    if (!last || !footer) return null
+    return footer.getBoundingClientRect().top - last.getBoundingClientRect().bottom
+  })
+  expect(seattleGap, `seattle gap ${seattleGap}`).not.toBeNull()
+  expect(seattleGap!).toBeGreaterThanOrEqual(24)
+  expect(seattleGap!).toBeLessThanOrEqual(80)
+})

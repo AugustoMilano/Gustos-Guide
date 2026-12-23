@@ -3759,9 +3759,16 @@ h2.font-serif,
 
 @media (max-width: 767px) {
   /* The tab bar floats over the page. This pad lets the last line of a place, guide, or
-     search rest above it. Explore has its own sheet and is left alone. Desktop is unchanged. */
-  main#main:not(.explore-shell) {
+     search rest above it when no footer follows. Explore has its own sheet and is left alone.
+     Desktop is unchanged. Pages with a footer keep their own bottom pad; the footer already
+     clears the tab bar. */
+  main#main:not(.explore-shell):not(:has(+ .site-footer)) {
     padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+
+  /* Picker has no tab bar; keep the same short pad used on desktop. */
+  main#main.city-picker {
+    padding-bottom: var(--space-6);
   }
 
   html {
@@ -5689,6 +5696,9 @@ mark {
 
 /* Root landing: the city picker fills the first screen. */
 .city-landing { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+/* City picker hides the tab bar, so the last card sits a short step above the footer. */
+main#main.city-picker { padding-bottom: var(--space-6); }
+.site-footer.footer-picker { margin-top: 0; }
 .city-switch-inline { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .city-switch-inline::-webkit-scrollbar { display: none; }
 .city-switch-inline .city-switch-btn { flex: none; padding: 0 0.75rem; white-space: nowrap; }

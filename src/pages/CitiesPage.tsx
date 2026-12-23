@@ -30,7 +30,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
   }
 
   return (
-    <main id="main" tabIndex={-1} className={`mx-auto max-w-3xl px-4 pt-28 pb-16 outline-none${landing ? ' city-landing' : ''}`}>
+    <main id="main" tabIndex={-1} className={`city-picker mx-auto max-w-3xl px-4 pt-28 pb-8 outline-none${landing ? ' city-landing' : ''}`}>
       <m.div
         initial={reduce || painted ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
