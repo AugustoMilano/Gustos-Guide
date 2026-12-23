@@ -84,6 +84,7 @@ function mustRevalidate(url, request) {
     url.pathname === '/' ||
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/status.js') ||
+    url.pathname.endsWith('/home-shell.js') ||
     url.pathname.endsWith('/cfa.js') ||
     url.pathname.endsWith('/hop.js') ||
     url.pathname.endsWith('/manifest.webmanifest')

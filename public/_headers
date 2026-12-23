@@ -42,6 +42,9 @@
 /status.js
   Cache-Control: no-cache, no-store, must-revalidate
 
+/home-shell.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
 /cfa.js
   Cache-Control: no-cache, no-store, must-revalidate
 

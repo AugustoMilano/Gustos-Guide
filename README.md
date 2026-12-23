@@ -43,7 +43,7 @@ Guide routes live in the hash (`#/explore`), so the host serves the static `dist
 
 **Service worker.** `scripts/stamp-sw.mjs` names the cache after the commit that was built. Set `GUSTO_BUILD_SHA` to the full 40-character SHA when the build has no `.git` directory. The script refuses a short SHA.
 
-**Tests.** `npm run test:e2e` runs Playwright in `e2e/` on Chromium at 1440×900 and WebKit at 390×844, against the dev server on port 4179. `npm run test:night` checks itinerary shape, walk legs, and the one-stop-per-role rule. `npm run test:stamp` checks the service-worker SHA. `npm run build` lints copy and typechecks before it writes `dist/`.
+**Tests.** `npm run test:unit` runs every `scripts/*.test.mjs` and `scripts/*.test.ts` file. `npm run test:e2e` runs Playwright in `e2e/` on Chromium at 1440×900 and WebKit at 390×844, against the dev server on port 4179. `npm run test:night` checks itinerary shape, walk legs, and the one-stop-per-role rule. `npm run test:stamp` checks the service-worker SHA. `npm run build` lints copy and typechecks before it writes `dist/`.
 
 ## Local development
 
