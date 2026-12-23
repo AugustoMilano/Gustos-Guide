@@ -18,6 +18,7 @@ import {
   sanitizeNightStops,
   selectIntent,
 } from '../src/lib/night-plan.ts'
+import { decodeNightStops, encodeNightStops, nightSharePath, planFromSharedStops, readNightShare } from '../src/lib/night-share.ts'
 import type { GuideSummary, SlimPlace } from '../src/types.ts'
 
 const catalog = expandCatalog(JSON.parse(readFileSync(new URL('../src/content/slim-catalog.json', import.meta.url), 'utf8')))
@@ -208,4 +209,15 @@ test('titles and examples follow the visitor clock, but brunch at 10 PM stays br
   assert.ok(result.picks.length > 0)
   for (const pick of result.picks) assert.equal(pick.label, 'Brunch')
   assert.doesNotMatch(result.summary, /dinner/i)
+})
+
+test('a shared night URL restores the same ordered stops', () => {
+  const planned = planNight(DATE_NIGHT_PROMPT, 'seattle', places, guides)
+  const ids = planned.picks.map((pick) => pick.place.id)
+  const path = nightSharePath('seattle', DATE_NIGHT_PROMPT, ids)
+  const parsed = readNightShare(path.slice(path.indexOf('?')))
+  assert.deepEqual(decodeNightStops(encodeNightStops(ids)), ids)
+  const restored = planFromSharedStops(parsed.stops, 'seattle', places, parsed.q)
+  assert.ok(restored)
+  assert.deepEqual(restored?.picks.map((pick) => pick.place.id), ids)
 })
