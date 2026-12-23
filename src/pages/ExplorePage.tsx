@@ -6,6 +6,7 @@ import { readExploreMemory, saveExploreMemory, type ExploreMemory } from '../lib
 
 const GuideMap = lazy(() => import('../components/GuideMap.tsx').then((module) => ({ default: module.GuideMap })))
 import { CuisinePicker } from '../components/CuisinePicker.tsx'
+import { ExploreSortControl } from '../components/ExploreSortControl.tsx'
 import { PlaceMeta, PlaceName, placeCardMeta } from '../components/PlaceName.tsx'
 import { PriceFilter } from '../components/PriceFilter.tsx'
 import { MapLinks } from '../components/MapLinks.tsx'
@@ -18,6 +19,7 @@ import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } fro
 import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
 import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
 import { countPlaces } from '../lib/format.ts'
+import { sortExplorePlaces, type ExploreSort } from '../lib/explore-sort.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
 import { usePageMeta } from '../lib/meta.ts'
 import { useApp } from '../state/AppState.tsx'
@@ -88,6 +90,7 @@ export function ExplorePage() {
   const [unknownPrice, setUnknownPrice] = useState(restored?.unknown ?? false)
   const [band, setBand] = useState(restored?.band ?? 'any')
   const [visit, setVisit] = useState(restored?.visit ?? 'any')
+  const [sort, setSort] = useState<ExploreSort>(restored?.sort && restored.sort !== 'guide' ? restored.sort : (readNearMe() ? 'distance' : (restored?.sort ?? 'guide')))
   const [friendsOnly, setFriendsOnly] = useState(false)
   const [surprise, setSurprise] = useState<string | null>(null)
   const [surpriseNote, setSurpriseNote] = useState('')
@@ -135,6 +138,7 @@ export function ExplorePage() {
       setNear(null)
       saveNearMe(null)
       setNearNote('')
+      if (sort === 'distance') setSort('guide')
       return
     }
     setLocating(true)
@@ -146,9 +150,23 @@ export function ExplorePage() {
     } else if ('spot' in result) {
       setNear(result.spot)
       saveNearMe(result.spot)
+      setSort('distance')
     } else {
       setNearNote(result.error === 'denied' ? 'Location is off for this site, so the list keeps its usual order.' : 'Your location is not available right now, so the list keeps its usual order.')
     }
+  }
+
+  async function chooseDistance() {
+    if (near) {
+      setSort('distance')
+      setNearNote('')
+      return
+    }
+    await toggleNear()
+  }
+
+  function choosePrice() {
+    setSort((current) => (current === 'price-asc' ? 'price-desc' : 'price-asc'))
   }
   const [area, setArea] = useState<MapBounds | null>(restored?.area ?? null)
   const [pending, setPending] = useState(false)
@@ -190,6 +208,7 @@ export function ExplorePage() {
     setUnknownPrice(next?.unknown ?? false)
     setBand(next?.band ?? 'any')
     setVisit(next?.visit ?? 'any')
+    setSort(next?.sort && next.sort !== 'guide' ? next.sort : (readNearMe() ? 'distance' : (next?.sort ?? 'guide')))
     setFriendsOnly(false)
     setSurprise(null)
     setSurpriseNote('')
@@ -209,6 +228,7 @@ export function ExplorePage() {
       unknown: unknownPrice,
       band,
       visit,
+      sort,
       detent,
       pinnedId,
       scroll: pinnedId ? 0 : (scroller.current?.scrollTop ?? 0),
@@ -222,7 +242,7 @@ export function ExplorePage() {
     return () => remember()
     // remember reads the latest sheet scroll and camera from refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [city, cuisine, neighborhood, prices, unknownPrice, band, visit, detent, pinnedId, area])
+  }, [city, cuisine, neighborhood, prices, unknownPrice, band, visit, sort, detent, pinnedId, area])
 
   useEffect(() => {
     const node = scroller.current
@@ -278,7 +298,8 @@ export function ExplorePage() {
   const closedHere = openNow ? (area ? pool.filter((place) => inside(place, area)) : pool).filter((place) => hasHours(place)).length : 0
   const inView = area ? filtered.filter((place) => inside(place, area)) : filtered
   const distances = new Map(near ? inView.map((place) => [place.id, distanceKm(near, place)]) : [])
-  const listed = near ? [...inView].sort((a, b) => (distances.get(a.id) ?? 0) - (distances.get(b.id) ?? 0)) : inView
+  const activeSort: ExploreSort = sort === 'distance' && !near ? 'guide' : near && sort === 'guide' ? 'distance' : sort
+  const listed = sortExplorePlaces(inView, activeSort, app.gustoScore, (place) => distances.get(place.id) ?? null)
   // When Open now leaves nothing on the phone map, lift the sheet once so the reason and the way out are visible.
   const openEmpty = phoneSheet && openNow && listed.length === 0 && closedHere > 0
   useEffect(() => {
@@ -414,6 +435,14 @@ export function ExplorePage() {
               <button type="button" className="btn text-sm" onClick={resetArea}>Clear</button>
             </p>
           ) : null}
+          <ExploreSortControl
+            sort={activeSort}
+            locating={locating}
+            onScore={() => setSort('score')}
+            onDistance={() => void chooseDistance()}
+            onPrice={choosePrice}
+            onNewest={() => setSort('newest')}
+          />
           {nearNote ? <p className="px-3 pb-2 text-sm" role="status">{nearNote}</p> : null}
           {openNow && unknownHours ? (
             <p className="px-3 pb-2 text-sm" role="status">{unknownHours === 1 ? 'Hours unknown for 1 place, so it is left out (not marked closed).' : `Hours unknown for ${unknownHours} places, so they are left out (not marked closed).`}</p>
@@ -482,6 +511,7 @@ export function ExplorePage() {
                   setUnknownPrice(false)
                   setBand('any')
                   setVisit('any')
+                  setSort('guide')
                   setFriendsOnly(false)
                   setSurprise(null)
                   setSurpriseNote('')

@@ -5,6 +5,7 @@ import { NearMeCta } from '../components/NearMeCta.tsx'
 import { OpenNowCta } from '../components/OpenNowCta.tsx'
 import { NewThisWeekSection } from '../components/NewThisWeekSection.tsx'
 import { NightBox } from '../components/NightBox.tsx'
+import { RecentlyViewedSection } from '../components/RecentlyViewedSection.tsx'
 import { SmartResults } from '../components/SmartResults.tsx'
 import { HOME_FEATURED } from '../content/home-featured.ts'
 import { catalog, ensureAllCities, ensureRegion } from '../content/load.ts'
@@ -17,6 +18,7 @@ import { MorphLink } from '../components/MorphLink.tsx'
 import { viewTransition } from '../lib/motion.ts'
 import { prefetchGuidePage } from '../lib/route-ready.ts'
 import { nightExamples, nightPlaceholder, planTitle } from '../lib/night-plan.ts'
+import { recentPlacesForCity } from '../lib/recent-places.ts'
 import { smartSearch } from '../lib/smart-search.ts'
 import { useApp } from '../state/AppState.tsx'
 import { useCityCatalog } from '../lib/use-city.ts'
@@ -70,6 +72,7 @@ export function HomePage() {
   )
   const featured = HOME_FEATURED[city]
   const reduce = useReducedMotion()
+  const recent = useMemo(() => (ready ? recentPlacesForCity(places) : []), [ready, places, city])
 
   return (
     <main id="main" tabIndex={-1} className="home-main outline-none">
@@ -121,6 +124,7 @@ export function HomePage() {
                 />
               </div>
             </section>
+            <RecentlyViewedSection places={recent} />
             <section className="mt-8" aria-labelledby="featured-guides">
               <h2 id="featured-guides" className="font-serif text-4xl italic">Featured guides</h2>
               {failed ? <p className="mt-4">The guide list didn't load. <button type="button" className="btn" onClick={() => window.location.reload()}>Try again</button></p> : null}
