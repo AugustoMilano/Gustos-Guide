@@ -22,8 +22,11 @@ export function hapticImpact(): void {
 
 /** Selection tick for chips, tabs, and filters. No-ops on the website. */
 export function hapticSelection(): void {
-  void nativeHaptics().then((plugin) => {
+  void nativeHaptics().then(async (plugin) => {
     if (!plugin) return
-    return plugin.Haptics.selectionChanged()
+    // Capacitor ignores selectionChanged until a selection has started.
+    await plugin.Haptics.selectionStart()
+    await plugin.Haptics.selectionChanged()
+    await plugin.Haptics.selectionEnd()
   }).catch(() => undefined)
 }
