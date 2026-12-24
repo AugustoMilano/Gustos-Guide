@@ -173,7 +173,7 @@ export function ExplorePage() {
   const [pinnedId, setPinnedId] = useState<string | null>(restored?.pinnedId ?? null)
   const [guideFor, setGuideFor] = useState<string | null>(null)
   const [boundCity, setBoundCity] = useState(city)
-  const camera = useRef<MapCamera | null>(usableCamera(restored?.camera ?? null, places, shouldFocusNearMe))
+  const camera = useRef<MapCamera | null>(restored?.camera ?? null)
   const openedAt = useRef(camera.current)
   const sheet = detent !== 'peek'
   const setSheet = (next: boolean | ((value: boolean) => boolean)) => {
@@ -216,7 +216,7 @@ export function ExplorePage() {
     setDetent(next?.detent ?? 'peek')
     setPinnedId(next?.pinnedId ?? null)
     setActiveId(next?.pinnedId ?? null)
-    camera.current = usableCamera(next?.camera ?? null, places, shouldFocusNearMe)
+    camera.current = next?.camera ?? null
     openedAt.current = camera.current
     armedAt.current = Date.now() + 900
   }

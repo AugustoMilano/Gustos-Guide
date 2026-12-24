@@ -55,7 +55,7 @@ export type AreaCamera = { lat: number; lng: number; zoom: number }
  */
 export function usableCamera(camera: AreaCamera | null | undefined, places: readonly AreaSpot[], fits: (spot: AreaSpot, places: readonly AreaSpot[]) => boolean): AreaCamera | null {
   if (!camera) return null
-  if (!places.length) return camera
+  if (!places.length) return null
   return fits(camera, places) ? camera : null
 }
 

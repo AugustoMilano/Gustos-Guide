@@ -403,6 +403,10 @@ function FitPins({
   hoverRef.current = onHover
   selectRef.current = onSelect
   const cameraRef = useRef(camera ?? null)
+  const cameraApplied = useRef(false)
+  // Keep the latest camera until the first real fit. A catalog that is still
+  // loading must not freeze an unvalidated saved view in this ref.
+  if (!cameraApplied.current) cameraRef.current = camera ?? null
   const holdRef = useRef(Boolean(hold))
   holdRef.current = Boolean(hold)
   const idKey = places.map((place) => place.id).join('|')
@@ -472,10 +476,19 @@ function FitPins({
         const saved = cameraRef.current
         if (saved) {
           cameraRef.current = null
+          cameraApplied.current = true
           seenIds.current = key
           map.setView([saved.lat, saved.lng], saved.zoom, { animate: false })
           return
         }
+        // An empty catalog can fit the fallback city box before pins arrive.
+        // Leave the camera unlocked so the validated view can still apply.
+        if (!places.some((place) => Number.isFinite(place.lat) && Number.isFinite(place.lng))) {
+          seenIds.current = key
+          map.fitBounds(fallbackBounds(places), { padding: [28, 28], maxZoom: 12, animate: false })
+          return
+        }
+        cameraApplied.current = true
         seenIds.current = key
         const finite = places.filter((place) => Number.isFinite(place.lat) && Number.isFinite(place.lng))
         if (finite.length === 1) {

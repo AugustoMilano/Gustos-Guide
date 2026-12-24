@@ -50,6 +50,8 @@ test('a saved Redmond camera does not reopen the Seattle map', () => {
   assert.equal(usableCamera(redmondCamera, seattlePlaces, shouldFocusNearMe), null)
   assert.deepEqual(usableCamera(seattleCamera, seattlePlaces, shouldFocusNearMe), seattleCamera)
   assert.deepEqual(usableCamera(redmondCamera, eastsidePlaces, shouldFocusNearMe), redmondCamera)
+  assert.equal(usableCamera(redmondCamera, [], shouldFocusNearMe), null)
+  assert.equal(usableCamera(seattleCamera, [], shouldFocusNearMe), null)
 })
 
 test('explore map sources keep the four mobile fixes wired', () => {
@@ -62,9 +64,10 @@ test('explore map sources keep the four mobile fixes wired', () => {
   assert.doesNotMatch(explore, /onSelect=\{\(id\) => \{[\s\S]*setDetent\('half'\)/)
   assert.match(explore, /countPlaces\(shownCount\)/)
   assert.match(explore, /usableArea\(next\?\.area \?\? null, places\)/)
-  assert.match(explore, /usableCamera\(next\?\.camera \?\? null, places, shouldFocusNearMe\)/)
+  assert.match(explore, /camera=\{usableCamera\(openedAt\.current, places, shouldFocusNearMe\)\}/)
   assert.match(guideMap, /autoPanPaddingBottomRight/)
   assert.match(guideMap, /popBox\.height > bottomLimit - topLimit/)
+  assert.match(guideMap, /if \(!cameraApplied\.current\) cameraRef\.current = camera \?\? null/)
   assert.match(css, /@media \(max-width: 767px\) \{[\s\S]*\.explore-map \.search-area \{[\s\S]*top: 12px;[\s\S]*bottom: auto;/)
   assert.match(css, /\.explore-map:has\(\.map-legend\) \.search-area \{ top: 52px; \}/)
   assert.match(css, /\.explore-map \.map-legend \{[\s\S]*position: absolute;[\s\S]*top: 10px;/)
