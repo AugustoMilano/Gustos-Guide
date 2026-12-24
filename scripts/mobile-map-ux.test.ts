@@ -68,6 +68,8 @@ test('explore map sources keep the four mobile fixes wired', () => {
   assert.match(guideMap, /autoPanPaddingBottomRight/)
   assert.match(guideMap, /popBox\.height > bottomLimit - topLimit/)
   assert.match(guideMap, /if \(!cameraApplied\.current\) cameraRef\.current = camera \?\? null/)
+  assert.match(guideMap, /if \(holdRef\.current\) \{[\s\S]*cameraApplied\.current = true/)
+  assert.match(guideMap, /CITY_CENTER\[city \?\? ''\] \?\? CITY_CENTER\.seattle/)
   assert.match(css, /@media \(max-width: 767px\) \{[\s\S]*\.explore-map \.search-area \{[\s\S]*top: 12px;[\s\S]*bottom: auto;/)
   assert.match(css, /\.explore-map:has\(\.map-legend\) \.search-area \{ top: 52px; \}/)
   assert.match(css, /\.explore-map \.map-legend \{[\s\S]*position: absolute;[\s\S]*top: 10px;/)

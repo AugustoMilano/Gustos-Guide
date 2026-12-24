@@ -353,6 +353,7 @@ function FitPins({
   onSelect,
   camera,
   hold,
+  city,
   onAddToGuide,
 }: {
   places: MapPlace[]
@@ -362,6 +363,7 @@ function FitPins({
   onSelect?: (id: string) => void
   camera?: MapCamera | null
   hold?: boolean
+  city?: string
   onAddToGuide?: (id: string) => void
 }) {
   const map = useMap()
@@ -470,6 +472,10 @@ function FitPins({
         const key = `${idKey}:${size.x}x${size.y}`
         if (seenIds.current === key) return
         if (holdRef.current) {
+          // Near me owns this fit. Drop the saved camera so a later filter or
+          // resize cannot jump the map back after the reader has moved on.
+          cameraApplied.current = true
+          cameraRef.current = null
           seenIds.current = key
           return
         }
@@ -485,7 +491,8 @@ function FitPins({
         // Leave the camera unlocked so the validated view can still apply.
         if (!places.some((place) => Number.isFinite(place.lat) && Number.isFinite(place.lng))) {
           seenIds.current = key
-          map.fitBounds(fallbackBounds(places), { padding: [28, 28], maxZoom: 12, animate: false })
+          const center = CITY_CENTER[city ?? ''] ?? CITY_CENTER.seattle
+          map.setView(center, 12, { animate: false })
           return
         }
         cameraApplied.current = true
@@ -698,7 +705,7 @@ export function GuideMap({
       >
         <ZoomButtons />
         <Basemap onReady={() => setBased(true)} />
-        <FitPins places={places} statuses={statuses} activeId={activeId} onHover={onHover} onSelect={onSelect} camera={camera} hold={Boolean(focus)} onAddToGuide={onAddToGuide} />
+        <FitPins places={places} statuses={statuses} activeId={activeId} onHover={onHover} onSelect={onSelect} camera={camera} hold={Boolean(focus)} city={city} onAddToGuide={onAddToGuide} />
         <FocusSpot spot={focus} />
         <WatchBounds onMoveEnd={onMoveEnd} onCamera={onCamera} />
       </MapContainer>
