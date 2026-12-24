@@ -8120,21 +8120,18 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   }
 }
 
-/* Native fallback only. Split viewports keep the segment rules above. */
-@media not all and (horizontal-viewport-segments: 2) {
-  html[data-duo='unfolded-landscape'] main.city-picker { max-width: none; }
-  html[data-duo='unfolded-landscape'] main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html[data-duo='unfolded-landscape'] .explore-list { width: min(28.5rem, calc(50vw - 12px)); }
-  html[data-duo='unfolded-landscape'] div:has(> .modal-backdrop) {
-    justify-content: flex-end;
-    padding-right: max(16px, env(safe-area-inset-right));
-  }
-  html[data-duo='unfolded-landscape'] .modal-panel:not(.plan-sheet) {
-    width: min(26rem, calc(50vw - 28px));
-    max-width: calc(50vw - 28px);
-  }
-  html[data-duo='unfolded-landscape'] .plan-sheet.modal-panel {
-    width: min(28rem, calc(50vw - 24px));
-    max-width: calc(50vw - 24px);
-  }
+html[data-duo='unfolded-landscape'] main.city-picker { max-width: none; }
+html[data-duo='unfolded-landscape'] main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-duo='unfolded-landscape'] .explore-list { width: min(28.5rem, calc(50vw - 12px)); }
+html[data-duo='unfolded-landscape'] div:has(> .modal-backdrop) {
+  justify-content: flex-end;
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+html[data-duo='unfolded-landscape'] .modal-panel:not(.plan-sheet) {
+  width: min(26rem, calc(50vw - 28px));
+  max-width: calc(50vw - 28px);
+}
+html[data-duo='unfolded-landscape'] .plan-sheet.modal-panel {
+  width: min(28rem, calc(50vw - 24px));
+  max-width: calc(50vw - 24px);
 }

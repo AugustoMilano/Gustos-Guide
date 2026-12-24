@@ -14,7 +14,7 @@ test('folded Duo rules cover Safari 382px and keep footer pads', () => {
 
 test('crease modal shift is limited to split viewports or native Duo', () => {
   assert.match(css, /@media \(horizontal-viewport-segments: 2\)/)
-  assert.match(css, /@media not all and \(horizontal-viewport-segments: 2\)/)
+  assert.doesNotMatch(css, /@media not all and \(horizontal-viewport-segments: 2\)/)
   assert.match(css, /html\[data-duo='unfolded-landscape'\] div:has\(> \.modal-backdrop\)/)
   assert.doesNotMatch(css, /@media \(min-width: 900px\) and \(max-width: 980px\)/)
 })
