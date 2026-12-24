@@ -8086,7 +8086,7 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
     height: 32svh;
     aspect-ratio: auto;
   }
-  main#main:not(.explore-shell) {
+  main#main:not(.explore-shell):not(.city-picker):not(:has(+ .site-footer)) {
     padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
   }
 }
@@ -8096,7 +8096,7 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   .guide-grid, .home-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 900px) and (max-width: 980px) {
+@media (min-width: 900px) and (max-width: 980px) and (max-height: 720px) {
   main.city-picker { max-width: none; }
   main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .explore-list {

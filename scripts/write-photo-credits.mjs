@@ -80,6 +80,20 @@ function cityOf(place, fallback) {
   return place.city && AREA_TITLE[place.city] ? place.city : fallback
 }
 
+function seattlePlaces(indexPlaces) {
+  const full = JSON.parse(readFileSync(join(root, 'src/content/places.json'), 'utf8'))
+  return indexPlaces.map((place) => {
+    const record = full[place.id]
+    if (!record) return place
+    return {
+      ...place,
+      name: record.name || place.name,
+      photo: record.photo || place.photo,
+      photos: record.photos || place.photos,
+    }
+  })
+}
+
 function collect() {
   const cityPhotos = JSON.parse(readFileSync(join(root, 'src/content/city-photos.json'), 'utf8'))
   const byCity = new Map(AREA_ORDER.map((id) => [id, []]))
@@ -90,7 +104,8 @@ function collect() {
   for (const file of CATALOG_FILES) {
     const data = JSON.parse(readFileSync(join(root, file), 'utf8'))
     const fallback = file.endsWith('index.json') ? 'seattle' : file.endsWith('palouse.json') ? 'pullman' : file.endsWith('sd.json') ? 'sandiego' : file.replace(/^src\/content\//, '').replace(/\.json$/, '')
-    for (const place of data.places ?? []) {
+    const places = file.endsWith('index.json') ? seattlePlaces(data.places ?? []) : (data.places ?? [])
+    for (const place of places) {
       const city = cityOf(place, fallback)
       if (!byCity.has(city)) byCity.set(city, [])
       for (const photo of photosOf(place)) {

@@ -16,6 +16,8 @@ test('photo credits page lists catalog attributions and skips house art', () => 
   assert.match(html, /Market Grill/)
   assert.match(html, /Sharon Mollerus/)
   assert.match(html, /https:\/\/www.flickr.com\/photos\/adactio\/13628690135\//)
+  assert.match(html, /Palace Kitchen/)
+  assert.match(html, /Joe Mabel/)
   assert.doesNotMatch(html, /Photo by Gusto/)
   assert.doesNotMatch(html, />Illustration</)
   const footer = readFileSync(join(root, 'src/components/Footer.tsx'), 'utf8')
