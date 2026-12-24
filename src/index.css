@@ -6082,7 +6082,24 @@ main#main.city-picker { padding-bottom: var(--space-6); }
   .explore-list.map-sheet .explore-scroll { overscroll-behavior-y: none; }
   .explore-list.map-sheet .explore-head { touch-action: none; cursor: grab; }
   .explore-map .leaflet-bottom { bottom: calc(var(--explore-peek, 12.5rem) + 24px); }
-  .explore-map .search-area { bottom: calc(var(--explore-peek, 12.5rem) + 8px); }
+  /* Keep the legend on the map, then park Search this area under it. */
+  .explore-map .map-legend {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 840;
+  }
+  .explore-map .search-area {
+    top: 12px;
+    bottom: auto;
+    z-index: 850;
+  }
+  .explore-map:has(.map-legend) .search-area { top: 52px; }
+  .explore-map:has(.leaflet-popup) .search-area { visibility: hidden; }
+  .explore-map:has(.leaflet-popup) .leaflet-control-attribution { visibility: hidden; }
+  .explore-map .leaflet-control-attribution { pointer-events: none; }
+  .explore-map .leaflet-control-attribution a { pointer-events: auto; }
+  .explore-map .leaflet-popup-pane { z-index: 860; }
 }
 
 /* iPad and desktop: the sidebar is always open, so the sheet shortcuts do nothing there (fix72). */
