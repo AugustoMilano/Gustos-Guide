@@ -19,7 +19,7 @@ import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } fro
 import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
 import { hapticImpact, hapticSelection } from '../lib/haptics.ts'
 import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, shouldFocusNearMe, type Spot } from '../lib/near-me.ts'
-import { insideArea, shownPlaceCount, usableArea } from '../lib/explore-area.ts'
+import { insideArea, shownPlaceCount, usableArea, usableCamera } from '../lib/explore-area.ts'
 import { countPlaces } from '../lib/format.ts'
 import { sortExplorePlaces, type ExploreSort } from '../lib/explore-sort.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
@@ -173,7 +173,7 @@ export function ExplorePage() {
   const [pinnedId, setPinnedId] = useState<string | null>(restored?.pinnedId ?? null)
   const [guideFor, setGuideFor] = useState<string | null>(null)
   const [boundCity, setBoundCity] = useState(city)
-  const camera = useRef<MapCamera | null>(restored?.camera ?? null)
+  const camera = useRef<MapCamera | null>(usableCamera(restored?.camera ?? null, places, shouldFocusNearMe))
   const openedAt = useRef(camera.current)
   const sheet = detent !== 'peek'
   const setSheet = (next: boolean | ((value: boolean) => boolean)) => {
@@ -216,7 +216,7 @@ export function ExplorePage() {
     setDetent(next?.detent ?? 'peek')
     setPinnedId(next?.pinnedId ?? null)
     setActiveId(next?.pinnedId ?? null)
-    camera.current = next?.camera ?? null
+    camera.current = usableCamera(next?.camera ?? null, places, shouldFocusNearMe)
     openedAt.current = camera.current
     armedAt.current = Date.now() + 900
   }
@@ -224,6 +224,8 @@ export function ExplorePage() {
   useEffect(() => {
     if (!places.length) return
     setArea((current) => usableArea(current, places))
+    camera.current = usableCamera(camera.current, places, shouldFocusNearMe)
+    openedAt.current = usableCamera(openedAt.current, places, shouldFocusNearMe)
   }, [places, city])
 
   function remember() {
@@ -542,7 +544,7 @@ export function ExplorePage() {
           city={city}
           statuses={app.statuses}
           activeId={activeId}
-          camera={openedAt.current}
+          camera={usableCamera(openedAt.current, places, shouldFocusNearMe)}
           focus={near && shouldFocusNearMe(near, places) ? { lat: near.lat, lng: near.lng, zoom: 14 } : null}
           onHover={(id) => setActiveId(id ?? pinnedId)}
           onAddToGuide={(id) => setGuideFor(id)}

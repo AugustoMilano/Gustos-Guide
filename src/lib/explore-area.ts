@@ -46,6 +46,19 @@ export function usableArea(area: AreaBox | null | undefined, places: readonly Ar
   return areaFitsCity(area, places) ? area : null
 }
 
+export type AreaCamera = { lat: number; lng: number; zoom: number }
+
+/**
+ * A saved camera belongs to this city when its center is among the city's pins.
+ * A Redmond camera left over from an earlier Near me fly must not reopen the
+ * Seattle map on the Eastside.
+ */
+export function usableCamera(camera: AreaCamera | null | undefined, places: readonly AreaSpot[], fits: (spot: AreaSpot, places: readonly AreaSpot[]) => boolean): AreaCamera | null {
+  if (!camera) return null
+  if (!places.length) return camera
+  return fits(camera, places) ? camera : null
+}
+
 /**
  * Header count for the explore sheet. The list can still render a pinned card
  * when "Search this area" left `listed` empty, so the count follows what is

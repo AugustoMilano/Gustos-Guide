@@ -6082,12 +6082,19 @@ main#main.city-picker { padding-bottom: var(--space-6); }
   .explore-list.map-sheet .explore-scroll { overscroll-behavior-y: none; }
   .explore-list.map-sheet .explore-head { touch-action: none; cursor: grab; }
   .explore-map .leaflet-bottom { bottom: calc(var(--explore-peek, 12.5rem) + 24px); }
-  /* Sit under the sticky header, clear of the sheet, dragging, and Leaflet attribution. */
+  /* Keep the legend on the map, then park Search this area under it. */
+  .explore-map .map-legend {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 840;
+  }
   .explore-map .search-area {
     top: 12px;
     bottom: auto;
     z-index: 850;
   }
+  .explore-map:has(.map-legend) .search-area { top: 52px; }
   .explore-map:has(.leaflet-popup) .search-area { visibility: hidden; }
   .explore-map:has(.leaflet-popup) .leaflet-control-attribution { visibility: hidden; }
   .explore-map .leaflet-control-attribution { pointer-events: none; }

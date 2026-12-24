@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { areaFitsCity, shownPlaceCount, usableArea } from '../src/lib/explore-area.ts'
+import { areaFitsCity, shownPlaceCount, usableArea, usableCamera } from '../src/lib/explore-area.ts'
 import { FAR_KM, isFarFromCity, nearestKm, shouldFocusNearMe } from '../src/lib/near-me.ts'
 
 const seattlePlaces = [
@@ -44,6 +44,14 @@ test('a Seattle viewport does not fit Eastside pins, and a pinned card is counte
   assert.equal(shownPlaceCount(12, true, true), 12)
 })
 
+test('a saved Redmond camera does not reopen the Seattle map', () => {
+  const redmondCamera = { lat: redmond.lat, lng: redmond.lng, zoom: 14 }
+  const seattleCamera = { lat: capitolHill.lat, lng: capitolHill.lng, zoom: 13 }
+  assert.equal(usableCamera(redmondCamera, seattlePlaces, shouldFocusNearMe), null)
+  assert.deepEqual(usableCamera(seattleCamera, seattlePlaces, shouldFocusNearMe), seattleCamera)
+  assert.deepEqual(usableCamera(redmondCamera, eastsidePlaces, shouldFocusNearMe), redmondCamera)
+})
+
 test('explore map sources keep the four mobile fixes wired', () => {
   const explore = readFileSync(new URL('../src/pages/ExplorePage.tsx', import.meta.url), 'utf8')
   const guideMap = readFileSync(new URL('../src/components/GuideMap.tsx', import.meta.url), 'utf8')
@@ -54,7 +62,11 @@ test('explore map sources keep the four mobile fixes wired', () => {
   assert.doesNotMatch(explore, /onSelect=\{\(id\) => \{[\s\S]*setDetent\('half'\)/)
   assert.match(explore, /countPlaces\(shownCount\)/)
   assert.match(explore, /usableArea\(next\?\.area \?\? null, places\)/)
+  assert.match(explore, /usableCamera\(next\?\.camera \?\? null, places, shouldFocusNearMe\)/)
   assert.match(guideMap, /autoPanPaddingBottomRight/)
+  assert.match(guideMap, /popBox\.height > bottomLimit - topLimit/)
   assert.match(css, /@media \(max-width: 767px\) \{[\s\S]*\.explore-map \.search-area \{[\s\S]*top: 12px;[\s\S]*bottom: auto;/)
+  assert.match(css, /\.explore-map:has\(\.map-legend\) \.search-area \{ top: 52px; \}/)
+  assert.match(css, /\.explore-map \.map-legend \{[\s\S]*position: absolute;[\s\S]*top: 10px;/)
   assert.match(css, /@media \(min-width: 768px\) \{[\s\S]*\.search-area \{[\s\S]*bottom: 24px;/)
 })

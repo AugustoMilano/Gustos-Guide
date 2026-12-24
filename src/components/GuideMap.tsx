@@ -326,12 +326,17 @@ function panPopupIntoView(map: ReturnType<typeof useMap>, popup: { getElement: (
   }
   const mapBox = map.getContainer().getBoundingClientRect()
   const popBox = el.getBoundingClientRect()
+  const topLimit = mapBox.top + pad.top
+  const bottomLimit = mapBox.bottom - pad.bottom
   let dx = 0
   let dy = 0
   if (popBox.left < mapBox.left + pad.left) dx = popBox.left - (mapBox.left + pad.left)
   else if (popBox.right > mapBox.right - pad.right) dx = popBox.right - (mapBox.right - pad.right)
-  if (popBox.top < mapBox.top + pad.top) dy = popBox.top - (mapBox.top + pad.top)
-  else if (popBox.bottom > mapBox.bottom - pad.bottom) dy = popBox.bottom - (mapBox.bottom - pad.bottom)
+  // If the card cannot fit above the sheet, keep the name and add button on screen
+  // instead of alternating top and bottom corrections.
+  if (popBox.height > bottomLimit - topLimit) dy = popBox.top - topLimit
+  else if (popBox.top < topLimit) dy = popBox.top - topLimit
+  else if (popBox.bottom > bottomLimit) dy = popBox.bottom - bottomLimit
   if (!dx && !dy) return
   try {
     map.panBy([dx, dy], { animate: false })
@@ -377,13 +382,10 @@ function FitPins({
       })
     }
     const onOpenPad = (event: { popup: { getElement: () => HTMLElement | undefined; options?: { autoPanPaddingTopLeft?: unknown; autoPanPaddingBottomRight?: unknown } } }) => {
-      let frames = 0
-      const tick = () => {
+      window.requestAnimationFrame(() => {
         panPopupIntoView(map, event.popup)
-        frames += 1
-        if (frames < 4) window.requestAnimationFrame(tick)
-      }
-      window.requestAnimationFrame(tick)
+        window.requestAnimationFrame(() => panPopupIntoView(map, event.popup))
+      })
     }
     map.on('popupopen', onOpen as never)
     map.on('popupopen', onOpenPad as never)
