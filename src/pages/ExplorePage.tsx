@@ -18,14 +18,15 @@ import { useCityCatalog } from '../lib/use-city.ts'
 import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } from '../lib/hours.ts'
 import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
 import { hapticImpact, hapticSelection } from '../lib/haptics.ts'
-import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, type Spot } from '../lib/near-me.ts'
+import { distanceKm, formatDistance, isFarFromCity, locate, readNearMe, saveNearMe, shouldFocusNearMe, type Spot } from '../lib/near-me.ts'
+import { insideArea, shownPlaceCount, usableArea } from '../lib/explore-area.ts'
 import { countPlaces } from '../lib/format.ts'
 import { sortExplorePlaces, type ExploreSort } from '../lib/explore-sort.ts'
 import { hasUnknownPrice, matchesPrice, type PriceChoice } from '../lib/price-filter.ts'
 import { usePageMeta } from '../lib/meta.ts'
 import { useApp } from '../state/AppState.tsx'
 import { useBottomSheet, type Detent } from '../lib/use-bottom-sheet.ts'
-import type { Price, SlimPlace } from '../types.ts'
+import type { Price } from '../types.ts'
 
 const BANDS = [
   { id: 'any', label: 'Any score' },
@@ -60,10 +61,6 @@ function usePhoneSheet() {
     () => window.matchMedia('(max-width: 767px)').matches,
     () => false,
   )
-}
-
-function inside(place: SlimPlace, box: MapBounds): boolean {
-  return place.lat >= box.south && place.lat <= box.north && place.lng >= box.west && place.lng <= box.east
 }
 
 export function ExplorePage() {
@@ -170,7 +167,7 @@ export function ExplorePage() {
   function choosePrice() {
     setSort((current) => (current === 'price-asc' ? 'price-desc' : 'price-asc'))
   }
-  const [area, setArea] = useState<MapBounds | null>(restored?.area ?? null)
+  const [area, setArea] = useState<MapBounds | null>(() => usableArea(restored?.area ?? null, places))
   const [pending, setPending] = useState(false)
   const [detent, setDetent] = useState<Detent>(restored?.detent ?? 'peek')
   const [pinnedId, setPinnedId] = useState<string | null>(restored?.pinnedId ?? null)
@@ -214,13 +211,20 @@ export function ExplorePage() {
     setFriendsOnly(false)
     setSurprise(null)
     setSurpriseNote('')
-    setArea(next?.area ?? null)
+    setArea(usableArea(next?.area ?? null, places))
+    setPending(false)
     setDetent(next?.detent ?? 'peek')
     setPinnedId(next?.pinnedId ?? null)
     setActiveId(next?.pinnedId ?? null)
     camera.current = next?.camera ?? null
     openedAt.current = camera.current
+    armedAt.current = Date.now() + 900
   }
+
+  useEffect(() => {
+    if (!places.length) return
+    setArea((current) => usableArea(current, places))
+  }, [places, city])
 
   function remember() {
     saveExploreMemory(city, {
@@ -297,8 +301,8 @@ export function ExplorePage() {
   const unknownHours = openNow ? pool.filter((place) => !hasHours(place)).length : 0
   const filtered = openNow ? pool.filter((place) => isPlaceOpen(place, now, city)) : pool
   // How many places in this view are closed right now (hours known), for the nothing-open state.
-  const closedHere = openNow ? (area ? pool.filter((place) => inside(place, area)) : pool).filter((place) => hasHours(place)).length : 0
-  const inView = area ? filtered.filter((place) => inside(place, area)) : filtered
+  const closedHere = openNow ? (area ? pool.filter((place) => insideArea(place, area)) : pool).filter((place) => hasHours(place)).length : 0
+  const inView = area ? filtered.filter((place) => insideArea(place, area)) : filtered
   const distances = new Map(near ? inView.map((place) => [place.id, distanceKm(near, place)]) : [])
   const activeSort: ExploreSort = sort === 'distance' && !near ? 'guide' : near && sort === 'guide' ? 'distance' : sort
   const listed = sortExplorePlaces(inView, activeSort, app.gustoScore, (place) => distances.get(place.id) ?? null)
@@ -309,6 +313,7 @@ export function ExplorePage() {
   }, [openEmpty])
   const picked = pinnedId ? filtered.find((place) => place.id === pinnedId) : undefined
   const rows = picked ? [picked, ...listed.filter((place) => place.id !== picked.id)].slice(0, 80) : listed.slice(0, 80)
+  const shownCount = shownPlaceCount(listed.length, Boolean(picked), Boolean(picked && listed.some((place) => place.id === picked.id)))
 
   // Surprise me picks one place at random from exactly what the filters, the map area and Open now leave.
   function surpriseMe() {
@@ -345,7 +350,7 @@ export function ExplorePage() {
         <div className="explore-bar panel-pad flex items-center justify-between gap-2 border-b border-ink/10 py-2">
           <p className="min-w-0">
             <span className="area-kicker">{areaTitle(city)}</span>
-            <span className="mt-0.5 block font-serif text-2xl italic leading-none">{countPlaces(listed.length)}</span>
+            <span className="mt-0.5 block font-serif text-2xl italic leading-none">{countPlaces(shownCount)}</span>
           </p>
           <div className="explore-chips" role="group" aria-label="Sort and filter">
             <button type="button" className="chip glass-chip" aria-pressed={near ? 'true' : 'false'} aria-busy={locating || undefined} onClick={() => void toggleNear()}>
@@ -489,7 +494,7 @@ export function ExplorePage() {
             ))}
           </ul>
           {listed.length > rows.length ? <p className="px-3 pb-4 text-sm">Showing {rows.length} of {listed.length}. Zoom in and search this area to narrow it.</p> : null}
-          {listed.length === 0 && openNow && closedHere > 0 ? (
+          {shownCount === 0 && openNow && closedHere > 0 ? (
             <div className="open-empty px-3 pb-6" role="status">
               <p className="font-serif text-2xl italic">Nothing is open right now.</p>
               <p className="text-sm">
@@ -500,7 +505,7 @@ export function ExplorePage() {
                 <button type="button" className="btn btn-coral" onClick={clearOpenNow}>Show all places</button>
               </div>
             </div>
-          ) : listed.length === 0 ? (
+          ) : shownCount === 0 ? (
             <div className="px-3 pb-6">
               <p className="font-serif text-2xl italic">{openNow ? 'Nothing open matches.' : 'Nothing in this view.'}</p>
               <button
@@ -538,13 +543,14 @@ export function ExplorePage() {
           statuses={app.statuses}
           activeId={activeId}
           camera={openedAt.current}
-          focus={near ? { lat: near.lat, lng: near.lng, zoom: 14 } : null}
+          focus={near && shouldFocusNearMe(near, places) ? { lat: near.lat, lng: near.lng, zoom: 14 } : null}
           onHover={(id) => setActiveId(id ?? pinnedId)}
           onAddToGuide={(id) => setGuideFor(id)}
           onSelect={(id) => {
             setActiveId(id)
             setPinnedId(id)
-            if (phoneSheet) setDetent('half')
+            // Keep the sheet at peek so the white map popup and its add button stay fully visible.
+            if (phoneSheet) setDetent('peek')
           }}
           onMoveEnd={(box) => {
             latest.current = box

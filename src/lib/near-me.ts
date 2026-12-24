@@ -73,6 +73,53 @@ export function isFarFromCity(spot: Spot, places: readonly Spot[]): boolean {
   return km != null && km > FAR_KM
 }
 
+/** Fly the map to Near me only when the reader is actually among this city's pins. */
+export const NEAR_FOCUS_KM = 3
+/** Extra margin around the city's pin box so a nearby edge still counts as in town. */
+export const FOCUS_MARGIN_KM = 2
+
+function kmToLat(km: number): number {
+  return km / 111.32
+}
+
+function kmToLng(km: number, lat: number): number {
+  const scale = Math.cos((lat * Math.PI) / 180)
+  return km / (111.32 * Math.max(0.2, Math.abs(scale)))
+}
+
+/** True when the spot sits inside the places' bounding box, expanded by `marginKm`. */
+export function insidePinBounds(spot: Spot, places: readonly Spot[], marginKm = FOCUS_MARGIN_KM): boolean {
+  let south = Infinity
+  let north = -Infinity
+  let west = Infinity
+  let east = -Infinity
+  for (const place of places) {
+    if (!Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue
+    if (place.lat < south) south = place.lat
+    if (place.lat > north) north = place.lat
+    if (place.lng < west) west = place.lng
+    if (place.lng > east) east = place.lng
+  }
+  if (!Number.isFinite(south)) return false
+  const midLat = (south + north) / 2
+  const dLat = kmToLat(marginKm)
+  const dLng = kmToLng(marginKm, midLat)
+  return spot.lat >= south - dLat && spot.lat <= north + dLat && spot.lng >= west - dLng && spot.lng <= east + dLng
+}
+
+/**
+ * Near me still sorts and labels distances anywhere inside FAR_KM. The map should
+ * only fly to the reader when they are among this city's pins — otherwise a
+ * Seattle map with a Redmond fix (~16 km, still under FAR_KM) would zoom to the
+ * Eastside and hide every Seattle pin.
+ */
+export function shouldFocusNearMe(spot: Spot, places: readonly Spot[]): boolean {
+  if (!places.length) return false
+  const km = nearestKm(spot, places)
+  if (km != null && km <= NEAR_FOCUS_KM) return true
+  return insidePinBounds(spot, places, FOCUS_MARGIN_KM)
+}
+
 /** The closest city or sub-area that has a catalog place within FAR_KM, or null if none do. */
 export function closestCity(spot: Spot, cities: readonly { city: CityId; places: readonly Spot[] }[]): { city: CityId; km: number } | null {
   let best: { city: CityId; km: number } | null = null

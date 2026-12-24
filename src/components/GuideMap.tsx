@@ -288,8 +288,56 @@ function popupHtml(place: MapPlace, addable = false): string {
     : `<a href="${escapeHtml(googleMapsUrl(place))}">Open in Google Maps</a><br/><a href="${escapeHtml(googleDirectionsUrl(place))}">Directions</a>`
   const href = `#/place/${place.id}`
   const add = addable ? `<button type="button" class="pop-add" data-add-guide="${escapeHtml(place.id)}">+ Add to a guide</button>` : ''
-  // The add button sits right under the name: on a phone the list sheet can cover the popup's lower half.
+  // The add button sits right under the name so it stays reachable on a short phone map.
   return `<strong>${escapeHtml(place.name)}</strong><br/><span>${escapeHtml(place.neighborhood)}</span>${add}<br/><a href="${href}">Open ${escapeHtml(place.name)}</a><br/>${links}`
+}
+
+function phoneMap(): boolean {
+  return window.matchMedia('(max-width: 767px)').matches
+}
+
+function popupPadding(): { top: number; right: number; bottom: number; left: number } {
+  if (!phoneMap()) return { top: 24, right: 24, bottom: 40, left: 24 }
+  const map = document.querySelector('.explore-map')
+  const sheet = document.querySelector('.explore-list')
+  const mapBox = map instanceof HTMLElement ? map.getBoundingClientRect() : null
+  const sheetBox = sheet instanceof HTMLElement ? sheet.getBoundingClientRect() : null
+  const obscured = mapBox && sheetBox ? Math.max(0, mapBox.bottom - sheetBox.top) : 200
+  // Keep the white card above the peek sheet, with a little room for the popup tip.
+  return { top: 16, right: 20, bottom: Math.round(obscured + 16), left: 20 }
+}
+
+function popupOptions() {
+  const pad = popupPadding()
+  return {
+    autoPan: true,
+    autoPanPaddingTopLeft: [pad.left, pad.top] as [number, number],
+    autoPanPaddingBottomRight: [pad.right, pad.bottom] as [number, number],
+  }
+}
+
+function panPopupIntoView(map: ReturnType<typeof useMap>, popup: { getElement: () => HTMLElement | undefined; options?: { autoPanPaddingTopLeft?: unknown; autoPanPaddingBottomRight?: unknown } }) {
+  const el = popup.getElement()
+  if (!el) return
+  const pad = popupPadding()
+  if (popup.options) {
+    popup.options.autoPanPaddingTopLeft = [pad.left, pad.top]
+    popup.options.autoPanPaddingBottomRight = [pad.right, pad.bottom]
+  }
+  const mapBox = map.getContainer().getBoundingClientRect()
+  const popBox = el.getBoundingClientRect()
+  let dx = 0
+  let dy = 0
+  if (popBox.left < mapBox.left + pad.left) dx = popBox.left - (mapBox.left + pad.left)
+  else if (popBox.right > mapBox.right - pad.right) dx = popBox.right - (mapBox.right - pad.right)
+  if (popBox.top < mapBox.top + pad.top) dy = popBox.top - (mapBox.top + pad.top)
+  else if (popBox.bottom > mapBox.bottom - pad.bottom) dy = popBox.bottom - (mapBox.bottom - pad.bottom)
+  if (!dx && !dy) return
+  try {
+    map.panBy([dx, dy], { animate: false })
+  } catch {
+    // The map can unmount while the popup is opening.
+  }
 }
 
 function FitPins({
@@ -328,8 +376,21 @@ function FitPins({
         if (id) addRef.current?.(id)
       })
     }
+    const onOpenPad = (event: { popup: { getElement: () => HTMLElement | undefined; options?: { autoPanPaddingTopLeft?: unknown; autoPanPaddingBottomRight?: unknown } } }) => {
+      let frames = 0
+      const tick = () => {
+        panPopupIntoView(map, event.popup)
+        frames += 1
+        if (frames < 4) window.requestAnimationFrame(tick)
+      }
+      window.requestAnimationFrame(tick)
+    }
     map.on('popupopen', onOpen as never)
-    return () => { map.off('popupopen', onOpen as never) }
+    map.on('popupopen', onOpenPad as never)
+    return () => {
+      map.off('popupopen', onOpen as never)
+      map.off('popupopen', onOpenPad as never)
+    }
   }, [map])
   const seenIds = useRef('')
   const markers = useRef(new Map<string, ReturnType<typeof marker>>())
@@ -379,7 +440,7 @@ function FitPins({
           keyboard: true,
           alt: place.name,
         })
-        pin.bindPopup(popupHtml(place, addable))
+        pin.bindPopup(popupHtml(place, addable), popupOptions())
         pin.on('mouseover', () => hoverRef.current?.(place.id))
         pin.on('mouseout', () => hoverRef.current?.(null))
         pin.on('focus', () => hoverRef.current?.(place.id))
@@ -486,6 +547,17 @@ function FitPins({
       const zoom = focused ? Math.max(map.getZoom(), 15) : map.getZoom()
       if (reduce) map.setView(latlng, zoom, { animate: false })
       else map.flyTo(latlng, zoom, { duration: focused ? 0.75 : 0.45 })
+      if (focused) {
+        map.once('moveend', () => {
+          try {
+            pin.openPopup()
+            const popup = pin.getPopup()
+            if (popup) panPopupIntoView(map, popup)
+          } catch {
+            // The pin can already be gone when the camera settles.
+          }
+        })
+      }
     } catch {
       // The map can unmount while a pin is still active.
     }
