@@ -218,6 +218,17 @@ function Basemap({ onReady }: { onReady?: () => void }) {
       }
     })
     observer.observe(map.getContainer())
+    const onViewport = () => {
+      try {
+        map.invalidateSize()
+        const gl = (layer as { getMaplibreMap?: () => { resize: () => void } } | null)?.getMaplibreMap?.()
+        gl?.resize()
+      } catch {
+        // Folding or rotating can land after the map is gone.
+      }
+    }
+    window.addEventListener('resize', onViewport)
+    window.addEventListener('orientationchange', onViewport)
 
     const scheme = window.matchMedia('(prefers-color-scheme: dark)')
     const onScheme = () => {
@@ -233,6 +244,8 @@ function Basemap({ onReady }: { onReady?: () => void }) {
     return () => {
       cancelled = true
       scheme.removeEventListener('change', onScheme)
+      window.removeEventListener('resize', onViewport)
+      window.removeEventListener('orientationchange', onViewport)
       observer.disconnect()
       if (!layer) return
       try {

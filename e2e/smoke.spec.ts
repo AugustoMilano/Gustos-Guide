@@ -180,6 +180,7 @@ test.describe('routes', () => {
     await expect(page.locator('footer a[href="/terms/"]')).toBeVisible()
     await expect(page.locator('footer a[href="/privacy/"]')).toBeVisible()
     await expect(page.locator('footer a[href="/support/"]')).toBeVisible()
+    await expect(page.locator('footer a[href="/photo-credits/"]')).toBeVisible()
     await page.getByRole('button', { name: /^Notifications/ }).click({ force: true })
     const panel = page.locator('#notifications-panel')
     await expect(panel).toBeVisible()
@@ -224,6 +225,9 @@ test.describe('routes', () => {
     await page.goto('/support', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Support' })).toBeVisible()
     await expect(page.getByText('hello@gustosguide.com').first()).toBeVisible()
+    await page.goto('/photo-credits', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { level: 1, name: 'Photo credits' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Daniel Schwen' })).toBeVisible()
   })
 
   test('static pages', async ({ page }) => {

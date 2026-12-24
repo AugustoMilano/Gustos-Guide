@@ -655,7 +655,7 @@ main ul.grid > li {
 .toc-shot img,
 .guide-shot img,
 .hit-card img {
-  transition: transform 420ms ease;
+  transition: transform 200ms cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
 .toc-card:hover .toc-shot img,
@@ -2028,10 +2028,10 @@ main ul.grid > li {
   .menu-sheet a,
   .menu-sheet button {
     transition:
-      transform 480ms cubic-bezier(0.22, 1.35, 0.36, 1),
-      filter 200ms ease,
-      background 200ms ease,
-      box-shadow 200ms ease;
+      transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      filter 160ms ease,
+      background 160ms ease,
+      box-shadow 180ms ease;
   }
 
   .btn:hover:not(:disabled),
@@ -2068,13 +2068,13 @@ main ul.grid > li {
   .site-nav button:active,
   .menu-sheet a:active,
   .menu-sheet button:active {
-    transform: scale(0.96);
-    transition-duration: 80ms;
+    transform: scale(0.94);
+    transition-duration: 70ms;
     transition-timing-function: cubic-bezier(0.3, 0, 0.8, 1);
   }
 
   .rise-in {
-    animation: rise-in 520ms cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+    animation: rise-in 220ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards;
   }
 
   .modal-backdrop {
@@ -3072,13 +3072,13 @@ input[type='time'] {
 
 @media (prefers-reduced-motion: no-preference) {
   .score-readout strong {
-    animation: score-snap 280ms cubic-bezier(0.2, 1.3, 0.4, 1);
+    animation: score-snap 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .plan-pick,
   .plan-card,
   .invite-person {
-    transition: transform 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15), box-shadow 380ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms cubic-bezier(0.22, 1.28, 0.36, 1);
   }
 
   .plan-pick:active,
@@ -3088,29 +3088,29 @@ input[type='time'] {
   }
 
   .pick-check.is-on {
-    animation: check-pop 420ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+    animation: check-pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 
   .status-mark.is-pop {
-    animation: status-bounce 420ms cubic-bezier(0.2, 1.3, 0.4, 1);
+    animation: status-bounce 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .choice-mark {
-    transition: transform 380ms cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 160ms cubic-bezier(0.22, 1.28, 0.36, 1);
   }
 
   .gusto-pin {
-    animation: pin-drop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation: pin-drop 220ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
   }
 
   .gusto-pin.is-hot {
-    animation: pin-pop 380ms cubic-bezier(0.2, 1.25, 0.3, 1) both;
+    animation: pin-pop 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 380ms;
-    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1.28, 0.36, 1);
   }
 }
 
@@ -3199,7 +3199,7 @@ input[type='time'] {
      into a hard rectangular box on the cream header, most obvious on the map
      in light mode. Hide-on-scroll still clips once the row is concealed. */
   overflow: visible;
-  transition: max-height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none;
 }
 
 .header-sub-slide {
@@ -3210,7 +3210,7 @@ input[type='time'] {
   min-width: 0;
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
 .header-sub.is-concealed {
@@ -3226,7 +3226,7 @@ input[type='time'] {
 
 @media (min-width: 640px) {
   .header-sub {
-    transition: max-height 280ms cubic-bezier(0.22, 1, 0.36, 1), max-width 280ms cubic-bezier(0.22, 1, 0.36, 1), flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: none;
   }
 
   /* On the logo row the back control sits inline. Drop its width so Search doesn't keep a hole. */
@@ -4585,7 +4585,7 @@ img.is-portrait.is-portrait-lower,
 
 .explore-list {
   padding-bottom: env(safe-area-inset-bottom);
-  transition: max-height 480ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  transition: none;
 }
 
 .explore-bar,
@@ -4601,13 +4601,13 @@ img.is-portrait.is-portrait-lower,
 .btn,
 .chip,
 .sort-chip {
-  transition: transform 420ms cubic-bezier(0.2, 1.25, 0.3, 1);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .btn:active,
 .chip:active,
 .sort-chip:active {
-  transform: scale(0.97);
+  transform: scale(0.94);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4806,7 +4806,7 @@ mark {
 }
 
 .quick-meter span {
-  transition: width 420ms cubic-bezier(0.2, 1.25, 0.3, 1);
+  transition: width 200ms cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
 .quick-slider {
@@ -5395,7 +5395,7 @@ mark {
   border-radius: 16px;
   padding: var(--space-2) var(--space-1);
   text-align: center;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .ach-tile:active { transform: scale(0.94); }
 .ach-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
@@ -5726,7 +5726,7 @@ main#main.city-picker { padding-bottom: var(--space-6); }
     z-index: 35;
     display: block;
     transform-origin: 50% 100%;
-    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.1), opacity 0.3s ease;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
   }
   .lg-dock.is-mini { transform: translateY(6px) scale(0.86); }
   .lg-dock.is-mini .lg-label { opacity: 0; }
@@ -5811,7 +5811,7 @@ main#main.city-picker { padding-bottom: var(--space-6); }
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
-.lg-icon, .lg-label { transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.3), color 0.2s ease, opacity 0.2s ease; }
+.lg-icon, .lg-label { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease, opacity 0.16s ease; }
 .lg-icon { width: 24px; height: 24px; }
 .lg-tab.is-on { color: var(--color-ink); }
 .lg-tab.is-on .lg-icon { color: var(--color-danger); }
@@ -5820,11 +5820,18 @@ main#main.city-picker { padding-bottom: var(--space-6); }
 .lg-bar.is-pressed .lg-tab.is-lit .lg-icon { transform: scale(1.22) translateY(-1px); color: var(--color-danger); }
 .lg-bar.is-pressed .lg-tab.is-lit .lg-label { transform: scale(1.08); }
 .lg-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lg-tab:active { transform: scale(0.9); }
+  .lg-tab { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .status-mark:active { transform: scale(0.94); }
+  .city-switch-btn:active { transform: scale(0.94); }
+  .explore-sort .sort-chip:active { transform: scale(0.94); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .lg-dock, .lg-icon, .lg-label, .lg-lens { transition: none; }
+  .lg-dock, .lg-icon, .lg-label, .lg-lens, .lg-tab, .status-mark, .city-switch-btn { transition: none; }
   .lg-dock.is-mini { transform: none; }
   .lg-dock.is-mini .lg-label { opacity: 1; }
-  .lg-bar.is-pressed .lg-tab.is-lit .lg-icon, .lg-tab.is-lit .lg-icon { transform: none; }
+  .lg-bar.is-pressed .lg-tab.is-lit .lg-icon, .lg-tab.is-lit .lg-icon, .lg-tab:active, .status-mark:active, .city-switch-btn:active { transform: none; }
 }
 
 /* Lens as a clear glass droplet while held: near-clear centre, bright specular rim, inner glow, faint chromatic edge. */
@@ -6015,7 +6022,7 @@ main#main.city-picker { padding-bottom: var(--space-6); }
   .explore-list.is-open .explore-scroll { padding-bottom: 8px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .explore-list.is-open .explore-scroll { animation: sheet-in 420ms cubic-bezier(0.2, 1.2, 0.3, 1); }
+  .explore-list.is-open .explore-scroll { animation: sheet-in 200ms cubic-bezier(0.22, 1.28, 0.36, 1); }
 }
 @keyframes sheet-in {
   from { opacity: 0; }
@@ -6088,9 +6095,9 @@ main#main.city-picker { padding-bottom: var(--space-6); }
    map list scroller. Leaflet positions the marker wrappers with transform, so only their inner
    spans animate. */
 @media (prefers-reduced-motion: no-preference) {
-  .gusto-pin { animation: pin-drop 520ms cubic-bezier(0.2, 1.3, 0.3, 1) backwards; transform-origin: 50% 100%; }
+  .gusto-pin { animation: pin-drop 220ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards; transform-origin: 50% 100%; }
   @keyframes pin-drop { from { opacity: 0; transform: translateY(-16px) scale(0.9); } to { opacity: 1; transform: none; } }
-  .gusto-cluster > span { animation: cluster-pop 420ms cubic-bezier(0.2, 1.4, 0.3, 1) backwards; }
+  .gusto-cluster > span { animation: cluster-pop 200ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
   @keyframes cluster-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
   .bell-btn.has-unread svg { animation: bell-wiggle 1.2s cubic-bezier(0.2, 1, 0.3, 1) 600ms 2; transform-origin: 50% 10%; }
   @keyframes bell-wiggle {
@@ -6101,16 +6108,16 @@ main#main.city-picker { padding-bottom: var(--space-6); }
     40% { transform: rotate(-5deg); }
     50% { transform: rotate(2deg); }
   }
-  .lg-tab.is-on .lg-icon { animation: tab-bounce 520ms cubic-bezier(0.2, 1.5, 0.3, 1); }
-  @keyframes tab-bounce { 0% { transform: scale(0.82) translateY(2px); } 100% { transform: none; } }
+  .lg-tab.is-on .lg-icon { animation: tab-bounce 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes tab-bounce { 0% { transform: scale(0.82) translateY(2px); } 70% { transform: scale(1.12); } 100% { transform: none; } }
 }
 
 .bell-count { color: #fff; }
 
 /* B4 place page (fix74): photo slides in from the side it came from; lightbox zoom. */
 @media (prefers-reduced-motion: no-preference) {
-  .photo-stage.enter-next .photo-frame { animation: photo-in-next 420ms cubic-bezier(0.2, 1.15, 0.3, 1) backwards; }
-  .photo-stage.enter-prev .photo-frame { animation: photo-in-prev 420ms cubic-bezier(0.2, 1.15, 0.3, 1) backwards; }
+  .photo-stage.enter-next .photo-frame { animation: photo-in-next 200ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards; }
+  .photo-stage.enter-prev .photo-frame { animation: photo-in-prev 200ms cubic-bezier(0.22, 1.28, 0.36, 1) backwards; }
   @keyframes photo-in-next { from { opacity: 0.4; transform: translate3d(32px, 0, 0); } }
   @keyframes photo-in-prev { from { opacity: 0.4; transform: translate3d(-32px, 0, 0); } }
 }
@@ -6333,7 +6340,7 @@ html[data-area='pullman'] .hero { background: linear-gradient(160deg, #981e32 0%
   font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.3), background-color 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease;
 }
 .explore-chips .glass-chip:active { transform: scale(0.95); }
 .explore-chips .glass-chip[aria-pressed='true'] {
@@ -7005,35 +7012,6 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
 }
 /* Footer legal links: full 44px touch targets. */
 .footer-legal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 6px; }
-.photo-credits { margin: 0 0 0.35rem; }
-.photo-credits summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  font-weight: 700;
-  color: #fffaf3;
-}
-.photo-credits ul {
-  margin: 0 0 0.75rem;
-  padding: 0;
-  list-style: none;
-  columns: 1;
-  color: #fffaf3;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-.photo-credits li { break-inside: avoid; padding: 0.2rem 0; }
-.site-footer .photo-credits a {
-  display: inline;
-  min-height: 0;
-  color: #fffaf3;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-@media (min-width: 640px) {
-  .photo-credits ul { columns: 2; gap: 1.5rem; }
-}
 /* Collection lists paint at once. The sheet's opacity fade-in could stall in WebKit and leave a blank
    sheet under the title for a few seconds. */
 [data-collection-scroll] { animation: none !important; }
@@ -7209,7 +7187,7 @@ html[data-area='pullman'] .btn.btn-coral:disabled,
   .explore-list.map-sheet.is-peek:not([data-dragging]) .explore-scroll {
     visibility: hidden;
     opacity: 0;
-    transition: visibility 0s linear 480ms, opacity 200ms ease 300ms;
+    transition: visibility 0s linear 220ms, opacity 160ms ease 80ms;
   }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
@@ -8080,5 +8058,60 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   .explore-sort .sort-chip[aria-pressed='true'] {
     background: var(--color-navy);
     color: var(--color-on-hero);
+  }
+}
+
+/* iPhone Duo. Folded outer canvas is 466×678; unfolded is 951×669 landscape
+   (crease near 475.5pt) and 669×951 portrait. Keep controls on-screen, give the
+   inner canvas a two-pane layout, and keep titles and primary buttons off the crease. */
+@media (max-width: 480px) and (max-height: 700px) {
+  html, body, #root { max-width: 100%; overflow-x: clip; }
+  .home-main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .home-main .hero,
+  .home-main .hero.hero-stage {
+    height: calc(100svh - 22.5rem - env(safe-area-inset-bottom, 0px));
+    min-height: 13rem;
+  }
+  .home-main h1.display { font-size: clamp(3.2rem, 17vw, 4.8rem); }
+  .lg-dock {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+  }
+  .modal-panel:not(.plan-sheet) {
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  }
+  .site-header .header-bar { padding-inline: 8px; }
+  .photo-frame:not(.is-compact) .place-art {
+    max-height: 32svh;
+    height: 32svh;
+    aspect-ratio: auto;
+  }
+  main#main:not(.explore-shell) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 700px) {
+  main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-grid, .home-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) and (max-width: 980px) {
+  main.city-picker { max-width: none; }
+  main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explore-list {
+    width: min(28.5rem, calc(50vw - 12px));
+  }
+  div:has(> .modal-backdrop) {
+    justify-content: flex-end;
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .modal-panel:not(.plan-sheet) {
+    width: min(26rem, calc(50vw - 28px));
+    max-width: calc(50vw - 28px);
+  }
+  .plan-sheet.modal-panel {
+    width: min(28rem, calc(50vw - 24px));
+    max-width: calc(50vw - 24px);
   }
 }

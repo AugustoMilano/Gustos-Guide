@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { CITY_PHOTOS } from '../content/city-photos.ts'
-import { areaTitle, cityPath, isCityPicker, type CityId } from '../lib/city.ts'
+import { cityPath, isCityPicker, type CityId } from '../lib/city.ts'
 import { useCityId } from '../lib/use-city-id.ts'
 
 function footerLine(city: CityId): string {
@@ -52,31 +51,13 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-on-hero/20 px-4 py-4 text-sm">
-        <div className="mx-auto max-w-6xl">
-          <details className="photo-credits">
-            <summary>Photo credits</summary>
-            <ul>
-              {(Object.keys(CITY_PHOTOS) as CityId[]).map((id) => {
-                const photo = CITY_PHOTOS[id]
-                return (
-                  <li key={id}>
-                    <a href={photo.sourceUrl}>{areaTitle(id)}</a>
-                    {' · '}
-                    <a href={photo.sourceUrl}>{photo.author}</a>
-                    {' · '}
-                    <a href={photo.licenseUrl} rel="license">{photo.license}</a>
-                  </li>
-                )
-              })}
-            </ul>
-          </details>
-        </div>
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2">
           <p>House notes, still being eaten through.</p>
           <p className="footer-legal flex flex-wrap gap-x-2">
             <a href="/terms/">Terms</a>
             <a href="/privacy/">Privacy</a>
             <a href="/support/">Support</a>
+            <a href="/photo-credits/">Photo credits</a>
           </p>
           <p>
             Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://openfreemap.org">OpenFreeMap</a>

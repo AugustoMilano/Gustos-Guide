@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Gusto's Guide">
   <rect width="32" height="32" rx="7" fill="#141F4D"/>
-  <g transform="translate(1.2 1.1) scale(0.46)">
+  <g transform="translate(0.262 0.225) scale(0.46)">
     <g transform="translate(10.91 -0.95)">
     <path d="M 36.1 37.6 A 12.7 12.7 0 1 1 21.19 25.09" fill="none" stroke="#FF5330" stroke-width="5.7" stroke-linecap="round"/>
     <path d="M 35.64 37.6 L 25.8 37.6" fill="none" stroke="#FF5330" stroke-width="5.7" stroke-linecap="round"/>

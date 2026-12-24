@@ -112,7 +112,7 @@ export function faviconSvg() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Gusto's Guide">
   <rect width="32" height="32" rx="7" fill="${NAVY}"/>
-  <g transform="translate(1.2 1.1) scale(0.46)">
+  <g transform="translate(0.262 0.225) scale(0.46)">
     ${markMarkup({ tines: 3 })}
   </g>
 </svg>

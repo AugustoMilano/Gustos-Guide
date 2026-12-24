@@ -38,7 +38,7 @@ export function PlaceGallery({
   function release() {
     const el = frame()
     if (!el) return
-    el.style.transition = reduce ? '' : 'transform 420ms cubic-bezier(0.2, 1.15, 0.3, 1)'
+    el.style.transition = reduce ? '' : 'transform 200ms cubic-bezier(0.22, 1.28, 0.36, 1)'
     el.style.transform = ''
   }
   const index = Math.min(active, Math.max(photos.length - 1, 0))
@@ -274,7 +274,7 @@ function ZoomStage({
     if (!img) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const { scale, x, y } = view.current
-    img.style.transition = animate && !reduce ? 'transform 380ms cubic-bezier(0.2, 1.15, 0.3, 1)' : 'none'
+    img.style.transition = animate && !reduce ? 'transform 200ms cubic-bezier(0.22, 1.28, 0.36, 1)' : 'none'
     img.style.transform = scale === 1 ? '' : `translate3d(${x}px, ${y}px, 0) scale(${scale})`
     setZoomed(scale > 1.01)
   }

@@ -171,7 +171,7 @@ export function writeRegionMemory(area: CityId) {
   localStorage.setItem(MEMORY_KEY, JSON.stringify({ region: regionOf(area), area }))
 }
 
-const PLAIN = new Set(['/terms', '/privacy', '/support', '/cities'])
+const PLAIN = new Set(['/terms', '/privacy', '/support', '/photo-credits', '/cities'])
 
 export function isCityPicker(pathname: string): boolean {
   const path = (pathname.split('?')[0] || '/').replace(/\/$/, '') || '/'
