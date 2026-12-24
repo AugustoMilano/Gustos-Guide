@@ -118,7 +118,7 @@ export function Modal({
         className={`glass modal-panel relative max-h-[100dvh] w-full overflow-y-auto text-ink sm:max-h-[90dvh] ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'} ${className}`}
         initial={reduceMotion ? false : { opacity: 0, y: 48, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.9 }}
+        transition={{ type: 'spring', stiffness: 560, damping: 26, mass: 0.8 }}
       >
         {className.includes('plan-sheet') ? null : (
           <div className="sheet-grab sm:hidden" onPointerDown={(event) => dragSheet(event, panelRef.current, onClose)}>

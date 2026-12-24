@@ -7,6 +7,7 @@ import { router } from './App.tsx'
 import { AuthRouterGate } from './components/AuthRouterGate.tsx'
 import { watchAuthHash } from './lib/auth-callback.ts'
 import { startInstallWatch } from './lib/install.ts'
+import { watchDuoLayout } from './lib/duo.ts'
 import { isNativeApp } from './lib/native.ts'
 import { AppProvider } from './state/AppState.tsx'
 import './index.css'
@@ -14,6 +15,7 @@ import './styles/polish.css'
 
 // Before anything renders, so an early install event is never missed.
 startInstallWatch()
+watchDuoLayout()
 
 if (window.location.hostname === 'www.gustosguide.com') {
   const url = new URL(window.location.href)

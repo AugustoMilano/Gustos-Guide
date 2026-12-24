@@ -3,7 +3,7 @@ import { useEffect, useRef, type RefObject } from 'react'
 export type Detent = 'peek' | 'half' | 'full'
 const ORDER: Detent[] = ['full', 'half', 'peek']
 // The app's spring curve, as used by the sheet before (fix70) and the glass buttons.
-const SPRING = 'transform 520ms cubic-bezier(0.2, 1.15, 0.3, 1)'
+const SPRING = 'transform 220ms cubic-bezier(0.22, 1.28, 0.36, 1)'
 const PHONE = '(max-width: 767px)'
 
 /**
@@ -136,6 +136,7 @@ export function useBottomSheet(
       obstruct()
     }
     window.addEventListener('resize', onResize)
+    window.addEventListener('orientationchange', onResize)
     phone.addEventListener('change', onResize)
     const header = document.querySelector('.site-header')
     const watch = new ResizeObserver(onResize)
@@ -155,6 +156,7 @@ export function useBottomSheet(
       list.removeEventListener('touchend', end)
       list.removeEventListener('touchcancel', end)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
       phone.removeEventListener('change', onResize)
     }
   }, [sheet, head, scroller])

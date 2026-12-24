@@ -18,7 +18,7 @@ export function bounceMark(event: { currentTarget: HTMLElement }) {
 }
 
 // Same spring the Explore sheet uses, so a released sign-in or notifications sheet settles instead of jumping.
-const SHEET_SPRING = 'transform 520ms cubic-bezier(0.2, 1.15, 0.3, 1)'
+const SHEET_SPRING = 'transform 220ms cubic-bezier(0.22, 1.28, 0.36, 1)'
 const DISMISS_PX = 80
 const DISMISS_VELOCITY = 0.45
 const sheetDragGen = new WeakMap<HTMLElement, number>()
@@ -72,7 +72,7 @@ export function dragSheet(
       finish()
     }
     panel.addEventListener('transitionend', done)
-    const timer = window.setTimeout(finish, 560)
+    const timer = window.setTimeout(finish, 260)
   }
 
   const move = (ev: PointerEvent) => {
