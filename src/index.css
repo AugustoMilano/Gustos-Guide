@@ -8061,10 +8061,11 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   }
 }
 
-/* iPhone Duo. Folded outer canvas is 466×678; unfolded is 951×669 landscape
-   (crease near 475.5pt) and 669×951 portrait. Keep controls on-screen, give the
-   inner canvas a two-pane layout, and keep titles and primary buttons off the crease. */
-@media (min-width: 440px) and (max-width: 480px) and (max-height: 700px) {
+/* iPhone Duo. Folded outer canvas is 466×678; Safari lays the page out at
+   382×580 beside the camera column. Unfolded is 951×669 landscape (crease near
+   475.5pt) and 669×951 portrait. Keep controls on-screen, give the inner canvas
+   a two-pane layout, and keep titles and primary buttons off the crease. */
+@media (max-width: 480px) and (max-height: 700px) {
   html, body, #root { max-width: 100%; overflow-x: clip; }
   .home-main { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
   .home-main .hero,
@@ -8119,18 +8120,21 @@ html[data-area='pullman'] .site-header.on-hero .header-bar {
   }
 }
 
-html[data-duo='unfolded-landscape'] main.city-picker { max-width: none; }
-html[data-duo='unfolded-landscape'] main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-html[data-duo='unfolded-landscape'] .explore-list { width: min(28.5rem, calc(50vw - 12px)); }
-html[data-duo='unfolded-landscape'] div:has(> .modal-backdrop) {
-  justify-content: flex-end;
-  padding-right: max(16px, env(safe-area-inset-right));
-}
-html[data-duo='unfolded-landscape'] .modal-panel:not(.plan-sheet) {
-  width: min(26rem, calc(50vw - 28px));
-  max-width: calc(50vw - 28px);
-}
-html[data-duo='unfolded-landscape'] .plan-sheet.modal-panel {
-  width: min(28rem, calc(50vw - 24px));
-  max-width: calc(50vw - 24px);
+/* Native fallback only. Split viewports keep the segment rules above. */
+@media not all and (horizontal-viewport-segments: 2) {
+  html[data-duo='unfolded-landscape'] main.city-picker { max-width: none; }
+  html[data-duo='unfolded-landscape'] main.city-picker > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-duo='unfolded-landscape'] .explore-list { width: min(28.5rem, calc(50vw - 12px)); }
+  html[data-duo='unfolded-landscape'] div:has(> .modal-backdrop) {
+    justify-content: flex-end;
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  html[data-duo='unfolded-landscape'] .modal-panel:not(.plan-sheet) {
+    width: min(26rem, calc(50vw - 28px));
+    max-width: calc(50vw - 28px);
+  }
+  html[data-duo='unfolded-landscape'] .plan-sheet.modal-panel {
+    width: min(28rem, calc(50vw - 24px));
+    max-width: calc(50vw - 24px);
+  }
 }
