@@ -70,6 +70,7 @@ struct ExploreView: View {
             .onGeometryChange(for: CGFloat.self) { proxy in
                 proxy.safeAreaInsets.top
             } action: { inset in
+                // The Explore root ignores the top safe area, so a reported 0 is not a real inset.
                 if inset > 0 { topSafeInset = inset }
             }
             .ignoresSafeArea(edges: .top)
@@ -85,9 +86,17 @@ struct ExploreView: View {
                     .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                     .presentationContentInteraction(.scrolls)
                     .interactiveDismissDisabled()
+                    .sheet(isPresented: $showFilters) { filterSheet }
+                    .sheet(isPresented: $showCities) { CitySwitcher() }
             }
-            .sheet(isPresented: $showFilters) { filterSheet }
-            .sheet(isPresented: $showCities) { CitySwitcher() }
+            .sheet(isPresented: Binding(
+                get: { usesWideLayout && showFilters },
+                set: { showFilters = $0 }
+            )) { filterSheet }
+            .sheet(isPresented: Binding(
+                get: { usesWideLayout && showCities },
+                set: { showCities = $0 }
+            )) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
@@ -191,7 +200,7 @@ struct ExploreView: View {
                     .padding(.horizontal, Brand.pagePad)
                     .padding(.top, 16)
                     .padding(.bottom, 4)
-                    PlaceDetailView(placeID: sidebarPlaceID, zoom: zoom, hidesTabBar: false)
+                    PlaceDetailView(placeID: sidebarPlaceID, zoom: zoom, hidesTabBar: false, showsNavigationBar: false)
                 }
             } else if let selectedID {
                 PlaceMapCard(placeID: selectedID) {
@@ -282,6 +291,9 @@ struct ExploreView: View {
         }
         .onChange(of: selectedID) { _, id in
             if id != nil {
+                if usesWideLayout, sidebarPlaceID != nil, sidebarPlaceID != id {
+                    sidebarPlaceID = nil
+                }
                 if !usesWideLayout { detent = .medium }
             } else {
                 sidebarPlaceID = nil

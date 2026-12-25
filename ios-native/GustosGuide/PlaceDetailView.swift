@@ -7,9 +7,11 @@ struct PlaceDetailView: View {
     let placeID: String
     var zoom: Namespace.ID
     var hidesTabBar = true
+    var showsNavigationBar = true
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var detail: PlaceDetail?
     @State private var containerWidth: CGFloat = 0
+    @State private var photoPage = 0
 
     private var usesWideLayout: Bool {
         AdaptiveLayout.isRegularWidth(horizontalSizeClass, width: containerWidth)
@@ -18,7 +20,7 @@ struct PlaceDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                PlacePhotoGallery(photos: galleryPhotos, corner: usesWideLayout ? 24 : 0, height: usesWideLayout ? 320 : 280)
+                PlacePhotoGallery(photos: galleryPhotos, corner: usesWideLayout ? 24 : 0, height: usesWideLayout ? 320 : 280, onPageChange: { photoPage = $0 })
                     .padding(.horizontal, usesWideLayout ? Brand.pagePad : 0)
                     .padding(.top, usesWideLayout ? 12 : 0)
                 VStack(alignment: .leading, spacing: 20) {
@@ -41,11 +43,14 @@ struct PlaceDetailView: View {
         }
         .background(PaperBackground())
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.visible, for: .navigationBar)
-        .toolbarBackground(.automatic, for: .navigationBar)
+        .toolbar(showsNavigationBar ? .visible : .hidden, for: .navigationBar)
+        .toolbarBackground(showsNavigationBar ? .automatic : .hidden, for: .navigationBar)
         .toolbar(hidesTabBar ? .hidden : .automatic, for: .tabBar)
         .navigationTransition(.zoom(sourceID: placeID, in: zoom))
-        .task { detail = try? await model.client.loadPlaceDetail(id: placeID) }
+        .task(id: placeID) {
+            photoPage = 0
+            detail = try? await model.client.loadPlaceDetail(id: placeID)
+        }
     }
 
     private var place: SlimPlace? { model.place(id: placeID) }
@@ -55,7 +60,11 @@ struct PlaceDetailView: View {
     }
 
     private var photoCredit: CatalogPhoto? {
-        PlaceProfileMedia.credit(from: galleryPhotos.first)
+        let photos = galleryPhotos
+        guard photos.indices.contains(photoPage) else {
+            return PlaceProfileMedia.credit(from: photos.first)
+        }
+        return PlaceProfileMedia.credit(from: photos[photoPage])
     }
 }
 
@@ -65,6 +74,7 @@ struct PlaceMapCard: View {
     let placeID: String
     var onClose: () -> Void
     @State private var detail: PlaceDetail?
+    @State private var photoPage = 0
 
     private var photoTopInset: CGFloat {
         horizontalSizeClass == .regular ? 12 : 0
@@ -80,6 +90,7 @@ struct PlaceMapCard: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: placeID) {
+            photoPage = 0
             detail = try? await model.client.loadPlaceDetail(id: placeID)
         }
     }
@@ -101,7 +112,7 @@ struct PlaceMapCard: View {
     private var photoCard: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                PlacePhotoGallery(photos: galleryPhotos, corner: 20, height: 210)
+                PlacePhotoGallery(photos: galleryPhotos, corner: 20, height: 210, onPageChange: { photoPage = $0 })
                     .padding(.horizontal, 12)
                     .overlay(alignment: .topTrailing) {
                         photoCloseButton
@@ -109,7 +120,7 @@ struct PlaceMapCard: View {
                             .padding(.trailing, 24)
                     }
                 VStack(alignment: .leading, spacing: 16) {
-                    if let credit = PlaceProfileMedia.credit(from: galleryPhotos.first) {
+                    if let credit = photoCredit {
                         PlacePhotoCredit(photo: credit)
                     }
                     PlaceProfileHeader(placeID: placeID, detail: detail, compactScore: true)
@@ -143,6 +154,14 @@ struct PlaceMapCard: View {
 
     private var galleryPhotos: [CatalogPhoto] {
         PlaceProfileMedia.photos(detail: detail, place: place)
+    }
+
+    private var photoCredit: CatalogPhoto? {
+        let photos = galleryPhotos
+        guard photos.indices.contains(photoPage) else {
+            return PlaceProfileMedia.credit(from: photos.first)
+        }
+        return PlaceProfileMedia.credit(from: photos[photoPage])
     }
 }
 
@@ -257,6 +276,7 @@ struct PlacePhotoGallery: View {
     let photos: [CatalogPhoto]
     var corner: CGFloat = 16
     var height: CGFloat = 220
+    var onPageChange: (Int) -> Void = { _ in }
     @State private var page = 0
 
     var body: some View {
@@ -283,7 +303,12 @@ struct PlacePhotoGallery: View {
         .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
         .onChange(of: photos.count) { _, count in
             if page >= count { page = 0 }
+            onPageChange(page)
         }
+        .onChange(of: page) { _, newPage in
+            onPageChange(newPage)
+        }
+        .onAppear { onPageChange(page) }
     }
 
     private var pageDots: some View {

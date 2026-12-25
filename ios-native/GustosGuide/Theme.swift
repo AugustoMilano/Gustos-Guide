@@ -17,6 +17,7 @@ enum AdaptiveLayout {
 
     static func isRegularWidth(_ sizeClass: UserInterfaceSizeClass?, width: CGFloat) -> Bool {
         if sizeClass == .regular { return true }
+        if sizeClass == .compact { return false }
         return width >= regularWidthMinimum
     }
 
