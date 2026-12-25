@@ -1,5 +1,45 @@
 import SwiftUI
 
+enum AdaptiveLayout {
+    static let sidebarWidth: CGFloat = 400
+    static let sidebarInset: CGFloat = 12
+    static let readableWidth: CGFloat = 700
+    static let regularWidthMinimum: CGFloat = 650
+    static let compactHeightLimit: CGFloat = 700
+    static let gridMinimum: CGFloat = 320
+    static let gridSpacing: CGFloat = 16
+    static let peekDetent: PresentationDetent = .fraction(0.28)
+    static let compactPeekDetent: PresentationDetent = .fraction(0.22)
+
+    static var adaptiveColumns: [GridItem] {
+        [GridItem(.adaptive(minimum: gridMinimum), spacing: gridSpacing)]
+    }
+
+    static func isRegularWidth(_ sizeClass: UserInterfaceSizeClass?, width: CGFloat) -> Bool {
+        if sizeClass == .regular { return true }
+        if sizeClass == .compact { return false }
+        return width >= regularWidthMinimum
+    }
+
+    static func isCompactHeight(width: CGFloat, height: CGFloat, sizeClass: UserInterfaceSizeClass?, verticalSizeClass: UserInterfaceSizeClass?) -> Bool {
+        if isRegularWidth(sizeClass, width: width) { return false }
+        if height > 0 { return height <= compactHeightLimit }
+        return verticalSizeClass == .compact
+    }
+
+    static func peekDetent(compactHeight: Bool) -> PresentationDetent {
+        compactHeight ? compactPeekDetent : peekDetent
+    }
+}
+
+private struct ReadableColumnModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: AdaptiveLayout.readableWidth)
+            .frame(maxWidth: .infinity)
+    }
+}
+
 enum Brand {
     static let pagePad: CGFloat = 20
     static let tabClearance: CGFloat = 88
@@ -36,5 +76,9 @@ extension View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(.white.opacity(0.35), lineWidth: 1)
             )
+    }
+
+    func readableColumn() -> some View {
+        modifier(ReadableColumnModifier())
     }
 }

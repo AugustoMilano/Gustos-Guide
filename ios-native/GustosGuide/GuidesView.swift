@@ -3,35 +3,28 @@ import GustosGuideKit
 
 struct GuidesView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var path = NavigationPath()
+    @State private var containerSize: CGSize = .zero
+
+    private var usesWideLayout: Bool {
+        AdaptiveLayout.isRegularWidth(horizontalSizeClass, width: containerSize.width)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
-            List {
-                ForEach(grouped, id: \.0) { group, guides in
-                    Section(group) {
-                        ForEach(guides) { guide in
-                            NavigationLink(value: guide.slug) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(guide.title)
-                                        .font(Brand.display(22, italic: true))
-                                        .fixedSize(horizontal: false, vertical: true)
-                                    Text(guide.dek)
-                                        .font(.footnote)
-                                        .foregroundStyle(.secondary)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                    Text("\(guide.count) places")
-                                        .font(.caption.monospacedDigit())
-                                        .foregroundStyle(.secondary)
-                                }
-                                .padding(.vertical, 6)
-                            }
-                            .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
-                        }
-                    }
+            Group {
+                if usesWideLayout {
+                    wideGuides
+                } else {
+                    compactGuides
                 }
             }
-            .contentMargins(.bottom, Brand.tabClearance, for: .scrollContent)
+            .onGeometryChange(for: CGSize.self) { proxy in
+                proxy.size
+            } action: { size in
+                containerSize = size
+            }
             .navigationTitle("Guides")
             .navigationDestination(for: String.self) { slug in
                 GuideDetailView(slug: slug)
@@ -57,6 +50,68 @@ struct GuidesView: View {
     private var grouped: [(String, [GuideSummary])] {
         let groups = Dictionary(grouping: model.guides, by: \.group)
         return groups.keys.sorted().map { ($0, groups[$0] ?? []) }
+    }
+
+    private var compactGuides: some View {
+        List {
+            ForEach(grouped, id: \.0) { group, guides in
+                Section(group) {
+                    ForEach(guides) { guide in
+                        NavigationLink(value: guide.slug) {
+                            guideDirectoryRow(guide)
+                        }
+                        .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
+                    }
+                }
+            }
+        }
+        .contentMargins(.bottom, Brand.tabClearance, for: .scrollContent)
+    }
+
+    private var wideGuides: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                ForEach(grouped, id: \.0) { group, guides in
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(group)
+                            .font(.headline)
+                            .foregroundStyle(.secondary)
+                        LazyVGrid(columns: AdaptiveLayout.adaptiveColumns, spacing: AdaptiveLayout.gridSpacing) {
+                            ForEach(guides) { guide in
+                                NavigationLink(value: guide.slug) {
+                                    guideDirectoryRow(guide)
+                                        .padding(16)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .paperCard()
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, Brand.pagePad)
+            .padding(.vertical, 16)
+            .padding(.bottom, Brand.tabClearance)
+        }
+        .background(PaperBackground())
+    }
+
+    private func guideDirectoryRow(_ guide: GuideSummary) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(guide.title)
+                .font(Brand.display(22, italic: true))
+                .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(guide.dek)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("\(guide.count) places")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 6)
     }
 }
 
@@ -119,6 +174,7 @@ struct GuideDetailView: View {
             .padding(.horizontal, Brand.pagePad)
             .padding(.vertical, 16)
             .padding(.bottom, 16)
+            .readableColumn()
         }
         .background(PaperBackground())
         .toolbar(.hidden, for: .tabBar)

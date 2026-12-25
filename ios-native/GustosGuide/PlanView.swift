@@ -44,6 +44,7 @@ struct PlanView: View {
                 }
                 .padding(.top, 8)
                 .padding(.bottom, Brand.tabClearance)
+                .readableColumn()
                 .animation(chipSpring, value: query)
             }
             .background(PaperBackground())

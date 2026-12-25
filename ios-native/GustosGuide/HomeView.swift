@@ -3,14 +3,30 @@ import GustosGuideKit
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var showCities = false
     @State private var path = NavigationPath()
+    @State private var containerSize: CGSize = .zero
     @Namespace private var zoom
+
+    private var usesWideLayout: Bool {
+        AdaptiveLayout.isRegularWidth(horizontalSizeClass, width: containerSize.width)
+    }
+
+    private var isCompactHeight: Bool {
+        AdaptiveLayout.isCompactHeight(
+            width: containerSize.width,
+            height: containerSize.height,
+            sizeClass: horizontalSizeClass,
+            verticalSizeClass: verticalSizeClass
+        )
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: isCompactHeight ? 18 : 24) {
                     hero
                     if model.failed {
                         Text("The guide list didn't load.")
@@ -22,6 +38,11 @@ struct HomeView: View {
                     shortcuts
                 }
                 .padding(.bottom, Brand.tabClearance)
+            }
+            .onGeometryChange(for: CGSize.self) { proxy in
+                proxy.size
+            } action: { size in
+                containerSize = size
             }
             .background(PaperBackground())
             .navigationBarTitleDisplayMode(.inline)
@@ -51,18 +72,18 @@ struct HomeView: View {
     }
 
     private var hero: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: isCompactHeight ? 8 : 12) {
             Text("Gusto's Guide")
                 .font(Brand.display(18))
                 .foregroundStyle(Brand.cream.opacity(0.8))
             Text(model.city.areaTitle)
-                .font(Brand.display(44, italic: true))
+                .font(Brand.display(isCompactHeight ? 36 : 44, italic: true))
                 .foregroundStyle(Brand.cream)
             Text("\(model.listedPlaces.count) places · \(model.guides.count) guides")
                 .foregroundStyle(Brand.cream.opacity(0.85))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(24)
+        .padding(isCompactHeight ? 16 : 24)
         .background(
             LinearGradient(colors: [Brand.navy, Brand.navy.opacity(0.88)], startPoint: .topLeading, endPoint: .bottomTrailing)
         )
@@ -75,7 +96,9 @@ struct HomeView: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .padding(.horizontal, Brand.pagePad)
-        .padding(.top, 8)
+        .padding(.top, isCompactHeight ? 4 : 8)
+        .frame(maxWidth: usesWideLayout ? 920 : .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: usesWideLayout ? .center : .leading)
     }
 
     private var top25: some View {
@@ -128,17 +151,32 @@ struct HomeView: View {
                 .font(Brand.display(28, italic: true))
                 .padding(.horizontal, Brand.pagePad)
                 .padding(.bottom, 8)
-            ForEach(Array(rows.enumerated()), id: \.element.id) { index, place in
-                NavigationLink(value: place.id) {
-                    PlaceRow(place: place, score: model.score(for: place.id))
+            if usesWideLayout {
+                LazyVGrid(columns: AdaptiveLayout.adaptiveColumns, spacing: AdaptiveLayout.gridSpacing) {
+                    ForEach(rows) { place in
+                        NavigationLink(value: place.id) {
+                            PlaceRow(place: place, score: model.score(for: place.id))
+                                .padding(.horizontal, 12)
+                                .paperCard()
+                        }
+                        .buttonStyle(.plain)
+                        .matchedTransitionSource(id: place.id, in: zoom)
+                    }
                 }
-                .buttonStyle(.plain)
-                .matchedTransitionSource(id: place.id, in: zoom)
                 .padding(.horizontal, Brand.pagePad)
-                if index < rows.count - 1 {
-                    Divider()
-                        .padding(.leading, Brand.pagePad + 78)
-                        .padding(.trailing, Brand.pagePad)
+            } else {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { index, place in
+                    NavigationLink(value: place.id) {
+                        PlaceRow(place: place, score: model.score(for: place.id))
+                    }
+                    .buttonStyle(.plain)
+                    .matchedTransitionSource(id: place.id, in: zoom)
+                    .padding(.horizontal, Brand.pagePad)
+                    if index < rows.count - 1 {
+                        Divider()
+                            .padding(.leading, Brand.pagePad + 78)
+                            .padding(.trailing, Brand.pagePad)
+                    }
                 }
             }
         }
@@ -149,33 +187,24 @@ struct HomeView: View {
             Text("City guides")
                 .font(Brand.display(28, italic: true))
                 .padding(.horizontal, Brand.pagePad)
-            ForEach(model.guides.prefix(6)) { guide in
-                NavigationLink(value: guide) {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(guide.group.uppercased())
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Brand.coral)
-                            Text(guide.title)
-                                .font(Brand.display(22, italic: true))
-                                .foregroundStyle(.primary)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Text(guide.dek)
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(2)
-                                .fixedSize(horizontal: false, vertical: true)
+            if usesWideLayout {
+                LazyVGrid(columns: AdaptiveLayout.adaptiveColumns, spacing: AdaptiveLayout.gridSpacing) {
+                    ForEach(model.guides.prefix(6)) { guide in
+                        NavigationLink(value: guide) {
+                            homeGuideCard(guide)
                         }
-                        Spacer()
-                        Text("\(guide.count)")
-                            .font(.headline.monospacedDigit())
-                            .frame(width: 44)
+                        .buttonStyle(.plain)
                     }
-                    .padding(16)
-                    .paperCard()
-                    .padding(.horizontal, Brand.pagePad)
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, Brand.pagePad)
+            } else {
+                ForEach(model.guides.prefix(6)) { guide in
+                    NavigationLink(value: guide) {
+                        homeGuideCard(guide)
+                            .padding(.horizontal, Brand.pagePad)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
     }
@@ -201,5 +230,30 @@ struct HomeView: View {
         }
         .padding(.horizontal, Brand.pagePad)
         .sensoryFeedback(.selection, trigger: model.selectedTab)
+    }
+
+    private func homeGuideCard(_ guide: GuideSummary) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(guide.group.uppercased())
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Brand.coral)
+                Text(guide.title)
+                    .font(Brand.display(22, italic: true))
+                    .foregroundStyle(.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(guide.dek)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            Text("\(guide.count)")
+                .font(.headline.monospacedDigit())
+                .frame(width: 44)
+        }
+        .padding(16)
+        .paperCard()
     }
 }
