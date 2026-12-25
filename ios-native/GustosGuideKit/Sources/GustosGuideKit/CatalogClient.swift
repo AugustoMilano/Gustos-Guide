@@ -146,9 +146,15 @@ public actor CatalogClient {
                 throw CatalogClientError.checksumMismatch
             }
             try await cache.write(data, key: key, sha256: sha256)
+            if sha256 != nil {
+                try? await cache.write(data, key: "\(key)-last-good", sha256: nil)
+            }
             return data
         } catch {
             if let sha256, let cached = await cache.read(key: key, sha256: sha256) {
+                return cached
+            }
+            if let cached = await cache.read(key: "\(key)-last-good", sha256: nil) {
                 return cached
             }
             if let cached = await cache.readLatest(key: key) {

@@ -88,6 +88,9 @@ struct SlimTupleTests {
         #expect(place.id == "canlis")
         #expect(place.muid == "1760840351091521599")
         #expect(place.blurb.contains("Lake Union") || place.blurb.contains("celebrations"))
+        let photo = try #require(place.photos.first { $0.url != nil })
+        #expect(!photo.credit.isEmpty)
+        #expect(photo.license != nil || photo.creditUrl != nil)
         let guide = try JSONDecoder().decode(GuideDetailFile.self, from: Fixtures.data("gd-pike-place.json")).guide
         #expect(guide.slug == "pike-place")
         #expect(guide.entries.count == 22)

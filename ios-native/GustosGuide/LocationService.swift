@@ -40,6 +40,7 @@ final class LocationService {
     }
 
     fileprivate func applyFix(lat: Double, lng: Double) {
+        guard wantsFix else { return }
         spot = Spot(lat: lat, lng: lng)
         fixSerial += 1
         locating = false
@@ -47,6 +48,7 @@ final class LocationService {
     }
 
     fileprivate func applyFailure() {
+        guard wantsFix else { return }
         locating = false
         wantsFix = false
     }

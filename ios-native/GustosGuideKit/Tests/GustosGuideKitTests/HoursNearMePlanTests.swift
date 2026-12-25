@@ -165,6 +165,33 @@ struct PlanMyNightTests {
     }
 }
 
+struct PriceFilterTests {
+    @Test func unpricedPlacesStayHiddenUntilTheUnpricedToggleIsOn() {
+        let priced = SlimPlace(id: "priced", name: "Priced", neighborhood: "Capitol Hill", lat: 47.62, lng: -122.32, price: 2)
+        let unpriced = SlimPlace(id: "unpriced", name: "Unpriced", neighborhood: "Capitol Hill", lat: 47.62, lng: -122.32)
+        #expect(SearchEngine.matchesPrice(priced, choice: PriceChoice(prices: [2])))
+        #expect(!SearchEngine.matchesPrice(unpriced, choice: PriceChoice(prices: [2])))
+        #expect(SearchEngine.matchesPrice(unpriced, choice: PriceChoice(prices: [2], unknown: true)))
+        #expect(SearchEngine.matchesPrice(unpriced, choice: PriceChoice()))
+    }
+}
+
+struct CatalogCacheTests {
+    @Test func latestCityFileSurvivesAManifestShaChange() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let cache = CatalogCache(root: root)
+        let old = Data("old-city".utf8)
+        try await cache.write(old, key: "city-seattle", sha256: "aaa")
+        try await cache.write(old, key: "city-seattle-last-good", sha256: nil)
+        let missingNew = await cache.read(key: "city-seattle", sha256: "bbb")
+        #expect(missingNew == nil)
+        let latest = await cache.readLatest(key: "city-seattle")
+        #expect(latest == old)
+        let lastGood = await cache.read(key: "city-seattle-last-good", sha256: nil)
+        #expect(lastGood == old)
+    }
+}
+
 struct ScoreFormatTests {
     @Test func gustoScoreAlwaysOneDecimal() {
         #expect(GuideFormat.houseScore(8.4) == "8.4")

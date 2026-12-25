@@ -58,7 +58,10 @@ struct ExploreView: View {
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
-            .onAppear { fitCity() }
+            .onAppear {
+                fitCity()
+                openPendingPlace()
+            }
             .onChange(of: model.city) { _, _ in
                 appliedArea = nil
                 selectedID = nil
@@ -70,6 +73,9 @@ struct ExploreView: View {
             }
             .onChange(of: model.location.fixSerial) { _, _ in
                 focusNearMe()
+            }
+            .onChange(of: model.pendingPlaceID) { _, _ in
+                openPendingPlace()
             }
         }
     }
@@ -187,7 +193,7 @@ struct ExploreView: View {
                 .textFieldStyle(.roundedBorder)
                 .padding(.horizontal, 16)
             List {
-                ForEach(Array(filtered.prefix(80))) { place in
+                ForEach(filtered) { place in
                     Button {
                         selectedID = place.id
                         path.append(place.id)
@@ -199,11 +205,6 @@ struct ExploreView: View {
                         )
                     }
                     .buttonStyle(.plain)
-                }
-                if filtered.count > 80 {
-                    Text("Showing 80 of \(filtered.count). Zoom in and search this area to narrow it.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
             }
             .listStyle(.plain)
@@ -242,7 +243,7 @@ struct ExploreView: View {
                             }
                         ))
                     }
-                    Toggle("No published price", isOn: $unknownPrice)
+                    Toggle("Unpriced", isOn: $unknownPrice)
                 }
             }
             .navigationTitle("Filters")
@@ -280,6 +281,14 @@ struct ExploreView: View {
               !NearMeEngine.isFarFromCity(spot: spot, places: model.listedPlaces.map(\.coordinate))
         else { return nil }
         return NearMeEngine.formatDistance(km: NearMeEngine.distanceKm(spot, place.coordinate), city: model.city)
+    }
+
+    private func openPendingPlace() {
+        guard model.selectedTab == .explore, let id = model.pendingPlaceID else { return }
+        if path.isEmpty {
+            path.append(id)
+        }
+        model.pendingPlaceID = nil
     }
 
     private func focusNearMe() {

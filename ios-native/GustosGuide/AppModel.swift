@@ -89,6 +89,9 @@ final class AppModel {
         case "place":
             selectedTab = .home
             pendingPlaceID = listedPlaces.first { $0.photo.url != nil }?.id ?? listedPlaces.first?.id
+        case "explore-place":
+            selectedTab = .explore
+            pendingPlaceID = listedPlaces.first { $0.photo.url != nil }?.id ?? listedPlaces.first?.id
         case "guide":
             selectedTab = .guides
             pendingGuideSlug = guides.first?.slug

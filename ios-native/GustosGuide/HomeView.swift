@@ -43,10 +43,9 @@ struct HomeView: View {
                 GuideDetailView(slug: guide.slug)
             }
             .onChange(of: model.pendingPlaceID) { _, id in
-                if let id {
-                    path.append(id)
-                    model.pendingPlaceID = nil
-                }
+                guard model.selectedTab == .home, let id else { return }
+                path.append(id)
+                model.pendingPlaceID = nil
             }
         }
     }
