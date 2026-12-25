@@ -21,6 +21,7 @@ struct PlaceDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 PlacePhotoGallery(photos: galleryPhotos, corner: usesWideLayout ? 24 : 0, height: usesWideLayout ? 320 : 280, onPageChange: { photoPage = $0 })
+                    .id(placeID)
                     .padding(.horizontal, usesWideLayout ? Brand.pagePad : 0)
                     .padding(.top, usesWideLayout ? 12 : 0)
                 VStack(alignment: .leading, spacing: 20) {
@@ -114,11 +115,7 @@ struct PlaceMapCard: View {
             VStack(alignment: .leading, spacing: 16) {
                 PlacePhotoGallery(photos: galleryPhotos, corner: 20, height: 210, onPageChange: { photoPage = $0 })
                     .padding(.horizontal, 12)
-                    .overlay(alignment: .topTrailing) {
-                        photoCloseButton
-                            .padding(.top, 12)
-                            .padding(.trailing, 24)
-                    }
+                    .id(placeID)
                 VStack(alignment: .leading, spacing: 16) {
                     if let credit = photoCredit {
                         PlacePhotoCredit(photo: credit)
@@ -130,6 +127,11 @@ struct PlaceMapCard: View {
             }
             .padding(.top, photoTopInset)
             .padding(.bottom, 28)
+        }
+        .overlay(alignment: .topTrailing) {
+            photoCloseButton
+                .padding(.top, photoTopInset + 12)
+                .padding(.trailing, 24)
         }
     }
 

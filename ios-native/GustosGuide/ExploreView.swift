@@ -206,6 +206,7 @@ struct ExploreView: View {
                 PlaceMapCard(placeID: selectedID) {
                     clearSelectedPlace()
                 }
+                .id(selectedID)
             } else {
                 sheet
             }
@@ -396,6 +397,7 @@ struct ExploreView: View {
                 PlaceMapCard(placeID: selectedID) {
                     clearSelectedPlace()
                 }
+                .id(selectedID)
             } else {
                 placeList
             }
