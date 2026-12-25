@@ -11,25 +11,26 @@ struct PlaceDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
                 PlacePhoto(path: heroPath, corner: 0)
                     .frame(height: 280)
                     .frame(maxWidth: .infinity)
                     .clipped()
-                if let credit = photoCredit {
-                    creditLine(credit)
-                        .padding(.horizontal, 16)
-                }
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 20) {
+                    if let credit = photoCredit {
+                        creditLine(credit)
+                    }
+                    HStack(alignment: .top, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 8) {
                             Text(place?.name ?? detail?.name ?? "")
                                 .font(Brand.display(34, italic: true))
+                                .fixedSize(horizontal: false, vertical: true)
                             Text(meta)
                                 .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                             YelpLine(rating: place?.publicRating)
                         }
-                        Spacer()
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         ScoreBadge(score: model.score(for: placeID))
                     }
                     if let place {
@@ -38,29 +39,35 @@ struct PlaceDetailView: View {
                     if let line = detail?.oneLiner ?? place?.oneLiner, !line.isEmpty {
                         Text(line)
                             .font(Brand.display(20, italic: true))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if let blurb = detail?.blurb, !blurb.isEmpty {
                         Text(blurb)
                             .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if let dishes = detail?.orderThis, !dishes.isEmpty {
-                        Text("Order this")
-                            .font(Brand.display(22, italic: true))
-                        ForEach(dishes, id: \.dish) { item in
-                            VStack(alignment: .leading) {
-                                Text(item.dish).font(.headline)
-                                Text(item.note).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Order this")
+                                .font(Brand.display(22, italic: true))
+                            ForEach(dishes, id: \.dish) { item in
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(item.dish).font(.headline)
+                                    Text(item.note).foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
                     actionRow
                 }
-                .padding(16)
-                .padding(.bottom, 72)
+                .padding(.horizontal, Brand.pagePad)
+                .padding(.top, 16)
+                .padding(.bottom, 32)
             }
         }
         .background(PaperBackground())
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .navigationTransition(.zoom(sourceID: placeID, in: zoom))
         .task { await load() }
         .sheet(isPresented: $share) {

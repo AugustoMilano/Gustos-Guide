@@ -22,12 +22,14 @@ struct GuidesView: View {
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.secondary)
                                 }
-                                .padding(.vertical, 4)
+                                .padding(.vertical, 6)
                             }
+                            .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
                         }
                     }
                 }
             }
+            .contentMargins(.bottom, Brand.tabClearance, for: .scrollContent)
             .navigationTitle("Guides")
             .navigationDestination(for: String.self) { slug in
                 GuideDetailView(slug: slug)
@@ -68,25 +70,28 @@ struct GuideDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 20) {
                 Text(guide?.title ?? model.guides.first { $0.slug == slug }?.title ?? "Guide")
                     .font(Brand.display(34, italic: true))
+                    .fixedSize(horizontal: false, vertical: true)
                 if let dek = guide?.dek {
                     Text(dek).foregroundStyle(.secondary)
                 }
                 if let intro = guide?.intro {
                     Text(intro)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 ForEach(Array((guide?.entries ?? []).enumerated()), id: \.element.placeId) { index, entry in
                     if let place = model.place(id: entry.placeId) {
                         NavigationLink(value: PlaceRoute(id: place.id)) {
-                            VStack(alignment: .leading, spacing: 8) {
-                                HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 10) {
+                                HStack(alignment: .top, spacing: 12) {
                                     Text("\(index + 1)")
                                         .font(.headline.monospacedDigit())
                                         .frame(width: 32, height: 32)
                                         .background(Brand.coral, in: Circle())
                                         .foregroundStyle(.white)
+                                        .padding(.top, 10)
                                     PlaceRow(place: place, score: model.score(for: place.id))
                                 }
                                 if !entry.pullQuote.isEmpty {
@@ -99,7 +104,7 @@ struct GuideDetailView: View {
                                         .foregroundStyle(.secondary)
                                 }
                             }
-                            .padding(12)
+                            .padding(14)
                             .paperCard()
                         }
                         .buttonStyle(.plain)
@@ -107,9 +112,12 @@ struct GuideDetailView: View {
                     }
                 }
             }
-            .padding(16)
+            .padding(.horizontal, Brand.pagePad)
+            .padding(.vertical, 16)
+            .padding(.bottom, 16)
         }
         .background(PaperBackground())
+        .toolbar(.hidden, for: .tabBar)
         .navigationDestination(for: PlaceRoute.self) { route in
             PlaceDetailView(placeID: route.id, zoom: zoom)
         }

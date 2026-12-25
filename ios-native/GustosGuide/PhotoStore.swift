@@ -47,19 +47,23 @@ struct PlacePhoto: View {
     @State private var image: UIImage?
 
     var body: some View {
-        ZStack {
-            Brand.navy.opacity(0.12)
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Image(systemName: "fork.knife")
-                    .font(.title2)
-                    .foregroundStyle(Brand.navy.opacity(0.45))
+        Color.clear
+            .overlay {
+                ZStack {
+                    Brand.navy.opacity(0.12)
+                    if let image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        Image(systemName: "fork.knife")
+                            .font(.title2)
+                            .foregroundStyle(Brand.navy.opacity(0.45))
+                    }
+                }
             }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+            .clipped()
+            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
         .task(id: path) {
             image = await PhotoStore.shared.image(for: path)
         }

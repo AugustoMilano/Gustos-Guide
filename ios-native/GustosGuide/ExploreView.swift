@@ -179,7 +179,7 @@ struct ExploreView: View {
                 Spacer()
                 Button("Filters") { showFilters = true }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Brand.pagePad)
             .padding(.top, 8)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
@@ -188,12 +188,12 @@ struct ExploreView: View {
                         chip(option.label, on: sort == option) { sort = option }
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Brand.pagePad)
             }
             .padding(.vertical, 8)
             TextField("Search \(model.city.areaPhrase)", text: $query)
                 .textFieldStyle(.roundedBorder)
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Brand.pagePad)
             List {
                 ForEach(filtered) { place in
                     Button {
@@ -207,6 +207,7 @@ struct ExploreView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .listRowInsets(EdgeInsets(top: 4, leading: Brand.pagePad, bottom: 4, trailing: Brand.pagePad))
                 }
             }
             .listStyle(.plain)
@@ -221,7 +222,7 @@ struct ExploreView: View {
             PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, 8)
+        .padding(.horizontal, Brand.pagePad)
         .matchedTransitionSource(id: place.id, in: zoom)
     }
 

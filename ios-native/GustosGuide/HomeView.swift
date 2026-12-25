@@ -14,14 +14,14 @@ struct HomeView: View {
                     hero
                     if model.failed {
                         Text("The guide list didn't load.")
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, Brand.pagePad)
                     }
                     top25
                     newThisWeek
                     featuredGuides
                     shortcuts
                 }
-                .padding(.bottom, 32)
+                .padding(.bottom, Brand.tabClearance)
             }
             .background(PaperBackground())
             .navigationBarTitleDisplayMode(.inline)
@@ -74,7 +74,7 @@ struct HomeView: View {
                 .offset(x: 30, y: -40)
         }
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Brand.pagePad)
         .padding(.top, 8)
     }
 
@@ -83,11 +83,11 @@ struct HomeView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Golden Fork Top 25")
                 .font(Brand.display(28, italic: true))
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Brand.pagePad)
             if board.isEmpty {
                 Text("Scores are still loading.")
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Brand.pagePad)
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
@@ -112,7 +112,7 @@ struct HomeView: View {
                             .matchedTransitionSource(id: row.place.id, in: zoom)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Brand.pagePad)
                 }
             }
         }
@@ -121,17 +121,24 @@ struct HomeView: View {
     private var newThisWeek: some View {
         let today = CloseDate.todayISO()
         let list = NewThisWeekEngine.list(places: model.listedPlaces, today: today, scoreOf: model.score(for:))
-        return VStack(alignment: .leading, spacing: 12) {
+        let rows = Array(list.places.prefix(6))
+        return VStack(alignment: .leading, spacing: 0) {
             Text(NewThisWeekEngine.heading(list.mode))
                 .font(Brand.display(28, italic: true))
-                .padding(.horizontal, 16)
-            ForEach(list.places.prefix(6)) { place in
+                .padding(.horizontal, Brand.pagePad)
+                .padding(.bottom, 8)
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, place in
                 NavigationLink(value: place.id) {
                     PlaceRow(place: place, score: model.score(for: place.id))
                 }
                 .buttonStyle(.plain)
                 .matchedTransitionSource(id: place.id, in: zoom)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Brand.pagePad)
+                if index < rows.count - 1 {
+                    Divider()
+                        .padding(.leading, Brand.pagePad + 78)
+                        .padding(.trailing, Brand.pagePad)
+                }
             }
         }
     }
@@ -140,7 +147,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("City guides")
                 .font(Brand.display(28, italic: true))
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Brand.pagePad)
             ForEach(model.guides.prefix(6)) { guide in
                 NavigationLink(value: guide) {
                     HStack {
@@ -163,7 +170,7 @@ struct HomeView: View {
                     }
                     .padding(16)
                     .paperCard()
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Brand.pagePad)
                 }
                 .buttonStyle(.plain)
             }
@@ -189,7 +196,7 @@ struct HomeView: View {
             }
             .buttonStyle(.bordered)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Brand.pagePad)
         .sensoryFeedback(.selection, trigger: model.selectedTab)
     }
 }

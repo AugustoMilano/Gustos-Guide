@@ -1,6 +1,8 @@
 import SwiftUI
 
 enum Brand {
+    static let pagePad: CGFloat = 20
+    static let tabClearance: CGFloat = 88
     static let navy = Color(red: 20 / 255, green: 31 / 255, blue: 77 / 255)
     static let cream = Color(red: 238 / 255, green: 227 / 255, blue: 214 / 255)
     static let card = Color(red: 255 / 255, green: 250 / 255, blue: 243 / 255)

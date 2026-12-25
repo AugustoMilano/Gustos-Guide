@@ -56,7 +56,7 @@ struct PlaceRow: View {
     var distance: String? = nil
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 14) {
             PlacePhoto(path: place.photo.url, corner: 12)
                 .frame(width: 64, height: 64)
             VStack(alignment: .leading, spacing: 4) {
@@ -78,7 +78,7 @@ struct PlaceRow: View {
             Spacer(minLength: 8)
             ScoreBadge(score: score, compact: true)
         }
-        .padding(8)
+        .padding(.vertical, 10)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
