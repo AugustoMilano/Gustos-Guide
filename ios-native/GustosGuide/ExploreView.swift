@@ -12,47 +12,54 @@ struct ExploreView: View {
     @State private var unknownPrice = false
     @State private var sort: ExploreSort = .guide
     @State private var selectedID: String?
-    @State private var detent: PresentationDetent = .fraction(0.22)
+    @State private var detent: PresentationDetent = .fraction(0.28)
     @State private var position: MapCameraPosition = .automatic
     @State private var visibleBox: AreaBox?
     @State private var pendingArea = false
     @State private var ignoreCameraUntil = Date.distantPast
     @State private var appliedArea: AreaBox?
     @State private var showFilters = false
+    @State private var showCities = false
     @State private var path = NavigationPath()
+    @State private var searchVisible = true
+    @State private var lastScrollOffset: CGFloat = 0
+    @State private var ignoreSearchScrollUntil = Date.distantPast
+    @State private var listCanScroll = false
+    @State private var mapMoving = false
+    @State private var mapSettleTask: Task<Void, Never>?
+    @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $path) {
             ZStack(alignment: .top) {
                 map
-                if pendingArea && selectedID == nil {
-                    Button("Search this area") {
-                        appliedArea = visibleBox
-                        pendingArea = false
-                        detent = .medium
+                VStack(spacing: 10) {
+                    exploreTopBar
+                    if pendingArea && selectedID == nil {
+                        Button("Search this area") {
+                            appliedArea = visibleBox
+                            pendingArea = false
+                            detent = .medium
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .sensoryFeedback(.impact, trigger: appliedArea)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .padding(.top, 12)
-                    .sensoryFeedback(.impact, trigger: appliedArea)
                 }
+                .padding(.top, 5)
+                .safeAreaPadding(.top)
             }
-            .navigationTitle(model.city.areaTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Near me") { model.location.request() }
-                        .accessibilityLabel("Near me")
-                }
-            }
+            .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
+            .toolbarBackground(path.isEmpty ? .hidden : .automatic, for: .navigationBar)
             .sheet(isPresented: Binding(
                 get: { path.isEmpty },
                 set: { _ in }
             )) {
                 sheet
-                    .presentationDetents([.fraction(0.22), .medium, .large], selection: $detent)
+                    .presentationDetents([.fraction(0.28), .medium, .large], selection: $detent)
                     .presentationDragIndicator(.visible)
                     .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                    .presentationContentInteraction(.scrolls)
                     .interactiveDismissDisabled()
             }
             .navigationDestination(for: String.self) { id in
@@ -130,6 +137,9 @@ struct ExploreView: View {
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onMapCameraChange(frequency: .continuous) { _ in
+            hideMapChromeWhileMoving()
+        }
         .onMapCameraChange(frequency: .onEnd) { context in
             let region = context.region
             visibleBox = AreaBox(
@@ -141,12 +151,71 @@ struct ExploreView: View {
             if Date() >= ignoreCameraUntil {
                 pendingArea = true
             }
+            revealMapChromeWhenSettled()
         }
         .onChange(of: selectedID) { _, id in
-            if id != nil { detent = .fraction(0.22) }
+            if id != nil { detent = .medium }
         }
         .sensoryFeedback(.selection, trigger: selectedID)
-        .ignoresSafeArea(edges: .bottom)
+        .ignoresSafeArea(edges: [.top, .bottom])
+    }
+
+    private var exploreTopBar: some View {
+        HStack(spacing: 10) {
+            Button {
+                showCities = true
+            } label: {
+                Text(model.city.areaTitle)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .overlay {
+                        Capsule()
+                            .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Switch city, \(model.city.areaTitle)")
+            Spacer(minLength: 8)
+            Button("Near me") { model.location.request() }
+                .font(.headline)
+                .foregroundStyle(Brand.coral)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay {
+                    Capsule()
+                        .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+                }
+                .accessibilityLabel("Near me")
+        }
+        .padding(.horizontal, 16)
+        .shadow(color: .black.opacity(0.08), radius: 10, y: 2)
+        .opacity(mapMoving ? 0 : 1)
+        .offset(y: mapMoving ? -8 : 0)
+        .allowsHitTesting(!mapMoving)
+        .accessibilityHidden(mapMoving)
+    }
+
+    private func hideMapChromeWhileMoving() {
+        mapSettleTask?.cancel()
+        guard !mapMoving else { return }
+        withAnimation(.easeOut(duration: 0.18)) {
+            mapMoving = true
+        }
+    }
+
+    private func revealMapChromeWhenSettled() {
+        mapSettleTask?.cancel()
+        mapSettleTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                mapMoving = false
+            }
+        }
     }
 
     private var clustered: [MapCluster] {
@@ -171,32 +240,14 @@ struct ExploreView: View {
 
     private var sheet: some View {
         VStack(spacing: 0) {
-            if let selectedID, let place = model.place(id: selectedID) {
-                pinPreview(place)
-            }
-            HStack {
-                Text("\(filtered.count) places")
-                    .font(Brand.display(22, italic: true))
-                Spacer()
-                Button("Filters") { showFilters = true }
-            }
-            .padding(.horizontal, Brand.pagePad)
-            .padding(.top, 8)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    chip("Open now", on: openNow) { openNow.toggle() }
-                    ForEach(ExploreSort.allCases, id: \.self) { option in
-                        chip(option.label, on: sort == option) { sort = option }
-                    }
-                }
-                .padding(.horizontal, Brand.pagePad)
-            }
-            .padding(.vertical, 8)
-            TextField("Search \(model.city.areaPhrase)", text: $query)
-                .textFieldStyle(.roundedBorder)
-                .padding(.horizontal, Brand.pagePad)
+            sheetControls
             List {
-                ForEach(filtered) { place in
+                if let selectedID, let place = model.place(id: selectedID) {
+                    pinPreview(place)
+                        .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
+                        .listRowSeparator(.hidden)
+                }
+                ForEach(filtered.filter { $0.id != selectedID }) { place in
                     Button {
                         selectedID = place.id
                         path.append(place.id)
@@ -208,12 +259,188 @@ struct ExploreView: View {
                         )
                     }
                     .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 4, leading: Brand.pagePad, bottom: 4, trailing: Brand.pagePad))
+                    .listRowInsets(EdgeInsets(top: 6, leading: Brand.pagePad, bottom: 6, trailing: Brand.pagePad))
                 }
             }
             .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .clipped()
+            .onScrollGeometryChange(for: ListScrollSample.self) { geometry in
+                ListScrollSample(
+                    offset: geometry.contentOffset.y,
+                    canScroll: geometry.contentSize.height > geometry.containerSize.height + 80
+                )
+            } action: { _, sample in
+                listCanScroll = sample.canScroll
+                updateSearchVisibility(offset: sample.offset)
+            }
         }
+        .padding(.top, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .clipped()
         .sheet(isPresented: $showFilters) { filterSheet }
+        .sheet(isPresented: $showCities) { CitySwitcher() }
+        .onChange(of: query) { _, _ in
+            if searchHasActiveQuery { revealSearch() }
+        }
+        .onChange(of: searchFocused) { _, focused in
+            if focused { revealSearch() }
+        }
+    }
+
+    private var sheetControls: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
+                Text("\(filtered.count) places")
+                    .font(Brand.display(22, italic: true))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                filtersButton
+            }
+            .padding(.horizontal, Brand.pagePad)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    chip("Open now", on: openNow) { openNow.toggle() }
+                    ForEach(ExploreSort.allCases, id: \.self) { option in
+                        chip(option.label, on: sort == option) { sort = option }
+                    }
+                }
+                .padding(.horizontal, Brand.pagePad)
+            }
+            if searchVisible {
+                glassSearchBar
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .padding(.bottom, 14)
+        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: searchVisible)
+    }
+
+    private var filtersButton: some View {
+        Button {
+            showFilters = true
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.subheadline.weight(.semibold))
+                Text("Filters")
+                    .font(.subheadline.weight(.semibold))
+                if activeFilterCount > 0 {
+                    Text("\(activeFilterCount)")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Brand.cream)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Brand.navy, in: Capsule())
+                }
+            }
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay {
+                Capsule()
+                    .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(activeFilterCount > 0 ? "Filters, \(activeFilterCount) active" : "Filters")
+    }
+
+    private var activeFilterCount: Int {
+        var count = 0
+        if openNow { count += 1 }
+        if cuisine != nil { count += 1 }
+        if placeType != nil { count += 1 }
+        if !prices.isEmpty || unknownPrice { count += 1 }
+        return count
+    }
+
+    private var glassSearchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.secondary)
+            TextField("Search \(model.city.areaPhrase)", text: $query)
+                .focused($searchFocused)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay {
+            Capsule()
+                .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
+        }
+        .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
+        .padding(.horizontal, Brand.pagePad)
+    }
+
+    private var searchHasActiveQuery: Bool {
+        !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func revealSearch() {
+        setSearchVisible(true)
+    }
+
+    private func setSearchVisible(_ visible: Bool) {
+        guard searchVisible != visible else { return }
+        ignoreSearchScrollUntil = Date().addingTimeInterval(0.45)
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+            searchVisible = visible
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
+            settleSearchVisibility()
+        }
+    }
+
+    private func settleSearchVisibility() {
+        if searchFocused || searchHasActiveQuery || !listCanScroll {
+            revealSearch()
+            return
+        }
+        if lastScrollOffset <= 12 {
+            revealSearch()
+        }
+    }
+
+    private func updateSearchVisibility(offset: CGFloat) {
+        let previous = lastScrollOffset
+        lastScrollOffset = offset
+        if searchFocused || searchHasActiveQuery || !listCanScroll {
+            revealSearch()
+            return
+        }
+        let hidingClamp = Date() < ignoreSearchScrollUntil && !searchVisible
+        if offset <= 12 {
+            if hidingClamp { return }
+            revealSearch()
+            return
+        }
+        let delta = offset - previous
+        if hidingClamp && delta < 0 && delta > -80 {
+            return
+        }
+        if delta > 8 {
+            setSearchVisible(false)
+        } else if delta < -8 {
+            revealSearch()
+        }
     }
 
     private func pinPreview(_ place: SlimPlace) -> some View {
@@ -223,7 +450,6 @@ struct ExploreView: View {
             PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, Brand.pagePad)
         .matchedTransitionSource(id: place.id, in: zoom)
     }
 
@@ -331,4 +557,9 @@ private struct MapCluster: Identifiable {
     }
 
     var title: String { "\(places.count) places" }
+}
+
+private struct ListScrollSample: Equatable {
+    var offset: CGFloat
+    var canScroll: Bool
 }

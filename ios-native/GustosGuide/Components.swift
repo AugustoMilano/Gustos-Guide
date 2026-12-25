@@ -67,18 +67,23 @@ struct PlaceRow: View {
                 Text(meta)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 if !place.oneLiner.isEmpty {
                     Text(place.oneLiner)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 YelpLine(rating: place.publicRating)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .layoutPriority(1)
             Spacer(minLength: 8)
             ScoreBadge(score: score, compact: true)
         }
         .padding(.vertical, 10)
+        .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -89,7 +94,15 @@ struct PlaceRow: View {
                 guard let value, !value.isEmpty else { return nil }
                 return value
             }
+            .map(Self.atomicMetaToken)
             .joined(separator: " · ")
+    }
+
+    private static func atomicMetaToken(_ token: String) -> String {
+        token
+            .replacingOccurrences(of: " ", with: "\u{00A0}")
+            .map(String.init)
+            .joined(separator: "\u{2060}")
     }
 }
 
