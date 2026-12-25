@@ -1,0 +1,2456 @@
+{
+  "updatedAt": "2026-10-22",
+  "places": [
+    {
+      "id": "allantico-vinaio",
+      "city": "santamonica",
+      "name": "All'Antico Vinaio",
+      "neighborhood": "Venice",
+      "address": "1121 Abbot Kinney Blvd, Venice, CA 90291",
+      "lat": 33.9917674,
+      "lng": -118.469562,
+      "cuisine": [
+        "Sandwiches"
+      ],
+      "placeType": "deli",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 630,
+          "end": 1200
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9917674,-118.469562&q=All%27Antico%20Vinaio",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17213954995878959249",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "17213954995878959249",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sandwiches at All'Antico Vinaio",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 310-3747",
+      "website": "https://www.allanticovinaiousa.com/location/venice-ca/",
+      "price": 2
+    },
+    {
+      "id": "venice-flake",
+      "city": "santamonica",
+      "name": "Venice Flake",
+      "neighborhood": "Venice",
+      "address": "513 Rose Ave, Los Angeles, CA 90291",
+      "lat": 33.9983617,
+      "lng": -118.4737706,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Breakfast burritos and croissant sandwiches on Rose Ave.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 900
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9983617,-118.4737706&q=Venice%20Flake",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=8571130373043536585",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "8571130373043536585",
+      "hoursLabel": "",
+      "blurb": "Get the bacon burrito with eggs, American cheese and the house tomatillo salsa, or the Super-Crojo on a croissant. It closes at 3.",
+      "orderThis": [
+        {
+          "dish": "Bacon Burrito",
+          "note": "Eggs, American cheese, tomatillo salsa."
+        },
+        {
+          "dish": "Super-Crojo",
+          "note": "Bacon, smoked gouda, egg, croissant."
+        }
+      ],
+      "ids": {
+        "yelp": "aJcW2gFFYYP8H1kNvUeoRQ"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at Venice Flake",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (310) 396-2333",
+      "website": "http://www.veniceflake.com/",
+      "publicRating": {
+        "value": 4.4,
+        "count": 1357,
+        "source": "Yelp"
+      },
+      "yelpSlug": "aJcW2gFFYYP8H1kNvUeoRQ"
+    },
+    {
+      "id": "fat-sals",
+      "city": "santamonica",
+      "name": "Fat Sal's",
+      "neighborhood": "Marina del Rey",
+      "address": "37 Washington Blvd, Marina del Rey, CA 90292",
+      "lat": 33.9797445,
+      "lng": -118.4659285,
+      "cuisine": [
+        "Sandwiches"
+      ],
+      "placeType": "deli",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 180
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1440
+        },
+        {
+          "days": [
+            1,
+            2,
+            3
+          ],
+          "start": 0,
+          "end": 120
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9797445,-118.4659285&q=Fat%20Sal%27s",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11873328266790391154",
+      "guideSlugs": [],
+      "muid": "11873328266790391154",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "GTKI-aelJ-hd0ozccT06CA"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sandwiches at Fat Sal's",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (310) 452-3229",
+      "website": "https://www.fatsalsdeli.com/location/venice/",
+      "publicRating": {
+        "value": 4.3,
+        "count": 254,
+        "source": "Yelp"
+      },
+      "yelpSlug": "GTKI-aelJ-hd0ozccT06CA"
+    },
+    {
+      "id": "calabra",
+      "city": "santamonica",
+      "name": "Calabra",
+      "neighborhood": "Santa Monica",
+      "address": "700 Wilshire Blvd, Santa Monica, CA 90401",
+      "lat": 34.021374,
+      "lng": -118.495125,
+      "cuisine": [
+        "Mediterranean"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Calabra sits at 700 Wilshire Blvd. Mediterranean, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 720,
+          "end": 960
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 660,
+          "end": 900
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.021374,-118.495125&q=Calabra",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=18115691757460131767",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "18115691757460131767",
+      "hoursLabel": "",
+      "blurb": "Calabra sits at 700 Wilshire Blvd. Mediterranean, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mediterranean at Calabra",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 390-0737",
+      "website": "https://www.properhotel.com/santa-monica/restaurants-bars/calabra/",
+      "yelpSlug": "calabra-santa-monica",
+      "price": 2
+    },
+    {
+      "id": "1212-santa-monica",
+      "city": "santamonica",
+      "name": "1212 Santa Monica",
+      "neighborhood": "Santa Monica",
+      "address": "1212 Third St Promenade, Santa Monica, CA 90401",
+      "lat": 34.0179154,
+      "lng": -118.4990382,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "New American from 1212 Santa Monica at 1212 Third St Promenade, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0179154,-118.4990382&q=1212%20Santa%20Monica",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12982074060336376439",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "12982074060336376439",
+      "hoursLabel": "",
+      "blurb": "New American from 1212 Santa Monica at 1212 Third St Promenade, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at 1212 Santa Monica",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 576-9996",
+      "website": "http://www.1212santamonica.com",
+      "yelpSlug": "1212-santa-monica-santa-monica-5",
+      "price": 2
+    },
+    {
+      "id": "capo",
+      "city": "santamonica",
+      "name": "Capo",
+      "neighborhood": "Santa Monica",
+      "address": "1810 Ocean Ave, Santa Monica, CA 90401",
+      "lat": 34.0080577,
+      "lng": -118.4911922,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Capo sits at 1810 Ocean Ave. Italian, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1080,
+          "end": 1290
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0080577,-118.4911922&q=Capo",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2508930283999374581",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "2508930283999374581",
+      "hoursLabel": "",
+      "blurb": "Capo sits at 1810 Ocean Ave. Italian, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Capo",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 394-5550",
+      "website": "https://www.caporestaurant.com/",
+      "_n": 1,
+      "price": 4
+    },
+    {
+      "id": "scopa-italian-roots",
+      "city": "santamonica",
+      "name": "Scopa Italian Roots",
+      "neighborhood": "Venice",
+      "address": "2905 Washington Blvd, Venice, CA 90292",
+      "lat": 33.9883355,
+      "lng": -118.4514631,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9883355,-118.4514631&q=Scopa%20Italian%20Roots",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2376689188220182838",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "2376689188220182838",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Scopa Italian Roots",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 821-1100",
+      "website": "https://www.scopaitalianroots.com/",
+      "price": 3,
+      "yelpSlug": "scopa-italian-roots-venice"
+    },
+    {
+      "id": "kazunori",
+      "city": "santamonica",
+      "name": "KazuNori",
+      "neighborhood": "Santa Monica",
+      "address": "120 Broadway, Unit 104, Santa Monica, CA 90401",
+      "lat": 34.0130744,
+      "lng": -118.4958043,
+      "cuisine": [
+        "Sushi"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "KazuNori sits at 120 Broadway. Sushi, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1380
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1410
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0130744,-118.4958043&q=KazuNori",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2968243941286676141",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "2968243941286676141",
+      "hoursLabel": "",
+      "blurb": "KazuNori sits at 120 Broadway. Sushi, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at KazuNori",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 999-4594",
+      "website": "https://www.handrollbar.com/locations/santa-monica/",
+      "yelpSlug": "kazunori-santa-monica-santa-monica-3",
+      "price": 2
+    },
+    {
+      "id": "layla-bagels-coffee",
+      "city": "santamonica",
+      "name": "Layla Bagels & Coffee",
+      "neighborhood": "Santa Monica",
+      "address": "1614 Ocean Park Blvd, Santa Monica, CA 90405",
+      "lat": 34.0115594,
+      "lng": -118.4679505,
+      "cuisine": [
+        "Bagels"
+      ],
+      "placeType": "bakery",
+      "oneLiner": "1614 Ocean Park Blvd — Layla Bagels & Coffee, Bagels, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 870
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0115594,-118.4679505&q=Layla%20Bagels%20%26%20Coffee",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15206899794803451319",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "15206899794803451319",
+      "hoursLabel": "",
+      "blurb": "1614 Ocean Park Blvd — Layla Bagels & Coffee, Bagels, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bagels at Layla Bagels & Coffee",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 268-4921",
+      "website": "http://laylabagels.com",
+      "yelpSlug": "layla-bagels-and-coffee-santa-monica-2",
+      "price": 1
+    },
+    {
+      "id": "heavy-handed",
+      "city": "santamonica",
+      "name": "Heavy Handed",
+      "neighborhood": "Santa Monica",
+      "address": "2912 Main St, Santa Monica, CA 90405",
+      "lat": 33.9991132,
+      "lng": -118.481057,
+      "cuisine": [
+        "Burgers"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Short-rib cheeseburgers and beef-tallow fries on Main Street.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9991132,-118.481057&q=Heavy%20Handed",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16057293261797551039",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "16057293261797551039",
+      "hoursLabel": "",
+      "blurb": "Order a double: ground short rib, American cheese, caramelized onions, house pickles and heavy sauce. The fries are cooked in beef tallow.",
+      "orderThis": [
+        {
+          "dish": "Double",
+          "note": "Short rib, onions, pickles, heavy sauce."
+        },
+        {
+          "dish": "Heavy Fries",
+          "note": "Tallow fries, cheese, onions, sauce."
+        }
+      ],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Burgers at Heavy Handed",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (818) 299-0326",
+      "website": "https://heavyhanded.la",
+      "yelpSlug": "heavy-handed-santa-monica",
+      "price": 1
+    },
+    {
+      "id": "the-whaler",
+      "city": "santamonica",
+      "name": "The Whaler",
+      "neighborhood": "Santa Monica",
+      "address": "101 Broadway, Santa Monica, CA 90401",
+      "lat": 34.0130221,
+      "lng": -118.4964113,
+      "cuisine": [
+        "Cocktails"
+      ],
+      "placeType": "bar",
+      "oneLiner": "The Whaler, 101 Broadway. Cocktails in Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 0,
+          "end": 120
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 540,
+          "end": 1440
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0130221,-118.4964113&q=The%20Whaler",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15533695508123948788",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "15533695508123948788",
+      "hoursLabel": "",
+      "blurb": "The Whaler, 101 Broadway. Cocktails in Santa Monica.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "4lPT5trY1EpyK6wV4woNeQ"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cocktails at The Whaler",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (424) 330-0166",
+      "website": "https://whalerbarandgrill.com/santa-monica-location/",
+      "publicRating": {
+        "value": 4.1,
+        "count": 421,
+        "source": "Yelp"
+      },
+      "yelpSlug": "4lPT5trY1EpyK6wV4woNeQ"
+    },
+    {
+      "id": "uovo-pasta",
+      "city": "santamonica",
+      "name": "UOVO Pasta",
+      "neighborhood": "Santa Monica",
+      "address": "1320 Second St, Unit A, Santa Monica, CA 90401",
+      "lat": 34.0157497,
+      "lng": -118.4982609,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "1320 Second St — UOVO Pasta, Italian, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0157497,-118.4982609&q=UOVO%20Pasta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1319429278146149472",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "1319429278146149472",
+      "hoursLabel": "",
+      "blurb": "1320 Second St — UOVO Pasta, Italian, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at UOVO Pasta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 425-0064",
+      "website": "https://uovo.la/locationsx3/location-santa-monica/",
+      "price": 2
+    },
+    {
+      "id": "gjelina",
+      "city": "santamonica",
+      "name": "Gjelina",
+      "neighborhood": "Venice",
+      "address": "1429 Abbot Kinney Blvd, Venice, CA 90291",
+      "lat": 33.9905153,
+      "lng": -118.4649673,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Gjelina sits at 1429 Abbot Kinney Blvd. New American, Venice.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 540,
+          "end": 630
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 690,
+          "end": 990
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1350
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 540,
+          "end": 990
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9905153,-118.4649673&q=Gjelina",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14908294122256484544",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "14908294122256484544",
+      "hoursLabel": "",
+      "blurb": "Gjelina sits at 1429 Abbot Kinney Blvd. New American, Venice.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Gjelina",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 450-1429",
+      "website": "https://gjelina.getbento.com",
+      "_n": 1,
+      "yelpSlug": "gjelina-venice-2",
+      "price": 3
+    },
+    {
+      "id": "piccolo-santa-monica",
+      "city": "santamonica",
+      "name": "Piccolo Santa Monica",
+      "neighborhood": "Santa Monica",
+      "address": "2127 Lincoln Blvd, Santa Monica, CA 90405",
+      "lat": 34.0103934,
+      "lng": -118.4803954,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Italian from Piccolo Santa Monica at 2127 Lincoln Blvd, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1050,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1050,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0103934,-118.4803954&q=Piccolo%20Santa%20Monica",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6335182075125816361",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "6335182075125816361",
+      "hoursLabel": "",
+      "blurb": "Italian from Piccolo Santa Monica at 2127 Lincoln Blvd, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Piccolo Santa Monica",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 314-0144",
+      "website": "https://piccolosantamonica.com/",
+      "price": 3,
+      "yelpSlug": "piccolo-santa-monica-santa-monica"
+    },
+    {
+      "id": "dudley-market",
+      "city": "santamonica",
+      "name": "Dudley Market",
+      "neighborhood": "Venice",
+      "address": "9 Dudley Ave, Venice Beach, CA 90291",
+      "lat": 33.9942157,
+      "lng": -118.4796336,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 840,
+          "end": 1380
+        },
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "start": 1020,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9942157,-118.4796336&q=Dudley%20Market",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10746832749576658709",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "10746832749576658709",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Dudley Market",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 392-0825",
+      "website": "http://www.dudleymarketvenice.com",
+      "yelpSlug": "dudley-market-venice-3",
+      "price": 3
+    },
+    {
+      "id": "the-penthouse",
+      "city": "santamonica",
+      "name": "The Penthouse",
+      "neighborhood": "Santa Monica",
+      "address": "1111 Second St, Santa Monica, CA 90403",
+      "lat": 34.0187275,
+      "lng": -118.5011481,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "The Penthouse sits at 1111 Second St. New American, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 420,
+          "end": 1320
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 0,
+          "end": 90
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0187275,-118.5011481&q=The%20Penthouse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3886524653394621657",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "3886524653394621657",
+      "hoursLabel": "",
+      "blurb": "The Penthouse sits at 1111 Second St. New American, Santa Monica.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "zaNJmkhdY2V0NAbXFpTmXA"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at The Penthouse",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 3,
+      "phone": "+1 (310) 393-8080",
+      "website": "https://www.thehuntleyhotel.com/penthouse",
+      "publicRating": {
+        "value": 3.9,
+        "count": 2664,
+        "source": "Yelp"
+      },
+      "yelpSlug": "zaNJmkhdY2V0NAbXFpTmXA"
+    },
+    {
+      "id": "gjusta",
+      "city": "santamonica",
+      "name": "Gjusta",
+      "neighborhood": "Venice",
+      "address": "320 Sunset Ave, Venice, CA 90291",
+      "lat": 33.9952736,
+      "lng": -118.4745515,
+      "cuisine": [
+        "Cafe"
+      ],
+      "placeType": "cafe",
+      "price": 3,
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9952736,-118.4745515&q=Gjusta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9169121213809894396",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "9169121213809894396",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Cafe at Gjusta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 314-0320",
+      "website": "https://www.gjusta.com",
+      "yelpSlug": "gjusta-venice"
+    },
+    {
+      "id": "the-bungalow",
+      "city": "santamonica",
+      "name": "The Bungalow",
+      "neighborhood": "Santa Monica",
+      "address": "101 Wilshire Blvd, Santa Monica, CA 90401",
+      "lat": 34.0175024,
+      "lng": -118.5015285,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 60
+        },
+        {
+          "days": [
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0175024,-118.5015285&q=The%20Bungalow",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14632014226627398732",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "14632014226627398732",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at The Bungalow",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 899-8530",
+      "website": "https://www.thebungalow.com/santa-monica/",
+      "yelpSlug": "the-bungalow-santa-monica-3",
+      "price": 2
+    },
+    {
+      "id": "north-italia",
+      "city": "santamonica",
+      "name": "North Italia",
+      "neighborhood": "Santa Monica",
+      "address": "1442 Second St, Santa Monica, CA 90401",
+      "lat": 34.013923,
+      "lng": -118.496127,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "Santa Monica address for North Italia is 1442 Second St, Italian.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.013923,-118.496127&q=North%20Italia",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2315516791357289920",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "2315516791357289920",
+      "hoursLabel": "",
+      "blurb": "Santa Monica address for North Italia is 1442 Second St, Italian.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at North Italia",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 382-2460",
+      "website": "https://www.northitalia.com/locations/santa-monica-ca/",
+      "yelpSlug": "north-italia-santa-monica-3"
+    },
+    {
+      "id": "si-mon",
+      "city": "santamonica",
+      "name": "Si! Mon",
+      "neighborhood": "Venice",
+      "address": "60 N Venice Blvd, Venice, CA 90291",
+      "lat": 33.9847541,
+      "lng": -118.4703039,
+      "cuisine": [
+        "American"
+      ],
+      "placeType": "restaurant",
+      "price": 3,
+      "oneLiner": "American from Si! Mon at 60 N Venice Blvd, Venice.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 660,
+          "end": 840
+        },
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9847541,-118.4703039&q=Si%21%20Mon",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14782605455533268768",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "14782605455533268768",
+      "hoursLabel": "",
+      "blurb": "American from Si! Mon at 60 N Venice Blvd, Venice.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting American at Si! Mon",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 302-0016",
+      "website": "https://www.si-mon.la",
+      "yelpSlug": "si-mon-los-angeles"
+    },
+    {
+      "id": "rustic-canyon",
+      "city": "santamonica",
+      "name": "Rustic Canyon",
+      "neighborhood": "Santa Monica",
+      "address": "1119 Wilshire Blvd, Santa Monica, CA 90401",
+      "lat": 34.0250942,
+      "lng": -118.4913542,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "Rustic Canyon sits at 1119 Wilshire Blvd. New American, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0250942,-118.4913542&q=Rustic%20Canyon",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3912025984250358736",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "3912025984250358736",
+      "hoursLabel": "",
+      "blurb": "Rustic Canyon sits at 1119 Wilshire Blvd. New American, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Rustic Canyon",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 393-7050",
+      "website": "https://rusticcanyonrestaurant.com",
+      "_n": 1,
+      "yelpSlug": "rustic-canyon-santa-monica"
+    },
+    {
+      "id": "pasjoli",
+      "city": "santamonica",
+      "name": "Pasjoli",
+      "neighborhood": "Santa Monica",
+      "address": "2732 Main St, Santa Monica, CA 90405",
+      "lat": 34.0002265,
+      "lng": -118.4820503,
+      "cuisine": [
+        "French"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1035,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1035,
+          "end": 1335
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0002265,-118.4820503&q=Pasjoli",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6199525490235425231",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "6199525490235425231",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting French at Pasjoli",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 330-0020",
+      "website": "https://www.pasjoli.com",
+      "yelpSlug": "pasjoli-santa-monica",
+      "price": 4
+    },
+    {
+      "id": "colapasta",
+      "city": "santamonica",
+      "name": "Colapasta",
+      "neighborhood": "Santa Monica",
+      "address": "1241 Fifth St, Santa Monica, CA 90401",
+      "lat": 34.0190497,
+      "lng": -118.4961613,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "1241 Fifth St — Colapasta, Italian, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1245
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0190497,-118.4961613&q=Colapasta",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5871833613612873604",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "5871833613612873604",
+      "hoursLabel": "",
+      "blurb": "1241 Fifth St — Colapasta, Italian, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Colapasta",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 310-8336",
+      "website": "https://www.colapasta.com",
+      "yelpSlug": "colapasta-restaurant-santa-monica-2",
+      "price": 2
+    },
+    {
+      "id": "bay-cities-italian-deli-bakery",
+      "city": "santamonica",
+      "name": "Bay Cities Italian Deli & Bakery",
+      "neighborhood": "Santa Monica",
+      "address": "1517 Lincoln Blvd, Santa Monica, CA 90401",
+      "lat": 34.0179071,
+      "lng": -118.4892145,
+      "cuisine": [
+        "Deli"
+      ],
+      "placeType": "deli",
+      "oneLiner": "Deli from Bay Cities Italian Deli & Bakery at 1517 Lincoln Blvd, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 540,
+          "end": 1080
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0179071,-118.4892145&q=Bay%20Cities%20Italian%20Deli%20%26%20Bakery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9916349203473467968",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "9916349203473467968",
+      "hoursLabel": "",
+      "blurb": "Deli from Bay Cities Italian Deli & Bakery at 1517 Lincoln Blvd, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Deli at Bay Cities Italian Deli & Bakery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 395-8279",
+      "website": "https://www.baycitiesitaliandeli.com",
+      "price": 1
+    },
+    {
+      "id": "meat-on-ocean",
+      "city": "santamonica",
+      "name": "Meat On Ocean",
+      "neighborhood": "Santa Monica",
+      "address": "1501 Ocean Ave, Santa Monica, CA 90401",
+      "lat": 34.0127825,
+      "lng": -118.4961158,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Meat On Ocean sits at 1501 Ocean Ave. Steak, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0127825,-118.4961158&q=Meat%20On%20Ocean",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5476325175131856207",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "5476325175131856207",
+      "hoursLabel": "",
+      "blurb": "Meat On Ocean sits at 1501 Ocean Ave. Steak, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at Meat On Ocean",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 773-3366",
+      "website": "http://www.meatonocean.com",
+      "_n": 1,
+      "price": 3,
+      "yelpSlug": "meat-on-ocean-santa-monica-3"
+    },
+    {
+      "id": "cava",
+      "city": "santamonica",
+      "name": "CAVA",
+      "neighborhood": "Santa Monica",
+      "address": "1318 Second St, Ste A, Santa Monica, CA 90401",
+      "lat": 34.0156683,
+      "lng": -118.4982347,
+      "cuisine": [
+        "Mediterranean"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 630,
+          "end": 1350
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0156683,-118.4982347&q=CAVA",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13168474895187276338",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "13168474895187276338",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "Vo-g-UzfeHG5aS4sZyF3rw"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Mediterranean at CAVA",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (213) 228-3387",
+      "website": "https://cava.com/locations/santa-monica-ca",
+      "publicRating": {
+        "value": 4.1,
+        "count": 622,
+        "source": "Yelp"
+      },
+      "yelpSlug": "Vo-g-UzfeHG5aS4sZyF3rw"
+    },
+    {
+      "id": "blue-plate-taco",
+      "city": "santamonica",
+      "name": "Blue Plate Taco",
+      "neighborhood": "Santa Monica",
+      "address": "1515 Ocean Ave, Santa Monica, CA 90401",
+      "lat": 34.0125982,
+      "lng": -118.4959227,
+      "cuisine": [
+        "Tacos"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Blue Plate Taco sits at 1515 Ocean Ave. Tacos, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 690,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0125982,-118.4959227&q=Blue%20Plate%20Taco",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7662694107813530179",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "7662694107813530179",
+      "hoursLabel": "",
+      "blurb": "Blue Plate Taco sits at 1515 Ocean Ave. Tacos, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "/photos/blue-plate-taco.jpg",
+          "alt": "Blue Plate Taco in Santa Monica",
+          "credit": "Freedompics",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Blue_Plate_Taco_Restaurant_%26_Bar_on_Ocean_in_Santa_Monica.jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      ],
+      "phone": "+1 (310) 458-2985",
+      "website": "https://www.blueplatetaco.com",
+      "_n": 1,
+      "yelpSlug": "blue-plate-taco-santa-monica",
+      "price": 2
+    },
+    {
+      "id": "melisse",
+      "city": "santamonica",
+      "name": "Mélisse",
+      "neighborhood": "Santa Monica",
+      "address": "1104 Wilshire Blvd, Santa Monica, CA 90401",
+      "lat": 34.0245296,
+      "lng": -118.4913692,
+      "cuisine": [
+        "Californian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Mélisse sits at 1104 Wilshire Blvd. Californian, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1050,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0245296,-118.4913692&q=M%C3%A9lisse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7239587844585916040",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "7239587844585916040",
+      "hoursLabel": "",
+      "blurb": "Mélisse sits at 1104 Wilshire Blvd. Californian, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Californian at Mélisse",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 395-0881",
+      "website": "https://www.citrinandmelisse.com/melissemenu",
+      "price": 3
+    },
+    {
+      "id": "felix",
+      "city": "santamonica",
+      "name": "Felix",
+      "neighborhood": "Venice",
+      "address": "1023 Abbot Kinney Blvd, Venice, CA 90291",
+      "lat": 33.9922588,
+      "lng": -118.4719008,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Venice address for Felix is 1023 Abbot Kinney Blvd, Italian.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9922588,-118.4719008&q=Felix",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5158498586116816639",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "5158498586116816639",
+      "hoursLabel": "",
+      "blurb": "Venice address for Felix is 1023 Abbot Kinney Blvd, Italian.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Felix",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 387-8622",
+      "website": "http://www.felixla.com",
+      "yelpSlug": "felix-trattoria-los-angeles-2",
+      "price": 4
+    },
+    {
+      "id": "levain-bakery",
+      "city": "santamonica",
+      "name": "Levain Bakery",
+      "neighborhood": "Venice",
+      "address": "1661 Abbot Kinney Blvd, Venice, CA 90291",
+      "lat": 33.9893464,
+      "lng": -118.4626006,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "oneLiner": "Six-ounce chocolate chip walnut cookies on Abbot Kinney.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9893464,-118.4626006&q=Levain%20Bakery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=17622490193033595065",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "17622490193033595065",
+      "hoursLabel": "",
+      "blurb": "Order the chocolate chip walnut, the six-ounce cookie that made the New York bakery famous. This Abbot Kinney shop opened in April 2025.",
+      "orderThis": [
+        {
+          "dish": "Chocolate Chip Walnut",
+          "note": "The original six-ounce cookie."
+        },
+        {
+          "dish": "Dark Chocolate Peanut Butter Chip",
+          "note": "A house signature."
+        }
+      ],
+      "ids": {
+        "yelp": "VA24h4dewR5qWMXAZKm0Pg"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Levain Bakery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 699-1897",
+      "website": "https://levainbakery.com/pages/venice-ca",
+      "publicRating": {
+        "value": 4.2,
+        "count": 156,
+        "source": "Yelp"
+      },
+      "yelpSlug": "VA24h4dewR5qWMXAZKm0Pg",
+      "price": 1
+    },
+    {
+      "id": "barrique",
+      "city": "santamonica",
+      "name": "Barrique",
+      "neighborhood": "Venice",
+      "address": "796 Main St, Los Angeles, CA 90066",
+      "lat": 33.9931439,
+      "lng": -118.474685,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 1020,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1050,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1050,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9931439,-118.474685&q=Barrique",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=256088094907533205",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "256088094907533205",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Barrique",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 399-9010",
+      "website": "https://www.barriquevenice.com/",
+      "price": 3,
+      "yelpSlug": "barrique-venice"
+    },
+    {
+      "id": "eggslut-2",
+      "city": "santamonica",
+      "name": "Eggslut",
+      "neighborhood": "Venice",
+      "address": "1611 Pacific Ave, Los Angeles, CA 90291",
+      "lat": 33.9873753,
+      "lng": -118.4722528,
+      "cuisine": [
+        "Brunch"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Eggslut sits at 1611 Pacific Ave. Brunch, Venice.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 840
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=33.9873753,-118.4722528&q=Eggslut",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13626784071531442972",
+      "guideSlugs": [
+        "venice"
+      ],
+      "muid": "13626784071531442972",
+      "hoursLabel": "",
+      "blurb": "Eggslut sits at 1611 Pacific Ave. Brunch, Venice.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "KMANa6sd6x5UemmnaPeOZA"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Brunch at Eggslut",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (424) 387-8183",
+      "website": "http://www.eggslut.com",
+      "publicRating": {
+        "value": 4.1,
+        "count": 1094,
+        "source": "Yelp"
+      },
+      "yelpSlug": "KMANa6sd6x5UemmnaPeOZA"
+    },
+    {
+      "id": "water-grill",
+      "city": "santamonica",
+      "name": "Water Grill",
+      "neighborhood": "Santa Monica",
+      "address": "1401 Ocean Ave, Santa Monica, CA 90401",
+      "lat": 34.0141276,
+      "lng": -118.4975025,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "1401 Ocean Ave — Water Grill, Seafood, Santa Monica.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0141276,-118.4975025&q=Water%20Grill",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=13839146432849478806",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "13839146432849478806",
+      "hoursLabel": "",
+      "blurb": "1401 Ocean Ave — Water Grill, Seafood, Santa Monica.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Water Grill",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 394-5669",
+      "website": "https://www.watergrill.com/",
+      "price": 3,
+      "yelpSlug": "water-grill-santa-monica-santa-monica"
+    },
+    {
+      "id": "elephante",
+      "city": "santamonica",
+      "name": "Élephante",
+      "neighborhood": "Santa Monica",
+      "address": "1332 2nd Street, Santa Monica, CA 90401",
+      "lat": 34.0153374,
+      "lng": -118.4979011,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "price": 2,
+      "oneLiner": "Coastal Italian pizzas and pasta on a Santa Monica rooftop.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            5,
+            6
+          ],
+          "start": 540,
+          "end": 1440
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 600,
+          "end": 1440
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 0,
+          "end": 60
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0153374,-118.4979011&q=%C3%89lephante",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=18377350448936773189",
+      "guideSlugs": [
+        "santa-monica"
+      ],
+      "muid": "18377350448936773189",
+      "hoursLabel": "",
+      "blurb": "Start with the soppressata pizza, with chili oil and honey, and a handmade pasta like the vodka canestri. It's a rooftop two blocks from the beach.",
+      "orderThis": [
+        {
+          "dish": "Soppressata Pizza",
+          "note": "Cured pork, chili oil, honey."
+        },
+        {
+          "dish": "Vodka Sauce Pasta",
+          "note": "Canestri, Calabrian chili, basil."
+        }
+      ],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Élephante",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 320-2384",
+      "website": "https://www.elephanterestaurants.com/location/elephante-hours/"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "santa-monica",
+      "title": "Santa Monica",
+      "dek": "Heavy Handed at 2912 Main St, and 21 more Santa Monica stops.",
+      "group": "Neighborhoods",
+      "intro": "Heavy Handed is at 2912 Main St. Élephante is at 1332 2nd Street.",
+      "updatedAt": "2026-11-12",
+      "ranked": false,
+      "city": "santamonica",
+      "entries": [
+        {
+          "placeId": "heavy-handed",
+          "pullQuote": "Short-rib cheeseburgers and beef-tallow fries on Main Street.",
+          "blurb": "Order a double: ground short rib, American cheese, caramelized onions, house pickles and heavy sauce. The fries are cooked in beef tallow.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "elephante",
+          "pullQuote": "Coastal Italian pizzas and pasta on a Santa Monica rooftop.",
+          "blurb": "Start with the soppressata pizza, with chili oil and honey, and a handmade pasta like the vodka canestri. It's a rooftop two blocks from the beach.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "blue-plate-taco",
+          "pullQuote": "Blue Plate Taco sits at 1515 Ocean Ave. Tacos, Santa Monica.",
+          "blurb": "Blue Plate Taco sits at 1515 Ocean Ave. Tacos, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "calabra",
+          "pullQuote": "Calabra sits at 700 Wilshire Blvd. Mediterranean, Santa Monica.",
+          "blurb": "Calabra sits at 700 Wilshire Blvd. Mediterranean, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "1212-santa-monica",
+          "pullQuote": "New American from 1212 Santa Monica at 1212 Third St Promenade, Santa Monica.",
+          "blurb": "New American from 1212 Santa Monica at 1212 Third St Promenade, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "capo",
+          "pullQuote": "Capo sits at 1810 Ocean Ave. Italian, Santa Monica.",
+          "blurb": "Capo sits at 1810 Ocean Ave. Italian, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "kazunori",
+          "pullQuote": "KazuNori sits at 120 Broadway. Sushi, Santa Monica.",
+          "blurb": "KazuNori sits at 120 Broadway. Sushi, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "layla-bagels-coffee",
+          "pullQuote": "1614 Ocean Park Blvd — Layla Bagels & Coffee, Bagels, Santa Monica.",
+          "blurb": "1614 Ocean Park Blvd — Layla Bagels & Coffee, Bagels, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-whaler",
+          "pullQuote": "The Whaler, 101 Broadway. Cocktails in Santa Monica.",
+          "blurb": "The Whaler, 101 Broadway. Cocktails in Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "uovo-pasta",
+          "pullQuote": "1320 Second St — UOVO Pasta, Italian, Santa Monica.",
+          "blurb": "1320 Second St — UOVO Pasta, Italian, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "piccolo-santa-monica",
+          "pullQuote": "Italian from Piccolo Santa Monica at 2127 Lincoln Blvd, Santa Monica.",
+          "blurb": "Italian from Piccolo Santa Monica at 2127 Lincoln Blvd, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-penthouse",
+          "pullQuote": "The Penthouse sits at 1111 Second St. New American, Santa Monica.",
+          "blurb": "The Penthouse sits at 1111 Second St. New American, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-bungalow",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "north-italia",
+          "pullQuote": "Santa Monica address for North Italia is 1442 Second St, Italian.",
+          "blurb": "Santa Monica address for North Italia is 1442 Second St, Italian.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "rustic-canyon",
+          "pullQuote": "Rustic Canyon sits at 1119 Wilshire Blvd. New American, Santa Monica.",
+          "blurb": "Rustic Canyon sits at 1119 Wilshire Blvd. New American, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "pasjoli",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "colapasta",
+          "pullQuote": "1241 Fifth St — Colapasta, Italian, Santa Monica.",
+          "blurb": "1241 Fifth St — Colapasta, Italian, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "bay-cities-italian-deli-bakery",
+          "pullQuote": "Deli from Bay Cities Italian Deli & Bakery at 1517 Lincoln Blvd, Santa Monica.",
+          "blurb": "Deli from Bay Cities Italian Deli & Bakery at 1517 Lincoln Blvd, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "meat-on-ocean",
+          "pullQuote": "Meat On Ocean sits at 1501 Ocean Ave. Steak, Santa Monica.",
+          "blurb": "Meat On Ocean sits at 1501 Ocean Ave. Steak, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cava",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "melisse",
+          "pullQuote": "Mélisse sits at 1104 Wilshire Blvd. Californian, Santa Monica.",
+          "blurb": "Mélisse sits at 1104 Wilshire Blvd. Californian, Santa Monica.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "water-grill",
+          "pullQuote": "1401 Ocean Ave — Water Grill, Seafood, Santa Monica.",
+          "blurb": "1401 Ocean Ave — Water Grill, Seafood, Santa Monica.",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    },
+    {
+      "slug": "venice",
+      "title": "Venice",
+      "dek": "All'Antico Vinaio at 1121 Abbot Kinney Blvd, and 10 more Venice stops.",
+      "group": "Neighborhoods",
+      "intro": "All'Antico Vinaio is at 1121 Abbot Kinney Blvd. Venice Flake is at 513 Rose Ave.",
+      "updatedAt": "2026-10-20",
+      "ranked": false,
+      "city": "santamonica",
+      "entries": [
+        {
+          "placeId": "venice-flake",
+          "pullQuote": "Breakfast burritos and croissant sandwiches on Rose Ave.",
+          "blurb": "Get the bacon burrito with eggs, American cheese and the house tomatillo salsa, or the Super-Crojo on a croissant. It closes at 3.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "levain-bakery",
+          "pullQuote": "Six-ounce chocolate chip walnut cookies on Abbot Kinney.",
+          "blurb": "Order the chocolate chip walnut, the six-ounce cookie that made the New York bakery famous. This Abbot Kinney shop opened in April 2025.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "eggslut-2",
+          "pullQuote": "Eggslut sits at 1611 Pacific Ave. Brunch, Venice.",
+          "blurb": "Eggslut sits at 1611 Pacific Ave. Brunch, Venice.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "allantico-vinaio",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "scopa-italian-roots",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "gjelina",
+          "pullQuote": "Gjelina sits at 1429 Abbot Kinney Blvd. New American, Venice.",
+          "blurb": "Gjelina sits at 1429 Abbot Kinney Blvd. New American, Venice.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "dudley-market",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "gjusta",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "si-mon",
+          "pullQuote": "American from Si! Mon at 60 N Venice Blvd, Venice.",
+          "blurb": "American from Si! Mon at 60 N Venice Blvd, Venice.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "felix",
+          "pullQuote": "Venice address for Felix is 1023 Abbot Kinney Blvd, Italian.",
+          "blurb": "Venice address for Felix is 1023 Abbot Kinney Blvd, Italian.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "barrique",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

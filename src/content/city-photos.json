@@ -34,6 +34,39 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg"
   },
+  "santamonica": {
+    "src": "/photos/city-la.1600.webp",
+    "src720": "/photos/city-la.720.webp",
+    "focal": "51% 37%",
+    "focalMobile": "51% 50%",
+    "alt": "Los Angeles with Mount Baldy",
+    "author": "Alek Leckszas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg"
+  },
+  "beverlyhills": {
+    "src": "/photos/city-la.1600.webp",
+    "src720": "/photos/city-la.720.webp",
+    "focal": "51% 37%",
+    "focalMobile": "51% 50%",
+    "alt": "Los Angeles with Mount Baldy",
+    "author": "Alek Leckszas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg"
+  },
+  "malibu": {
+    "src": "/photos/city-la.1600.webp",
+    "src720": "/photos/city-la.720.webp",
+    "focal": "51% 37%",
+    "focalMobile": "51% 50%",
+    "alt": "Los Angeles with Mount Baldy",
+    "author": "Alek Leckszas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg"
+  },
   "sf": {
     "src": "/photos/city-sf.1600.webp",
     "src720": "/photos/city-sf.720.webp",
@@ -171,6 +204,17 @@
     "focal": "42% 1%",
     "focalMobile": "39% 50%",
     "cutout": "/photos/city-boston-cutout.webp",
+    "alt": "Boston skyline at sunset across the harbor",
+    "author": "Marco Nürnberger from Nuremberg, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boston_sunset_skyline_(14075965417).jpg"
+  },
+  "cambridge": {
+    "src": "/photos/city-boston.1600.webp",
+    "src720": "/photos/city-boston.720.webp",
+    "focal": "42% 1%",
+    "focalMobile": "39% 50%",
     "alt": "Boston skyline at sunset across the harbor",
     "author": "Marco Nürnberger from Nuremberg, Germany",
     "license": "CC BY 2.0",

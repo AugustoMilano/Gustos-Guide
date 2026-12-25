@@ -5,7 +5,7 @@
     {
       "id": "levain-bakery",
       "name": "Levain Bakery",
-      "city": "la",
+      "city": "santamonica",
       "price": 1,
       "source": "Google per-person",
       "url": "https://maps.google.com/?cid=8674484326901459512",
@@ -14,7 +14,7 @@
     {
       "id": "uovo-pasta",
       "name": "UOVO Pasta",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google per-person",
       "url": "https://maps.google.com/?cid=1506560181118964370",
@@ -32,7 +32,7 @@
     {
       "id": "the-terrace",
       "name": "The Terrace",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 2,
       "source": "restaurant menu",
       "url": "https://dxp.maybourne.com/globalassets/our-hotels/maybourne-beverly-hills/restaurants--bars/the-terrace/menus/the-terrace-pre-fixe-lunch-menu-29.12.25.pdf",

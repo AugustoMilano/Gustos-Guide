@@ -24,6 +24,9 @@ const AREA_NAME = {
   seattle: 'Seattle',
   eastside: 'Eastside',
   la: 'Los Angeles',
+  santamonica: 'Santa Monica & Venice',
+  beverlyhills: 'Beverly Hills',
+  malibu: 'Malibu',
   sf: 'San Francisco',
   eastbay: 'East Bay',
   peninsula: 'Peninsula',
@@ -36,6 +39,7 @@ const AREA_NAME = {
   chicago: 'Chicago',
   nashville: 'Nashville',
   boston: 'Boston',
+  cambridge: 'Cambridge',
   pullman: 'Pullman, WA',
   moscow: 'Moscow, ID',
 }
@@ -44,6 +48,9 @@ const GUIDE_FILE = {
   seattle: 'src/content/guides.json',
   eastside: 'src/content/eastside.json',
   la: 'src/content/la.json',
+  santamonica: 'src/content/santamonica.json',
+  beverlyhills: 'src/content/beverlyhills.json',
+  malibu: 'src/content/malibu.json',
   sf: 'src/content/sf.json',
   eastbay: 'src/content/sf.json',
   peninsula: 'src/content/sf.json',
@@ -56,6 +63,7 @@ const GUIDE_FILE = {
   chicago: 'src/content/chicago.json',
   nashville: 'src/content/nashville.json',
   boston: 'src/content/boston.json',
+  cambridge: 'src/content/cambridge.json',
   pullman: 'src/content/palouse.json',
   moscow: 'src/content/palouse.json',
 }
@@ -66,6 +74,9 @@ const CATALOG_FILE = {
   seattle: 'src/content/index.json',
   eastside: 'src/content/eastside.json',
   la: 'src/content/la.json',
+  santamonica: 'src/content/santamonica.json',
+  beverlyhills: 'src/content/beverlyhills.json',
+  malibu: 'src/content/malibu.json',
   sf: 'src/content/sf.json',
   eastbay: 'src/content/sf.json',
   peninsula: 'src/content/sf.json',
@@ -78,6 +89,7 @@ const CATALOG_FILE = {
   chicago: 'src/content/chicago.json',
   nashville: 'src/content/nashville.json',
   boston: 'src/content/boston.json',
+  cambridge: 'src/content/cambridge.json',
   pullman: 'src/content/palouse.json',
   moscow: 'src/content/palouse.json',
 }
@@ -279,11 +291,11 @@ function cityShell(city, name, featured) {
 
 const CRITICAL_CSS = `html[data-prerender]{--color-cream:#eee3d6;--color-navy:#141f4d;--color-ink:#181818;--color-coral:#ff5330;--color-card:#fffaf3;--gutter:12px;--card-pad:16px;--icon-md:24px;--hit:44px;--header-pad:max(8px, env(safe-area-inset-top, 0px));--header-offset:5.25rem}
 html[data-prerender='1']{--header-offset:calc(69px + var(--header-pad))}
-html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville'],html[data-prerender][data-pre-region='boston']{--header-offset:calc(79px + var(--header-pad))}
-html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(87px + var(--header-pad))}
-@media (min-width:1024px) and (max-width:1027px){html[data-prerender][data-pre-region='sf']{--header-offset:calc(134px + var(--header-pad))}}
-@media (min-width:640px) and (max-width:1023px){html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(137px + var(--header-pad))}}
-@media (max-width:639px){html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville'],html[data-prerender][data-pre-region='boston']{--header-offset:calc(131px + var(--header-pad))}html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(191px + var(--header-pad))}}
+html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville']{--header-offset:calc(79px + var(--header-pad))}
+html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='boston'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(87px + var(--header-pad))}
+@media (min-width:1024px) and (max-width:1027px){html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='la']{--header-offset:calc(134px + var(--header-pad))}}
+@media (min-width:640px) and (max-width:1023px){html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='boston'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(137px + var(--header-pad))}}
+@media (max-width:639px){html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville']{--header-offset:calc(131px + var(--header-pad))}html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='boston'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(191px + var(--header-pad))}}
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 .skip{position:absolute;left:1rem;top:.5rem;z-index:80;transform:translateY(-150%);background:#ff5330;color:#181818;border:2px solid #181818;padding:.55rem .8rem;font-weight:700}
 .skip:focus{transform:none}
@@ -297,6 +309,9 @@ html[data-prerender='home'] .pre-home{display:block}
 html[data-prerender='home'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-prerender='home'][data-area='eastside'] .pre-home-city[data-city='eastside'],
 html[data-prerender='home'][data-area='la'] .pre-home-city[data-city='la'],
+html[data-prerender='home'][data-area='santamonica'] .pre-home-city[data-city='santamonica'],
+html[data-prerender='home'][data-area='beverlyhills'] .pre-home-city[data-city='beverlyhills'],
+html[data-prerender='home'][data-area='malibu'] .pre-home-city[data-city='malibu'],
 html[data-prerender='home'][data-area='sf'] .pre-home-city[data-city='sf'],
 html[data-prerender='home'][data-area='eastbay'] .pre-home-city[data-city='eastbay'],
 html[data-prerender='home'][data-area='peninsula'] .pre-home-city[data-city='peninsula'],
@@ -309,6 +324,7 @@ html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver
 html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nashville'],
 html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston'],
+html[data-prerender='home'][data-area='cambridge'] .pre-home-city[data-city='cambridge'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow']{display:block}
 html[data-prerender='home'] .hero{position:relative;display:flex;flex-direction:column;min-height:calc(var(--header-offset) + 22rem);overflow:hidden;background:#141f4d;color:#fffaf3;border-bottom-left-radius:32px;border-bottom-right-radius:32px}

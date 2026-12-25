@@ -80,7 +80,7 @@ if (!cocktailPhoto || cocktailPhoto.placeId || cocktailPhoto.placeName) problems
 else if (cocktailPhoto.src !== '/photos/guide-cocktail-bars.400.webp' || cocktailPhoto.src720 !== '/photos/guide-cocktail-bars.720.webp') problems.push(`cocktail-bars cover src is ${cocktailPhoto.src}`)
 else if (cocktailPhoto.alt !== 'Old Fashioned cocktail garnished with a cherry and orange peel') problems.push('cocktail-bars cover alt')
 else if (!shipped.includes('alt="Old Fashioned cocktail garnished with a cherry and orange peel"') || !shipped.includes('/photos/guide-cocktail-bars.400.webp')) problems.push('home shell missing cocktail-bars cover')
-for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
+for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Eastside', la: 'Los Angeles', santamonica: 'Santa Monica & Venice', beverlyhills: 'Beverly Hills', malibu: 'Malibu', sf: 'San Francisco', eastbay: 'East Bay', peninsula: 'Peninsula', northbay: 'North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', cambridge: 'Cambridge', pullman: 'Pullman, WA', moscow: 'Moscow, ID' })) {
   if (!shipped.includes(`data-city="${city}"`)) problems.push(`home shell missing ${city}`)
   if (!topHtml.includes(`>${name}</h1>`)) problems.push(`home shell missing heading ${name}`)
   for (const guide of featured[city] ?? []) {
@@ -90,7 +90,7 @@ for (const [city, name] of Object.entries({ seattle: 'Seattle', eastside: 'Easts
 }
 const cityPhotos = JSON.parse(readFileSync('src/content/city-photos.json', 'utf8'))
 const photoIds = Object.keys(cityPhotos)
-if (photoIds.length !== 17) problems.push(`expected 17 city photos, found ${photoIds.length}`)
+if (photoIds.length !== 21) problems.push(`expected 21 city photos, found ${photoIds.length}`)
 for (const [id, photo] of Object.entries(cityPhotos)) {
   if (!shipped.includes(`data-city="${id}"`)) problems.push(`home shell missing ${id}`)
   if (!shipped.includes(photo.src)) problems.push(`hero missing ${id} photo`)

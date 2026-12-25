@@ -73,6 +73,9 @@ export const CITY_ZONES: Record<string, string> = {
   seattle: 'America/Los_Angeles',
   eastside: 'America/Los_Angeles',
   la: 'America/Los_Angeles',
+  santamonica: 'America/Los_Angeles',
+  beverlyhills: 'America/Los_Angeles',
+  malibu: 'America/Los_Angeles',
   sf: 'America/Los_Angeles',
   eastbay: 'America/Los_Angeles',
   peninsula: 'America/Los_Angeles',
@@ -87,6 +90,7 @@ export const CITY_ZONES: Record<string, string> = {
   chicago: 'America/Chicago',
   nashville: 'America/Chicago',
   boston: 'America/New_York',
+  cambridge: 'America/New_York',
 }
 
 export function placeZone(city: string | undefined): string {

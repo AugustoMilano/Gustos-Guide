@@ -27,7 +27,7 @@ test('city picker, Seattle urls, and Los Angeles', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Where are you eating?')
   await tap(page.getByRole('button', { name: /Seattle/ }))
   await expect(page).toHaveURL(/#\/seattle$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Seattle')
+  await expect(page.getByRole('heading', { name: 'Seattle', exact: true })).toBeVisible()
   await expect(page.locator('.city-switch')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Browse all guides' })).toBeVisible()
   await expect(page.locator('.region-back')).toContainText('Seattle')
@@ -45,7 +45,7 @@ test('city picker, Seattle urls, and Los Angeles', async ({ page }) => {
   await expect(seattleHome).toHaveAttribute('aria-current', 'true')
   await tap(seattleHome)
   await expect(page).toHaveURL(/#\/seattle$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Seattle')
+  await expect(page.getByRole('heading', { name: 'Seattle', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Seattle home' })).toHaveAttribute('aria-current', 'page')
 
   await page.goto('/#/seattle/place/canlis')
@@ -80,17 +80,21 @@ test('city picker, Seattle urls, and Los Angeles', async ({ page }) => {
 
   await tap(page.getByRole('button', { name: /Los Angeles/ }))
   await expect(page).toHaveURL(/#\/la$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Los Angeles')
+  await expect(page.getByRole('heading', { name: 'Los Angeles', exact: true })).toBeVisible()
   const fit = await page.evaluate(() => {
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
-    const h1 = document.querySelector('#main h1')?.getBoundingClientRect().top ?? 0
+    const h1 = [...document.querySelectorAll('h1.display')].find((node) => (node as HTMLElement).offsetParent)?.getBoundingClientRect().top ?? 0
     return { gap: h1 - header, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }
   })
   expect(fit.overflow, JSON.stringify(fit)).toBeLessThanOrEqual(8)
   expect(fit.gap, JSON.stringify(fit)).toBeGreaterThanOrEqual(0)
-  await expect(page.locator('.city-switch')).toHaveCount(0)
+  await expect(page.locator('.city-switch')).toBeVisible()
   await expect(page.locator('.region-back')).toContainText('Los Angeles')
-  await expect(page.getByRole('link', { name: 'Santa Monica' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'West Hollywood' }).first()).toBeVisible()
+  await tap(page.getByRole('button', { name: 'Santa Monica & Venice' }))
+  await expect(page).toHaveURL(/#\/santamonica$/)
+  await expect(page.getByRole('heading', { name: 'Santa Monica & Venice', exact: true })).toBeVisible()
+  await page.goto('/#/la')
 
   await page.goto('/#/la/search?q=sushi')
   await expect(page.getByRole('heading', { name: 'Search Los Angeles' })).toBeVisible()

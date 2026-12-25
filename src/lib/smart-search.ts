@@ -106,9 +106,9 @@ const CONCEPTS: Concept[] = [
 
 const AREA_WORDS: { phrase: string; city: CityId }[] = [
   { phrase: 'mercer island', city: 'eastside' },
-  { phrase: 'santa monica', city: 'la' },
+  { phrase: 'santa monica', city: 'santamonica' },
   { phrase: 'west hollywood', city: 'la' },
-  { phrase: 'beverly hills', city: 'la' },
+  { phrase: 'beverly hills', city: 'beverlyhills' },
   { phrase: 'beverly grove', city: 'la' },
   { phrase: 'los angeles', city: 'la' },
   { phrase: 'san francisco', city: 'sf' },
@@ -155,8 +155,8 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
   { phrase: 'south end', city: 'boston' },
   { phrase: 'beacon hill', city: 'boston' },
   { phrase: 'seaport', city: 'boston' },
-  { phrase: 'cambridge', city: 'boston' },
-  { phrase: 'somerville', city: 'boston' },
+  { phrase: 'cambridge', city: 'cambridge' },
+  { phrase: 'somerville', city: 'cambridge' },
   { phrase: 'pullman', city: 'pullman' },
   { phrase: 'moscow', city: 'moscow' },
   { phrase: 'la jolla', city: 'sandiego' },
@@ -181,13 +181,13 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
   { phrase: 'tiburon', city: 'northbay' },
   { phrase: 'larkspur', city: 'northbay' },
   { phrase: 'coronado', city: 'sandiego' },
-  { phrase: 'malibu', city: 'la' },
-  { phrase: 'venice', city: 'la' },
+  { phrase: 'malibu', city: 'malibu' },
+  { phrase: 'venice', city: 'santamonica' },
   { phrase: 'hollywood', city: 'la' },
 ]
 
 /** Region names that only pick the scope; they are not neighborhoods to filter on. */
-const SCOPE_ONLY = new Set(['seattle', 'eastside', 'los angeles', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'nashville', 'boston', 'pullman', 'moscow'])
+const SCOPE_ONLY = new Set(['seattle', 'eastside', 'los angeles', 'santa monica', 'beverly hills', 'malibu', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'nashville', 'boston', 'cambridge', 'pullman', 'moscow'])
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'for', 'in', 'on', 'by', 'at', 'of', 'and', 'or', 'with', 'somewhere', 'something', 'spot', 'spots', 'eats', 'eat', 'eating', 'food', 'place', 'places', 'good', 'best', 'great', 'take', 'taking', 'near', 'around', 'me', 'some', 'want', 'get', 'find', 'restaurant', 'restaurants', 'where', 'go', 'nice', 'top'])
 

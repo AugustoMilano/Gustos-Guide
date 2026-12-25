@@ -22,7 +22,7 @@ export type Period = { days: number[]; start: number; end: number }
 export type SlimPlace = {
   id: string
   /** Omitted places are Seattle. Eastside and Los Angeles are marked. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
   name: string
   neighborhood: string
   address: string
@@ -82,7 +82,7 @@ export type Guide = {
   /** Published sequence. The numbered view follows live house scores instead. */
   pinned?: boolean
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
   /** Card and header photo that is not one of the places. No placeId. */
   cover?: { src: string; alt: string }
   entries: GuideEntry[]
@@ -97,7 +97,7 @@ export type GuideSummary = {
   ranked: boolean
   count: number
   /** Omitted guides are Seattle. */
-  city?: 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+  city?: 'seattle' | 'eastside' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
 }
 
 export type GuideVisibility = 'private' | 'friends' | 'public'

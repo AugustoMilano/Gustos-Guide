@@ -888,60 +888,6 @@
       "addedOn": "2026-12-14"
     },
     {
-      "id": "backbar",
-      "city": "boston",
-      "name": "backbar",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "7 Sanborn Ct, Somerville, MA 02143",
-      "lat": 42.379943,
-      "lng": -71.09442,
-      "cuisine": [
-        "Cocktails"
-      ],
-      "placeType": "bar",
-      "price": 2,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            0,
-            3,
-            4,
-            5,
-            6
-          ],
-          "start": 1020,
-          "end": 1395
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.379943,-71.09442&q=backbar",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=14781806309593475029",
-      "guideSlugs": [
-        "bos-cocktails-bars",
-        "bos-cambridge-somerville"
-      ],
-      "muid": "14781806309593475029",
-      "hoursLabel": "SUN,WED,THU,FRI,SAT 17:00-23:15",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Cocktails at backbar",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 249-3522",
-      "website": "https://www.facebook.com/backbarunion/",
-      "addedOn": "2026-12-14"
-    },
-    {
       "id": "taiyaki-nyc-boston",
       "city": "boston",
       "name": "Taiyaki NYC",
@@ -1603,66 +1549,6 @@
       "addedOn": "2026-12-14"
     },
     {
-      "id": "pammys",
-      "city": "boston",
-      "name": "Pammy's",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "928 Massachusetts Ave, Cambridge, MA 02139",
-      "lat": 42.3683921,
-      "lng": -71.1091863,
-      "cuisine": [
-        "New American"
-      ],
-      "placeType": "restaurant",
-      "price": 4,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "start": 1020,
-          "end": 1350
-        },
-        {
-          "days": [
-            5,
-            6
-          ],
-          "start": 1020,
-          "end": 1410
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3683921,-71.1091863&q=Pammy's",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=5132598593199746352",
-      "guideSlugs": [
-        "bos-cambridge-somerville"
-      ],
-      "muid": "5132598593199746352",
-      "hoursLabel": "MON,TUE,WED,THU 17:00-22:30; FRI,SAT 17:00-23:30",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting New American at Pammy's",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 945-1761",
-      "website": "https://pammyscambridge.com",
-      "addedOn": "2026-12-14"
-    },
-    {
       "id": "mooncusser",
       "city": "boston",
       "name": "Mooncusser",
@@ -2168,59 +2054,6 @@
       ],
       "phone": "+1 (617) 338-6333",
       "website": "https://www.wigshopboston.com",
-      "addedOn": "2026-12-14"
-    },
-    {
-      "id": "saigon-babylon",
-      "city": "boston",
-      "name": "Saigon Babylon",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "907 Main St, FL 5",
-      "lat": 42.3635681,
-      "lng": -71.0995004,
-      "cuisine": [
-        "Vietnamese"
-      ],
-      "placeType": "restaurant",
-      "price": 3,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "start": 1020,
-          "end": 1380
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3635681,-71.0995004&q=Saigon%20Babylon",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=11607247518644610988",
-      "guideSlugs": [
-        "bos-cambridge-somerville"
-      ],
-      "muid": "11607247518644610988",
-      "hoursLabel": "TUE,WED,THU,FRI,SAT 17:00-23:00",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Vietnamese at Saigon Babylon",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 945-4509",
-      "website": "https://www.instagram.com/saigon_babylon/",
       "addedOn": "2026-12-14"
     },
     {
@@ -3549,67 +3382,6 @@
       "addedOn": "2026-12-14"
     },
     {
-      "id": "sarma",
-      "city": "boston",
-      "name": "Sarma",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "249 Pearl St, Somerville, MA 02145",
-      "lat": 42.3882193,
-      "lng": -71.0954824,
-      "cuisine": [
-        "Mediterranean"
-      ],
-      "placeType": "restaurant",
-      "price": 3,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4
-          ],
-          "start": 1020,
-          "end": 1320
-        },
-        {
-          "days": [
-            5,
-            6
-          ],
-          "start": 1020,
-          "end": 1380
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3882193,-71.0954824&q=Sarma",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=13365421912107789711",
-      "guideSlugs": [
-        "bos-cambridge-somerville"
-      ],
-      "muid": "13365421912107789711",
-      "hoursLabel": "SUN,MON,TUE,WED,THU 17:00-22:00; FRI,SAT 17:00-23:00",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Mediterranean at Sarma",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 764-4464",
-      "website": "https://www.sarmarestaurant.com",
-      "addedOn": "2026-12-14"
-    },
-    {
       "id": "fox-the-knife",
       "city": "boston",
       "name": "Fox & the Knife",
@@ -4139,67 +3911,6 @@
       ],
       "phone": "+1 (857) 317-4843",
       "website": "http://lukeslobster.com",
-      "addedOn": "2026-12-14"
-    },
-    {
-      "id": "felipes-taqueria",
-      "city": "boston",
-      "name": "Felipe's Taqueria",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "21 Brattle St, Cambridge, MA 02138",
-      "lat": 42.3736289,
-      "lng": -71.1206041,
-      "cuisine": [
-        "Mexican"
-      ],
-      "placeType": "restaurant",
-      "price": 1,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "start": 630,
-          "end": 60
-        },
-        {
-          "days": [
-            4,
-            5,
-            6
-          ],
-          "start": 630,
-          "end": 120
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3736289,-71.1206041&q=Felipe's%20Taqueria",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=16406771155523569385",
-      "guideSlugs": [
-        "bos-cambridge-somerville"
-      ],
-      "muid": "16406771155523569385",
-      "hoursLabel": "SUN,MON,TUE,WED 10:30-01:00; THU,FRI,SAT 10:30-02:00",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Mexican at Felipe's Taqueria",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 354-9944",
-      "website": "https://www.felipesboston.com",
       "addedOn": "2026-12-14"
     },
     {
@@ -4969,72 +4680,6 @@
       ],
       "phone": "+1 (339) 213-9112",
       "website": "https://lakonparis.com",
-      "addedOn": "2026-12-14"
-    },
-    {
-      "id": "yume-wo-katare",
-      "city": "boston",
-      "name": "Yume Wo Katare",
-      "neighborhood": "Cambridge & Somerville",
-      "address": "1923 Massachusetts Ave, Cambridge, MA 02140",
-      "lat": 42.3893931,
-      "lng": -71.1197021,
-      "cuisine": [
-        "Ramen"
-      ],
-      "placeType": "restaurant",
-      "price": 1,
-      "oneLiner": "",
-      "perfectFor": [],
-      "periods": [
-        {
-          "days": [
-            0
-          ],
-          "start": 690,
-          "end": 960
-        },
-        {
-          "days": [
-            3,
-            4,
-            5,
-            6
-          ],
-          "start": 990,
-          "end": 1290
-        },
-        {
-          "days": [
-            6
-          ],
-          "start": 720,
-          "end": 840
-        }
-      ],
-      "gustoScore": null,
-      "appleMapsUrl": "https://maps.apple.com/?daddr=42.3893931,-71.1197021&q=Yume%20Wo%20Katare",
-      "applePlaceUrl": "https://maps.apple.com/place?auid=5662449993998133736",
-      "guideSlugs": [
-        "bos-cambridge-somerville"
-      ],
-      "muid": "5662449993998133736",
-      "hoursLabel": "SUN 11:30-16:00; WED,THU,FRI 16:30-21:30; SAT 12:00-14:00 16:30-21:30",
-      "blurb": "",
-      "orderThis": [],
-      "ids": {},
-      "copySource": "draft",
-      "updatedAt": "2026-12-14",
-      "photos": [
-        {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Ramen at Yume Wo Katare",
-          "credit": "Illustration"
-        }
-      ],
-      "phone": "+1 (617) 714-4008",
-      "website": "https://www.facebook.com/YumeWoKatare/",
       "addedOn": "2026-12-14"
     },
     {
@@ -6859,7 +6504,7 @@
     {
       "slug": "bos-cocktails-bars",
       "title": "Cocktails & Bars",
-      "dek": "18 Cocktails & Bars picks, including Krasi, Trillium and The Bebop.",
+      "dek": "17 Cocktails & Bars picks, including Krasi, Trillium and The Bebop.",
       "group": "Cuisine",
       "intro": "",
       "updatedAt": "2026-12-14",
@@ -6880,12 +6525,6 @@
         },
         {
           "placeId": "the-bebop",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "backbar",
           "pullQuote": "",
           "blurb": "",
           "copySource": "draft"
@@ -7334,55 +6973,6 @@
         },
         {
           "placeId": "rooftop-at-the-envoy",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        }
-      ],
-      "pinned": true
-    },
-    {
-      "slug": "bos-cambridge-somerville",
-      "title": "Cambridge & Somerville",
-      "dek": "6 places in Cambridge & Somerville, including backbar, Pammy's and Saigon Babylon.",
-      "group": "Neighborhoods",
-      "intro": "",
-      "updatedAt": "2026-12-14",
-      "ranked": false,
-      "city": "boston",
-      "entries": [
-        {
-          "placeId": "backbar",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "pammys",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "saigon-babylon",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "sarma",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "felipes-taqueria",
-          "pullQuote": "",
-          "blurb": "",
-          "copySource": "draft"
-        },
-        {
-          "placeId": "yume-wo-katare",
           "pullQuote": "",
           "blurb": "",
           "copySource": "draft"

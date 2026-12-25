@@ -8,6 +8,9 @@ const cityFiles: Record<string, () => Promise<string>> = {
   seattle: () => import('./slim-city-seattle.json?url').then((module) => module.default),
   eastside: () => import('./slim-city-eastside.json?url').then((module) => module.default),
   la: () => import('./slim-city-la.json?url').then((module) => module.default),
+  santamonica: () => import('./slim-city-santamonica.json?url').then((module) => module.default),
+  beverlyhills: () => import('./slim-city-beverlyhills.json?url').then((module) => module.default),
+  malibu: () => import('./slim-city-malibu.json?url').then((module) => module.default),
   sf: () => import('./slim-city-sf.json?url').then((module) => module.default),
   eastbay: () => import('./slim-city-eastbay.json?url').then((module) => module.default),
   peninsula: () => import('./slim-city-peninsula.json?url').then((module) => module.default),
@@ -20,6 +23,7 @@ const cityFiles: Record<string, () => Promise<string>> = {
   chicago: () => import('./slim-city-chicago.json?url').then((module) => module.default),
   nashville: () => import('./slim-city-nashville.json?url').then((module) => module.default),
   boston: () => import('./slim-city-boston.json?url').then((module) => module.default),
+  cambridge: () => import('./slim-city-cambridge.json?url').then((module) => module.default),
   pullman: () => import('./slim-city-pullman.json?url').then((module) => module.default),
   moscow: () => import('./slim-city-moscow.json?url').then((module) => module.default),
 }
@@ -203,6 +207,9 @@ const placeLoaders = {
   seattle: () => import('./places.json').then((module) => module.default as unknown as Record<string, Place>),
   eastside: () => import('./eastside.json').then((module) => placeRecord((module.default as RegionFile).places)),
   la: () => import('./la.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  santamonica: () => import('./santamonica.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  beverlyhills: () => import('./beverlyhills.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  malibu: () => import('./malibu.json').then((module) => placeRecord((module.default as RegionFile).places)),
   sf: () => import('./sf.json').then((module) => placeRecord((module.default as RegionFile).places)),
   sandiego: () => import('./sd.json').then((module) => placeRecord((module.default as RegionFile).places)),
   vancouver: () => import('./vancouver.json').then((module) => placeRecord((module.default as RegionFile).places)),
@@ -212,6 +219,7 @@ const placeLoaders = {
   chicago: () => import('./chicago.json').then((module) => placeRecord((module.default as RegionFile).places)),
   nashville: () => import('./nashville.json').then((module) => placeRecord((module.default as RegionFile).places)),
   boston: () => import('./boston.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  cambridge: () => import('./cambridge.json').then((module) => placeRecord((module.default as RegionFile).places)),
   pullman: () => import('./palouse.json').then((module) => placeRecord((module.default as RegionFile).places)),
 }
 
@@ -219,6 +227,9 @@ const guideLoaders = {
   seattle: () => import('./guides.json').then((module) => module.default as Guide[]),
   eastside: () => import('./eastside.json').then((module) => (module.default as RegionFile).guides),
   la: () => import('./la.json').then((module) => (module.default as RegionFile).guides),
+  santamonica: () => import('./santamonica.json').then((module) => (module.default as RegionFile).guides),
+  beverlyhills: () => import('./beverlyhills.json').then((module) => (module.default as RegionFile).guides),
+  malibu: () => import('./malibu.json').then((module) => (module.default as RegionFile).guides),
   sf: () => import('./sf.json').then((module) => (module.default as RegionFile).guides),
   sandiego: () => import('./sd.json').then((module) => (module.default as RegionFile).guides),
   vancouver: () => import('./vancouver.json').then((module) => (module.default as RegionFile).guides),
@@ -228,6 +239,7 @@ const guideLoaders = {
   chicago: () => import('./chicago.json').then((module) => (module.default as RegionFile).guides),
   nashville: () => import('./nashville.json').then((module) => (module.default as RegionFile).guides),
   boston: () => import('./boston.json').then((module) => (module.default as RegionFile).guides),
+  cambridge: () => import('./cambridge.json').then((module) => (module.default as RegionFile).guides),
   pullman: () => import('./palouse.json').then((module) => (module.default as RegionFile).guides),
 }
 

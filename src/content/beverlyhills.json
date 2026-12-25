@@ -1,0 +1,1060 @@
+{
+  "updatedAt": "2026-10-22",
+  "places": [
+    {
+      "id": "parakeet-cafe",
+      "city": "beverlyhills",
+      "name": "Parakeet Cafe",
+      "neighborhood": "Beverly Hills",
+      "address": "206 S Beverly Dr, Beverly Hills, CA 90212",
+      "lat": 34.0646766,
+      "lng": -118.3987623,
+      "cuisine": [
+        "Health food"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1140
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0646766,-118.3987623&q=Parakeet%20Cafe",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11096398158534463700",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "11096398158534463700",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "v_fePD8Nl3U81cxg4_ow4g"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Health food at Parakeet Cafe",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 340-7700",
+      "website": "https://www.parakeetcafe.com/beverly-hills-menu/",
+      "publicRating": {
+        "value": 4.3,
+        "count": 213,
+        "source": "Yelp"
+      },
+      "yelpSlug": "v_fePD8Nl3U81cxg4_ow4g",
+      "price": 2
+    },
+    {
+      "id": "urth-caffe",
+      "city": "beverlyhills",
+      "name": "Urth Caffé",
+      "neighborhood": "Beverly Hills",
+      "address": "267 S Beverly Dr, Beverly Hills, CA 90212",
+      "lat": 34.0626694,
+      "lng": -118.3992918,
+      "cuisine": [
+        "Coffee"
+      ],
+      "placeType": "cafe",
+      "oneLiner": "Urth Caffé sits at 267 S Beverly Dr. Coffee, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 420,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0626694,-118.3992918&q=Urth%20Caff%C3%A9",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6358349288316434289",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "6358349288316434289",
+      "hoursLabel": "",
+      "blurb": "Urth Caffé sits at 267 S Beverly Dr. Coffee, Beverly Hills.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Coffee at Urth Caffé",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 205-9311",
+      "website": "https://www.urthcaffe.com/beverly-hills",
+      "_n": 1,
+      "price": 2
+    },
+    {
+      "id": "mastros-steakhouse",
+      "city": "beverlyhills",
+      "name": "Mastro's Steakhouse",
+      "neighborhood": "Beverly Hills",
+      "address": "246 N Canon Dr, Beverly Hills, CA 90210",
+      "lat": 34.0688398,
+      "lng": -118.3986798,
+      "cuisine": [
+        "Steak"
+      ],
+      "placeType": "restaurant",
+      "price": 4,
+      "oneLiner": "Mastro's Steakhouse sits at 246 N Canon Dr. Steak, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1290
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0688398,-118.3986798&q=Mastro%27s%20Steakhouse",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=7932773872708567103",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "7932773872708567103",
+      "hoursLabel": "",
+      "blurb": "Mastro's Steakhouse sits at 246 N Canon Dr. Steak, Beverly Hills.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Steak at Mastro's Steakhouse",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 888-8782",
+      "website": "https://www.mastrosrestaurants.com/Locations/CA/Beverly-Hills-Steakhouse/",
+      "_n": 1,
+      "yelpSlug": "mastros-steakhouse-beverly-hills-2"
+    },
+    {
+      "id": "kreation-organic-juicery",
+      "city": "beverlyhills",
+      "name": "Kreation Organic Juicery",
+      "neighborhood": "Beverly Hills",
+      "address": "9609 S Santa Monica Blvd, Beverly Hills, CA 90210",
+      "lat": 34.0697292,
+      "lng": -118.4059319,
+      "cuisine": [
+        "Juice"
+      ],
+      "placeType": "cafe",
+      "oneLiner": "Kreation Organic Juicery sits at 9609 S Santa Monica Blvd. Juice, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1140
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0697292,-118.4059319&q=Kreation%20Organic%20Juicery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=74128366486657264",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "74128366486657264",
+      "hoursLabel": "",
+      "blurb": "Kreation Organic Juicery sits at 9609 S Santa Monica Blvd. Juice, Beverly Hills.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "eIkerhC7sW1p1cr5IY4xRA"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Juice at Kreation Organic Juicery",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (310) 777-3450",
+      "website": "http://www.kreationjuice.com",
+      "publicRating": {
+        "value": 4,
+        "count": 220,
+        "source": "Yelp"
+      },
+      "yelpSlug": "eIkerhC7sW1p1cr5IY4xRA",
+      "_n": 1
+    },
+    {
+      "id": "cut",
+      "city": "beverlyhills",
+      "name": "CUT",
+      "neighborhood": "Beverly Hills",
+      "address": "9500 Wilshire Blvd, Beverly Hills, CA 90212",
+      "lat": 34.0666408,
+      "lng": -118.4007012,
+      "cuisine": [
+        "Fine dining"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "CUT sits at 9500 Wilshire Blvd. Fine dining, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "start": 1050,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1350
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0666408,-118.4007012&q=CUT",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4143677027367854145",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "4143677027367854145",
+      "hoursLabel": "",
+      "blurb": "CUT sits at 9500 Wilshire Blvd. Fine dining, Beverly Hills.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Fine dining at CUT",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 276-8500",
+      "website": "https://wolfgangpuck.com/dining/cut-beverly-hills/",
+      "price": 4
+    },
+    {
+      "id": "il-pastaio",
+      "city": "beverlyhills",
+      "name": "Il Pastaio",
+      "neighborhood": "Beverly Hills",
+      "address": "400 N Canon Dr, Beverly Hills, CA 90210",
+      "lat": 34.0708673,
+      "lng": -118.400819,
+      "cuisine": [
+        "Italian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 690,
+          "end": 1320
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 690,
+          "end": 1380
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 690,
+          "end": 1440
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0708673,-118.400819&q=Il%20Pastaio",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14836097158112391120",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "14836097158112391120",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Italian at Il Pastaio",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 205-5444",
+      "website": "https://www.ilpastaiobeverlyhills.com",
+      "yelpSlug": "il-pastaio-beverly-hills",
+      "price": 3
+    },
+    {
+      "id": "ocean-prime",
+      "city": "beverlyhills",
+      "name": "Ocean Prime",
+      "neighborhood": "Beverly Hills",
+      "address": "9595 Wilshire Blvd, Beverly Hills, CA 90212",
+      "lat": 34.0675285,
+      "lng": -118.4024432,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 960,
+          "end": 1260
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 720,
+          "end": 1260
+        },
+        {
+          "days": [
+            5
+          ],
+          "start": 720,
+          "end": 1320
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 960,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0675285,-118.4024432&q=Ocean%20Prime",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14329005120270941135",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "14329005120270941135",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Ocean Prime",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 859-4818",
+      "website": "https://www.ocean-prime.com/locations/beverly-hills",
+      "price": 3,
+      "yelpSlug": "ocean-prime-beverly-hills-2"
+    },
+    {
+      "id": "the-rooftop-beverly-hills",
+      "city": "beverlyhills",
+      "name": "The Rooftop Beverly Hills",
+      "neighborhood": "Beverly Hills",
+      "address": "9850 Wilshire Blvd, Beverly Hills, CA 90210",
+      "lat": 34.0667177,
+      "lng": -118.4114601,
+      "cuisine": [
+        "Asian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "The Rooftop Beverly Hills sits at 9850 Wilshire Blvd. Asian, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0667177,-118.4114601&q=The%20Rooftop%20Beverly%20HIlls",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12388748944013377774",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "12388748944013377774",
+      "hoursLabel": "",
+      "blurb": "The Rooftop Beverly Hills sits at 9850 Wilshire Blvd. Asian, Beverly Hills.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "RQoD2ucHJJQpCevVNPlLxQ"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Asian at The Rooftop Beverly HIlls",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 3,
+      "phone": "+1 (310) 860-6666",
+      "website": "https://www.hilton.com/en/hotels/laxwawa-waldorf-astoria-beverly-hills/dining/gemma/",
+      "publicRating": {
+        "value": 3.9,
+        "count": 1010,
+        "source": "Yelp"
+      },
+      "yelpSlug": "RQoD2ucHJJQpCevVNPlLxQ"
+    },
+    {
+      "id": "matsuhisa",
+      "city": "beverlyhills",
+      "name": "Matsuhisa",
+      "neighborhood": "Beverly Hills",
+      "address": "129 N La Cienega Blvd, Beverly Hills, CA 90211",
+      "lat": 34.0683419,
+      "lng": -118.3766597,
+      "cuisine": [
+        "Sushi"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 600,
+          "end": 1050
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 630,
+          "end": 1050
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0683419,-118.3766597&q=Matsuhisa",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=16936081344767703960",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "16936081344767703960",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Sushi at Matsuhisa",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 659-9639",
+      "website": "https://matsuhisabeverlyhills.com",
+      "yelpSlug": "matsuhisa-beverly-hills",
+      "price": 4
+    },
+    {
+      "id": "the-terrace",
+      "city": "beverlyhills",
+      "name": "The Terrace",
+      "neighborhood": "Beverly Hills",
+      "address": "225 N Canon Dr, Beverly Hills, CA 90210",
+      "lat": 34.0680362,
+      "lng": -118.3988482,
+      "cuisine": [
+        "European"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1260
+        },
+        {
+          "days": [
+            1
+          ],
+          "start": 420,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0680362,-118.3988482&q=The%20Terrace",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=2656200861479243320",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "2656200861479243320",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting European at The Terrace",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 860-7886",
+      "website": "https://www.maybourne.com/en/hotels/the-maybourne-beverly-hills/restaurants-bars/the-terrace",
+      "yelpSlug": "the-terrace-beverly-hills-4",
+      "price": 2
+    },
+    {
+      "id": "jean-georges-beverly-hills",
+      "city": "beverlyhills",
+      "name": "Jean-Georges Beverly Hills",
+      "neighborhood": "Beverly Hills",
+      "address": "9850 Wilshire Blvd, Beverly Hills, CA 90210",
+      "lat": 34.0666014,
+      "lng": -118.4116346,
+      "cuisine": [
+        "Californian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "9850 Wilshire Blvd — Jean-Georges Beverly Hills, Californian, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 420,
+          "end": 630
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 705,
+          "end": 930
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1050,
+          "end": 1380
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 630
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0666014,-118.4116346&q=Jean-Georges%20Beverly%20Hills",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=14907604975189333779",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "14907604975189333779",
+      "hoursLabel": "",
+      "blurb": "9850 Wilshire Blvd — Jean-Georges Beverly Hills, Californian, Beverly Hills.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "sYyoLn1Z9X29AHZPcpTwhg"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Californian at Jean-Georges Beverly Hills",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 4,
+      "phone": "+1 (310) 860-6700",
+      "website": "https://www.waldorfastoriabeverlyhills.com",
+      "publicRating": {
+        "value": 3.7,
+        "count": 315,
+        "source": "Yelp"
+      },
+      "yelpSlug": "sYyoLn1Z9X29AHZPcpTwhg"
+    },
+    {
+      "id": "polo-lounge",
+      "city": "beverlyhills",
+      "name": "Polo Lounge",
+      "neighborhood": "Beverly Hills",
+      "address": "9641 W Sunset Blvd, Beverly Hills, CA 90210",
+      "lat": 34.0815046,
+      "lng": -118.4143316,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "9641 W Sunset Blvd — Polo Lounge, New American, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 900
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0815046,-118.4143316&q=Polo%20Lounge",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4209144687248591942",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "4209144687248591942",
+      "hoursLabel": "",
+      "blurb": "9641 W Sunset Blvd — Polo Lounge, New American, Beverly Hills.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "/photos/polo-lounge.jpg",
+          "alt": "Polo Lounge in Beverly Hills",
+          "credit": "Alan Light",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Polo_Lounge,_inside_(3715406002).jpg",
+          "license": "CC BY 2.0"
+        }
+      ],
+      "phone": "+1 (310) 887-2777",
+      "website": "https://www.dorchestercollection.com/en/los-angeles/the-beverly-hills-hotel/restaurants-bars/the-polo-lounge/",
+      "_n": 2,
+      "yelpSlug": "polo-lounge-beverly-hills-2",
+      "price": 4
+    },
+    {
+      "id": "the-cheese-store",
+      "city": "beverlyhills",
+      "name": "The Cheese Store",
+      "neighborhood": "Beverly Hills",
+      "address": "9705 S Santa Monica Blvd, Beverly Hills, CA 90210",
+      "lat": 34.0684881,
+      "lng": -118.4076424,
+      "cuisine": [
+        "Cheese"
+      ],
+      "placeType": "shop",
+      "oneLiner": "The Cheese Store sits at 9705 S Santa Monica Blvd. Cheese, Beverly Hills.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0
+          ],
+          "start": 660,
+          "end": 1020
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 600,
+          "end": 1020
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0684881,-118.4076424&q=The%20Cheese%20Store",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=11976510404887575303",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "11976510404887575303",
+      "hoursLabel": "",
+      "blurb": "The Cheese Store sits at 9705 S Santa Monica Blvd. Cheese, Beverly Hills.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "/photos/the-cheese-store.jpg",
+          "alt": "The Cheese Store in Beverly Hills",
+          "credit": "Alexis Doine",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Cheese_Store_of_Beverly_Hills_(interior_view).JPG",
+          "license": "CC0"
+        }
+      ],
+      "phone": "+1 (310) 278-2855",
+      "website": "https://cheesestore.com/",
+      "price": 2
+    },
+    {
+      "id": "spago",
+      "city": "beverlyhills",
+      "name": "Spago",
+      "neighborhood": "Beverly Hills",
+      "address": "176 N Canon Dr, Beverly Hills, CA 90210",
+      "lat": 34.0676351,
+      "lng": -118.3975352,
+      "cuisine": [
+        "Californian"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Wolfgang Puck's flagship, home of the smoked salmon pizza.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "start": 1020,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 1020,
+          "end": 1350
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0676351,-118.3975352&q=Spago",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=5633281116901464201",
+      "guideSlugs": [
+        "beverly-hills"
+      ],
+      "muid": "5633281116901464201",
+      "hoursLabel": "",
+      "blurb": "Ask for the smoked salmon pizza with dill crème fraîche and caviar, a Puck original. The menu is Californian, with a tasting menu.",
+      "orderThis": [
+        {
+          "dish": "Smoked Salmon Pizza",
+          "note": "Dill crème fraîche, caviar."
+        }
+      ],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "gusto",
+          "url": "/photos/spago-gusto-1.jpg",
+          "alt": "Smoked salmon pizza with salmon roe and chives at Spago",
+          "credit": "Photo by Gusto"
+        },
+        {
+          "source": "gusto",
+          "url": "/photos/spago-gusto-2.jpg",
+          "alt": "Lamb chop with Brussels sprouts at Spago",
+          "credit": "Photo by Gusto"
+        },
+        {
+          "source": "gusto",
+          "url": "/photos/spago-gusto-3.jpg",
+          "alt": "Basque cheesecake with mandarin and cream at Spago",
+          "credit": "Photo by Gusto"
+        },
+        {
+          "source": "wikimedia",
+          "url": "/photos/spago.jpg",
+          "alt": "Spago in Beverly Hills",
+          "credit": "Alan Light",
+          "creditUrl": "https://commons.wikimedia.org/wiki/File:Spago_Beverly_Hills_courtyard_2007.jpg",
+          "license": "CC BY 2.0"
+        }
+      ],
+      "phone": "+1 (310) 385-0880",
+      "website": "https://wolfgangpuck.com/restaurants/spago-beverly-hills/",
+      "price": 4,
+      "yelpSlug": "spago-beverly-hills-4"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "beverly-hills",
+      "title": "Beverly Hills",
+      "dek": "Parakeet Cafe at 206 S Beverly Dr, and 13 more Beverly Hills stops.",
+      "group": "Neighborhoods",
+      "intro": "Parakeet Cafe is at 206 S Beverly Dr. Urth Caffé is at 267 S Beverly Dr.",
+      "updatedAt": "2026-10-20",
+      "ranked": false,
+      "city": "beverlyhills",
+      "entries": [
+        {
+          "placeId": "spago",
+          "pullQuote": "Wolfgang Puck's flagship, home of the smoked salmon pizza.",
+          "blurb": "Ask for the smoked salmon pizza with dill crème fraîche and caviar, a Puck original. The menu is Californian, with a tasting menu.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "parakeet-cafe",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "urth-caffe",
+          "pullQuote": "Urth Caffé sits at 267 S Beverly Dr. Coffee, Beverly Hills.",
+          "blurb": "Urth Caffé sits at 267 S Beverly Dr. Coffee, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "mastros-steakhouse",
+          "pullQuote": "Mastro's Steakhouse sits at 246 N Canon Dr. Steak, Beverly Hills.",
+          "blurb": "Mastro's Steakhouse sits at 246 N Canon Dr. Steak, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "kreation-organic-juicery",
+          "pullQuote": "Kreation Organic Juicery sits at 9609 S Santa Monica Blvd. Juice, Beverly Hills.",
+          "blurb": "Kreation Organic Juicery sits at 9609 S Santa Monica Blvd. Juice, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "cut",
+          "pullQuote": "CUT sits at 9500 Wilshire Blvd. Fine dining, Beverly Hills.",
+          "blurb": "CUT sits at 9500 Wilshire Blvd. Fine dining, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "il-pastaio",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "ocean-prime",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-rooftop-beverly-hills",
+          "pullQuote": "The Rooftop Beverly Hills sits at 9850 Wilshire Blvd. Asian, Beverly Hills.",
+          "blurb": "The Rooftop Beverly Hills sits at 9850 Wilshire Blvd. Asian, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "matsuhisa",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-terrace",
+          "pullQuote": "",
+          "blurb": "",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "jean-georges-beverly-hills",
+          "pullQuote": "9850 Wilshire Blvd — Jean-Georges Beverly Hills, Californian, Beverly Hills.",
+          "blurb": "9850 Wilshire Blvd — Jean-Georges Beverly Hills, Californian, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "polo-lounge",
+          "pullQuote": "9641 W Sunset Blvd — Polo Lounge, New American, Beverly Hills.",
+          "blurb": "9641 W Sunset Blvd — Polo Lounge, New American, Beverly Hills.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "the-cheese-store",
+          "pullQuote": "The Cheese Store sits at 9705 S Santa Monica Blvd. Cheese, Beverly Hills.",
+          "blurb": "The Cheese Store sits at 9705 S Santa Monica Blvd. Cheese, Beverly Hills.",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

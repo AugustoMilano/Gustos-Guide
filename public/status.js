@@ -35,19 +35,19 @@
     dest.scrollIntoView()
   })
   var path = (location.hash.replace(/^#/, '') || '/').split('?')[0].replace(/\/$/, '') || '/'
-  var homes = { '/': 1, '/seattle': 1, '/eastside': 1, '/la': 1, '/sf': 1, '/eastbay': 1, '/peninsula': 1, '/northbay': 1, '/sandiego': 1, '/vancouver': 1, '/portland': 1, '/nyc': 1, '/denver': 1, '/chicago': 1, '/nashville': 1, '/boston': 1, '/pullman': 1, '/moscow': 1 }
+  var homes = { '/': 1, '/seattle': 1, '/eastside': 1, '/la': 1, '/santamonica': 1, '/beverlyhills': 1, '/malibu': 1, '/sf': 1, '/eastbay': 1, '/peninsula': 1, '/northbay': 1, '/sandiego': 1, '/vancouver': 1, '/portland': 1, '/nyc': 1, '/denver': 1, '/chicago': 1, '/nashville': 1, '/boston': 1, '/cambridge': 1, '/pullman': 1, '/moscow': 1 }
   var navy = homes[path] === 1
   // The landing heading ships as static HTML in index.html; it only shows on the landing route.
-  var cityM = path.match(/^\/(seattle|eastside|la|sf|eastbay|peninsula|northbay|sandiego|vancouver|portland|nyc|denver|chicago|nashville|boston|pullman|moscow)(?=\/|$)/)
+  var cityM = path.match(/^\/(seattle|eastside|la|santamonica|beverlyhills|malibu|sf|eastbay|peninsula|northbay|sandiego|vancouver|portland|nyc|denver|chicago|nashville|boston|cambridge|pullman|moscow)(?=\/|$)/)
   var cityId = cityM ? cityM[1] : 'seattle'
   if (path === '/') document.documentElement.dataset.prerender = '1'
   if (homes[path] === 1 && path !== '/') {
-    var homeRegion = { la: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
+    var homeRegion = { la: 'la', santamonica: 'la', beverlyhills: 'la', malibu: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', cambridge: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
     var home = document.documentElement
     home.dataset.prerender = 'home'
     home.dataset.preRegion = homeRegion
-    home.dataset.header = homeRegion === 'la' || homeRegion === 'sandiego' || homeRegion === 'vancouver' || homeRegion === 'portland' || homeRegion === 'nyc' || homeRegion === 'denver' || homeRegion === 'chicago' || homeRegion === 'nashville' || homeRegion === 'boston' ? 'single' : 'areas'
-    var homeHeroes = /*HOME_HEROES*/{"seattle":"/photos/city-seattle.1600.webp","eastside":"/photos/city-eastside.1600.webp","la":"/photos/city-la.1600.webp","sf":"/photos/city-sf.1600.webp","eastbay":"/photos/city-eastbay.1600.webp","peninsula":"/photos/city-peninsula.1600.webp","northbay":"/photos/city-northbay.1600.webp","sandiego":"/photos/city-sandiego.1600.webp","vancouver":"/photos/city-vancouver.1600.webp","portland":"/photos/city-portland.1600.webp","nyc":"/photos/city-nyc.1600.webp","denver":"/photos/city-denver.1600.webp","chicago":"/photos/city-chicago.1600.webp","nashville":"/photos/city-nashville.1600.webp","boston":"/photos/city-boston.1600.webp","pullman":"/photos/city-pullman.1600.webp","moscow":"/photos/city-moscow.1600.webp"}
+    home.dataset.header = homeRegion === 'sandiego' || homeRegion === 'vancouver' || homeRegion === 'portland' || homeRegion === 'nyc' || homeRegion === 'denver' || homeRegion === 'chicago' || homeRegion === 'nashville' ? 'single' : 'areas'
+    var homeHeroes = /*HOME_HEROES*/{"seattle":"/photos/city-seattle.1600.webp","eastside":"/photos/city-eastside.1600.webp","la":"/photos/city-la.1600.webp","santamonica":"/photos/city-la.1600.webp","beverlyhills":"/photos/city-la.1600.webp","malibu":"/photos/city-la.1600.webp","sf":"/photos/city-sf.1600.webp","eastbay":"/photos/city-eastbay.1600.webp","peninsula":"/photos/city-peninsula.1600.webp","northbay":"/photos/city-northbay.1600.webp","sandiego":"/photos/city-sandiego.1600.webp","vancouver":"/photos/city-vancouver.1600.webp","portland":"/photos/city-portland.1600.webp","nyc":"/photos/city-nyc.1600.webp","denver":"/photos/city-denver.1600.webp","chicago":"/photos/city-chicago.1600.webp","nashville":"/photos/city-nashville.1600.webp","boston":"/photos/city-boston.1600.webp","cambridge":"/photos/city-boston.1600.webp","pullman":"/photos/city-pullman.1600.webp","moscow":"/photos/city-moscow.1600.webp"}
     var heroSrc = homeHeroes[cityId]
     if (heroSrc) {
       var preload = document.createElement('link')
@@ -123,13 +123,13 @@
   }
   // Top 25 deep links: show the static intro shipped in index.html (fix77) until React replaces it.
   if ((path.replace(/^\/[a-z]+(?=\/top$)/, '')) === '/top') {
-    var region = { la: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
+    var region = { la: 'la', santamonica: 'la', beverlyhills: 'la', malibu: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', cambridge: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
     var de = document.documentElement
     de.dataset.prerender = 'top'
     de.dataset.preRegion = region
-    de.dataset.header = region === 'la' || region === 'sandiego' || region === 'vancouver' || region === 'portland' || region === 'nyc' || region === 'denver' || region === 'chicago' || region === 'nashville' || region === 'boston' ? 'single' : 'areas'
+    de.dataset.header = region === 'sandiego' || region === 'vancouver' || region === 'portland' || region === 'nyc' || region === 'denver' || region === 'chicago' || region === 'nashville' ? 'single' : 'areas'
     document.addEventListener('DOMContentLoaded', function () {
-      var areas = { seattle: 'Seattle', eastside: 'Seattle\u2019s Eastside', la: 'Los Angeles', sf: 'San Francisco', eastbay: 'The East Bay', peninsula: 'The Peninsula', northbay: 'The North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', pullman: 'Pullman, WA', moscow: 'Moscow, ID' }
+      var areas = { seattle: 'Seattle', eastside: 'Seattle\u2019s Eastside', la: 'Los Angeles', santamonica: 'Santa Monica & Venice', beverlyhills: 'Beverly Hills', malibu: 'Malibu', sf: 'San Francisco', eastbay: 'The East Bay', peninsula: 'The Peninsula', northbay: 'The North Bay', sandiego: 'San Diego', vancouver: 'Vancouver', portland: 'Portland', nyc: 'New York', denver: 'Denver', chicago: 'Chicago', nashville: 'Nashville', boston: 'Boston', cambridge: 'Cambridge', pullman: 'Pullman, WA', moscow: 'Moscow, ID' }
       var kicker = document.querySelector('.pre-top-area')
       if (kicker) kicker.textContent = areas[cityId]
       var ranks = document.querySelectorAll('.pre-top-rank')
@@ -160,7 +160,7 @@
   else document.addEventListener('DOMContentLoaded', paint)
   // Deep links to heavy routes: fetch their chunks alongside the entry bundle (list stamped at build).
   var routes = /*ROUTE_PRELOADS*/{}
-  var bare = path.replace(/^\/(seattle|eastside|la|sf|eastbay|peninsula|northbay|sandiego|vancouver|portland|nyc|denver|chicago|nashville|boston|pullman|moscow)(?=\/|$)/, '') || '/'
+  var bare = path.replace(/^\/(seattle|eastside|la|santamonica|beverlyhills|malibu|sf|eastbay|peninsula|northbay|sandiego|vancouver|portland|nyc|denver|chicago|nashville|boston|cambridge|pullman|moscow)(?=\/|$)/, '') || '/'
   // Place deep links skip chunk preloads: the static hero is the first paint there, and its photo
   // needs the bandwidth more than code the app fetches a moment later anyway (C1).
   var guideSlug = bare.indexOf('/guide/') === 0 ? bare.slice(7).split('/')[0] : ''
@@ -244,10 +244,10 @@
     document.head.appendChild(gd)
   }
   if (placeId && window.fetch && /^[a-z0-9-]+$/.test(placeId)) {
-    var placeRegion = { la: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
+    var placeRegion = { la: 'la', santamonica: 'la', beverlyhills: 'la', malibu: 'la', sandiego: 'sandiego', vancouver: 'vancouver', portland: 'portland', nyc: 'nyc', denver: 'denver', chicago: 'chicago', nashville: 'nashville', boston: 'boston', cambridge: 'boston', pullman: 'pullman', moscow: 'pullman', sf: 'sf', eastbay: 'sf', peninsula: 'sf', northbay: 'sf' }[cityId] || 'seattle'
     var root = document.documentElement
     root.dataset.preRegion = placeRegion
-    root.dataset.header = placeRegion === 'la' || placeRegion === 'sandiego' || placeRegion === 'vancouver' || placeRegion === 'portland' || placeRegion === 'nyc' || placeRegion === 'denver' || placeRegion === 'chicago' || placeRegion === 'nashville' || placeRegion === 'boston' ? 'single' : 'areas'
+    root.dataset.header = placeRegion === 'sandiego' || placeRegion === 'vancouver' || placeRegion === 'portland' || placeRegion === 'nyc' || placeRegion === 'denver' || placeRegion === 'chicago' || placeRegion === 'nashville' ? 'single' : 'areas'
     var heroes = /*HEROES*/{}
     // Entry: 1 = the standard /photos/<id>.<w>.webp set; 2 = the same with .avif files too; else
     // [webp srcset, avif srcset or '']. AVIF only where the browser decodes it (Safari 16+, Chrome 85+, Firefox 93+).

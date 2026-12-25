@@ -6188,20 +6188,22 @@ html[data-prerender][data-pre-region='pullman'] { --header-offset: calc(87px + v
 /* Phone hero photo stays on the open header. These rules are not the live
    --header-offset, which shrinks when the city row hides, and they follow the
    viewport so a rotation does not wait for that row to open. */
-html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(79px + var(--header-pad)); }
-@media (max-width: 639px) { html[data-area='la'], html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'], html[data-area='boston'] { --hero-photo-top: calc(131px + var(--header-pad)); } }
-html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(87px + var(--header-pad)); }
-@media (max-width: 639px) { html[data-area='seattle'], html[data-area='eastside'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
-html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(87px + var(--header-pad)); }
+html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'] { --hero-photo-top: calc(79px + var(--header-pad)); }
+@media (max-width: 639px) { html[data-area='sandiego'], html[data-area='vancouver'], html[data-area='portland'], html[data-area='nyc'], html[data-area='denver'], html[data-area='chicago'], html[data-area='nashville'] { --hero-photo-top: calc(131px + var(--header-pad)); } }
+html[data-area='seattle'], html[data-area='eastside'], html[data-area='boston'], html[data-area='cambridge'] { --hero-photo-top: calc(87px + var(--header-pad)); }
+@media (max-width: 639px) { html[data-area='seattle'], html[data-area='eastside'], html[data-area='boston'], html[data-area='cambridge'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
+html[data-area='la'], html[data-area='santamonica'], html[data-area='beverlyhills'], html[data-area='malibu'], html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(87px + var(--header-pad)); }
 /* 1024–1027 still uses the previous wrapped San Francisco header. Wider desktops stay on one row. */
-@media (min-width: 1024px) and (max-width: 1027px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
-@media (max-width: 639px) { html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
+@media (min-width: 1024px) and (max-width: 1027px) { html[data-area='la'], html[data-area='santamonica'], html[data-area='beverlyhills'], html[data-area='malibu'], html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(134px + var(--header-pad)); } }
+@media (max-width: 639px) { html[data-area='la'], html[data-area='santamonica'], html[data-area='beverlyhills'], html[data-area='malibu'], html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
 html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(87px + var(--header-pad)); }
 @media (max-width: 639px) { html[data-area='pullman'], html[data-area='moscow'] { --hero-photo-top: calc(191px + var(--header-pad)); } }
 /* Area tabs sit on a second header row from 640 to 1023, so the photo starts under that row. */
 @media (min-width: 640px) and (max-width: 1023px) {
   html[data-area='seattle'], html[data-area='eastside'],
+  html[data-area='la'], html[data-area='santamonica'], html[data-area='beverlyhills'], html[data-area='malibu'],
   html[data-area='sf'], html[data-area='eastbay'], html[data-area='peninsula'], html[data-area='northbay'],
+  html[data-area='boston'], html[data-area='cambridge'],
   html[data-area='pullman'], html[data-area='moscow'] {
     --hero-photo-top: calc(137px + var(--header-pad));
   }
@@ -6216,6 +6218,9 @@ html[data-prerender='home'] .pre-home { display: block; }
 html[data-prerender='home'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-prerender='home'][data-area='eastside'] .pre-home-city[data-city='eastside'],
 html[data-prerender='home'][data-area='la'] .pre-home-city[data-city='la'],
+html[data-prerender='home'][data-area='santamonica'] .pre-home-city[data-city='santamonica'],
+html[data-prerender='home'][data-area='beverlyhills'] .pre-home-city[data-city='beverlyhills'],
+html[data-prerender='home'][data-area='malibu'] .pre-home-city[data-city='malibu'],
 html[data-prerender='home'][data-area='sf'] .pre-home-city[data-city='sf'],
 html[data-prerender='home'][data-area='eastbay'] .pre-home-city[data-city='eastbay'],
 html[data-prerender='home'][data-area='peninsula'] .pre-home-city[data-city='peninsula'],
@@ -6228,6 +6233,7 @@ html[data-prerender='home'][data-area='denver'] .pre-home-city[data-city='denver
 html[data-prerender='home'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-prerender='home'][data-area='nashville'] .pre-home-city[data-city='nashville'],
 html[data-prerender='home'][data-area='boston'] .pre-home-city[data-city='boston'],
+html[data-prerender='home'][data-area='cambridge'] .pre-home-city[data-city='cambridge'],
 html[data-prerender='home'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-prerender='home'][data-area='moscow'] .pre-home-city[data-city='moscow'] { display: block; }
 
@@ -7634,6 +7640,9 @@ html[data-home-live='1'] .pre-home-city { display: none; }
 html[data-home-live='1'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-home-live='1'][data-area='eastside'] .pre-home-city[data-city='eastside'],
 html[data-home-live='1'][data-area='la'] .pre-home-city[data-city='la'],
+html[data-home-live='1'][data-area='santamonica'] .pre-home-city[data-city='santamonica'],
+html[data-home-live='1'][data-area='beverlyhills'] .pre-home-city[data-city='beverlyhills'],
+html[data-home-live='1'][data-area='malibu'] .pre-home-city[data-city='malibu'],
 html[data-home-live='1'][data-area='sf'] .pre-home-city[data-city='sf'],
 html[data-home-live='1'][data-area='eastbay'] .pre-home-city[data-city='eastbay'],
 html[data-home-live='1'][data-area='peninsula'] .pre-home-city[data-city='peninsula'],
@@ -7646,6 +7655,7 @@ html[data-home-live='1'][data-area='denver'] .pre-home-city[data-city='denver'],
 html[data-home-live='1'][data-area='chicago'] .pre-home-city[data-city='chicago'],
 html[data-home-live='1'][data-area='nashville'] .pre-home-city[data-city='nashville'],
 html[data-home-live='1'][data-area='boston'] .pre-home-city[data-city='boston'],
+html[data-home-live='1'][data-area='cambridge'] .pre-home-city[data-city='cambridge'],
 html[data-home-live='1'][data-area='pullman'] .pre-home-city[data-city='pullman'],
 html[data-home-live='1'][data-area='moscow'] .pre-home-city[data-city='moscow'] { display: block; }
 .static-rest { display: none; }

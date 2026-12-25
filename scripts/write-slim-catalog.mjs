@@ -94,7 +94,7 @@ function guideRow(guide) {
   ]
 }
 
-const CITY_ORDER = ['seattle', 'eastside', 'la', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'pullman', 'moscow']
+const CITY_ORDER = ['seattle', 'eastside', 'la', 'santamonica', 'beverlyhills', 'malibu', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'cambridge', 'pullman', 'moscow']
 
 function cityOfPlace(row) {
   return row[3] || 'seattle'
@@ -108,23 +108,29 @@ export function buildSlimParts() {
   const index = read('index.json')
   const eastside = read('eastside.json')
   const la = read('la.json')
+  const santamonica = read('santamonica.json')
+  const beverlyhills = read('beverlyhills.json')
+  const malibu = read('malibu.json')
   const sf = read('sf.json')
   const sd = read('sd.json')
-  const added = ['vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'boston.json', 'palouse.json'].map(read)
+  const added = ['vancouver.json', 'portland.json', 'nyc.json', 'denver.json', 'chicago.json', 'nashville.json', 'boston.json', 'cambridge.json', 'palouse.json'].map(read)
   const places = index.places.map(placeRow)
-  for (const file of [eastside, la, sf, sd, ...added]) {
+  for (const file of [eastside, la, santamonica, beverlyhills, malibu, sf, sd, ...added]) {
     for (const place of file.places) places.push(placeRow(place))
   }
   const placeIds = new Set(places.map((row) => row[0]))
   const seattleEntries = new Map(read('guides.json').map((guide) => [guide.slug, guide.entries]))
   const guides = index.guides.map((guide) => guideRow({ ...guide, count: resolvedCount(seattleEntries.get(guide.slug), placeIds) }))
-  for (const file of [eastside, la, sf, sd, ...added]) {
+  for (const file of [eastside, la, santamonica, beverlyhills, malibu, sf, sd, ...added]) {
     for (const guide of file.guides) guides.push(guideRow({ ...guide, count: resolvedCount(guide.entries, placeIds) }))
   }
   const sourceIds = [
     ...index.places.map((place) => place.id),
     ...eastside.places.map((place) => place.id),
     ...la.places.map((place) => place.id),
+    ...santamonica.places.map((place) => place.id),
+    ...beverlyhills.places.map((place) => place.id),
+    ...malibu.places.map((place) => place.id),
     ...sf.places.map((place) => place.id),
     ...sd.places.map((place) => place.id),
     ...added.flatMap((file) => file.places.map((place) => place.id)),
@@ -133,6 +139,9 @@ export function buildSlimParts() {
     ...index.guides.map((guide) => guide.slug),
     ...eastside.guides.map((guide) => guide.slug),
     ...la.guides.map((guide) => guide.slug),
+    ...santamonica.guides.map((guide) => guide.slug),
+    ...beverlyhills.guides.map((guide) => guide.slug),
+    ...malibu.guides.map((guide) => guide.slug),
     ...sf.guides.map((guide) => guide.slug),
     ...sd.guides.map((guide) => guide.slug),
     ...added.flatMap((file) => file.guides.map((guide) => guide.slug)),
