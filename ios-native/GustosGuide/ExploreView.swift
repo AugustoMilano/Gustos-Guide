@@ -329,25 +329,37 @@ struct ExploreView: View {
         withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
             searchVisible = visible
         }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
+            settleSearchVisibility()
+        }
+    }
+
+    private func settleSearchVisibility() {
+        if searchFocused || searchHasActiveQuery || lastScrollOffset <= 12 {
+            revealSearch()
+        }
     }
 
     private func updateSearchVisibility(offset: CGFloat) {
-        if Date() < ignoreSearchScrollUntil {
-            lastScrollOffset = offset
-            return
-        }
+        let previous = lastScrollOffset
+        lastScrollOffset = offset
         if searchFocused || searchHasActiveQuery || offset <= 12 {
             revealSearch()
-            lastScrollOffset = offset
             return
         }
-        let delta = offset - lastScrollOffset
+        let delta = offset - previous
+        if Date() < ignoreSearchScrollUntil {
+            // Hiding search grows the list and can clamp offset upward near the bottom.
+            if delta < 0 && delta > -80 {
+                return
+            }
+        }
         if delta > 8 {
             setSearchVisible(false)
         } else if delta < -8 {
             revealSearch()
         }
-        lastScrollOffset = offset
     }
 
     private func pinPreview(_ place: SlimPlace) -> some View {
