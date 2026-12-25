@@ -12,6 +12,8 @@ struct PlanView: View {
     @State private var clearHaptic = 0
     @State private var shareHaptic = 0
     @State private var chips: [(label: String, query: String)] = []
+    @State private var chipDayPart = PlanMyNightEngine.dayPart()
+    @Environment(\.scenePhase) private var scenePhase
     @FocusState private var composing: Bool
     @Namespace private var zoom
 
@@ -62,6 +64,12 @@ struct PlanView: View {
             .onAppear { refreshChips() }
             .onChange(of: model.city) { _, _ in refreshChips() }
             .onChange(of: model.catalogRevision) { _, _ in refreshChips() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { refreshChipsIfDayPartChanged() }
+            }
+            .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in
+                refreshChipsIfDayPartChanged()
+            }
         }
     }
 
@@ -221,7 +229,13 @@ struct PlanView: View {
             places: places,
             guides: model.guides
         )
+        chipDayPart = PlanMyNightEngine.dayPart()
         syncSelectedChip()
+    }
+
+    private func refreshChipsIfDayPartChanged() {
+        guard PlanMyNightEngine.dayPart() != chipDayPart else { return }
+        refreshChips()
     }
 
     private func syncSelectedChip() {
