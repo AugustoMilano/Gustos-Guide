@@ -151,12 +151,22 @@ struct PlanMyNightTests {
 
     @Test func promptChipsMakeARealPlan() throws {
         let night = ISO8601DateFormatter().date(from: "2026-12-02T04:00:00Z")!
+        let morning = ISO8601DateFormatter().date(from: "2026-12-01T17:00:00Z")!
+        let afternoon = ISO8601DateFormatter().date(from: "2026-12-01T22:00:00Z")!
         for (city, fixture) in [(CityID.seattle, "slim-city-seattle.json"), (.eastside, "slim-city-eastside.json")] {
             let file = try SlimCatalogDecoder.decodeCityFile(Fixtures.data(fixture))
+            for now in [morning, afternoon, night] {
+                let chips = PlanMyNightEngine.examples(city: city, places: file.places, guides: file.guides, now: now)
+                #expect(chips.count >= 6)
+                #expect(chips.count <= 7)
+                #expect(Set(chips.map(\.label)).count == chips.count)
+            }
             let chips = PlanMyNightEngine.examples(city: city, places: file.places, guides: file.guides, now: night)
             #expect(chips.count >= 6)
             #expect(chips.count <= 7)
             #expect(Set(chips.map(\.label)).count == chips.count)
+            let mismatched = PlanMyNightEngine.examples(city: city == .seattle ? .eastside : .seattle, places: file.places, guides: file.guides, now: night)
+            #expect(!mismatched.isEmpty)
             for chip in chips {
                 let result = PlanMyNightEngine.planNight(
                     query: chip.query,

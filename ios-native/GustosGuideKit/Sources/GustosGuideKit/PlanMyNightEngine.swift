@@ -128,12 +128,18 @@ public enum PlanMyNightEngine {
         guides: [GuideSummary] = [],
         now: Date = Date()
     ) -> [(label: String, query: String)] {
-        let candidates = candidateExamples(city: city, now: now)
-        guard !places.isEmpty else { return Array(candidates.prefix(7)) }
+        let candidates = uniqueLabels(candidateExamples(city: city, now: now))
+        let cityPlaces = places.filter { $0.city == city }
+        guard !cityPlaces.isEmpty else { return Array(candidates.prefix(7)) }
         let viable = candidates.filter { example in
-            !planNight(query: example.query, city: city, places: places, guides: guides, now: now).picks.isEmpty
+            !planNight(query: example.query, city: city, places: cityPlaces, guides: guides, now: now).picks.isEmpty
         }
         return Array(viable.prefix(7))
+    }
+
+    private static func uniqueLabels(_ candidates: [(label: String, query: String)]) -> [(label: String, query: String)] {
+        var seen = Set<String>()
+        return candidates.filter { seen.insert($0.label).inserted }
     }
 
     private static func candidateExamples(city: CityID, now: Date) -> [(label: String, query: String)] {

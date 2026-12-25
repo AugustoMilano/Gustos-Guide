@@ -11,6 +11,7 @@ struct PlanView: View {
     @State private var submitHaptic = 0
     @State private var clearHaptic = 0
     @State private var shareHaptic = 0
+    @State private var chips: [(label: String, query: String)] = []
     @FocusState private var composing: Bool
     @Namespace private var zoom
 
@@ -58,10 +59,9 @@ struct PlanView: View {
             .sensoryFeedback(.impact(flexibility: .soft), trigger: submitHaptic)
             .sensoryFeedback(.impact(weight: .light), trigger: clearHaptic)
             .sensoryFeedback(.selection, trigger: shareHaptic)
-            .onAppear { syncSelectedChip() }
-            .onChange(of: model.city) { _, _ in
-                selectedChip = nil
-            }
+            .onAppear { refreshChips() }
+            .onChange(of: model.city) { _, _ in refreshChips() }
+            .onChange(of: model.catalogRevision) { _, _ in refreshChips() }
         }
     }
 
@@ -196,14 +196,6 @@ struct PlanView: View {
         }
     }
 
-    private var chips: [(label: String, query: String)] {
-        PlanMyNightEngine.examples(
-            city: model.city,
-            places: model.listedPlaces,
-            guides: model.guides
-        )
-    }
-
     private var canSubmit: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -219,6 +211,17 @@ struct PlanView: View {
             scoreOf: model.score(for:),
             shuffle: shuffle
         )
+    }
+
+    private func refreshChips() {
+        let places = model.listedPlaces
+        guard places.contains(where: { $0.city == model.city }) else { return }
+        chips = PlanMyNightEngine.examples(
+            city: model.city,
+            places: places,
+            guides: model.guides
+        )
+        syncSelectedChip()
     }
 
     private func syncSelectedChip() {
