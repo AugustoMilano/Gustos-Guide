@@ -1,0 +1,51 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["AU6SYJCR94.com.gustosguide.app"],
+        "components": [
+          {
+            "/": "/owner*",
+            "exclude": true,
+            "comment": "Owner tools stay in the browser."
+          },
+          {
+            "/": "/api/*",
+            "exclude": true,
+            "comment": "API endpoints are not app routes."
+          },
+          {
+            "/": "/auth/*",
+            "exclude": true,
+            "comment": "Web magic-link and OAuth returns must finish in the browser that started PKCE."
+          },
+          {
+            "/": "/auth/callback*",
+            "exclude": true,
+            "comment": "Keep /auth/callback and nested callback paths in the browser."
+          },
+          {
+            "#": "/owner*",
+            "exclude": true,
+            "comment": "Hash-routed owner tools stay in the browser, including /#/owner."
+          },
+          {
+            "/": "/",
+            "#": "/owner*",
+            "exclude": true,
+            "comment": "Home URL with an owner hash stays in the browser."
+          },
+          {
+            "/": "/",
+            "comment": "Home."
+          },
+          {
+            "/": "/*",
+            "comment": "Consumer guide routes."
+          }
+        ]
+      }
+    ]
+  }
+}
