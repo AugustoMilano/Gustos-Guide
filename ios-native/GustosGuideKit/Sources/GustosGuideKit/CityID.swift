@@ -66,6 +66,14 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
         }
     }
 
+    public var areaDetail: String {
+        switch self {
+        case .pullman: "Downtown Pullman, College Hill, WSU Campus"
+        case .moscow: "Downtown Moscow, Main Street, U of I"
+        default: region.detail
+        }
+    }
+
     public var region: RegionID {
         switch self {
         case .la: .la

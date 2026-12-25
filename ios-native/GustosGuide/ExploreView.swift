@@ -4,6 +4,8 @@ import GustosGuideKit
 
 struct ExploreView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var query = ""
     @State private var openNow = false
     @State private var cuisine: String?
@@ -12,7 +14,7 @@ struct ExploreView: View {
     @State private var unknownPrice = false
     @State private var sort: ExploreSort = .guide
     @State private var selectedID: String?
-    @State private var detent: PresentationDetent = .fraction(0.28)
+    @State private var detent: PresentationDetent = AdaptiveLayout.peekDetent
     @State private var position: MapCameraPosition = .automatic
     @State private var visibleBox: AreaBox?
     @State private var pendingArea = false
@@ -21,42 +23,64 @@ struct ExploreView: View {
     @State private var showFilters = false
     @State private var showCities = false
     @State private var path = NavigationPath()
+    @State private var sidebarPlaceID: String?
     @State private var searchVisible = true
     @State private var lastScrollOffset: CGFloat = 0
     @State private var ignoreSearchScrollUntil = Date.distantPast
     @State private var listCanScroll = false
     @State private var mapMoving = false
     @State private var mapSettleTask: Task<Void, Never>?
+    @State private var containerSize: CGSize = .zero
+    @State private var topSafeInset: CGFloat = 59
     @FocusState private var searchFocused: Bool
     @Namespace private var zoom
+
+    private var usesWideLayout: Bool {
+        AdaptiveLayout.isRegularWidth(horizontalSizeClass, width: containerSize.width)
+    }
+
+    private var isCompactHeight: Bool {
+        AdaptiveLayout.isCompactHeight(
+            width: containerSize.width,
+            height: containerSize.height,
+            sizeClass: horizontalSizeClass,
+            verticalSizeClass: verticalSizeClass
+        )
+    }
+
+    private var peekDetent: PresentationDetent {
+        AdaptiveLayout.peekDetent(compactHeight: isCompactHeight)
+    }
 
     var body: some View {
         NavigationStack(path: $path) {
             ZStack(alignment: .top) {
                 map
-                VStack(spacing: 10) {
-                    exploreTopBar
-                    if pendingArea && selectedID == nil {
-                        Button("Search this area") {
-                            appliedArea = visibleBox
-                            pendingArea = false
-                            detent = .medium
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .sensoryFeedback(.impact, trigger: appliedArea)
-                    }
+                if usesWideLayout {
+                    wideExploreChrome
+                } else {
+                    compactExploreChrome
                 }
-                .padding(.top, 5)
-                .safeAreaPadding(.top)
             }
+            .onGeometryChange(for: CGSize.self) { proxy in
+                proxy.size
+            } action: { size in
+                containerSize = size
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.safeAreaInsets.top
+            } action: { inset in
+                if inset > 0 { topSafeInset = inset }
+            }
+            .ignoresSafeArea(edges: .top)
             .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
             .toolbarBackground(path.isEmpty ? .hidden : .automatic, for: .navigationBar)
             .sheet(isPresented: Binding(
-                get: { path.isEmpty },
+                get: { path.isEmpty && !usesWideLayout },
                 set: { _ in }
             )) {
                 sheet
-                    .presentationDetents([.fraction(0.28), .medium, .large], selection: $detent)
+                    .presentationDetents([peekDetent, .medium, .large], selection: $detent)
                     .presentationDragIndicator(.visible)
                     .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                     .presentationContentInteraction(.scrolls)
@@ -68,15 +92,26 @@ struct ExploreView: View {
             .onAppear {
                 fitCity()
                 openPendingPlace()
+                detent = peekDetent
+            }
+            .onChange(of: isCompactHeight) { _, _ in
+                if detent == AdaptiveLayout.peekDetent || detent == AdaptiveLayout.compactPeekDetent {
+                    detent = peekDetent
+                }
+            }
+            .onChange(of: usesWideLayout) { _, wide in
+                adaptExploreLayout(wide: wide)
             }
             .onChange(of: model.city) { _, _ in
                 appliedArea = nil
                 selectedID = nil
+                sidebarPlaceID = nil
                 path = NavigationPath()
             }
             .onChange(of: model.catalogRevision) { _, _ in
                 appliedArea = nil
                 selectedID = nil
+                sidebarPlaceID = nil
                 path = NavigationPath()
                 fitCity()
             }
@@ -87,6 +122,83 @@ struct ExploreView: View {
                 openPendingPlace()
             }
         }
+    }
+
+    private var compactExploreChrome: some View {
+        VStack(spacing: 10) {
+            exploreTopBar
+            searchThisAreaButton
+        }
+        .padding(.top, topSafeInset)
+    }
+
+    private var wideExploreChrome: some View {
+        HStack(alignment: .top, spacing: 0) {
+            exploreSidebar
+            VStack(spacing: 10) {
+                exploreTopBar
+                searchThisAreaButton
+                Spacer(minLength: 0)
+            }
+            .padding(.top, topSafeInset + 8)
+            .padding(.leading, 8)
+        }
+        .safeAreaPadding(.bottom)
+    }
+
+    @ViewBuilder
+    private var searchThisAreaButton: some View {
+        if pendingArea && selectedID == nil {
+            Button("Search this area") {
+                appliedArea = visibleBox
+                pendingArea = false
+                if !usesWideLayout { detent = .medium }
+            }
+            .buttonStyle(.borderedProminent)
+            .sensoryFeedback(.impact, trigger: appliedArea)
+            .opacity(mapMoving ? 0 : 1)
+            .offset(y: mapMoving ? -8 : 0)
+            .allowsHitTesting(!mapMoving)
+            .accessibilityHidden(mapMoving)
+        }
+    }
+
+    private var exploreSidebar: some View {
+        Group {
+            if let sidebarPlaceID {
+                VStack(spacing: 0) {
+                    HStack {
+                        Button {
+                            self.sidebarPlaceID = nil
+                        } label: {
+                            Label("Places", systemImage: "chevron.left")
+                                .font(.headline)
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                    }
+                    .padding(.horizontal, Brand.pagePad)
+                    .padding(.top, 16)
+                    .padding(.bottom, 4)
+                    PlaceDetailView(placeID: sidebarPlaceID, zoom: zoom, hidesTabBar: false)
+                }
+            } else {
+                sheet
+            }
+        }
+        .frame(width: AdaptiveLayout.sidebarWidth)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .strokeBorder(.white.opacity(0.38), lineWidth: 0.5)
+        }
+        .shadow(color: .black.opacity(0.16), radius: 22, y: 8)
+        .padding(.leading, AdaptiveLayout.sidebarInset)
+        .padding(.vertical, AdaptiveLayout.sidebarInset)
+        .padding(.top, topSafeInset)
+        .padding(.bottom, Brand.tabClearance - 24)
     }
 
     private var filtered: [SlimPlace] {
@@ -154,7 +266,7 @@ struct ExploreView: View {
             revealMapChromeWhenSettled()
         }
         .onChange(of: selectedID) { _, id in
-            if id != nil { detent = .medium }
+            if id != nil && !usesWideLayout { detent = .medium }
         }
         .sensoryFeedback(.selection, trigger: selectedID)
         .ignoresSafeArea(edges: [.top, .bottom])
@@ -210,9 +322,9 @@ struct ExploreView: View {
     private func revealMapChromeWhenSettled() {
         mapSettleTask?.cancel()
         mapSettleTask = Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(250))
+            try? await Task.sleep(for: .milliseconds(1750))
             guard !Task.isCancelled else { return }
-            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+            withAnimation(.easeInOut(duration: 0.4)) {
                 mapMoving = false
             }
         }
@@ -249,8 +361,7 @@ struct ExploreView: View {
                 }
                 ForEach(filtered.filter { $0.id != selectedID }) { place in
                     Button {
-                        selectedID = place.id
-                        path.append(place.id)
+                        openPlace(place.id)
                     } label: {
                         PlaceRow(
                             place: place,
@@ -445,7 +556,7 @@ struct ExploreView: View {
 
     private func pinPreview(_ place: SlimPlace) -> some View {
         Button {
-            path.append(place.id)
+            openPlace(place.id)
         } label: {
             PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
         }
@@ -513,9 +624,36 @@ struct ExploreView: View {
         return NearMeEngine.formatDistance(km: NearMeEngine.distanceKm(spot, place.coordinate), city: model.city)
     }
 
+    private func openPlace(_ id: String) {
+        selectedID = id
+        if usesWideLayout {
+            sidebarPlaceID = id
+        } else if path.isEmpty {
+            path.append(id)
+        }
+    }
+
+    private func adaptExploreLayout(wide: Bool) {
+        if wide {
+            if sidebarPlaceID == nil, let selectedID, path.isEmpty == false {
+                sidebarPlaceID = selectedID
+            }
+            path = NavigationPath()
+        } else if let sidebarPlaceID {
+            path = NavigationPath()
+            path.append(sidebarPlaceID)
+            self.sidebarPlaceID = nil
+        }
+        if !wide {
+            detent = peekDetent
+        }
+    }
+
     private func openPendingPlace() {
         guard model.selectedTab == .explore, let id = model.pendingPlaceID else { return }
-        if path.isEmpty {
+        if usesWideLayout {
+            if sidebarPlaceID == nil { openPlace(id) }
+        } else if path.isEmpty {
             path.append(id)
         }
         model.pendingPlaceID = nil

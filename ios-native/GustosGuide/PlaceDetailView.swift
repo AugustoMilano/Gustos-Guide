@@ -6,17 +6,26 @@ struct PlaceDetailView: View {
     @Environment(AppModel.self) private var model
     let placeID: String
     var zoom: Namespace.ID
+    var hidesTabBar = true
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var detail: PlaceDetail?
     @State private var share = false
     @State private var actionHaptic = 0
+    @State private var containerWidth: CGFloat = 0
+
+    private var usesWideLayout: Bool {
+        AdaptiveLayout.isRegularWidth(horizontalSizeClass, width: containerWidth)
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                PlacePhoto(path: heroPath, corner: 0)
-                    .frame(height: 280)
+                PlacePhoto(path: heroPath, corner: usesWideLayout ? 24 : 0)
+                    .frame(height: usesWideLayout ? 320 : 280)
                     .frame(maxWidth: .infinity)
                     .clipped()
+                    .padding(.horizontal, usesWideLayout ? Brand.pagePad : 0)
+                    .padding(.top, usesWideLayout ? 12 : 0)
                 VStack(alignment: .leading, spacing: 20) {
                     if let credit = photoCredit {
                         creditLine(credit)
@@ -65,12 +74,18 @@ struct PlaceDetailView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 32)
             }
+            .readableColumn()
+        }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.size.width
+        } action: { width in
+            containerWidth = width
         }
         .background(PaperBackground())
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .toolbarBackground(.automatic, for: .navigationBar)
-        .toolbar(.hidden, for: .tabBar)
+        .toolbar(hidesTabBar ? .hidden : .automatic, for: .tabBar)
         .navigationTransition(.zoom(sourceID: placeID, in: zoom))
         .task { await load() }
         .sheet(isPresented: $share) {
