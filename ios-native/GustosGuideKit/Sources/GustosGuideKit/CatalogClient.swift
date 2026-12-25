@@ -82,7 +82,7 @@ public actor CatalogClient {
         if let cached = details[id] { return cached }
         let manifest = try await ensureManifest()
         guard let url = manifest.detailURL(for: id) else { throw CatalogClientError.badResponse }
-        let data = try await loadBytes(url: url, key: "pd-\(id)", sha256: nil)
+        let data = try await loadBytes(url: url, key: "pd-\(id)", sha256: nil, refresh: true)
         let file = try JSONDecoder().decode(PlaceDetailFile.self, from: data)
         details[id] = file.place
         return file.place
@@ -92,7 +92,7 @@ public actor CatalogClient {
         if let cached = guides[slug] { return cached }
         let manifest = try await ensureManifest()
         guard let url = manifest.guideURL(for: slug) else { throw CatalogClientError.badResponse }
-        let data = try await loadBytes(url: url, key: "gd-\(slug)", sha256: nil)
+        let data = try await loadBytes(url: url, key: "gd-\(slug)", sha256: nil, refresh: true)
         let file = try JSONDecoder().decode(GuideDetailFile.self, from: data)
         guides[slug] = file.guide
         return file.guide
@@ -135,12 +135,9 @@ public actor CatalogClient {
         return try await loadManifest()
     }
 
-    private func loadBytes(url: URL, key: String, sha256: String?) async throws -> Data {
-        if let sha256, let cached = await cache.read(key: key, sha256: sha256) {
-            if CatalogCache.sha256Hex(cached) == sha256 {
-                return cached
-            }
-        } else if sha256 == nil, let cached = await cache.read(key: key, sha256: nil) {
+    private func loadBytes(url: URL, key: String, sha256: String?, refresh: Bool = false) async throws -> Data {
+        if !refresh, let sha256, let cached = await cache.read(key: key, sha256: sha256),
+           CatalogCache.sha256Hex(cached) == sha256 {
             return cached
         }
         do {
@@ -151,10 +148,10 @@ public actor CatalogClient {
             try await cache.write(data, key: key, sha256: sha256)
             return data
         } catch {
-            if let cached = await cache.read(key: key, sha256: sha256) {
+            if let sha256, let cached = await cache.read(key: key, sha256: sha256) {
                 return cached
             }
-            if let cached = await cache.read(key: key, sha256: nil) {
+            if let cached = await cache.readLatest(key: key) {
                 return cached
             }
             throw error

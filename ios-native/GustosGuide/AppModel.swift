@@ -16,9 +16,11 @@ final class AppModel {
     var pendingPlaceID: String?
     var pendingGuideSlug: String?
     var screenshotScreen: String?
+    var catalogRevision = 0
 
     let client = CatalogClient()
     let location = LocationService()
+    private var loadGeneration = 0
 
     func score(for id: String) -> Double? { scores[id] }
 
@@ -43,24 +45,33 @@ final class AppModel {
     }
 
     func switchCity(_ next: CityID) async {
+        loadGeneration += 1
+        let generation = loadGeneration
+        let previous = city
         city = next
-        loading = places.isEmpty
+        loading = true
+        failed = false
         do {
-            try await loadCity(next)
+            try await loadCity(next, generation: generation)
+            guard generation == loadGeneration else { return }
             loading = false
-            failed = false
         } catch {
-            failed = places.isEmpty
+            guard generation == loadGeneration else { return }
+            city = previous
+            failed = true
             loading = false
         }
     }
 
-    func loadCity(_ city: CityID) async throws {
+    func loadCity(_ city: CityID, generation: Int? = nil) async throws {
         let file = try await client.loadCity(city)
+        let region = (try? await client.loadRegion(city)) ?? file.places
+        if let generation, generation != loadGeneration { return }
         places = file.places
         guides = file.guides
-        regionPlaces = (try? await client.loadRegion(city)) ?? file.places
+        regionPlaces = region
         scores = await client.allScores()
+        catalogRevision += 1
     }
 
     func place(id: String) -> SlimPlace? {

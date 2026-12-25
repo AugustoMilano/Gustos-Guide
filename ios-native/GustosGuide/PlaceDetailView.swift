@@ -16,6 +16,10 @@ struct PlaceDetailView: View {
                     .frame(height: 280)
                     .frame(maxWidth: .infinity)
                     .clipped()
+                if let credit = photoCredit {
+                    creditLine(credit)
+                        .padding(.horizontal, 16)
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 6) {
@@ -66,8 +70,32 @@ struct PlaceDetailView: View {
 
     private var place: SlimPlace? { model.place(id: placeID) }
 
-    private var heroPath: String? {
-        detail?.photos.first(where: { $0.url != nil && !$0.isIllustration })?.url ?? place?.photo.url
+    private var heroPhoto: CatalogPhoto? {
+        detail?.photos.first(where: { $0.url != nil && !$0.isIllustration }) ?? place?.photo
+    }
+
+    private var heroPath: String? { heroPhoto?.url }
+
+    private var photoCredit: CatalogPhoto? {
+        guard let photo = heroPhoto, !photo.credit.isEmpty, photo.credit != "Illustration" else { return nil }
+        return photo
+    }
+
+    @ViewBuilder
+    private func creditLine(_ photo: CatalogPhoto) -> some View {
+        let text = [photo.credit, photo.license].compactMap { value -> String? in
+            guard let value, !value.isEmpty else { return nil }
+            return value
+        }.joined(separator: " · ")
+        if let href = photo.creditUrl, let url = URL(string: href) {
+            Link(text, destination: url)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        } else {
+            Text(text)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private var meta: String {

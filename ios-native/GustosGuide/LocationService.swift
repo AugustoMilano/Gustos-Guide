@@ -8,26 +8,32 @@ final class LocationService {
     var spot: Spot?
     var denied = false
     var locating = false
+    /// Bumps on every successful fix, including a repeat tap at the same coordinates.
+    var fixSerial = 0
 
     private let bridge = LocationBridge()
+    private var wantsFix = false
 
     init() {
         bridge.owner = self
     }
 
     func request() {
+        wantsFix = true
         locating = true
         denied = false
         bridge.request()
     }
 
     fileprivate func applyAuthorization(_ status: CLAuthorizationStatus) {
+        guard wantsFix else { return }
         switch status {
         case .authorizedAlways, .authorizedWhenInUse:
             bridge.requestFix()
         case .denied, .restricted:
             denied = true
             locating = false
+            wantsFix = false
         default:
             break
         }
@@ -35,11 +41,14 @@ final class LocationService {
 
     fileprivate func applyFix(lat: Double, lng: Double) {
         spot = Spot(lat: lat, lng: lng)
+        fixSerial += 1
         locating = false
+        wantsFix = false
     }
 
     fileprivate func applyFailure() {
         locating = false
+        wantsFix = false
     }
 }
 

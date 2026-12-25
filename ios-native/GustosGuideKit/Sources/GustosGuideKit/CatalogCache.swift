@@ -34,6 +34,27 @@ public actor CatalogCache {
         return try? Data(contentsOf: url)
     }
 
+    /// Newest cached file for this key, including an earlier SHA after the manifest moves on.
+    public func readLatest(key: String) -> Data? {
+        try? prepare()
+        let safe = key.replacingOccurrences(of: "/", with: "_")
+        guard let files = try? fileManager.contentsOfDirectory(
+            at: root,
+            includingPropertiesForKeys: [.contentModificationDateKey]
+        ) else { return nil }
+        let matches = files.filter { url in
+            let name = url.lastPathComponent
+            return url.pathExtension == "json" && (name == "\(safe).json" || name.hasPrefix("\(safe)-"))
+        }
+        let newest = matches.max { left, right in
+            let leftDate = (try? left.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            let rightDate = (try? right.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            return leftDate < rightDate
+        }
+        guard let newest else { return nil }
+        return try? Data(contentsOf: newest)
+    }
+
     public func write(_ data: Data, key: String, sha256: String?) throws {
         try prepare()
         let url = fileURL(key: key, sha256: sha256)

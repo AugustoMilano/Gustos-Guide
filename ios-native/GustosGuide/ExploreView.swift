@@ -9,14 +9,14 @@ struct ExploreView: View {
     @State private var cuisine: String?
     @State private var placeType: String?
     @State private var prices: Set<Int> = []
+    @State private var unknownPrice = false
     @State private var sort: ExploreSort = .guide
     @State private var selectedID: String?
-    @State private var sheetOpen = true
     @State private var detent: PresentationDetent = .fraction(0.22)
     @State private var position: MapCameraPosition = .automatic
     @State private var visibleBox: AreaBox?
     @State private var pendingArea = false
-    @State private var ignoreCamera = true
+    @State private var ignoreCameraUntil = Date.distantPast
     @State private var appliedArea: AreaBox?
     @State private var showFilters = false
     @State private var path = NavigationPath()
@@ -45,7 +45,10 @@ struct ExploreView: View {
                         .accessibilityLabel("Near me")
                 }
             }
-            .sheet(isPresented: $sheetOpen) {
+            .sheet(isPresented: Binding(
+                get: { path.isEmpty },
+                set: { _ in }
+            )) {
                 sheet
                     .presentationDetents([.fraction(0.22), .medium, .large], selection: $detent)
                     .presentationDragIndicator(.visible)
@@ -59,19 +62,14 @@ struct ExploreView: View {
             .onChange(of: model.city) { _, _ in
                 appliedArea = nil
                 selectedID = nil
+            }
+            .onChange(of: model.catalogRevision) { _, _ in
+                appliedArea = nil
+                selectedID = nil
                 fitCity()
             }
-            .onChange(of: model.location.spot) { _, spot in
-                guard let spot else { return }
-                let pins = model.listedPlaces.map(\.coordinate)
-                if NearMeEngine.shouldFocusNearMe(spot: spot, places: pins) {
-                    position = .region(MKCoordinateRegion(
-                        center: CLLocationCoordinate2D(latitude: spot.lat, longitude: spot.lng),
-                        latitudinalMeters: 1800,
-                        longitudinalMeters: 1800
-                    ))
-                    sort = .distance
-                }
+            .onChange(of: model.location.fixSerial) { _, _ in
+                focusNearMe()
             }
         }
     }
@@ -88,7 +86,7 @@ struct ExploreView: View {
                 openNow: openNow,
                 cuisine: cuisine,
                 placeType: placeType,
-                price: PriceChoice(prices: prices),
+                price: PriceChoice(prices: prices, unknown: unknownPrice),
                 sort: sort == .distance && near == nil ? .guide : sort
             ),
             area: appliedArea,
@@ -132,9 +130,7 @@ struct ExploreView: View {
                 west: region.center.longitude - region.span.longitudeDelta / 2,
                 east: region.center.longitude + region.span.longitudeDelta / 2
             )
-            if ignoreCamera {
-                ignoreCamera = false
-            } else {
+            if Date() >= ignoreCameraUntil {
                 pendingArea = true
             }
         }
@@ -190,18 +186,25 @@ struct ExploreView: View {
             TextField("Search \(model.city.areaPhrase)", text: $query)
                 .textFieldStyle(.roundedBorder)
                 .padding(.horizontal, 16)
-            List(filtered.prefix(80)) { place in
-                Button {
-                    selectedID = place.id
-                    path.append(place.id)
-                } label: {
-                    PlaceRow(
-                        place: place,
-                        score: model.score(for: place.id),
-                        distance: distanceLabel(place)
-                    )
+            List {
+                ForEach(Array(filtered.prefix(80))) { place in
+                    Button {
+                        selectedID = place.id
+                        path.append(place.id)
+                    } label: {
+                        PlaceRow(
+                            place: place,
+                            score: model.score(for: place.id),
+                            distance: distanceLabel(place)
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
+                if filtered.count > 80 {
+                    Text("Showing 80 of \(filtered.count). Zoom in and search this area to narrow it.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
             .listStyle(.plain)
         }
@@ -239,6 +242,7 @@ struct ExploreView: View {
                             }
                         ))
                     }
+                    Toggle("No published price", isOn: $unknownPrice)
                 }
             }
             .navigationTitle("Filters")
@@ -278,6 +282,20 @@ struct ExploreView: View {
         return NearMeEngine.formatDistance(km: NearMeEngine.distanceKm(spot, place.coordinate), city: model.city)
     }
 
+    private func focusNearMe() {
+        guard let spot = model.location.spot else { return }
+        let pins = model.listedPlaces.map(\.coordinate)
+        guard NearMeEngine.shouldFocusNearMe(spot: spot, places: pins) else { return }
+        ignoreCameraUntil = Date().addingTimeInterval(1.2)
+        pendingArea = false
+        position = .region(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: spot.lat, longitude: spot.lng),
+            latitudinalMeters: 1800,
+            longitudinalMeters: 1800
+        ))
+        sort = .distance
+    }
+
     private func fitCity() {
         guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return }
         position = .region(MKCoordinateRegion(
@@ -285,7 +303,7 @@ struct ExploreView: View {
             span: MKCoordinateSpan(latitudeDelta: max(0.08, (box.north - box.south) * 1.3), longitudeDelta: max(0.08, (box.east - box.west) * 1.3))
         ))
         pendingArea = false
-        ignoreCamera = true
+        ignoreCameraUntil = Date().addingTimeInterval(1.2)
     }
 }
 
