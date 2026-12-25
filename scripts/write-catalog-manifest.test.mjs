@@ -193,6 +193,26 @@ check('count mismatch between index and city file fails', () => {
   }
 })
 
+function globMatch(pattern, value) {
+  const escaped = String(pattern).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')
+  return new RegExp(`^${escaped}$`).test(value)
+}
+
+function componentMatches(component, url) {
+  if (component['/'] != null && !globMatch(component['/'], url.pathname)) return false
+  if (component['#'] != null && !globMatch(component['#'], url.hash.replace(/^#/, ''))) return false
+  return component['/'] != null || component['#'] != null
+}
+
+function universalLinkOpensApp(components, href) {
+  const url = new URL(href)
+  for (const component of components) {
+    if (!componentMatches(component, url)) continue
+    return !component.exclude
+  }
+  return false
+}
+
 check('apple-app-site-association is valid JSON with the production app ID', () => {
   const file = join(root, 'public/.well-known/apple-app-site-association')
   const parsed = JSON.parse(readFileSync(file, 'utf8'))
@@ -206,21 +226,39 @@ check('apple-app-site-association is valid JSON with the production app ID', () 
   const paths = detail.components.map((component) => component['/'])
   assert.ok(paths.includes('/owner*'))
   assert.ok(paths.includes('/api/*'))
-  assert.ok(paths.includes('/auth/callback*'))
+  assert.ok(paths.includes('/auth/*') || paths.includes('/auth/callback*'))
   assert.ok(paths.includes('/*') || paths.includes('*'))
   const owner = detail.components.find((component) => component['/'] === '/owner*' && !component['#'])
   const api = detail.components.find((component) => component['/'] === '/api/*')
-  const auth = detail.components.find((component) => component['/'] === '/auth/callback*')
+  const auth = detail.components.find((component) => component['/'] === '/auth/*' || component['/'] === '/auth/callback*')
   assert.equal(owner.exclude, true)
   assert.equal(api.exclude, true)
   assert.equal(auth.exclude, true)
   const hashOwner = detail.components.filter((component) => component['#'] === '/owner*')
   assert.ok(hashOwner.length >= 1)
   for (const component of hashOwner) assert.equal(component.exclude, true)
+  const firstAllow = detail.components.findIndex((component) => !component.exclude)
+  const lastExclude = detail.components.reduce((last, component, index) => (component.exclude ? index : last), -1)
+  assert.ok(firstAllow > lastExclude)
   const consumer = detail.components.find(
     (component) => (component['/'] === '/*' || component['/'] === '*') && !component.exclude && !component['#'],
   )
   assert.ok(consumer)
+})
+
+check('apple-app-site-association keeps /auth/callback and /#/owner in the browser', () => {
+  const file = join(root, 'public/.well-known/apple-app-site-association')
+  const components = JSON.parse(readFileSync(file, 'utf8')).applinks.details[0].components
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/auth/callback'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/auth/callback?code=abc'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/auth/callback/'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/owner'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/#/owner'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/#/owner/'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/api/plan-night'), false)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/'), true)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/place/canlis'), true)
+  assert.equal(universalLinkOpensApp(components, 'https://gustosguide.com/#/seattle'), true)
 })
 
 if (failed) {
