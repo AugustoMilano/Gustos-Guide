@@ -14,14 +14,26 @@ const ledger = json(join(root, 'data/price-sources-boston-2026-12-14.json'))
 const byId = new Map(ledger.places.map((row: { id: string }) => [row.id, row]))
 const catalog = json(join(root, 'src/content/boston.json'))
 
-assert.equal(catalog.places.length, 102, 'boston has 102 places')
-assert.equal(catalog.guides.length, 9, 'boston has 9 guides')
+assert.equal(catalog.places.length, 96, 'boston has 96 places')
+assert.equal(catalog.guides.length, 8, 'boston has 8 guides')
 assert.equal(placeZone('boston'), 'America/New_York')
+assert.equal(placeZone('cambridge'), 'America/New_York')
+const cambridge = json(join(root, 'src/content/cambridge.json'))
+assert.equal(cambridge.places.length, 6, 'cambridge has 6 places')
+assert.equal(cambridge.guides.length, 1, 'cambridge has 1 guide')
+for (const place of cambridge.places) {
+  assert.equal(place.city, 'cambridge')
+  assert.equal(place.neighborhood, 'Cambridge & Somerville')
+  assert.ok(place.guideSlugs.includes('bos-cambridge-somerville'), place.id)
+}
+assert.equal(cambridge.guides[0].slug, 'bos-cambridge-somerville')
+assert.equal(cambridge.guides[0].city, 'cambridge')
+assert.equal(cambridge.guides[0].entries.length, 6)
 
 const others = new Set<string>()
 const content = join(root, 'src/content')
 for (const name of readdirSync(content)) {
-  if (!name.endsWith('.json') || name === 'boston.json' || name.startsWith('slim-') || name === 'apple-links.json' || name === 'photo-sizes.json' || name === 'hidden.json' || name === 'demo.json') continue
+  if (!name.endsWith('.json') || name === 'boston.json' || name === 'cambridge.json' || name.startsWith('slim-') || name === 'apple-links.json' || name === 'photo-sizes.json' || name === 'hidden.json' || name === 'demo.json') continue
   const data = json(join(content, name))
   const list = Array.isArray(data) ? data : Array.isArray(data.places) ? data.places : Object.values(data)
   for (const place of list) if (place && typeof place.id === 'string') others.add(place.id)
@@ -62,7 +74,7 @@ for (const place of catalog.places) {
   }
 }
 
-assert.equal(priced, 96, '96 priced')
+assert.equal(priced, 90, '90 priced')
 assert.equal(catalog.places.filter((place: { price?: number | null }) => place.price == null).length, 6, '6 unpriced')
 assert.equal(ledger.places.length, 94, 'one ledger row per Dec 14 priced place')
 
@@ -84,12 +96,11 @@ const expectCounts: Record<string, number> = {
   'bos-back-bay-south-end': 30,
   'bos-north-end': 17,
   'bos-downtown-beacon-hill': 24,
-  'bos-cocktails-bars': 18,
+  'bos-cocktails-bars': 17,
   'bos-italian': 18,
   'bos-coffee-sweets': 17,
   'bos-seafood': 10,
   'bos-seaport': 7,
-  'bos-cambridge-somerville': 6,
 }
 assert.deepEqual(catalog.guides.map((guide: { slug: string }) => guide.slug), Object.keys(expectCounts))
 for (const [slug, count] of Object.entries(expectCounts)) assert.equal(guideIds.get(slug)?.size, count, slug)
@@ -104,7 +115,6 @@ area('bos-back-bay-south-end', ['Back Bay', 'South End'])
 area('bos-north-end', ['North End'])
 area('bos-downtown-beacon-hill', ['Downtown', 'Beacon Hill', 'Bay Village', 'West End'])
 area('bos-seaport', ['Seaport'])
-area('bos-cambridge-somerville', ['Cambridge & Somerville'])
 
 const inGuide = (slug: string, place: { id: string }) => guideIds.get(slug)?.has(place.id) === true
 for (const place of catalog.places) {

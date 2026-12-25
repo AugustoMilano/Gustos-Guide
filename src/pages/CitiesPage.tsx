@@ -19,7 +19,7 @@ export function CitiesPage({ landing = false }: { landing?: boolean } = {}) {
   const memory = readRegionMemory()
   usePageMeta(
     "Choose a city · Gusto's Guide",
-    'Seattle covers the city plus Bellevue, Kirkland, and Redmond. San Francisco covers the city, the East Bay, the Peninsula, and the North Bay. Los Angeles is its own list. San Diego is its own list and also includes La Jolla, Coronado, Chula Vista, and North County. Vancouver, Portland, New York, Denver, Chicago, and Nashville are their own lists. Pullman, WA includes Moscow, ID.',
+    'Seattle covers the city plus Bellevue, Kirkland, and Redmond. San Francisco covers the city, the East Bay, the Peninsula, and the North Bay. Los Angeles covers the city, Santa Monica and Venice, Beverly Hills, and Malibu. Boston covers the city and Cambridge. San Diego is its own list and also includes La Jolla, Coronado, Chula Vista, and North County. Vancouver, Portland, New York, Denver, Chicago, and Nashville are their own lists. Pullman, WA includes Moscow, ID.',
   )
 
   function open(region: RegionId) {

@@ -14,6 +14,9 @@ for (const row of dec14yelp.places) later.set(row.id, row)
 const files = {
   eastside: 'eastside.json',
   la: 'la.json',
+  santamonica: 'santamonica.json',
+  beverlyhills: 'beverlyhills.json',
+  malibu: 'malibu.json',
   sf: 'sf.json',
   peninsula: 'sf.json',
   northbay: 'sf.json',
@@ -42,7 +45,7 @@ const archived = new Set(
   JSON.parse(readFileSync(new URL('../data/closed-archive.json', import.meta.url), 'utf8')).places.map((row) => row.id),
 )
 
-const added = { vancouver: 0, portland: 0, nyc: 0, pullman: 0, moscow: 0, eastside: 0, la: 0, sf: 0, peninsula: 0, northbay: 0, eastbay: 0, sandiego: 0 }
+const added = { vancouver: 0, portland: 0, nyc: 0, pullman: 0, moscow: 0, eastside: 0, la: 0, santamonica: 0, beverlyhills: 0, malibu: 0, sf: 0, peninsula: 0, northbay: 0, eastbay: 0, sandiego: 0 }
 const tiers = { 1: 0, 2: 0, 3: 0, 4: 0 }
 assert.equal(ledger.places.length, 703)
 
@@ -72,7 +75,7 @@ for (const row of ledger.places) {
   }
 }
 
-assert.deepEqual(added, { vancouver: 88, portland: 21, nyc: 91, pullman: 15, moscow: 11, eastside: 12, la: 14, sf: 36, peninsula: 5, northbay: 5, eastbay: 1, sandiego: 30 })
+assert.deepEqual(added, { vancouver: 88, portland: 21, nyc: 91, pullman: 15, moscow: 11, eastside: 12, la: 8, santamonica: 5, beverlyhills: 1, malibu: 0, sf: 36, peninsula: 5, northbay: 5, eastbay: 1, sandiego: 30 })
 assert.deepEqual(tiers, { 1: 26, 2: 108, 3: 113, 4: 82 })
 
 // Nov 11, 2026 batch: Google Places priceLevel, owner-supplied tiers, and Google per-person lines.

@@ -18,7 +18,7 @@ struct CatalogManifestTests {
         let data = try Fixtures.data("catalog-manifest.json")
         let manifest = try JSONDecoder().decode(CatalogManifest.self, from: data)
         #expect(manifest.schemaVersion == 1)
-        #expect(manifest.cities.count == 17)
+        #expect(manifest.cities.count == 21)
         #expect(manifest.cities["seattle"]?.places == 469)
         #expect(manifest.detailURLTemplate.contains("/pd/{id}.json"))
         #expect(manifest.guideURLTemplate.contains("/gd/{id}.json"))

@@ -129,7 +129,7 @@ struct CitySwitcher: View {
                                 HStack {
                                     VStack(alignment: .leading) {
                                         Text(city.name)
-                                        Text(city.areaDetail)
+                                        Text(city.detail)
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }

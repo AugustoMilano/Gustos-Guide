@@ -293,7 +293,7 @@
     {
       "id": "allantico-vinaio",
       "name": "All'Antico Vinaio",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJJ9zShn-7woARPj-lRWLLmO4",
@@ -338,7 +338,7 @@
     {
       "id": "parakeet-cafe",
       "name": "Parakeet Cafe",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJr9SWMDW7woARGitRiPolsT8",
@@ -356,7 +356,7 @@
     {
       "id": "urth-caffe",
       "name": "Urth Caffé",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJX8auh_u7woAReoxFMFR4cCc",
@@ -392,7 +392,7 @@
     {
       "id": "calabra",
       "name": "Calabra",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJud2bfmelwoARt5YCxfvNDCs",
@@ -401,7 +401,7 @@
     {
       "id": "1212-santa-monica",
       "name": "1212 Santa Monica",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJq7OSk8WkwoARIhDrvzps_Cs",
@@ -419,7 +419,7 @@
     {
       "id": "kazunori",
       "name": "KazuNori",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJN1tfUNCkwoARaYhj1p2_nac",
@@ -428,7 +428,7 @@
     {
       "id": "layla-bagels-coffee",
       "name": "Layla Bagels & Coffee",
-      "city": "la",
+      "city": "santamonica",
       "price": 1,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJlYoMhgu7woARUGyxlPVFlfQ",
@@ -446,7 +446,7 @@
     {
       "id": "heavy-handed",
       "name": "Heavy Handed",
-      "city": "la",
+      "city": "santamonica",
       "price": 1,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJy5dj4v67woARgIEvLD_SDPI",
@@ -482,7 +482,7 @@
     {
       "id": "gjelina",
       "name": "Gjelina",
-      "city": "la",
+      "city": "santamonica",
       "price": 3,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJGU5p6ri7woARaCOqe4haSl0",
@@ -527,7 +527,7 @@
     {
       "id": "il-pastaio",
       "name": "Il Pastaio",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 3,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJHyxdbQe8woARxadFSuW4Ok4",
@@ -545,7 +545,7 @@
     {
       "id": "dudley-market",
       "name": "Dudley Market",
-      "city": "la",
+      "city": "santamonica",
       "price": 3,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJZ_afsM66woARNjQ8STDWIhs",
@@ -581,7 +581,7 @@
     {
       "id": "nobu",
       "name": "Nobu",
-      "city": "la",
+      "city": "malibu",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJewC2XzIe6IARgQhofffh6fE",
@@ -599,7 +599,7 @@
     {
       "id": "the-bungalow",
       "name": "The Bungalow",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJHRAmNsSkwoARWsE8WVQPhcw",
@@ -653,7 +653,7 @@
     {
       "id": "pasjoli",
       "name": "Pasjoli",
-      "city": "la",
+      "city": "santamonica",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJpTjP4G-7woARDdfT19BYG28",
@@ -662,7 +662,7 @@
     {
       "id": "broad-street-oyster-co",
       "name": "Broad Street Oyster Co.",
-      "city": "la",
+      "city": "malibu",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJ5Xt4VUwf6IARDDRfjQ6HZTA",
@@ -671,7 +671,7 @@
     {
       "id": "colapasta",
       "name": "Colapasta",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJbWaqjXOlwoAR5wGv80g7xng",
@@ -698,7 +698,7 @@
     {
       "id": "matsuhisa",
       "name": "Matsuhisa",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJ7yr_2065woARrbIIMpW8ZWk",
@@ -725,7 +725,7 @@
     {
       "id": "bay-cities-italian-deli-bakery",
       "name": "Bay Cities Italian Deli & Bakery",
-      "city": "la",
+      "city": "santamonica",
       "price": 1,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJVyASdc2kwoARat3uRCRLee8",
@@ -752,7 +752,7 @@
     {
       "id": "polo-lounge",
       "name": "Polo Lounge",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJy6BKexO8woARnyytEf7g64A",
@@ -770,7 +770,7 @@
     {
       "id": "blue-plate-taco",
       "name": "Blue Plate Taco",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJZdv9V9CkwoARtCFEbwzP2G8",
@@ -797,7 +797,7 @@
     {
       "id": "felix",
       "name": "Felix",
-      "city": "la",
+      "city": "santamonica",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJeTzip8e6woAR_2fYjEWwLII",

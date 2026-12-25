@@ -4,6 +4,9 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
     case seattle
     case eastside
     case la
+    case santamonica
+    case beverlyhills
+    case malibu
     case sf
     case eastbay
     case peninsula
@@ -16,12 +19,13 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
     case chicago
     case nashville
     case boston
+    case cambridge
     case pullman
     case moscow
 
     public static let catalogOrder: [CityID] = [
-        .seattle, .eastside, .la, .sf, .eastbay, .peninsula, .northbay, .sandiego,
-        .vancouver, .portland, .nyc, .denver, .chicago, .nashville, .boston, .pullman, .moscow,
+        .seattle, .eastside, .la, .santamonica, .beverlyhills, .malibu, .sf, .eastbay, .peninsula, .northbay, .sandiego,
+        .vancouver, .portland, .nyc, .denver, .chicago, .nashville, .boston, .cambridge, .pullman, .moscow,
     ]
 
     public var name: String {
@@ -29,6 +33,9 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
         case .seattle: "Seattle"
         case .eastside: "Eastside"
         case .la: "Los Angeles"
+        case .santamonica: "Santa Monica & Venice"
+        case .beverlyhills: "Beverly Hills"
+        case .malibu: "Malibu"
         case .sf: "San Francisco"
         case .eastbay: "East Bay"
         case .peninsula: "Peninsula"
@@ -41,6 +48,7 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
         case .chicago: "Chicago"
         case .nashville: "Nashville"
         case .boston: "Boston"
+        case .cambridge: "Cambridge"
         case .pullman: "Pullman, WA"
         case .moscow: "Moscow, ID"
         }
@@ -66,17 +74,35 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
         }
     }
 
-    public var areaDetail: String {
+    public var detail: String {
         switch self {
+        case .seattle: "Pike Place, Capitol Hill, Ballard"
+        case .eastside: "Bellevue, Kirkland, Redmond"
+        case .la: "West Hollywood, Downtown, Hollywood"
+        case .santamonica: "Santa Monica, Venice"
+        case .beverlyhills: "Beverly Hills"
+        case .malibu: "Malibu"
+        case .sf: "Mission, North Beach, Embarcadero"
+        case .eastbay: "Berkeley, Fremont, Pleasanton"
+        case .peninsula: "Palo Alto, Santa Clara, San Jose"
+        case .northbay: "Sausalito, Tiburon, Larkspur"
+        case .sandiego: "San Diego, La Jolla, Coronado, Oceanside"
+        case .vancouver: "Downtown, Coal Harbour, Gastown, Granville Island"
+        case .portland: "Downtown, Pearl District, Nob Hill, Old Town"
+        case .nyc: "Manhattan and Brooklyn"
+        case .denver: "Downtown Boulder, Cherry Creek, Highland, LoDo"
+        case .chicago: "River North, West Loop, Fulton Market, the Loop"
+        case .nashville: "Downtown, The Gulch, 12 South, East Nashville"
+        case .boston: "Back Bay, North End, Seaport"
+        case .cambridge: "Cambridge, Somerville"
         case .pullman: "Downtown Pullman, College Hill, WSU Campus"
         case .moscow: "Downtown Moscow, Main Street, U of I"
-        default: region.detail
         }
     }
 
     public var region: RegionID {
         switch self {
-        case .la: .la
+        case .la, .santamonica, .beverlyhills, .malibu: .la
         case .sandiego: .sandiego
         case .vancouver: .vancouver
         case .portland: .portland
@@ -84,7 +110,7 @@ public enum CityID: String, CaseIterable, Codable, Sendable, Hashable {
         case .denver: .denver
         case .chicago: .chicago
         case .nashville: .nashville
-        case .boston: .boston
+        case .boston, .cambridge: .boston
         case .pullman, .moscow: .pullman
         case .sf, .eastbay, .peninsula, .northbay: .sf
         case .seattle, .eastside: .seattle
@@ -122,7 +148,7 @@ public enum RegionID: String, CaseIterable, Sendable, Hashable {
     public var detail: String {
         switch self {
         case .seattle: "Seattle, Bellevue, Kirkland, Redmond"
-        case .la: "Santa Monica, West Hollywood, Beverly Hills, Venice"
+        case .la: "Los Angeles, Santa Monica, Beverly Hills, Malibu"
         case .sf: "San Francisco, Palo Alto, Santa Clara, Sausalito"
         case .sandiego: "San Diego, La Jolla, Coronado, Oceanside"
         case .vancouver: "Downtown, Coal Harbour, Gastown, Granville Island"
@@ -132,16 +158,17 @@ public enum RegionID: String, CaseIterable, Sendable, Hashable {
         case .chicago: "River North, West Loop, Fulton Market, the Loop"
         case .nashville: "Downtown, The Gulch, 12 South, East Nashville"
         case .boston: "Back Bay, North End, Seaport, Cambridge"
-        case .pullman: "Pullman, WA and Moscow, ID"
+        case .pullman: "Downtown Pullman, College Hill, WSU Campus"
         }
     }
 
     public var areas: [CityID] {
         switch self {
         case .seattle: [.seattle, .eastside]
+        case .la: [.la, .santamonica, .beverlyhills, .malibu]
         case .sf: [.sf, .eastbay, .peninsula, .northbay]
         case .pullman: [.pullman, .moscow]
-        case .la: [.la]
+        case .boston: [.boston, .cambridge]
         case .sandiego: [.sandiego]
         case .vancouver: [.vancouver]
         case .portland: [.portland]
@@ -149,7 +176,6 @@ public enum RegionID: String, CaseIterable, Sendable, Hashable {
         case .denver: [.denver]
         case .chicago: [.chicago]
         case .nashville: [.nashville]
-        case .boston: [.boston]
         }
     }
 }

@@ -16,6 +16,9 @@ public enum HoursEngine {
         "seattle": "America/Los_Angeles",
         "eastside": "America/Los_Angeles",
         "la": "America/Los_Angeles",
+        "santamonica": "America/Los_Angeles",
+        "beverlyhills": "America/Los_Angeles",
+        "malibu": "America/Los_Angeles",
         "sf": "America/Los_Angeles",
         "eastbay": "America/Los_Angeles",
         "peninsula": "America/Los_Angeles",
@@ -30,6 +33,7 @@ public enum HoursEngine {
         "chicago": "America/Chicago",
         "nashville": "America/Chicago",
         "boston": "America/New_York",
+        "cambridge": "America/New_York",
     ]
 
     private static let dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]

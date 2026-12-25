@@ -141,21 +141,15 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
   ],
   "la": [
     {
-      "slug": "santa-monica",
-      "title": "Santa Monica",
-      "count": 22,
+      "slug": "west-hollywood",
+      "title": "West Hollywood",
+      "count": 18,
       "photo": {
-        "placeId": "blue-plate-taco",
-        "placeName": "Blue Plate Taco",
-        "src": "/photos/blue-plate-taco.400.webp",
-        "src720": "/photos/blue-plate-taco.720.webp"
+        "placeId": "sushi-fumi",
+        "placeName": "Sushi Fumi",
+        "src": "/photos/sushi-fumi.400.webp",
+        "src720": "/photos/sushi-fumi.720.webp"
       }
-    },
-    {
-      "slug": "venice",
-      "title": "Venice",
-      "count": 11,
-      "photo": null
     },
     {
       "slug": "beverly-grove",
@@ -171,7 +165,7 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
     {
       "slug": "la-sushi",
       "title": "Sushi and Japanese",
-      "count": 9,
+      "count": 6,
       "photo": {
         "placeId": "sushi-fumi",
         "placeName": "Sushi Fumi",
@@ -189,6 +183,68 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
         "src": "/photos/bestia-v2.400.webp",
         "src720": "/photos/bestia-v2.720.webp"
       }
+    },
+    {
+      "slug": "hollywood",
+      "title": "Hollywood",
+      "count": 9,
+      "photo": {
+        "placeId": "the-musso-frank-grill",
+        "placeName": "The Musso & Frank Grill",
+        "src": "/photos/the-musso-frank-grill.400.webp",
+        "src720": "/photos/the-musso-frank-grill.720.webp"
+      }
+    },
+    {
+      "slug": "la-italian",
+      "title": "Italian and pizza",
+      "count": 11,
+      "photo": {
+        "placeId": "bestia",
+        "placeName": "Bestia",
+        "src": "/photos/bestia-v2.400.webp",
+        "src720": "/photos/bestia-v2.720.webp"
+      }
+    }
+  ],
+  "santamonica": [
+    {
+      "slug": "santa-monica",
+      "title": "Santa Monica",
+      "count": 22,
+      "photo": {
+        "placeId": "blue-plate-taco",
+        "placeName": "Blue Plate Taco",
+        "src": "/photos/blue-plate-taco.400.webp",
+        "src720": "/photos/blue-plate-taco.720.webp"
+      }
+    },
+    {
+      "slug": "venice",
+      "title": "Venice",
+      "count": 11,
+      "photo": null
+    }
+  ],
+  "beverlyhills": [
+    {
+      "slug": "beverly-hills",
+      "title": "Beverly Hills",
+      "count": 14,
+      "photo": {
+        "placeId": "spago",
+        "placeName": "Spago",
+        "src": "/photos/spago-gusto-1.400.webp",
+        "src720": "/photos/spago-gusto-1.720.webp"
+      }
+    }
+  ],
+  "malibu": [
+    {
+      "slug": "malibu",
+      "title": "Malibu",
+      "count": 6,
+      "photo": null
     }
   ],
   "sf": [
@@ -573,15 +629,23 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "photo": null
     },
     {
-      "slug": "bos-cambridge-somerville",
-      "title": "Cambridge & Somerville",
-      "count": 6,
+      "slug": "bos-cocktails-bars",
+      "title": "Cocktails & Bars",
+      "count": 17,
       "photo": null
     },
     {
-      "slug": "bos-cocktails-bars",
-      "title": "Cocktails & Bars",
+      "slug": "bos-italian",
+      "title": "Italian",
       "count": 18,
+      "photo": null
+    }
+  ],
+  "cambridge": [
+    {
+      "slug": "bos-cambridge-somerville",
+      "title": "Cambridge & Somerville",
+      "count": 6,
       "photo": null
     }
   ],

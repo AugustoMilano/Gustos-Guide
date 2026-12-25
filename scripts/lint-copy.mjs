@@ -310,9 +310,12 @@ function fromFiles() {
   const guides = JSON.parse(readFileSync(join(root, 'src/content/guides.json'), 'utf8'))
   const eastside = JSON.parse(readFileSync(join(root, 'src/content/eastside.json'), 'utf8'))
   const la = JSON.parse(readFileSync(join(root, 'src/content/la.json'), 'utf8'))
+  const santamonica = JSON.parse(readFileSync(join(root, 'src/content/santamonica.json'), 'utf8'))
+  const beverlyhills = JSON.parse(readFileSync(join(root, 'src/content/beverlyhills.json'), 'utf8'))
+  const malibu = JSON.parse(readFileSync(join(root, 'src/content/malibu.json'), 'utf8'))
   const sf = JSON.parse(readFileSync(join(root, 'src/content/sf.json'), 'utf8'))
   const sdBase = JSON.parse(readFileSync(join(root, 'src/content/sd.json'), 'utf8'))
-  const added = ['vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
+  const added = ['vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'cambridge', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
   const sd = { places: [...sdBase.places, ...added.flatMap((file) => file.places)], guides: [...sdBase.guides, ...added.flatMap((file) => file.guides)] }
   const dive = new Set(
     guides.find((guide) => guide.slug === 'fun-dive-bars')?.entries.map((entry) => entry.blurb) ?? [],
@@ -333,10 +336,10 @@ function fromFiles() {
     ),
   ]
   const banned = []
-  for (const place of [...Object.values(places), ...index.places, ...eastside.places, ...la.places, ...sf.places, ...sd.places]) {
+  for (const place of [...Object.values(places), ...index.places, ...eastside.places, ...la.places, ...santamonica.places, ...beverlyhills.places, ...malibu.places, ...sf.places, ...sd.places]) {
     if (permanentlyExcluded(place)) banned.push(place.id || place.name)
   }
-  for (const guide of [...guides, ...eastside.guides, ...la.guides, ...sf.guides, ...sd.guides]) {
+  for (const guide of [...guides, ...eastside.guides, ...la.guides, ...santamonica.guides, ...beverlyhills.guides, ...malibu.guides, ...sf.guides, ...sd.guides]) {
     for (const entry of guide.entries) {
       if (exclusionIds().has(entry.placeId) || permanentlyExcluded(entry)) banned.push(`${guide.slug}:${entry.placeId}`)
     }
@@ -347,11 +350,14 @@ function fromFiles() {
     (id) => !redirects.includes(`/share/place/${id}/ / 301`) || !redirects.includes(`/share/place/${id} / 301`),
   )
   if (missingRedirects.length) fail('Permanent exclusion is missing a share redirect home', missingRedirects.join(', '))
-  const regional = [...eastside.places, ...la.places, ...sf.places, ...sd.places]
+  const regional = [...eastside.places, ...la.places, ...santamonica.places, ...beverlyhills.places, ...malibu.places, ...sf.places, ...sd.places]
   const regionalTexts = [
     ...regional.map((place) => place.oneLiner),
     ...eastside.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
     ...la.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
+    ...santamonica.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
+    ...beverlyhills.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
+    ...malibu.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
     ...sf.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
     ...sd.guides.flatMap((guide) => guide.entries.map((entry) => entry.pullQuote)),
   ]
@@ -359,6 +365,9 @@ function fromFiles() {
     ...regional.map((place) => place.blurb),
     ...eastside.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
     ...la.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
+    ...santamonica.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
+    ...beverlyhills.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
+    ...malibu.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
     ...sf.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
     ...sd.guides.flatMap((guide) => guide.entries.map((entry) => entry.blurb)),
   ]
