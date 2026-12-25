@@ -190,7 +190,7 @@ struct HomeView: View {
             Button {
                 model.selectedTab = .plan
             } label: {
-                Label(PlanMyNightEngine.planTitle(), systemImage: "moon.stars")
+                Label(model.planTitle, systemImage: "moon.stars")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
             }

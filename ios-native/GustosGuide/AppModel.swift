@@ -17,6 +17,8 @@ final class AppModel {
     var pendingGuideSlug: String?
     var screenshotScreen: String?
     var catalogRevision = 0
+    var planTitle = PlanMyNightEngine.planTitle()
+    private var planDayPart = PlanMyNightEngine.dayPart()
 
     let client = CatalogClient()
     let location = LocationService()
@@ -25,6 +27,13 @@ final class AppModel {
     private var loadedCity: CityID = .seattle
 
     func score(for id: String) -> Double? { scores[id] }
+
+    func refreshPlanDayPart(now: Date = Date()) {
+        let part = PlanMyNightEngine.dayPart(now: now)
+        guard part != planDayPart else { return }
+        planDayPart = part
+        planTitle = PlanMyNightEngine.planTitle(now: now)
+    }
 
     var listedPlaces: [SlimPlace] { places.filter(\.isListed) }
 

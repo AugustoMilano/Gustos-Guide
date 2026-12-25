@@ -23,7 +23,7 @@ struct PlanView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(PlanMyNightEngine.planTitle())
+                    Text(model.planTitle)
                         .font(Brand.display(40, italic: true))
                         .padding(.horizontal, Brand.pagePad)
                     Text("Say what you want, or the stops in order. Every pick is a place already in the \(model.city.areaPhrase) guide.")
@@ -234,6 +234,7 @@ struct PlanView: View {
     }
 
     private func refreshChipsIfDayPartChanged() {
+        model.refreshPlanDayPart()
         guard PlanMyNightEngine.dayPart() != chipDayPart else { return }
         refreshChips()
     }
