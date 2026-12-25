@@ -42,6 +42,9 @@ function tileLabel(city: string, guide: { slug: string; title: string; group: Gu
 
 function guideIndexTitle(city: string): string {
   if (city === 'la') return 'Los Angeles guides'
+  if (city === 'santamonica') return 'Santa Monica & Venice guides'
+  if (city === 'beverlyhills') return 'Beverly Hills guides'
+  if (city === 'malibu') return 'Malibu guides'
   if (city === 'peninsula') return 'Peninsula guides'
   if (city === 'eastbay') return 'East Bay guides'
   if (city === 'northbay') return 'North Bay guides'
@@ -53,6 +56,7 @@ function guideIndexTitle(city: string): string {
   if (city === 'chicago') return 'Chicago guides'
   if (city === 'nashville') return 'Nashville guides'
   if (city === 'boston') return 'Boston guides'
+  if (city === 'cambridge') return 'Cambridge guides'
   if (city === 'pullman') return 'Pullman guides'
   if (city === 'moscow') return 'Moscow guides'
   if (city === 'sf') return 'San Francisco guides'
@@ -61,7 +65,10 @@ function guideIndexTitle(city: string): string {
 }
 
 function guideIndexMeta(city: string): string {
-  if (city === 'la') return 'Los Angeles guides for Venice, Santa Monica, West Hollywood, Downtown, and a few cuisines.'
+  if (city === 'la') return 'Los Angeles guides for West Hollywood, Downtown, Hollywood, and a few cuisines.'
+  if (city === 'santamonica') return 'Santa Monica and Venice guides.'
+  if (city === 'beverlyhills') return 'Beverly Hills guides.'
+  if (city === 'malibu') return 'Malibu guides.'
   if (city === 'sf') return 'San Francisco guides, grouped by neighborhood and cuisine.'
   if (city === 'peninsula') return 'Peninsula and South Bay guides, grouped by city.'
   if (city === 'eastbay') return 'East Bay guides for Berkeley, Fremont, and Pleasanton.'
@@ -73,6 +80,7 @@ function guideIndexMeta(city: string): string {
   if (city === 'chicago') return 'Chicago guides, grouped by neighborhood and cuisine.'
   if (city === 'nashville') return 'Nashville guides, grouped by neighborhood and cuisine.'
   if (city === 'boston') return 'Boston guides, grouped by neighborhood and cuisine.'
+  if (city === 'cambridge') return 'Cambridge and Somerville guides.'
   if (city === 'pullman') return 'Pullman, WA guides.'
   if (city === 'moscow') return 'Moscow, ID guides.'
   if (city === 'sandiego') return 'San Diego guides for Little Italy, Coronado, La Jolla, North Park, and East Village.'

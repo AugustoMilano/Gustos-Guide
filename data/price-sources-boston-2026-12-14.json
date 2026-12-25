@@ -113,7 +113,7 @@
     {
       "id": "backbar",
       "name": "backbar",
-      "city": "boston",
+      "city": "cambridge",
       "price": 2,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJxdjhActw44kRUrSIrEPktdc",
@@ -203,7 +203,7 @@
     {
       "id": "pammys",
       "name": "Pammy's",
-      "city": "boston",
+      "city": "cambridge",
       "price": 4,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJC35Yf1B344kRAg1CTTMsPU8",
@@ -284,7 +284,7 @@
     {
       "id": "saigon-babylon",
       "name": "Saigon Babylon",
-      "city": "boston",
+      "city": "cambridge",
       "price": 3,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJJfNY00p344kRnW7YLC-lDc0",
@@ -473,7 +473,7 @@
     {
       "id": "sarma",
       "name": "Sarma",
-      "city": "boston",
+      "city": "cambridge",
       "price": 3,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=13365421912107789711",
@@ -563,7 +563,7 @@
     {
       "id": "felipes-taqueria",
       "name": "Felipe's Taqueria",
-      "city": "boston",
+      "city": "cambridge",
       "price": 1,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJIZZdOEJdXEAR6RG1ashN1lo",
@@ -671,7 +671,7 @@
     {
       "id": "yume-wo-katare",
       "name": "Yume Wo Katare",
-      "city": "boston",
+      "city": "cambridge",
       "price": 1,
       "source": "Google Places",
       "url": "https://www.google.com/maps/place/?q=place_id:ChIJh4Imcz1344kRHbnltAwgLwI",

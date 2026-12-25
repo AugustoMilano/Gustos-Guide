@@ -5,7 +5,7 @@ test('a seattle page fetches seattle, not the other cities', async ({ page }) =>
   page.on('request', (req) => urls.push(req.url()))
   await page.goto('/#/seattle')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('.home-shortcut').first()).toBeVisible()
+  await expect(page.locator('.home-shortcut:visible').first()).toBeVisible()
   const slim = urls.filter((url) => url.includes('slim-'))
   expect(slim.some((url) => url.includes('slim-index'))).toBe(true)
   expect(slim.some((url) => url.includes('slim-city-seattle'))).toBe(true)

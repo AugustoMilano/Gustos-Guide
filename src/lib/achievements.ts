@@ -49,7 +49,7 @@ const BEEN_METAL = ['bronze', 'bronze', 'silver', 'silver', 'gold', 'platinum']
 const AREAS: { id: string; title: string; cities: string[]; glyph: BadgeSpec['glyph']; enamel: BadgeSpec['enamel']; ink?: string; legacy?: boolean }[] = [
   { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside'], glyph: 'needle', enamel: 'navy' },
   { id: 'eastside', title: 'the Eastside', cities: ['eastside'], glyph: 'mountain', enamel: 'jade', legacy: true },
-  { id: 'la', title: 'Los Angeles', cities: ['la'], glyph: 'palm', enamel: 'sunrise' },
+  { id: 'la', title: 'Los Angeles', cities: ['la', 'santamonica', 'beverlyhills', 'malibu'], glyph: 'palm', enamel: 'sunrise' },
   { id: 'bay', title: 'SF Bay Area', cities: ['sf', 'eastbay', 'peninsula', 'northbay'], glyph: 'goldengate', enamel: 'midnight', ink: '#ff6a3d' },
   { id: 'sandiego', title: 'San Diego', cities: ['sandiego'], glyph: 'beach', enamel: 'ocean', ink: '#ffe9b8' },
   { id: 'vancouver', title: 'Vancouver', cities: ['vancouver'], glyph: 'mountain', enamel: 'teal' },
@@ -58,7 +58,7 @@ const AREAS: { id: string; title: string; cities: string[]; glyph: BadgeSpec['gl
   { id: 'denver', title: 'Denver', cities: ['denver'], glyph: 'mountain', enamel: 'ocean', ink: '#ffe9b8' },
   { id: 'chicago', title: 'Chicago', cities: ['chicago'], glyph: 'skyline', enamel: 'sunrise' },
   { id: 'nashville', title: 'Nashville', cities: ['nashville'], glyph: 'skyline', enamel: 'jade' },
-  { id: 'boston', title: 'Boston', cities: ['boston'], glyph: 'skyline', enamel: 'ocean' },
+  { id: 'boston', title: 'Boston', cities: ['boston', 'cambridge'], glyph: 'skyline', enamel: 'ocean' },
   { id: 'pullman', title: 'Pullman and Moscow', cities: ['pullman', 'moscow'], glyph: 'tree', enamel: 'ruby' },
 ]
 

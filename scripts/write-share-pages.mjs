@@ -9,6 +9,9 @@ const guides = JSON.parse(readFileSync(join(root, 'src/content/guides.json'), 'u
 const fullPlaces = JSON.parse(readFileSync(join(root, 'src/content/places.json'), 'utf8'))
 const eastside = JSON.parse(readFileSync(join(root, 'src/content/eastside.json'), 'utf8'))
 const la = JSON.parse(readFileSync(join(root, 'src/content/la.json'), 'utf8'))
+const santamonica = JSON.parse(readFileSync(join(root, 'src/content/santamonica.json'), 'utf8'))
+const beverlyhills = JSON.parse(readFileSync(join(root, 'src/content/beverlyhills.json'), 'utf8'))
+const malibu = JSON.parse(readFileSync(join(root, 'src/content/malibu.json'), 'utf8'))
 const sf = JSON.parse(readFileSync(join(root, 'src/content/sf.json'), 'utf8'))
 const sd = JSON.parse(readFileSync(join(root, 'src/content/sd.json'), 'utf8'))
 const added = [
@@ -19,6 +22,7 @@ const added = [
   ['chicago', 'chicago', 'A Chicago guide.'],
   ['nashville', 'nashville', 'A Nashville guide.'],
   ['boston', 'boston', 'A Boston guide.'],
+  ['cambridge', 'cambridge', 'A Cambridge guide.'],
   ['palouse', 'pullman', 'A Pullman and Moscow guide.'],
 ].map(([name, city, fallback]) => ({ city, fallback, ...JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')) }))
 
@@ -188,7 +192,7 @@ for (const place of la.places) {
     image,
     imageAlt: place.photos?.[0]?.alt || place.name,
     sharePath: `/share/place/${place.id}/`,
-    hashPath: `/la/place/${place.id}`,
+    hashPath: `/${place.city || 'la'}/place/${place.id}`,
   }))
 }
 
@@ -204,8 +208,44 @@ for (const guide of la.guides) {
     image,
     imageAlt: guide.title,
     sharePath: `/share/guide/${guide.slug}/`,
-    hashPath: `/la/guide/${guide.slug}`,
+    hashPath: `/${guide.city || 'la'}/guide/${guide.slug}`,
   }))
+}
+
+for (const file of [
+  { city: 'santamonica', fallback: 'A Santa Monica and Venice guide.', ...santamonica },
+  { city: 'beverlyhills', fallback: 'A Beverly Hills guide.', ...beverlyhills },
+  { city: 'malibu', fallback: 'A Malibu guide.', ...malibu },
+]) {
+  for (const place of file.places) {
+    const image = photos.get(place.id) || catalogImage(place)
+    if (photos.has(place.id)) withPhoto += 1
+    const dir = join(shareRoot, 'place', place.id)
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, 'index.html'), page({
+      title: `${place.name} · Gusto's Guide`,
+      description: place.oneLiner || `${place.name} in ${place.neighborhood}.`,
+      image,
+      imageAlt: place.photos?.[0]?.alt || place.name,
+      sharePath: `/share/place/${place.id}/`,
+      hashPath: `/${place.city || file.city}/place/${place.id}`,
+    }))
+  }
+  for (const guide of file.guides) {
+    const first = guide.entries.map((entry) => photos.get(entry.placeId)).find(Boolean)
+    const image = first || `${site}/og/guides/${guide.slug}.png`
+    if (first) withPhoto += 1
+    const dir = join(shareRoot, 'guide', guide.slug)
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, 'index.html'), page({
+      title: `${guide.title} · Gusto's Guide`,
+      description: guide.dek || file.fallback,
+      image,
+      imageAlt: guide.title,
+      sharePath: `/share/guide/${guide.slug}/`,
+      hashPath: `/${guide.city || file.city}/guide/${guide.slug}`,
+    }))
+  }
 }
 
 function bayArea(city) {
@@ -310,7 +350,7 @@ for (const file of added) {
 // City and Top 25 share pages (C5). No place names on these cards, so nothing excluded can appear.
 const CITY_SHARE = [
   ['seattle', 'Seattle', 'Seattle, Bellevue, Kirkland, and Redmond'],
-  ['la', 'Los Angeles', 'Santa Monica, West Hollywood, Beverly Hills, and Venice'],
+  ['la', 'Los Angeles', 'Los Angeles, Santa Monica, Beverly Hills, and Malibu'],
   ['sf', 'San Francisco', 'San Francisco, the East Bay, the Peninsula, and the North Bay'],
   ['sandiego', 'San Diego', 'San Diego, La Jolla, Coronado, and Oceanside'],
   ['vancouver', 'Vancouver', 'Downtown, Coal Harbour, Gastown, and Granville Island'],
@@ -320,7 +360,7 @@ const CITY_SHARE = [
   ['chicago', 'Chicago', 'River North, the West Loop, Fulton Market, and the Loop'],
   ['nashville', 'Nashville', 'Downtown, the Gulch, 12 South, and East Nashville'],
   ['boston', 'Boston', 'Back Bay, the North End, the Seaport, and Cambridge'],
-  ['pullman', 'Pullman, WA', 'Pullman, WA and Moscow, ID'],
+  ['pullman', 'Pullman, WA', 'Downtown Pullman, College Hill, WSU Campus'],
 ]
 for (const [id, name, detail] of CITY_SHARE) {
   for (const kind of ['city', 'top']) {
@@ -338,4 +378,4 @@ for (const [id, name, detail] of CITY_SHARE) {
   }
 }
 
-console.log(`share pages ${index.places.length + eastside.places.length + la.places.length + sf.places.length + sd.places.length + added.reduce((n, file) => n + file.places.length, 0)} places, ${guides.length + eastside.guides.length + la.guides.length + sf.guides.length + sd.guides.length + added.reduce((n, file) => n + file.guides.length, 0)} guides, ${withPhoto} using an owner photo, ${places.size} known`)
+console.log(`share pages ${index.places.length + eastside.places.length + la.places.length + santamonica.places.length + beverlyhills.places.length + malibu.places.length + sf.places.length + sd.places.length + added.reduce((n, file) => n + file.places.length, 0)} places, ${guides.length + eastside.guides.length + la.guides.length + santamonica.guides.length + beverlyhills.guides.length + malibu.guides.length + sf.guides.length + sd.guides.length + added.reduce((n, file) => n + file.guides.length, 0)} guides, ${withPhoto} using an owner photo, ${places.size} known`)

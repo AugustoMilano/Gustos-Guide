@@ -1,31 +1,36 @@
-export type CityId = 'seattle' | 'eastside' | 'la' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman' | 'moscow'
+export type CityId = 'seattle' | 'eastside' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
 export type RegionId = 'seattle' | 'la' | 'sf' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman'
 
 export type City = {
   id: CityId
   name: string
   ready: boolean
+  detail: string
 }
 
 /** Areas inside a region. The coral pill lists these when a region has more than one. */
 const AREAS: Record<CityId, City> = {
-  seattle: { id: 'seattle', name: 'Seattle', ready: true },
-  eastside: { id: 'eastside', name: 'Eastside', ready: true },
-  la: { id: 'la', name: 'Los Angeles', ready: true },
-  sf: { id: 'sf', name: 'San Francisco', ready: true },
-  eastbay: { id: 'eastbay', name: 'East Bay', ready: true },
-  peninsula: { id: 'peninsula', name: 'Peninsula', ready: true },
-  northbay: { id: 'northbay', name: 'North Bay', ready: true },
-  sandiego: { id: 'sandiego', name: 'San Diego', ready: true },
-  vancouver: { id: 'vancouver', name: 'Vancouver', ready: true },
-  portland: { id: 'portland', name: 'Portland', ready: true },
-  nyc: { id: 'nyc', name: 'New York', ready: true },
-  denver: { id: 'denver', name: 'Denver', ready: true },
-  chicago: { id: 'chicago', name: 'Chicago', ready: true },
-  nashville: { id: 'nashville', name: 'Nashville', ready: true },
-  boston: { id: 'boston', name: 'Boston', ready: true },
-  pullman: { id: 'pullman', name: 'Pullman, WA', ready: true },
-  moscow: { id: 'moscow', name: 'Moscow, ID', ready: true },
+  seattle: { id: 'seattle', name: 'Seattle', ready: true, detail: 'Pike Place, Capitol Hill, Ballard' },
+  eastside: { id: 'eastside', name: 'Eastside', ready: true, detail: 'Bellevue, Kirkland, Redmond' },
+  la: { id: 'la', name: 'Los Angeles', ready: true, detail: 'West Hollywood, Downtown, Hollywood' },
+  santamonica: { id: 'santamonica', name: 'Santa Monica & Venice', ready: true, detail: 'Santa Monica, Venice' },
+  beverlyhills: { id: 'beverlyhills', name: 'Beverly Hills', ready: true, detail: 'Beverly Hills' },
+  malibu: { id: 'malibu', name: 'Malibu', ready: true, detail: 'Malibu' },
+  sf: { id: 'sf', name: 'San Francisco', ready: true, detail: 'Mission, North Beach, Embarcadero' },
+  eastbay: { id: 'eastbay', name: 'East Bay', ready: true, detail: 'Berkeley, Fremont, Pleasanton' },
+  peninsula: { id: 'peninsula', name: 'Peninsula', ready: true, detail: 'Palo Alto, Santa Clara, San Jose' },
+  northbay: { id: 'northbay', name: 'North Bay', ready: true, detail: 'Sausalito, Tiburon, Larkspur' },
+  sandiego: { id: 'sandiego', name: 'San Diego', ready: true, detail: 'San Diego, La Jolla, Coronado, Oceanside' },
+  vancouver: { id: 'vancouver', name: 'Vancouver', ready: true, detail: 'Downtown, Coal Harbour, Gastown, Granville Island' },
+  portland: { id: 'portland', name: 'Portland', ready: true, detail: 'Downtown, Pearl District, Nob Hill, Old Town' },
+  nyc: { id: 'nyc', name: 'New York', ready: true, detail: 'Manhattan and Brooklyn' },
+  denver: { id: 'denver', name: 'Denver', ready: true, detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo' },
+  chicago: { id: 'chicago', name: 'Chicago', ready: true, detail: 'River North, West Loop, Fulton Market, the Loop' },
+  nashville: { id: 'nashville', name: 'Nashville', ready: true, detail: 'Downtown, The Gulch, 12 South, East Nashville' },
+  boston: { id: 'boston', name: 'Boston', ready: true, detail: 'Back Bay, North End, Seaport' },
+  cambridge: { id: 'cambridge', name: 'Cambridge', ready: true, detail: 'Cambridge, Somerville' },
+  pullman: { id: 'pullman', name: 'Pullman, WA', ready: true, detail: 'Downtown Pullman, College Hill, WSU Campus' },
+  moscow: { id: 'moscow', name: 'Moscow, ID', ready: true, detail: 'Downtown Moscow, Main Street, U of I' },
 }
 
 export type Region = {
@@ -37,7 +42,7 @@ export type Region = {
 
 export const REGIONS: Region[] = [
   { id: 'seattle', name: 'Seattle', detail: 'Seattle, Bellevue, Kirkland, Redmond', areas: ['seattle', 'eastside'] },
-  { id: 'la', name: 'Los Angeles', detail: 'Santa Monica, West Hollywood, Beverly Hills, Venice', areas: ['la'] },
+  { id: 'la', name: 'Los Angeles', detail: 'Los Angeles, Santa Monica, Beverly Hills, Malibu', areas: ['la', 'santamonica', 'beverlyhills', 'malibu'] },
   {
     id: 'sf',
     name: 'San Francisco',
@@ -51,8 +56,8 @@ export const REGIONS: Region[] = [
   { id: 'denver', name: 'Denver', detail: 'Downtown Boulder, Cherry Creek, Highland, LoDo', areas: ['denver'] },
   { id: 'chicago', name: 'Chicago', detail: 'River North, West Loop, Fulton Market, the Loop', areas: ['chicago'] },
   { id: 'nashville', name: 'Nashville', detail: 'Downtown, The Gulch, 12 South, East Nashville', areas: ['nashville'] },
-  { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge', areas: ['boston'] },
-  { id: 'pullman', name: 'Pullman, WA', detail: 'Pullman, WA and Moscow, ID', areas: ['pullman', 'moscow'] },
+  { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge', areas: ['boston', 'cambridge'] },
+  { id: 'pullman', name: 'Pullman, WA', detail: 'Downtown Pullman, College Hill, WSU Campus', areas: ['pullman', 'moscow'] },
 ]
 
 export const ACTIVE_CITY: CityId = 'seattle'
@@ -67,6 +72,7 @@ export const CITY_PREFIXES = (Object.keys(AREAS) as CityId[])
 const MEMORY_KEY = 'gusto.region.v1'
 
 const BAY = new Set<CityId>(['sf', 'eastbay', 'peninsula', 'northbay'])
+const LA = new Set<CityId>(['la', 'santamonica', 'beverlyhills', 'malibu'])
 
 export function asCityId(value: string | undefined | null): CityId {
   if (value && CITY_IDS.has(value)) return value as CityId
@@ -74,7 +80,7 @@ export function asCityId(value: string | undefined | null): CityId {
 }
 
 export function regionOf(city: CityId): RegionId {
-  if (city === 'la') return 'la'
+  if (LA.has(city)) return 'la'
   if (city === 'sandiego') return 'sandiego'
   if (city === 'vancouver') return 'vancouver'
   if (city === 'portland') return 'portland'
@@ -82,7 +88,7 @@ export function regionOf(city: CityId): RegionId {
   if (city === 'denver') return 'denver'
   if (city === 'chicago') return 'chicago'
   if (city === 'nashville') return 'nashville'
-  if (city === 'boston') return 'boston'
+  if (city === 'boston' || city === 'cambridge') return 'boston'
   if (city === 'pullman' || city === 'moscow') return 'pullman'
   if (BAY.has(city)) return 'sf'
   return 'seattle'
@@ -97,9 +103,13 @@ export function areaName(city: CityId): string {
   return AREAS[city].name
 }
 
+export function areaDetail(city: CityId): string {
+  return AREAS[city].detail
+}
+
 /** Name of the region, even when the open area is the Eastside or the East Bay. */
 export function regionName(city: CityId): string {
-  if (city === 'la') return 'Los Angeles'
+  if (LA.has(city)) return 'Los Angeles'
   if (city === 'sandiego') return 'San Diego'
   if (city === 'vancouver') return 'Vancouver'
   if (city === 'portland') return 'Portland'
@@ -107,7 +117,7 @@ export function regionName(city: CityId): string {
   if (city === 'denver') return 'Denver'
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
-  if (city === 'boston') return 'Boston'
+  if (city === 'boston' || city === 'cambridge') return 'Boston'
   if (city === 'pullman' || city === 'moscow') return 'Pullman, WA'
   if (BAY.has(city)) return 'San Francisco'
   return 'Seattle'
@@ -116,6 +126,9 @@ export function regionName(city: CityId): string {
 export function areaTitle(city: CityId): string {
   if (city === 'eastside') return 'Seattle’s Eastside'
   if (city === 'la') return 'Los Angeles'
+  if (city === 'santamonica') return 'Santa Monica & Venice'
+  if (city === 'beverlyhills') return 'Beverly Hills'
+  if (city === 'malibu') return 'Malibu'
   if (city === 'sf') return 'San Francisco'
   if (city === 'eastbay') return 'The East Bay'
   if (city === 'peninsula') return 'The Peninsula'
@@ -128,6 +141,7 @@ export function areaTitle(city: CityId): string {
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
   if (city === 'boston') return 'Boston'
+  if (city === 'cambridge') return 'Cambridge'
   if (city === 'pullman') return 'Pullman, WA'
   if (city === 'moscow') return 'Moscow, ID'
   return 'Seattle'
@@ -137,6 +151,9 @@ export function areaTitle(city: CityId): string {
 export function areaPhrase(city: CityId): string {
   if (city === 'eastside') return 'Seattle’s Eastside'
   if (city === 'la') return 'Los Angeles'
+  if (city === 'santamonica') return 'Santa Monica & Venice'
+  if (city === 'beverlyhills') return 'Beverly Hills'
+  if (city === 'malibu') return 'Malibu'
   if (city === 'sf') return 'San Francisco'
   if (city === 'eastbay') return 'the East Bay'
   if (city === 'peninsula') return 'the Peninsula'
@@ -149,6 +166,7 @@ export function areaPhrase(city: CityId): string {
   if (city === 'chicago') return 'Chicago'
   if (city === 'nashville') return 'Nashville'
   if (city === 'boston') return 'Boston'
+  if (city === 'cambridge') return 'Cambridge'
   if (city === 'pullman') return 'Pullman, WA'
   if (city === 'moscow') return 'Moscow, ID'
   return 'Seattle'

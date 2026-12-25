@@ -17,7 +17,7 @@ const GUIDE_PREVIEW = 6
 
 const GUIDE_AREAS = [
   { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside'] },
-  { id: 'la', title: 'Los Angeles', cities: ['la'] },
+  { id: 'la', title: 'Los Angeles', cities: ['la', 'santamonica', 'beverlyhills', 'malibu'] },
   { id: 'bay', title: 'SF Bay Area', cities: ['sf', 'eastbay', 'peninsula', 'northbay'] },
   { id: 'sandiego', title: 'San Diego', cities: ['sandiego'] },
   { id: 'vancouver', title: 'Vancouver', cities: ['vancouver'] },
@@ -26,7 +26,7 @@ const GUIDE_AREAS = [
   { id: 'denver', title: 'Denver', cities: ['denver'] },
   { id: 'chicago', title: 'Chicago', cities: ['chicago'] },
   { id: 'nashville', title: 'Nashville', cities: ['nashville'] },
-  { id: 'boston', title: 'Boston', cities: ['boston'] },
+  { id: 'boston', title: 'Boston', cities: ['boston', 'cambridge'] },
   { id: 'pullman', title: 'Pullman and Moscow', cities: ['pullman', 'moscow'] },
 ]
 

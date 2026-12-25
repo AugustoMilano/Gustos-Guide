@@ -338,7 +338,7 @@
     {
       "id": "1212-santa-monica",
       "name": "1212 Santa Monica",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=12982074060336376439",
@@ -365,7 +365,7 @@
     {
       "id": "allantico-vinaio",
       "name": "All'Antico Vinaio",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=17213954995878959249",
@@ -419,7 +419,7 @@
     {
       "id": "bay-cities-italian-deli-bakery",
       "name": "Bay Cities Italian Deli & Bakery",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=9916349203473467968",
@@ -437,7 +437,7 @@
     {
       "id": "blue-plate-taco",
       "name": "Blue Plate Taco",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=7662694107813530179",
@@ -446,7 +446,7 @@
     {
       "id": "broad-street-oyster-co",
       "name": "Broad Street Oyster Co.",
-      "city": "la",
+      "city": "malibu",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=1300897253166863364",
@@ -464,7 +464,7 @@
     {
       "id": "calabra",
       "name": "Calabra",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=18115691757460131767",
@@ -491,7 +491,7 @@
     {
       "id": "colapasta",
       "name": "Colapasta",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=5871833613612873604",
@@ -536,7 +536,7 @@
     {
       "id": "dudley-market",
       "name": "Dudley Market",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=10746832749576658709",
@@ -563,7 +563,7 @@
     {
       "id": "felix",
       "name": "Felix",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=5158498586116816639",
@@ -617,7 +617,7 @@
     {
       "id": "gjelina",
       "name": "Gjelina",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=14908294122256484544",
@@ -626,7 +626,7 @@
     {
       "id": "gjusta",
       "name": "Gjusta",
-      "city": "la",
+      "city": "santamonica",
       "price": 3,
       "source": "Official site",
       "url": "https://www.gjusta.com",
@@ -680,7 +680,7 @@
     {
       "id": "heavy-handed",
       "name": "Heavy Handed",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=16057293261797551039",
@@ -716,7 +716,7 @@
     {
       "id": "il-pastaio",
       "name": "Il Pastaio",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=14836097158112391120",
@@ -761,7 +761,7 @@
     {
       "id": "kazunori",
       "name": "KazuNori",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=2968243941286676141",
@@ -779,7 +779,7 @@
     {
       "id": "layla-bagels-coffee",
       "name": "Layla Bagels & Coffee",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=15206899794803451319",
@@ -797,7 +797,7 @@
     {
       "id": "levain-bakery",
       "name": "Levain Bakery",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=17622490193033595065",
@@ -842,7 +842,7 @@
     {
       "id": "mastros-steakhouse",
       "name": "Mastro's Steakhouse",
-      "city": "la",
+      "city": "beverlyhills",
       "price": 4,
       "source": "Official site",
       "url": "https://www.mastrosrestaurants.com/Locations/CA/Beverly-Hills-Steakhouse/",
@@ -851,7 +851,7 @@
     {
       "id": "matsuhisa",
       "name": "Matsuhisa",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=16936081344767703960",
@@ -878,7 +878,7 @@
     {
       "id": "nobu",
       "name": "Nobu",
-      "city": "la",
+      "city": "malibu",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=4101720365124382815",
@@ -887,7 +887,7 @@
     {
       "id": "north-italia",
       "name": "North Italia",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Official site",
       "url": "https://www.northitalia.com/locations/santa-monica-ca/",
@@ -905,7 +905,7 @@
     {
       "id": "parakeet-cafe",
       "name": "Parakeet Cafe",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=11096398158534463700",
@@ -914,7 +914,7 @@
     {
       "id": "pasjoli",
       "name": "Pasjoli",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=6199525490235425231",
@@ -959,7 +959,7 @@
     {
       "id": "polo-lounge",
       "name": "Polo Lounge",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=4209144687248591942",
@@ -986,7 +986,7 @@
     {
       "id": "rustic-canyon",
       "name": "Rustic Canyon",
-      "city": "la",
+      "city": "santamonica",
       "price": 4,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=3912025984250358736",
@@ -1040,7 +1040,7 @@
     {
       "id": "si-mon",
       "name": "Si! Mon",
-      "city": "la",
+      "city": "santamonica",
       "price": 3,
       "source": "Official site",
       "url": "https://www.si-mon.la",
@@ -1085,7 +1085,7 @@
     {
       "id": "the-bungalow",
       "name": "The Bungalow",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=14632014226627398732",
@@ -1103,7 +1103,7 @@
     {
       "id": "the-cheese-store",
       "name": "The Cheese Store",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=11976510404887575303",
@@ -1130,7 +1130,7 @@
     {
       "id": "the-terrace",
       "name": "The Terrace",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=2656200861479243320",
@@ -1148,7 +1148,7 @@
     {
       "id": "uovo-pasta",
       "name": "UOVO Pasta",
-      "city": "la",
+      "city": "santamonica",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=1319429278146149472",
@@ -1157,7 +1157,7 @@
     {
       "id": "urth-caffe",
       "name": "Urth Caffé",
-      "city": "la",
+      "city": "beverlyhills",
       "price": null,
       "source": "Apple Maps",
       "url": "https://maps.apple.com/place?auid=6358349288316434289",
@@ -1184,7 +1184,7 @@
     {
       "id": "elephante",
       "name": "Élephante",
-      "city": "la",
+      "city": "santamonica",
       "price": 2,
       "source": "Official site",
       "url": "https://www.elephanterestaurants.com/location/elephante-hours/",

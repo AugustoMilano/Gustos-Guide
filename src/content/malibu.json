@@ -1,0 +1,446 @@
+{
+  "updatedAt": "2026-10-22",
+  "places": [
+    {
+      "id": "starbucks-coffee-company-2",
+      "city": "malibu",
+      "name": "Starbucks Coffee Company",
+      "neighborhood": "Malibu",
+      "address": "23755 Malibu Rd, Malibu, CA 90265",
+      "lat": 34.0342845,
+      "lng": -118.6936408,
+      "cuisine": [
+        "Coffee"
+      ],
+      "placeType": "cafe",
+      "oneLiner": "Malibu address for Starbucks Coffee Company is 23755 Malibu Rd, Coffee.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 300,
+          "end": 1140
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0342845,-118.6936408&q=Starbucks%20Coffee%20Company",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12467696235490755249",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "12467696235490755249",
+      "hoursLabel": "",
+      "blurb": "Malibu address for Starbucks Coffee Company is 23755 Malibu Rd, Coffee.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "BQ5hz-e3ZxrVkIeEsIsUAw"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Coffee at Starbucks Coffee Company",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 1,
+      "phone": "+1 (310) 317-1436",
+      "website": "https://www.starbucks.com/store-locator/store/18220/",
+      "publicRating": {
+        "value": 2.9,
+        "count": 126,
+        "source": "Yelp"
+      },
+      "yelpSlug": "BQ5hz-e3ZxrVkIeEsIsUAw"
+    },
+    {
+      "id": "sunlife-organics",
+      "city": "malibu",
+      "name": "SunLife Organics",
+      "neighborhood": "Malibu",
+      "address": "29169 Heathercliff Rd, Unit 110, Malibu, CA 90265",
+      "lat": 34.0210751,
+      "lng": -118.8094426,
+      "cuisine": [
+        "Juice"
+      ],
+      "placeType": "cafe",
+      "oneLiner": "SunLife Organics, 29169 Heathercliff Rd. Juice in Malibu.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 420,
+          "end": 1140
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0210751,-118.8094426&q=SunLife%20Organics",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=9392334796546445762",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "9392334796546445762",
+      "hoursLabel": "",
+      "blurb": "SunLife Organics, 29169 Heathercliff Rd. Juice in Malibu.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "w3_fvvtRT7MteN7xVVyGWw"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Juice at SunLife Organics",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (310) 457-6161",
+      "website": "https://sunlifeorganics.com/",
+      "publicRating": {
+        "value": 4.2,
+        "count": 370,
+        "source": "Yelp"
+      },
+      "yelpSlug": "w3_fvvtRT7MteN7xVVyGWw"
+    },
+    {
+      "id": "malibu-farm-restaurant",
+      "city": "malibu",
+      "name": "Malibu Farm Restaurant",
+      "neighborhood": "Malibu",
+      "address": "23000 Pacific Coast Hwy, Malibu, CA 90265",
+      "lat": 34.0370976,
+      "lng": -118.6767089,
+      "cuisine": [
+        "New American"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Swedish mini pancakes at the foot of the Malibu Pier.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 540,
+          "end": 1200
+        },
+        {
+          "days": [
+            6
+          ],
+          "start": 540,
+          "end": 1260
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0370976,-118.6767089&q=Malibu%20Farm%20Restaurant",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=697893718901763513",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "697893718901763513",
+      "hoursLabel": "",
+      "blurb": "Come for brunch and order the Swedish mini pancakes with berry compote and whipped cream. The vegan chop salad is the lunch standby.",
+      "orderThis": [
+        {
+          "dish": "Swedish Mini Pancakes",
+          "note": "Whipped cream, berry compote."
+        },
+        {
+          "dish": "Vegan Chop Salad",
+          "note": "Kale, squash, beets, quinoa."
+        }
+      ],
+      "ids": {
+        "yelp": "pjXxukY-PNnB6WFxZNQ_RQ"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting New American at Malibu Farm Restaurant",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 3,
+      "phone": "+1 (310) 456-8850",
+      "website": "https://www.malibu-farm.com/malibu-pier/",
+      "publicRating": {
+        "value": 4.2,
+        "count": 3275,
+        "source": "Yelp"
+      },
+      "yelpSlug": "pjXxukY-PNnB6WFxZNQ_RQ"
+    },
+    {
+      "id": "nobu",
+      "city": "malibu",
+      "name": "Nobu",
+      "neighborhood": "Malibu",
+      "address": "22706 Pacific Coast Hwy, Malibu, CA 90265",
+      "lat": 34.0390047,
+      "lng": -118.6696601,
+      "cuisine": [
+        "Japanese"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Japanese from Nobu at 22706 Pacific Coast Hwy, Malibu.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 720,
+          "end": 1320
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 720,
+          "end": 1380
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0390047,-118.6696601&q=Nobu",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=4101720365124382815",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "4101720365124382815",
+      "hoursLabel": "",
+      "blurb": "Japanese from Nobu at 22706 Pacific Coast Hwy, Malibu.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Japanese at Nobu",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (310) 317-9140",
+      "website": "https://www.noburestaurants.com/malibu/nobu-malibu-japanese-restaurant-bar-and-lounge",
+      "price": 4
+    },
+    {
+      "id": "broad-street-oyster-co",
+      "city": "malibu",
+      "name": "Broad Street Oyster Co.",
+      "neighborhood": "Malibu",
+      "address": "23359 Pacific Coast Hwy, Malibu, CA 90265",
+      "lat": 34.0354084,
+      "lng": -118.6839616,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "Broad Street Oyster Co. sits at 23359 Pacific Coast Hwy. Seafood, Malibu.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1200
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0354084,-118.6839616&q=Broad%20Street%20Oyster%20Co.",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=1300897253166863364",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "1300897253166863364",
+      "hoursLabel": "",
+      "blurb": "Broad Street Oyster Co. sits at 23359 Pacific Coast Hwy. Seafood, Malibu.",
+      "orderThis": [],
+      "ids": {},
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Broad Street Oyster Co.",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (424) 644-0131",
+      "website": "https://www.broadstreetoyster.com",
+      "yelpSlug": "broad-street-oyster-company-malibu-2",
+      "price": 2
+    },
+    {
+      "id": "calamigos-beach-club",
+      "city": "malibu",
+      "name": "Calamigos Beach Club",
+      "neighborhood": "Malibu",
+      "address": "26025 Pacific Coast Hwy, Malibu, CA 90265",
+      "lat": 34.0335134,
+      "lng": -118.7420418,
+      "cuisine": [
+        "Bar"
+      ],
+      "placeType": "bar",
+      "oneLiner": "Calamigos Beach Club, 26025 Pacific Coast Hwy. Bar in Malibu.",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "start": 600,
+          "end": 1140
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "start": 600,
+          "end": 1080
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=34.0335134,-118.7420418&q=Calamigos%20Beach%20Club",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6229606119115845438",
+      "guideSlugs": [
+        "malibu"
+      ],
+      "muid": "6229606119115845438",
+      "hoursLabel": "",
+      "blurb": "Calamigos Beach Club, 26025 Pacific Coast Hwy. Bar in Malibu.",
+      "orderThis": [],
+      "ids": {
+        "yelp": "S6XkY5DwhcqZfB-3gVP-rw"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-10-20",
+      "addedOn": "2026-10-20",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bar at Calamigos Beach Club",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (818) 540-2440",
+      "website": "https://www.calamigosranch.com/coast-club",
+      "publicRating": {
+        "value": 3.9,
+        "count": 18,
+        "source": "Yelp"
+      },
+      "yelpSlug": "S6XkY5DwhcqZfB-3gVP-rw"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "malibu",
+      "title": "Malibu",
+      "dek": "Starbucks Coffee Company at 23755 Malibu Rd, and 5 more Malibu stops.",
+      "group": "Neighborhoods",
+      "intro": "Starbucks Coffee Company is at 23755 Malibu Rd. SunLife Organics is at 29169 Heathercliff Rd.",
+      "updatedAt": "2026-10-20",
+      "ranked": false,
+      "city": "malibu",
+      "entries": [
+        {
+          "placeId": "malibu-farm-restaurant",
+          "pullQuote": "Swedish mini pancakes at the foot of the Malibu Pier.",
+          "blurb": "Come for brunch and order the Swedish mini pancakes with berry compote and whipped cream. The vegan chop salad is the lunch standby.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "starbucks-coffee-company-2",
+          "pullQuote": "Malibu address for Starbucks Coffee Company is 23755 Malibu Rd, Coffee.",
+          "blurb": "Malibu address for Starbucks Coffee Company is 23755 Malibu Rd, Coffee.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "sunlife-organics",
+          "pullQuote": "SunLife Organics, 29169 Heathercliff Rd. Juice in Malibu.",
+          "blurb": "SunLife Organics, 29169 Heathercliff Rd. Juice in Malibu.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "nobu",
+          "pullQuote": "Japanese from Nobu at 22706 Pacific Coast Hwy, Malibu.",
+          "blurb": "Japanese from Nobu at 22706 Pacific Coast Hwy, Malibu.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "broad-street-oyster-co",
+          "pullQuote": "Broad Street Oyster Co. sits at 23359 Pacific Coast Hwy. Seafood, Malibu.",
+          "blurb": "Broad Street Oyster Co. sits at 23359 Pacific Coast Hwy. Seafood, Malibu.",
+          "copySource": "draft"
+        },
+        {
+          "placeId": "calamigos-beach-club",
+          "pullQuote": "Calamigos Beach Club, 26025 Pacific Coast Hwy. Bar in Malibu.",
+          "blurb": "Calamigos Beach Club, 26025 Pacific Coast Hwy. Bar in Malibu.",
+          "copySource": "draft"
+        }
+      ],
+      "pinned": true
+    }
+  ]
+}

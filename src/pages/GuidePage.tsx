@@ -119,8 +119,10 @@ export function GuidePage() {
   useEffect(() => {
     let cancelled = false
     const cached = peekGuide(slug)
-    if (cached) setGuide(cached)
-    else {
+    if (cached) {
+      setGuide(cached)
+      setMissing(false)
+    } else {
       setGuide(null)
       setMissing(false)
     }
@@ -137,7 +139,10 @@ export function GuidePage() {
       if (!next) {
         setGuide(null)
         setMissing(true)
-      } else setGuide(next)
+      } else {
+        setGuide(next)
+        setMissing(false)
+      }
     })
     return () => {
       cancelled = true

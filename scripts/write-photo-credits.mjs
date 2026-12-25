@@ -10,6 +10,9 @@ const AREA_TITLE = {
   seattle: 'Seattle',
   eastside: 'Seattle’s Eastside',
   la: 'Los Angeles',
+  santamonica: 'Santa Monica & Venice',
+  beverlyhills: 'Beverly Hills',
+  malibu: 'Malibu',
   sf: 'San Francisco',
   eastbay: 'The East Bay',
   peninsula: 'The Peninsula',
@@ -22,6 +25,7 @@ const AREA_TITLE = {
   chicago: 'Chicago',
   nashville: 'Nashville',
   boston: 'Boston',
+  cambridge: 'Cambridge',
   pullman: 'Pullman, WA',
   moscow: 'Moscow, ID',
 }
@@ -32,6 +36,9 @@ const CATALOG_FILES = [
   'src/content/index.json',
   'src/content/eastside.json',
   'src/content/la.json',
+  'src/content/santamonica.json',
+  'src/content/beverlyhills.json',
+  'src/content/malibu.json',
   'src/content/sf.json',
   'src/content/sd.json',
   'src/content/vancouver.json',
@@ -41,6 +48,7 @@ const CATALOG_FILES = [
   'src/content/chicago.json',
   'src/content/nashville.json',
   'src/content/boston.json',
+  'src/content/cambridge.json',
   'src/content/palouse.json',
 ]
 

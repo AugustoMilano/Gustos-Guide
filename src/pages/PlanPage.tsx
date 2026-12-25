@@ -218,6 +218,9 @@ function initials(name: string): string {
 
 function whereQuestion(city: CityId): string {
   if (city === 'la') return 'Where in Los Angeles?'
+  if (city === 'santamonica') return 'Where in Santa Monica or Venice?'
+  if (city === 'beverlyhills') return 'Where in Beverly Hills?'
+  if (city === 'malibu') return 'Where in Malibu?'
   if (city === 'peninsula') return 'Where on the Peninsula?'
   if (city === 'eastbay') return 'Where in the East Bay?'
   if (city === 'northbay') return 'Where in the North Bay?'
@@ -229,6 +232,7 @@ function whereQuestion(city: CityId): string {
   if (city === 'chicago') return 'Where in Chicago?'
   if (city === 'nashville') return 'Where in Nashville?'
   if (city === 'boston') return 'Where in Boston?'
+  if (city === 'cambridge') return 'Where in Cambridge?'
   if (city === 'pullman') return 'Where in Pullman?'
   if (city === 'moscow') return 'Where in Moscow?'
   if (city === 'sf') return 'Where in San Francisco?'

@@ -6,11 +6,23 @@
   "detailURLTemplate": "https://gustosguide.com/pd/{id}.json",
   "guideURLTemplate": "https://gustosguide.com/gd/{id}.json",
   "cities": {
+    "beverlyhills": {
+      "url": "https://gustosguide.com/assets/slim-city-beverlyhills-fixture.json",
+      "places": 14,
+      "guides": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
     "boston": {
       "url": "https://gustosguide.com/assets/slim-city-boston-DbZXPMtJ.json",
-      "places": 102,
-      "guides": 9,
+      "places": 96,
+      "guides": 8,
       "sha256": "f487c82c829aee10b2296c21dc6cb5f99ce217088aa955cd2f5e213428a1c740"
+    },
+    "cambridge": {
+      "url": "https://gustosguide.com/assets/slim-city-cambridge-fixture.json",
+      "places": 6,
+      "guides": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
     },
     "chicago": {
       "url": "https://gustosguide.com/assets/slim-city-chicago-CtJ9f1so.json",
@@ -38,9 +50,15 @@
     },
     "la": {
       "url": "https://gustosguide.com/assets/slim-city-la-BMh9638h.json",
-      "places": 135,
-      "guides": 13,
+      "places": 81,
+      "guides": 9,
       "sha256": "66963510eeb61599b0d072f5f9025bcef022a7185d5bbc1a187f2028246d3f82"
+    },
+    "malibu": {
+      "url": "https://gustosguide.com/assets/slim-city-malibu-fixture.json",
+      "places": 6,
+      "guides": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003"
     },
     "moscow": {
       "url": "https://gustosguide.com/assets/slim-city-moscow-BKAgrDMA.json",
@@ -83,6 +101,12 @@
       "places": 25,
       "guides": 2,
       "sha256": "d5da7b38971d33fe40b1ae9cefa403ea0eb846b553c7d2f5e3a6db776dead84b"
+    },
+    "santamonica": {
+      "url": "https://gustosguide.com/assets/slim-city-santamonica-fixture.json",
+      "places": 34,
+      "guides": 2,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000004"
     },
     "sandiego": {
       "url": "https://gustosguide.com/assets/slim-city-sandiego-BYpTJkgH.json",
