@@ -200,14 +200,19 @@ struct ExploreView: View {
     }
 
     private func hideMapChromeWhileMoving() {
-        mapSettleTask?.cancel()
-        guard !mapMoving else { return }
-        withAnimation(.easeOut(duration: 0.18)) {
-            mapMoving = true
+        if !mapMoving {
+            withAnimation(.easeOut(duration: 0.18)) {
+                mapMoving = true
+            }
         }
+        scheduleMapChromeReveal()
     }
 
     private func revealMapChromeWhenSettled() {
+        scheduleMapChromeReveal()
+    }
+
+    private func scheduleMapChromeReveal() {
         mapSettleTask?.cancel()
         mapSettleTask = Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(250))
@@ -267,9 +272,10 @@ struct ExploreView: View {
             .scrollDismissesKeyboard(.interactively)
             .clipped()
             .onScrollGeometryChange(for: ListScrollSample.self) { geometry in
-                ListScrollSample(
+                let overflow = geometry.contentSize.height - geometry.containerSize.height
+                return ListScrollSample(
                     offset: geometry.contentOffset.y,
-                    canScroll: geometry.contentSize.height > geometry.containerSize.height + 80
+                    canScroll: overflow > (searchVisible ? 80 : 12)
                 )
             } action: { _, sample in
                 listCanScroll = sample.canScroll
@@ -410,11 +416,7 @@ struct ExploreView: View {
     }
 
     private func settleSearchVisibility() {
-        if searchFocused || searchHasActiveQuery || !listCanScroll {
-            revealSearch()
-            return
-        }
-        if lastScrollOffset <= 12 {
+        if searchFocused || searchHasActiveQuery || lastScrollOffset <= 12 {
             revealSearch()
         }
     }
@@ -422,8 +424,12 @@ struct ExploreView: View {
     private func updateSearchVisibility(offset: CGFloat) {
         let previous = lastScrollOffset
         lastScrollOffset = offset
-        if searchFocused || searchHasActiveQuery || !listCanScroll {
+        if searchFocused || searchHasActiveQuery {
             revealSearch()
+            return
+        }
+        if !listCanScroll {
+            if offset <= 12 { revealSearch() }
             return
         }
         let hidingClamp = Date() < ignoreSearchScrollUntil && !searchVisible

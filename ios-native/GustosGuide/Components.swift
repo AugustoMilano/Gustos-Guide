@@ -67,7 +67,6 @@ struct PlaceRow: View {
                 Text(meta)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 if !place.oneLiner.isEmpty {
                     Text(place.oneLiner)
@@ -99,10 +98,8 @@ struct PlaceRow: View {
     }
 
     private static func atomicMetaToken(_ token: String) -> String {
-        token
-            .replacingOccurrences(of: " ", with: "\u{00A0}")
-            .map(String.init)
-            .joined(separator: "\u{2060}")
+        guard token.allSatisfy({ $0 == "$" }) else { return token }
+        return token.map(String.init).joined(separator: "\u{2060}")
     }
 }
 
