@@ -16,6 +16,23 @@
             "comment": "API endpoints are not app routes."
           },
           {
+            "/": "/auth/callback*",
+            "exclude": true,
+            "comment": "Web magic-link and OAuth returns must finish in the browser that started PKCE."
+          },
+          {
+            "/": "/",
+            "#": "/owner*",
+            "exclude": true,
+            "comment": "Hash-routed owner tools stay in the browser."
+          },
+          {
+            "/": "/*",
+            "#": "/owner*",
+            "exclude": true,
+            "comment": "Hash-routed owner tools stay in the browser."
+          },
+          {
             "/": "/",
             "comment": "Home."
           },
