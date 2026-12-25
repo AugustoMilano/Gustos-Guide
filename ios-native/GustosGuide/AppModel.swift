@@ -21,6 +21,8 @@ final class AppModel {
     let client = CatalogClient()
     let location = LocationService()
     private var loadGeneration = 0
+    /// City whose catalog is currently on screen. A failed switch restores this, not an in-flight choice.
+    private var loadedCity: CityID = .seattle
 
     func score(for id: String) -> Double? { scores[id] }
 
@@ -28,7 +30,10 @@ final class AppModel {
 
     func bootstrap() async {
         screenshotScreen = ScreenshotLaunch.screen
-        if let city = ScreenshotLaunch.city { self.city = city }
+        if let city = ScreenshotLaunch.city {
+            self.city = city
+            loadedCity = city
+        }
         loading = true
         failed = false
         do {
@@ -47,7 +52,6 @@ final class AppModel {
     func switchCity(_ next: CityID) async {
         loadGeneration += 1
         let generation = loadGeneration
-        let previous = city
         city = next
         loading = true
         failed = false
@@ -57,10 +61,10 @@ final class AppModel {
             loading = false
         } catch {
             guard generation == loadGeneration else { return }
-            city = previous
-            let showingPrevious = !places.isEmpty && places.allSatisfy { $0.city == previous }
-            if !showingPrevious {
-                try? await loadCity(previous, generation: generation)
+            city = loadedCity
+            let showingLoaded = !places.isEmpty && places.allSatisfy { $0.city == loadedCity }
+            if !showingLoaded {
+                try? await loadCity(loadedCity, generation: generation)
             }
             guard generation == loadGeneration else { return }
             failed = places.isEmpty
@@ -77,6 +81,7 @@ final class AppModel {
         guides = file.guides
         regionPlaces = region
         scores = nextScores
+        loadedCity = city
         catalogRevision += 1
     }
 
