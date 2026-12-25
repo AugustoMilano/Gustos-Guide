@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-25T00:16:19.966Z",
+  "indexURL": "https://gustosguide.com/assets/slim-index-BIiLNbuc.json",
+  "indexSha256": "db0e50d874a3c56232520d857a2843b51c713e92d61c69a11522a51bfd8059c2",
+  "detailURLTemplate": "https://gustosguide.com/pd/{id}.json",
+  "guideURLTemplate": "https://gustosguide.com/gd/{id}.json",
+  "cities": {
+    "boston": {
+      "url": "https://gustosguide.com/assets/slim-city-boston-DbZXPMtJ.json",
+      "places": 102,
+      "guides": 9,
+      "sha256": "f487c82c829aee10b2296c21dc6cb5f99ce217088aa955cd2f5e213428a1c740"
+    },
+    "chicago": {
+      "url": "https://gustosguide.com/assets/slim-city-chicago-CtJ9f1so.json",
+      "places": 116,
+      "guides": 13,
+      "sha256": "033246407dcfb33edc330c50a2b40b1a4f391bd4bc7727b953bb162946cd7493"
+    },
+    "denver": {
+      "url": "https://gustosguide.com/assets/slim-city-denver-DilenH-x.json",
+      "places": 47,
+      "guides": 11,
+      "sha256": "400795053b76fd7dfd9d0ae5c904b4519461a07790fd1640310f51ef9296025f"
+    },
+    "eastbay": {
+      "url": "https://gustosguide.com/assets/slim-city-eastbay-BXsFjyAI.json",
+      "places": 4,
+      "guides": 1,
+      "sha256": "03cb9b749865c51bd1d16837c60c0721ca4091dc6a238273973116edbc68ca8f"
+    },
+    "eastside": {
+      "url": "https://gustosguide.com/assets/slim-city-eastside-Dn9Jxo9c.json",
+      "places": 85,
+      "guides": 9,
+      "sha256": "ffc298820f17c03aac4d9650da937e5de48efc2aba124a5faac631aad2b6458a"
+    },
+    "la": {
+      "url": "https://gustosguide.com/assets/slim-city-la-BMh9638h.json",
+      "places": 135,
+      "guides": 13,
+      "sha256": "66963510eeb61599b0d072f5f9025bcef022a7185d5bbc1a187f2028246d3f82"
+    },
+    "moscow": {
+      "url": "https://gustosguide.com/assets/slim-city-moscow-BKAgrDMA.json",
+      "places": 15,
+      "guides": 1,
+      "sha256": "5e023c90adba35c7e5b5d5b529680b5cafad54caf8d7dd2b4e55a15c575ea315"
+    },
+    "nashville": {
+      "url": "https://gustosguide.com/assets/slim-city-nashville-DtCSvoqY.json",
+      "places": 16,
+      "guides": 3,
+      "sha256": "5e28126dd1e9ea3d5955829253e79041d26c2fd315e16959b363fa2a14dd5943"
+    },
+    "northbay": {
+      "url": "https://gustosguide.com/assets/slim-city-northbay-DOGaajXI.json",
+      "places": 6,
+      "guides": 1,
+      "sha256": "7d62768890f6ab65beba79ac109ae6ea16fdbbe3ea1d65eab7dc7ac22f16948f"
+    },
+    "nyc": {
+      "url": "https://gustosguide.com/assets/slim-city-nyc-DO8AuJOT.json",
+      "places": 200,
+      "guides": 10,
+      "sha256": "f4e7eef1e504d2997691978277c09e3b87ef35b287c8084f770bc6fb533c9778"
+    },
+    "peninsula": {
+      "url": "https://gustosguide.com/assets/slim-city-peninsula-CwOrMHqc.json",
+      "places": 9,
+      "guides": 1,
+      "sha256": "31ad739a036e0809d6021a5c6ae07b0b8ab08187315f459c3f47621493c2ad29"
+    },
+    "portland": {
+      "url": "https://gustosguide.com/assets/slim-city-portland-63K7C9rb.json",
+      "places": 37,
+      "guides": 5,
+      "sha256": "a914f6dd7bf766e114b397d7e6273d002fa8472c8284cabea8c3160146e1d824"
+    },
+    "pullman": {
+      "url": "https://gustosguide.com/assets/slim-city-pullman-Dt_to5Jp.json",
+      "places": 25,
+      "guides": 2,
+      "sha256": "d5da7b38971d33fe40b1ae9cefa403ea0eb846b553c7d2f5e3a6db776dead84b"
+    },
+    "sandiego": {
+      "url": "https://gustosguide.com/assets/slim-city-sandiego-BYpTJkgH.json",
+      "places": 61,
+      "guides": 10,
+      "sha256": "22642bede0b71787f87fef66073b865065a68f41ac4ad8296206d6a9d61b46c5"
+    },
+    "seattle": {
+      "url": "https://gustosguide.com/assets/slim-city-seattle-C6tU2baD.json",
+      "places": 469,
+      "guides": 51,
+      "sha256": "016a071b9dff6332dbcee10667fb1c5683e5078b9a6d84c861d990ebca06dffc"
+    },
+    "sf": {
+      "url": "https://gustosguide.com/assets/slim-city-sf-DH_ECTwV.json",
+      "places": 106,
+      "guides": 19,
+      "sha256": "2ae46fe6a8af500352aa0292d38ed0fae6fa1c56aa0381f53cc3995e5d05187d"
+    },
+    "vancouver": {
+      "url": "https://gustosguide.com/assets/slim-city-vancouver-BVyr80Dv.json",
+      "places": 120,
+      "guides": 11,
+      "sha256": "0ddfdd021f17e04c261e60aae2f86a8a612c3fd7d03bfc095d2985e0fe4e84fd"
+    }
+  }
+}

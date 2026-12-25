@@ -1,0 +1,7 @@
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+GustosGuide.xcodeproj/project.xcworkspace/xcuserdata/
+GustosGuide.xcodeproj/xcuserdata/
