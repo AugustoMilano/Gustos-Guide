@@ -145,6 +145,7 @@ struct ExploreView: View {
         .onChange(of: selectedID) { _, id in
             if id != nil { detent = .fraction(0.22) }
         }
+        .sensoryFeedback(.selection, trigger: selectedID)
         .ignoresSafeArea(edges: .bottom)
     }
 

@@ -149,6 +149,30 @@ struct PlanMyNightTests {
         #expect(result.summary.contains("Nothing in Seattle fits"))
     }
 
+    @Test func promptChipsMakeARealPlan() throws {
+        let night = ISO8601DateFormatter().date(from: "2026-12-02T04:00:00Z")!
+        for (city, fixture) in [(CityID.seattle, "slim-city-seattle.json"), (.eastside, "slim-city-eastside.json")] {
+            let file = try SlimCatalogDecoder.decodeCityFile(Fixtures.data(fixture))
+            let chips = PlanMyNightEngine.examples(city: city, places: file.places, guides: file.guides, now: night)
+            #expect(chips.count >= 6)
+            #expect(chips.count <= 7)
+            #expect(Set(chips.map(\.label)).count == chips.count)
+            for chip in chips {
+                let result = PlanMyNightEngine.planNight(
+                    query: chip.query,
+                    city: city,
+                    places: file.places,
+                    guides: file.guides,
+                    now: night
+                )
+                #expect(!result.picks.isEmpty, "\(city.rawValue) chip \(chip.label) produced no places")
+                for pick in result.picks {
+                    #expect(pick.place.city == city)
+                }
+            }
+        }
+    }
+
     @Test func cheapEatsSkipAlibiRoom() throws {
         let seattle = try SlimCatalogDecoder.decodeCityFile(Fixtures.data("slim-city-seattle.json"))
         let result = PlanMyNightEngine.planNight(

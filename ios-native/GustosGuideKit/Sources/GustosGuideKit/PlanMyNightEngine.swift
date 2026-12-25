@@ -122,33 +122,68 @@ public enum PlanMyNightEngine {
         }
     }
 
-    public static func examples(city: CityID, now: Date = Date()) -> [(label: String, query: String)] {
+    public static func examples(
+        city: CityID,
+        places: [SlimPlace] = [],
+        guides: [GuideSummary] = [],
+        now: Date = Date()
+    ) -> [(label: String, query: String)] {
+        let candidates = candidateExamples(city: city, now: now)
+        guard !places.isEmpty else { return Array(candidates.prefix(7)) }
+        let viable = candidates.filter { example in
+            !planNight(query: example.query, city: city, places: places, guides: guides, now: now).picks.isEmpty
+        }
+        return Array(viable.prefix(7))
+    }
+
+    private static func candidateExamples(city: CityID, now: Date) -> [(label: String, query: String)] {
         let part = dayPart(now: now)
+        let dateQuery: String
         if city == .seattle {
-            if part == "morning" {
-                return [("Brunch", "brunch, then coffee"), ("Breakfast in Ballard", "breakfast in Ballard")]
-            }
-            if part == "afternoon" {
-                return [("Cozy ramen", "cozy ramen near Capitol Hill under $$"), ("Lunch under $$", "lunch under $$")]
-            }
-            return [("Date night", dateNightPrompt), ("Cozy ramen", "cozy ramen near Capitol Hill under $$")]
+            dateQuery = dateNightPrompt
+        } else if city == .eastside {
+            dateQuery = eastsideNightPrompt
+        } else {
+            dateQuery = "Date night. Drinks first, then dinner, then dessert."
         }
-        if city == .eastside {
-            if part == "morning" {
-                return [("Brunch in Bellevue", "brunch in Bellevue"), ("Coffee, then breakfast", "coffee, then breakfast in Bellevue")]
-            }
-            if part == "afternoon" {
-                return [("Ramen in Bellevue", "ramen in Bellevue"), ("Lunch in Bellevue", "lunch in Bellevue under $$")]
-            }
-            return [("Bellevue date night", eastsideNightPrompt), ("Ramen in Bellevue", "ramen in Bellevue")]
-        }
+        let ramen = city == .seattle ? "cozy ramen near Capitol Hill" : "cozy ramen"
+        let night: [(label: String, query: String)] = [
+            ("Date night", dateQuery),
+            ("Cozy ramen", ramen),
+            ("Lunch under $$", "lunch under $$"),
+            ("Coffee & bakery", "coffee, then a bakery"),
+            ("Cocktails + dinner", "cocktails, then dinner"),
+            ("Late-night bites", "dinner"),
+            ("Casual dinner", "dinner under $$"),
+            ("Sushi", "sushi"),
+            ("Pizza", "pizza"),
+            ("Coffee", "coffee"),
+            ("Bakery", "bakery"),
+            ("Drinks", "drinks"),
+        ]
         if part == "morning" {
-            return [("Brunch", "brunch, then coffee"), ("Breakfast", "breakfast")]
+            return [
+                ("Brunch", "brunch, then coffee"),
+                ("Breakfast", city == .seattle ? "breakfast in Ballard" : "breakfast"),
+                ("Coffee & bakery", "coffee, then a bakery"),
+                ("Lunch under $$", "lunch under $$"),
+                ("Coffee", "coffee"),
+                ("Bakery", "bakery"),
+                ("Casual brunch", "brunch"),
+            ] + night
         }
         if part == "afternoon" {
-            return [("Lunch under $$", "lunch under $$"), ("Coffee, then a bakery", "coffee, then a bakery")]
+            return [
+                ("Lunch under $$", "lunch under $$"),
+                ("Cozy ramen", ramen),
+                ("Coffee & bakery", "coffee, then a bakery"),
+                ("Coffee", "coffee"),
+                ("Bakery", "bakery"),
+                ("Casual lunch", "lunch"),
+                ("Pizza", "pizza"),
+            ] + night
         }
-        return [("Date night", "Date night. Drinks first, then dinner, then dessert."), ("Dinner under $$", "dinner under $$")]
+        return night
     }
 
     public static func sanitizeStops(_ stops: [NightStop]) -> [NightStop] {

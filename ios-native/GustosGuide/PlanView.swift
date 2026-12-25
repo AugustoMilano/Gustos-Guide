@@ -6,8 +6,15 @@ struct PlanView: View {
     @State private var query = ScreenshotLaunch.planQuery ?? ""
     @State private var shuffle = 0
     @State private var share = false
+    @State private var selectedChip: String?
+    @State private var chipHaptic = 0
+    @State private var submitHaptic = 0
+    @State private var clearHaptic = 0
+    @State private var shareHaptic = 0
     @FocusState private var composing: Bool
     @Namespace private var zoom
+
+    private let chipSpring = Animation.spring(response: 0.28, dampingFraction: 0.78)
 
     var body: some View {
         NavigationStack {
@@ -15,21 +22,26 @@ struct PlanView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(PlanMyNightEngine.planTitle())
                         .font(Brand.display(40, italic: true))
+                        .padding(.horizontal, Brand.pagePad)
                     Text("Say what you want, or the stops in order. Every pick is a place already in the \(model.city.areaPhrase) guide.")
                         .foregroundStyle(.secondary)
+                        .padding(.horizontal, Brand.pagePad)
                         .padding(.top, 8)
                         .padding(.bottom, 16)
                     composer
+                        .padding(.horizontal, Brand.pagePad)
                     suggestionPills
                         .padding(.top, 12)
                     if let result {
                         planResults(result)
+                            .padding(.horizontal, Brand.pagePad)
                             .padding(.top, 20)
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
                     }
                 }
-                .padding(.horizontal, Brand.pagePad)
                 .padding(.top, 8)
                 .padding(.bottom, Brand.tabClearance)
+                .animation(chipSpring, value: query)
             }
             .background(PaperBackground())
             .scrollDismissesKeyboard(.interactively)
@@ -42,6 +54,14 @@ struct PlanView: View {
                 }
             }
             .sensoryFeedback(.impact, trigger: shuffle)
+            .sensoryFeedback(.selection, trigger: chipHaptic)
+            .sensoryFeedback(.impact(flexibility: .soft), trigger: submitHaptic)
+            .sensoryFeedback(.impact(weight: .light), trigger: clearHaptic)
+            .sensoryFeedback(.selection, trigger: shareHaptic)
+            .onAppear { syncSelectedChip() }
+            .onChange(of: model.city) { _, _ in
+                selectedChip = nil
+            }
         }
     }
 
@@ -52,11 +72,16 @@ struct PlanView: View {
                 .font(.body)
                 .focused($composing)
                 .textInputAutocapitalization(.sentences)
+                .onChange(of: query) { _, _ in
+                    syncSelectedChip()
+                }
             HStack(spacing: 10) {
                 if !query.isEmpty {
                     Button {
                         query = ""
+                        selectedChip = nil
                         composing = true
+                        clearHaptic += 1
                     } label: {
                         Image(systemName: "xmark")
                             .font(.footnote.weight(.semibold))
@@ -64,12 +89,13 @@ struct PlanView: View {
                             .frame(width: 32, height: 32)
                             .background(.quaternary, in: Circle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(ChipPressStyle())
                     .accessibilityLabel("Clear plan")
                 }
                 Spacer()
                 Button {
                     composing = false
+                    submitHaptic += 1
                 } label: {
                     Image(systemName: "arrow.up")
                         .font(.body.weight(.semibold))
@@ -77,7 +103,7 @@ struct PlanView: View {
                         .frame(width: 34, height: 34)
                         .background(canSubmit ? Brand.coral : Brand.coral.opacity(0.35), in: Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(ChipPressStyle())
                 .disabled(!canSubmit)
                 .accessibilityLabel("Plan this night")
             }
@@ -100,25 +126,32 @@ struct PlanView: View {
 
     private var suggestionPills: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(PlanMyNightEngine.examples(city: model.city), id: \.label) { example in
+            HStack(spacing: 6) {
+                ForEach(chips, id: \.label) { example in
+                    let selected = selectedChip == example.label
                     Button(example.label) {
-                        query = example.query
-                        composing = false
+                        withAnimation(chipSpring) {
+                            query = example.query
+                            selectedChip = example.label
+                            composing = false
+                        }
+                        chipHaptic += 1
                     }
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 14)
+                    .foregroundStyle(selected ? Brand.cream : .primary)
+                    .padding(.horizontal, 12)
                     .padding(.vertical, 8)
+                    .background(selected ? Brand.navy : Color.clear, in: Capsule())
                     .background(.ultraThinMaterial, in: Capsule())
                     .overlay {
                         Capsule()
-                            .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
+                            .strokeBorder(selected ? Brand.navy.opacity(0.2) : Color.primary.opacity(0.08), lineWidth: 0.5)
                     }
+                    .buttonStyle(ChipPressStyle())
                 }
             }
         }
-        .scrollClipDisabled()
+        .contentMargins(.horizontal, Brand.pagePad, for: .scrollContent)
     }
 
     private func planResults(_ result: NightResult) -> some View {
@@ -129,8 +162,11 @@ struct PlanView: View {
                 Spacer(minLength: 8)
                 Button("Shuffle") { shuffle += 1 }
                     .buttonStyle(.bordered)
-                Button("Share") { share = true }
-                    .buttonStyle(.borderedProminent)
+                Button("Share") {
+                    share = true
+                    shareHaptic += 1
+                }
+                .buttonStyle(.borderedProminent)
             }
             ForEach(result.gaps, id: \.self) { gap in
                 Text(gap).font(.footnote).foregroundStyle(.secondary)
@@ -160,6 +196,14 @@ struct PlanView: View {
         }
     }
 
+    private var chips: [(label: String, query: String)] {
+        PlanMyNightEngine.examples(
+            city: model.city,
+            places: model.listedPlaces,
+            guides: model.guides
+        )
+    }
+
     private var canSubmit: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -175,5 +219,17 @@ struct PlanView: View {
             scoreOf: model.score(for:),
             shuffle: shuffle
         )
+    }
+
+    private func syncSelectedChip() {
+        selectedChip = chips.first { $0.query == query }?.label
+    }
+}
+
+private struct ChipPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.spring(response: 0.28, dampingFraction: 0.78), value: configuration.isPressed)
     }
 }

@@ -8,6 +8,7 @@ struct PlaceDetailView: View {
     var zoom: Namespace.ID
     @State private var detail: PlaceDetail?
     @State private var share = false
+    @State private var actionHaptic = 0
 
     var body: some View {
         ScrollView {
@@ -118,19 +119,28 @@ struct PlaceDetailView: View {
 
     private var actionRow: some View {
         HStack(spacing: 8) {
-            Button("Maps") { Task { await openMaps() } }
-                .buttonStyle(.borderedProminent)
+            Button("Maps") {
+                actionHaptic += 1
+                Task { await openMaps() }
+            }
+            .buttonStyle(.borderedProminent)
             if let phone = detail?.phone ?? place?.phone, let url = URL(string: "tel:\(phone.filter { $0.isNumber || $0 == "+" })") {
                 Link("Call", destination: url)
                     .buttonStyle(.bordered)
+                    .simultaneousGesture(TapGesture().onEnded { actionHaptic += 1 })
             }
             if let website = detail?.website ?? place?.website, let url = URL(string: website) {
                 Link("Website", destination: url)
                     .buttonStyle(.bordered)
+                    .simultaneousGesture(TapGesture().onEnded { actionHaptic += 1 })
             }
-            Button("Share") { share = true }
-                .buttonStyle(.bordered)
+            Button("Share") {
+                actionHaptic += 1
+                share = true
+            }
+            .buttonStyle(.bordered)
         }
+        .sensoryFeedback(.impact(weight: .light), trigger: actionHaptic)
     }
 
     private func load() async {

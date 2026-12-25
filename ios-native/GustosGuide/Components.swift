@@ -96,6 +96,7 @@ struct PlaceRow: View {
 struct CitySwitcher: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var cityHaptic = 0
 
     var body: some View {
         NavigationStack {
@@ -104,6 +105,7 @@ struct CitySwitcher: View {
                     Section(region.name) {
                         ForEach(region.areas, id: \.self) { city in
                             Button {
+                                cityHaptic += 1
                                 Task {
                                     await model.switchCity(city)
                                     dismiss()
@@ -129,6 +131,7 @@ struct CitySwitcher: View {
                 }
             }
             .navigationTitle("Cities")
+            .sensoryFeedback(.selection, trigger: cityHaptic)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { dismiss() }
