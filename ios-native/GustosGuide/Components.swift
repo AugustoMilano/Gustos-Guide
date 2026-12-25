@@ -94,7 +94,15 @@ struct PlaceRow: View {
                 guard let value, !value.isEmpty else { return nil }
                 return value
             }
+            .map(Self.atomicMetaToken)
             .joined(separator: " · ")
+    }
+
+    private static func atomicMetaToken(_ token: String) -> String {
+        token
+            .replacingOccurrences(of: " ", with: "\u{00A0}")
+            .map(String.init)
+            .joined(separator: "\u{2060}")
     }
 }
 

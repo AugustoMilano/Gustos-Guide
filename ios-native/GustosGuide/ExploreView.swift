@@ -24,6 +24,9 @@ struct ExploreView: View {
     @State private var searchVisible = true
     @State private var lastScrollOffset: CGFloat = 0
     @State private var ignoreSearchScrollUntil = Date.distantPast
+    @State private var listCanScroll = false
+    @State private var mapMoving = false
+    @State private var mapSettleTask: Task<Void, Never>?
     @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
@@ -43,7 +46,7 @@ struct ExploreView: View {
                         .sensoryFeedback(.impact, trigger: appliedArea)
                     }
                 }
-                .padding(.top, 8)
+                .padding(.top, 5)
                 .safeAreaPadding(.top)
             }
             .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
@@ -134,6 +137,9 @@ struct ExploreView: View {
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onMapCameraChange(frequency: .continuous) { _ in
+            hideMapChromeWhileMoving()
+        }
         .onMapCameraChange(frequency: .onEnd) { context in
             let region = context.region
             visibleBox = AreaBox(
@@ -145,6 +151,7 @@ struct ExploreView: View {
             if Date() >= ignoreCameraUntil {
                 pendingArea = true
             }
+            revealMapChromeWhenSettled()
         }
         .onChange(of: selectedID) { _, id in
             if id != nil { detent = .medium }
@@ -186,6 +193,29 @@ struct ExploreView: View {
         }
         .padding(.horizontal, 16)
         .shadow(color: .black.opacity(0.08), radius: 10, y: 2)
+        .opacity(mapMoving ? 0 : 1)
+        .offset(y: mapMoving ? -8 : 0)
+        .allowsHitTesting(!mapMoving)
+        .accessibilityHidden(mapMoving)
+    }
+
+    private func hideMapChromeWhileMoving() {
+        mapSettleTask?.cancel()
+        guard !mapMoving else { return }
+        withAnimation(.easeOut(duration: 0.18)) {
+            mapMoving = true
+        }
+    }
+
+    private func revealMapChromeWhenSettled() {
+        mapSettleTask?.cancel()
+        mapSettleTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                mapMoving = false
+            }
+        }
     }
 
     private var clustered: [MapCluster] {
@@ -236,10 +266,14 @@ struct ExploreView: View {
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .clipped()
-            .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.contentOffset.y
-            } action: { _, offset in
-                updateSearchVisibility(offset: offset)
+            .onScrollGeometryChange(for: ListScrollSample.self) { geometry in
+                ListScrollSample(
+                    offset: geometry.contentOffset.y,
+                    canScroll: geometry.contentSize.height > geometry.containerSize.height + 80
+                )
+            } action: { _, sample in
+                listCanScroll = sample.canScroll
+                updateSearchVisibility(offset: sample.offset)
             }
         }
         .padding(.top, 16)
@@ -257,12 +291,12 @@ struct ExploreView: View {
 
     private var sheetControls: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            HStack(alignment: .center, spacing: 12) {
                 Text("\(filtered.count) places")
                     .font(Brand.display(22, italic: true))
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer()
-                Button("Filters") { showFilters = true }
+                Spacer(minLength: 8)
+                filtersButton
             }
             .padding(.horizontal, Brand.pagePad)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -281,6 +315,46 @@ struct ExploreView: View {
         }
         .padding(.bottom, 14)
         .animation(.spring(response: 0.28, dampingFraction: 0.86), value: searchVisible)
+    }
+
+    private var filtersButton: some View {
+        Button {
+            showFilters = true
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.subheadline.weight(.semibold))
+                Text("Filters")
+                    .font(.subheadline.weight(.semibold))
+                if activeFilterCount > 0 {
+                    Text("\(activeFilterCount)")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Brand.cream)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Brand.navy, in: Capsule())
+                }
+            }
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay {
+                Capsule()
+                    .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(activeFilterCount > 0 ? "Filters, \(activeFilterCount) active" : "Filters")
+    }
+
+    private var activeFilterCount: Int {
+        var count = 0
+        if openNow { count += 1 }
+        if cuisine != nil { count += 1 }
+        if placeType != nil { count += 1 }
+        if !prices.isEmpty || unknownPrice { count += 1 }
+        return count
     }
 
     private var glassSearchBar: some View {
@@ -336,7 +410,11 @@ struct ExploreView: View {
     }
 
     private func settleSearchVisibility() {
-        if searchFocused || searchHasActiveQuery || lastScrollOffset <= 12 {
+        if searchFocused || searchHasActiveQuery || !listCanScroll {
+            revealSearch()
+            return
+        }
+        if lastScrollOffset <= 12 {
             revealSearch()
         }
     }
@@ -344,16 +422,19 @@ struct ExploreView: View {
     private func updateSearchVisibility(offset: CGFloat) {
         let previous = lastScrollOffset
         lastScrollOffset = offset
-        if searchFocused || searchHasActiveQuery || offset <= 12 {
+        if searchFocused || searchHasActiveQuery || !listCanScroll {
+            revealSearch()
+            return
+        }
+        let hidingClamp = Date() < ignoreSearchScrollUntil && !searchVisible
+        if offset <= 12 {
+            if hidingClamp { return }
             revealSearch()
             return
         }
         let delta = offset - previous
-        if Date() < ignoreSearchScrollUntil {
-            // Hiding search grows the list and can clamp offset upward near the bottom.
-            if delta < 0 && delta > -80 {
-                return
-            }
+        if hidingClamp && delta < 0 && delta > -80 {
+            return
         }
         if delta > 8 {
             setSearchVisible(false)
@@ -476,4 +557,9 @@ private struct MapCluster: Identifiable {
     }
 
     var title: String { "\(places.count) places" }
+}
+
+private struct ListScrollSample: Equatable {
+    var offset: CGFloat
+    var canScroll: Bool
 }
