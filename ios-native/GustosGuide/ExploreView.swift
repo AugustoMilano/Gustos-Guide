@@ -1,0 +1,334 @@
+import MapKit
+import SwiftUI
+import GustosGuideKit
+
+struct ExploreView: View {
+    @Environment(AppModel.self) private var model
+    @State private var query = ""
+    @State private var openNow = false
+    @State private var cuisine: String?
+    @State private var placeType: String?
+    @State private var prices: Set<Int> = []
+    @State private var unknownPrice = false
+    @State private var sort: ExploreSort = .guide
+    @State private var selectedID: String?
+    @State private var detent: PresentationDetent = .fraction(0.22)
+    @State private var position: MapCameraPosition = .automatic
+    @State private var visibleBox: AreaBox?
+    @State private var pendingArea = false
+    @State private var ignoreCameraUntil = Date.distantPast
+    @State private var appliedArea: AreaBox?
+    @State private var showFilters = false
+    @State private var path = NavigationPath()
+    @Namespace private var zoom
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            ZStack(alignment: .top) {
+                map
+                if pendingArea && selectedID == nil {
+                    Button("Search this area") {
+                        appliedArea = visibleBox
+                        pendingArea = false
+                        detent = .medium
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top, 12)
+                    .sensoryFeedback(.impact, trigger: appliedArea)
+                }
+            }
+            .navigationTitle(model.city.areaTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Near me") { model.location.request() }
+                        .accessibilityLabel("Near me")
+                }
+            }
+            .sheet(isPresented: Binding(
+                get: { path.isEmpty },
+                set: { _ in }
+            )) {
+                sheet
+                    .presentationDetents([.fraction(0.22), .medium, .large], selection: $detent)
+                    .presentationDragIndicator(.visible)
+                    .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                    .interactiveDismissDisabled()
+            }
+            .navigationDestination(for: String.self) { id in
+                PlaceDetailView(placeID: id, zoom: zoom)
+            }
+            .onAppear {
+                fitCity()
+                openPendingPlace()
+            }
+            .onChange(of: model.city) { _, _ in
+                appliedArea = nil
+                selectedID = nil
+                path = NavigationPath()
+            }
+            .onChange(of: model.catalogRevision) { _, _ in
+                appliedArea = nil
+                selectedID = nil
+                path = NavigationPath()
+                fitCity()
+            }
+            .onChange(of: model.location.fixSerial) { _, _ in
+                focusNearMe()
+            }
+            .onChange(of: model.pendingPlaceID) { _, _ in
+                openPendingPlace()
+            }
+        }
+    }
+
+    private var filtered: [SlimPlace] {
+        let near = model.location.spot.flatMap { spot in
+            NearMeEngine.isFarFromCity(spot: spot, places: model.listedPlaces.map(\.coordinate)) ? nil : spot
+        }
+        return SearchEngine.filter(
+            places: model.listedPlaces,
+            city: model.city,
+            filters: ExploreFilters(
+                query: query,
+                openNow: openNow,
+                cuisine: cuisine,
+                placeType: placeType,
+                price: PriceChoice(prices: prices, unknown: unknownPrice),
+                sort: sort == .distance && near == nil ? .guide : sort
+            ),
+            area: appliedArea,
+            scoreOf: model.score(for:),
+            distanceOf: { place in
+                guard let near else { return nil }
+                return NearMeEngine.distanceKm(near, place.coordinate)
+            }
+        )
+    }
+
+    private var map: some View {
+        Map(position: $position, selection: $selectedID) {
+            ForEach(clustered, id: \.id) { item in
+                if item.places.count == 1, let place = item.places.first {
+                    Marker(place.name, coordinate: CLLocationCoordinate2D(latitude: place.lat, longitude: place.lng))
+                        .tint(place.id == selectedID ? Brand.coral : Brand.navy)
+                        .tag(place.id)
+                } else {
+                    Annotation(item.title, coordinate: item.coordinate) {
+                        Text("\(item.places.count)")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(8)
+                            .background(Brand.navy, in: Circle())
+                    }
+                }
+            }
+            if let spot = model.location.spot {
+                Annotation("You", coordinate: CLLocationCoordinate2D(latitude: spot.lat, longitude: spot.lng)) {
+                    Circle().fill(Brand.coral).frame(width: 12, height: 12)
+                }
+            }
+        }
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onMapCameraChange(frequency: .onEnd) { context in
+            let region = context.region
+            visibleBox = AreaBox(
+                south: region.center.latitude - region.span.latitudeDelta / 2,
+                north: region.center.latitude + region.span.latitudeDelta / 2,
+                west: region.center.longitude - region.span.longitudeDelta / 2,
+                east: region.center.longitude + region.span.longitudeDelta / 2
+            )
+            if Date() >= ignoreCameraUntil {
+                pendingArea = true
+            }
+        }
+        .onChange(of: selectedID) { _, id in
+            if id != nil { detent = .fraction(0.22) }
+        }
+        .sensoryFeedback(.selection, trigger: selectedID)
+        .ignoresSafeArea(edges: .bottom)
+    }
+
+    private var clustered: [MapCluster] {
+        let places = filtered
+        guard let box = visibleBox else {
+            return places.map { MapCluster(id: $0.id, places: [$0]) }
+        }
+        let span = max(box.north - box.south, 0.01)
+        if span < 0.08 || places.count < 40 {
+            return places.map { MapCluster(id: $0.id, places: [$0]) }
+        }
+        let step = span / 8
+        var buckets: [String: [SlimPlace]] = [:]
+        for place in places {
+            let key = "\(Int((place.lat / step).rounded())):\(Int((place.lng / step).rounded()))"
+            buckets[key, default: []].append(place)
+        }
+        return buckets.map { key, group in
+            MapCluster(id: group.count == 1 ? group[0].id : "c-\(key)", places: group)
+        }
+    }
+
+    private var sheet: some View {
+        VStack(spacing: 0) {
+            if let selectedID, let place = model.place(id: selectedID) {
+                pinPreview(place)
+            }
+            HStack {
+                Text("\(filtered.count) places")
+                    .font(Brand.display(22, italic: true))
+                Spacer()
+                Button("Filters") { showFilters = true }
+            }
+            .padding(.horizontal, Brand.pagePad)
+            .padding(.top, 8)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack {
+                    chip("Open now", on: openNow) { openNow.toggle() }
+                    ForEach(ExploreSort.allCases, id: \.self) { option in
+                        chip(option.label, on: sort == option) { sort = option }
+                    }
+                }
+                .padding(.horizontal, Brand.pagePad)
+            }
+            .padding(.vertical, 8)
+            TextField("Search \(model.city.areaPhrase)", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .padding(.horizontal, Brand.pagePad)
+            List {
+                ForEach(filtered) { place in
+                    Button {
+                        selectedID = place.id
+                        path.append(place.id)
+                    } label: {
+                        PlaceRow(
+                            place: place,
+                            score: model.score(for: place.id),
+                            distance: distanceLabel(place)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .listRowInsets(EdgeInsets(top: 4, leading: Brand.pagePad, bottom: 4, trailing: Brand.pagePad))
+                }
+            }
+            .listStyle(.plain)
+        }
+        .sheet(isPresented: $showFilters) { filterSheet }
+    }
+
+    private func pinPreview(_ place: SlimPlace) -> some View {
+        Button {
+            path.append(place.id)
+        } label: {
+            PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Brand.pagePad)
+        .matchedTransitionSource(id: place.id, in: zoom)
+    }
+
+    private var filterSheet: some View {
+        NavigationStack {
+            Form {
+                Picker("Cuisine", selection: Binding(get: { cuisine ?? "" }, set: { cuisine = $0.isEmpty ? nil : $0 })) {
+                    Text("Any").tag("")
+                    ForEach(cuisines, id: \.self) { Text(GuideFormat.cuisineLabel($0)).tag($0) }
+                }
+                Picker("Type", selection: Binding(get: { placeType ?? "" }, set: { placeType = $0.isEmpty ? nil : $0 })) {
+                    Text("Any").tag("")
+                    ForEach(types, id: \.self) { Text($0).tag($0) }
+                }
+                Section("Price") {
+                    ForEach([1, 2, 3, 4], id: \.self) { tier in
+                        Toggle(GuideFormat.priceLabel(tier), isOn: Binding(
+                            get: { prices.contains(tier) },
+                            set: { on in
+                                if on { prices.insert(tier) } else { prices.remove(tier) }
+                            }
+                        ))
+                    }
+                    Toggle("Unpriced", isOn: $unknownPrice)
+                }
+            }
+            .navigationTitle("Filters")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { showFilters = false }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    private var cuisines: [String] {
+        Array(Set(model.listedPlaces.flatMap(\.cuisine))).sorted()
+    }
+
+    private var types: [String] {
+        Array(Set(model.listedPlaces.map(\.placeType).filter { !$0.isEmpty })).sorted()
+    }
+
+    private func chip(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(on ? Brand.navy : Brand.card, in: Capsule())
+                .foregroundStyle(on ? Brand.cream : Brand.navy)
+        }
+        .sensoryFeedback(.selection, trigger: on)
+    }
+
+    private func distanceLabel(_ place: SlimPlace) -> String? {
+        guard let spot = model.location.spot,
+              !NearMeEngine.isFarFromCity(spot: spot, places: model.listedPlaces.map(\.coordinate))
+        else { return nil }
+        return NearMeEngine.formatDistance(km: NearMeEngine.distanceKm(spot, place.coordinate), city: model.city)
+    }
+
+    private func openPendingPlace() {
+        guard model.selectedTab == .explore, let id = model.pendingPlaceID else { return }
+        if path.isEmpty {
+            path.append(id)
+        }
+        model.pendingPlaceID = nil
+    }
+
+    private func focusNearMe() {
+        guard let spot = model.location.spot else { return }
+        let pins = model.listedPlaces.map(\.coordinate)
+        guard NearMeEngine.shouldFocusNearMe(spot: spot, places: pins) else { return }
+        ignoreCameraUntil = Date().addingTimeInterval(1.2)
+        pendingArea = false
+        position = .region(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: spot.lat, longitude: spot.lng),
+            latitudinalMeters: 1800,
+            longitudinalMeters: 1800
+        ))
+        sort = .distance
+    }
+
+    private func fitCity() {
+        guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return }
+        position = .region(MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: (box.south + box.north) / 2, longitude: (box.west + box.east) / 2),
+            span: MKCoordinateSpan(latitudeDelta: max(0.08, (box.north - box.south) * 1.3), longitudeDelta: max(0.08, (box.east - box.west) * 1.3))
+        ))
+        pendingArea = false
+        ignoreCameraUntil = Date().addingTimeInterval(1.2)
+    }
+}
+
+private struct MapCluster: Identifiable {
+    var id: String
+    var places: [SlimPlace]
+
+    var coordinate: CLLocationCoordinate2D {
+        let lat = places.map(\.lat).reduce(0, +) / Double(places.count)
+        let lng = places.map(\.lng).reduce(0, +) / Double(places.count)
+        return CLLocationCoordinate2D(latitude: lat, longitude: lng)
+    }
+
+    var title: String { "\(places.count) places" }
+}

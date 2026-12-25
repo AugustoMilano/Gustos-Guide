@@ -1,0 +1,422 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		112F7541C7DD273F90C39970 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14495342C1C7429D7CF609B /* AppModel.swift */; };
+		1BFF19450FA984A23053F39B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 30E9C0AEEFDF5F385299B1BB /* PrivacyInfo.xcprivacy */; };
+		3D4A9A32CD17CA8386060ACF /* GustosGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28516D293B466D8DCF27216 /* GustosGuideApp.swift */; };
+		3F7E27CF50B9FCADDB477B15 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9901E34344DE597A689CCC06 /* ExploreView.swift */; };
+		3FD46FDB1E085CF2EF6216BA /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = D73BD31B622C7F498E41AECA /* Components.swift */; };
+		4972C0610446547D3022733B /* Fraunces-Latin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6B2D2BD31B74F9ED8F82466C /* Fraunces-Latin.ttf */; };
+		5ACFEF70C87610C0B6460FAA /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 810D05CDD5A9D4D110D8CF94 /* PhotoStore.swift */; };
+		657097AB66BAFBF2291ECA64 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022F176448C2F101CD236C6E /* HomeView.swift */; };
+		6B8B02C217EB060C6AA85CE8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8CEF5BDA40A1F7FFF05E1F /* RootView.swift */; };
+		70DE60D478D727AE09E98BEF /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20514A9DF41330C64BD9AD88 /* PlanView.swift */; };
+		8F1B7EE79E590641957EA1CA /* GustosGuideKit in Frameworks */ = {isa = PBXBuildFile; productRef = E870A40BDA6D027F34755E99 /* GustosGuideKit */; };
+		9E1C69C870ED890A2DAD36E3 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F27DA9F02B77897D595BE7FC /* LocationService.swift */; };
+		A28F9B181F1F90891DD55EB3 /* GuidesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C9C8425FEB883F2DF65008 /* GuidesView.swift */; };
+		BFF95B268E6B6F36B87AFAAD /* PlaceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668363B1EBAFDC0C87399B37 /* PlaceDetailView.swift */; };
+		CA9A0750992299D750F62955 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BD3C8C7DC5E00FC8C4E038A /* Theme.swift */; };
+		E0CC745D1D5423C532B5D5C8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E74671BD8B16C5B7995F664B /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		022F176448C2F101CD236C6E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		20514A9DF41330C64BD9AD88 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
+		30E9C0AEEFDF5F385299B1BB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		668363B1EBAFDC0C87399B37 /* PlaceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceDetailView.swift; sourceTree = "<group>"; };
+		6B2D2BD31B74F9ED8F82466C /* Fraunces-Latin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fraunces-Latin.ttf"; sourceTree = "<group>"; };
+		7BD3C8C7DC5E00FC8C4E038A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		810D05CDD5A9D4D110D8CF94 /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
+		84BCEF9841FC431F0C8E9C9F /* GustosGuide.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GustosGuide.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A8CEF5BDA40A1F7FFF05E1F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		9901E34344DE597A689CCC06 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		A14495342C1C7429D7CF609B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C28516D293B466D8DCF27216 /* GustosGuideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GustosGuideApp.swift; sourceTree = "<group>"; };
+		D4C9C8425FEB883F2DF65008 /* GuidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidesView.swift; sourceTree = "<group>"; };
+		D73BD31B622C7F498E41AECA /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		E74671BD8B16C5B7995F664B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F27DA9F02B77897D595BE7FC /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		F6B4156CD5F8FF0B04BEF3A1 /* GustosGuideKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GustosGuideKit; path = GustosGuideKit; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A515E6ACBCA8C7C260B0061D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F1B7EE79E590641957EA1CA /* GustosGuideKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5F7569A78343DD0307AA18B7 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				6B2D2BD31B74F9ED8F82466C /* Fraunces-Latin.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		6ACF7375D6FD664568170094 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F6B4156CD5F8FF0B04BEF3A1 /* GustosGuideKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		750DC0C57716C0CCEDF20F6A /* GustosGuide */ = {
+			isa = PBXGroup;
+			children = (
+				A14495342C1C7429D7CF609B /* AppModel.swift */,
+				E74671BD8B16C5B7995F664B /* Assets.xcassets */,
+				D73BD31B622C7F498E41AECA /* Components.swift */,
+				9901E34344DE597A689CCC06 /* ExploreView.swift */,
+				D4C9C8425FEB883F2DF65008 /* GuidesView.swift */,
+				C28516D293B466D8DCF27216 /* GustosGuideApp.swift */,
+				022F176448C2F101CD236C6E /* HomeView.swift */,
+				F27DA9F02B77897D595BE7FC /* LocationService.swift */,
+				810D05CDD5A9D4D110D8CF94 /* PhotoStore.swift */,
+				668363B1EBAFDC0C87399B37 /* PlaceDetailView.swift */,
+				20514A9DF41330C64BD9AD88 /* PlanView.swift */,
+				30E9C0AEEFDF5F385299B1BB /* PrivacyInfo.xcprivacy */,
+				8A8CEF5BDA40A1F7FFF05E1F /* RootView.swift */,
+				7BD3C8C7DC5E00FC8C4E038A /* Theme.swift */,
+				5F7569A78343DD0307AA18B7 /* Fonts */,
+			);
+			path = GustosGuide;
+			sourceTree = "<group>";
+		};
+		77C4F1700FFD73558AB62257 = {
+			isa = PBXGroup;
+			children = (
+				750DC0C57716C0CCEDF20F6A /* GustosGuide */,
+				6ACF7375D6FD664568170094 /* Packages */,
+				E9B059FF7737EE86026FDF51 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E9B059FF7737EE86026FDF51 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84BCEF9841FC431F0C8E9C9F /* GustosGuide.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F484C22CD16FA356CFF2604 /* GustosGuide */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E67D51CE72512F17CEC59AC0 /* Build configuration list for PBXNativeTarget "GustosGuide" */;
+			buildPhases = (
+				D317D0A1274FDBFD91833295 /* Sources */,
+				AC3BD61A952038BA27408375 /* Resources */,
+				A515E6ACBCA8C7C260B0061D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GustosGuide;
+			packageProductDependencies = (
+				E870A40BDA6D027F34755E99 /* GustosGuideKit */,
+			);
+			productName = GustosGuide;
+			productReference = 84BCEF9841FC431F0C8E9C9F /* GustosGuide.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7E95A5501C5399415912F553 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0F484C22CD16FA356CFF2604 = {
+						DevelopmentTeam = AU6SYJCR94;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = F9952143BBA5BD9223E4E435 /* Build configuration list for PBXProject "GustosGuide" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 77C4F1700FFD73558AB62257;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A022388D4C3B78B8DF160D36 /* XCLocalSwiftPackageReference "GustosGuideKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E9B059FF7737EE86026FDF51 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0F484C22CD16FA356CFF2604 /* GustosGuide */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC3BD61A952038BA27408375 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0CC745D1D5423C532B5D5C8 /* Assets.xcassets in Resources */,
+				4972C0610446547D3022733B /* Fraunces-Latin.ttf in Resources */,
+				1BFF19450FA984A23053F39B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D317D0A1274FDBFD91833295 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				112F7541C7DD273F90C39970 /* AppModel.swift in Sources */,
+				3FD46FDB1E085CF2EF6216BA /* Components.swift in Sources */,
+				3F7E27CF50B9FCADDB477B15 /* ExploreView.swift in Sources */,
+				A28F9B181F1F90891DD55EB3 /* GuidesView.swift in Sources */,
+				3D4A9A32CD17CA8386060ACF /* GustosGuideApp.swift in Sources */,
+				657097AB66BAFBF2291ECA64 /* HomeView.swift in Sources */,
+				9E1C69C870ED890A2DAD36E3 /* LocationService.swift in Sources */,
+				5ACFEF70C87610C0B6460FAA /* PhotoStore.swift in Sources */,
+				BFF95B268E6B6F36B87AFAAD /* PlaceDetailView.swift in Sources */,
+				70DE60D478D727AE09E98BEF /* PlanView.swift in Sources */,
+				6B8B02C217EB060C6AA85CE8 /* RootView.swift in Sources */,
+				CA9A0750992299D750F62955 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		575A2082DAF5CC6F1EF3A5E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = AU6SYJCR94;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5DE3AFE0ECB3590BB384DBAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AU6SYJCR94;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GustosGuide/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gustosguide.app;
+				PRODUCT_NAME = GustosGuide;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		995B1FE26DE4F68F42FC14F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AU6SYJCR94;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GustosGuide/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gustosguide.app;
+				PRODUCT_NAME = GustosGuide;
+				SDKROOT = iphoneos;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A83C17AC41C57B3D5CDCC294 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = AU6SYJCR94;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E67D51CE72512F17CEC59AC0 /* Build configuration list for PBXNativeTarget "GustosGuide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				995B1FE26DE4F68F42FC14F6 /* Debug */,
+				5DE3AFE0ECB3590BB384DBAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F9952143BBA5BD9223E4E435 /* Build configuration list for PBXProject "GustosGuide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				575A2082DAF5CC6F1EF3A5E5 /* Debug */,
+				A83C17AC41C57B3D5CDCC294 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A022388D4C3B78B8DF160D36 /* XCLocalSwiftPackageReference "GustosGuideKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = GustosGuideKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E870A40BDA6D027F34755E99 /* GustosGuideKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GustosGuideKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7E95A5501C5399415912F553 /* Project object */;
+}
