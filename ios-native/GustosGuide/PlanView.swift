@@ -194,6 +194,7 @@ struct PlanView: View {
                         Text(pick.why)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(14)
                     .paperCard()

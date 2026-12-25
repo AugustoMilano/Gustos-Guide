@@ -15,9 +15,11 @@ struct GuidesView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(guide.title)
                                         .font(Brand.display(22, italic: true))
+                                        .fixedSize(horizontal: false, vertical: true)
                                     Text(guide.dek)
                                         .font(.footnote)
                                         .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                     Text("\(guide.count) places")
                                         .font(.caption.monospacedDigit())
                                         .foregroundStyle(.secondary)
@@ -97,11 +99,13 @@ struct GuideDetailView: View {
                                 if !entry.pullQuote.isEmpty {
                                     Text(entry.pullQuote)
                                         .font(Brand.display(18, italic: true))
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
                                 if !entry.blurb.isEmpty {
                                     Text(entry.blurb)
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
                                 }
                             }
                             .padding(14)

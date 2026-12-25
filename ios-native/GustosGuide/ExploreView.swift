@@ -12,49 +12,53 @@ struct ExploreView: View {
     @State private var unknownPrice = false
     @State private var sort: ExploreSort = .guide
     @State private var selectedID: String?
-    @State private var detent: PresentationDetent = .fraction(0.22)
+    @State private var detent: PresentationDetent = .fraction(0.28)
     @State private var position: MapCameraPosition = .automatic
     @State private var visibleBox: AreaBox?
     @State private var pendingArea = false
     @State private var ignoreCameraUntil = Date.distantPast
     @State private var appliedArea: AreaBox?
     @State private var showFilters = false
+    @State private var showCities = false
     @State private var path = NavigationPath()
+    @State private var searchVisible = true
+    @State private var lastScrollOffset: CGFloat = 0
+    @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $path) {
             ZStack(alignment: .top) {
                 map
-                if pendingArea && selectedID == nil {
-                    Button("Search this area") {
-                        appliedArea = visibleBox
-                        pendingArea = false
-                        detent = .medium
+                VStack(spacing: 10) {
+                    exploreTopBar
+                    if pendingArea && selectedID == nil {
+                        Button("Search this area") {
+                            appliedArea = visibleBox
+                            pendingArea = false
+                            detent = .medium
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .sensoryFeedback(.impact, trigger: appliedArea)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .padding(.top, 12)
-                    .sensoryFeedback(.impact, trigger: appliedArea)
                 }
+                .padding(.top, 8)
+                .safeAreaPadding(.top)
             }
-            .navigationTitle(model.city.areaTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Near me") { model.location.request() }
-                        .accessibilityLabel("Near me")
-                }
-            }
+            .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
+            .toolbarBackground(path.isEmpty ? .hidden : .automatic, for: .navigationBar)
             .sheet(isPresented: Binding(
                 get: { path.isEmpty },
                 set: { _ in }
             )) {
                 sheet
-                    .presentationDetents([.fraction(0.22), .medium, .large], selection: $detent)
+                    .presentationDetents([.fraction(0.28), .medium, .large], selection: $detent)
                     .presentationDragIndicator(.visible)
                     .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+                    .presentationContentInteraction(.scrolls)
                     .interactiveDismissDisabled()
             }
+            .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
@@ -143,10 +147,44 @@ struct ExploreView: View {
             }
         }
         .onChange(of: selectedID) { _, id in
-            if id != nil { detent = .fraction(0.22) }
+            if id != nil { detent = .medium }
         }
         .sensoryFeedback(.selection, trigger: selectedID)
-        .ignoresSafeArea(edges: .bottom)
+        .ignoresSafeArea(edges: [.top, .bottom])
+    }
+
+    private var exploreTopBar: some View {
+        HStack(spacing: 10) {
+            Button {
+                showCities = true
+            } label: {
+                Text(model.city.areaTitle)
+                    .font(.headline)
+                    .foregroundStyle(Brand.navy)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .overlay {
+                        Capsule()
+                            .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+                    }
+            }
+            .accessibilityLabel("Switch city, \(model.city.areaTitle)")
+            Spacer(minLength: 8)
+            Button("Near me") { model.location.request() }
+                .font(.headline)
+                .foregroundStyle(Brand.coral)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 9)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay {
+                    Capsule()
+                        .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+                }
+                .accessibilityLabel("Near me")
+        }
+        .padding(.horizontal, 16)
+        .shadow(color: .black.opacity(0.08), radius: 10, y: 2)
     }
 
     private var clustered: [MapCluster] {
@@ -171,32 +209,14 @@ struct ExploreView: View {
 
     private var sheet: some View {
         VStack(spacing: 0) {
-            if let selectedID, let place = model.place(id: selectedID) {
-                pinPreview(place)
-            }
-            HStack {
-                Text("\(filtered.count) places")
-                    .font(Brand.display(22, italic: true))
-                Spacer()
-                Button("Filters") { showFilters = true }
-            }
-            .padding(.horizontal, Brand.pagePad)
-            .padding(.top, 8)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack {
-                    chip("Open now", on: openNow) { openNow.toggle() }
-                    ForEach(ExploreSort.allCases, id: \.self) { option in
-                        chip(option.label, on: sort == option) { sort = option }
-                    }
-                }
-                .padding(.horizontal, Brand.pagePad)
-            }
-            .padding(.vertical, 8)
-            TextField("Search \(model.city.areaPhrase)", text: $query)
-                .textFieldStyle(.roundedBorder)
-                .padding(.horizontal, Brand.pagePad)
+            sheetControls
             List {
-                ForEach(filtered) { place in
+                if let selectedID, let place = model.place(id: selectedID) {
+                    pinPreview(place)
+                        .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
+                        .listRowSeparator(.hidden)
+                }
+                ForEach(filtered.filter { $0.id != selectedID }) { place in
                     Button {
                         selectedID = place.id
                         path.append(place.id)
@@ -208,12 +228,119 @@ struct ExploreView: View {
                         )
                     }
                     .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 4, leading: Brand.pagePad, bottom: 4, trailing: Brand.pagePad))
+                    .listRowInsets(EdgeInsets(top: 6, leading: Brand.pagePad, bottom: 6, trailing: Brand.pagePad))
                 }
             }
             .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .clipped()
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.y
+            } action: { _, offset in
+                updateSearchVisibility(offset: offset)
+            }
         }
+        .padding(.top, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .clipped()
         .sheet(isPresented: $showFilters) { filterSheet }
+        .onChange(of: query) { _, _ in
+            if searchHasActiveQuery { revealSearch() }
+        }
+        .onChange(of: searchFocused) { _, focused in
+            if focused { revealSearch() }
+        }
+    }
+
+    private var sheetControls: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("\(filtered.count) places")
+                    .font(Brand.display(22, italic: true))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer()
+                Button("Filters") { showFilters = true }
+            }
+            .padding(.horizontal, Brand.pagePad)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    chip("Open now", on: openNow) { openNow.toggle() }
+                    ForEach(ExploreSort.allCases, id: \.self) { option in
+                        chip(option.label, on: sort == option) { sort = option }
+                    }
+                }
+                .padding(.horizontal, Brand.pagePad)
+            }
+            if searchVisible {
+                glassSearchBar
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .padding(.bottom, 14)
+        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: searchVisible)
+    }
+
+    private var glassSearchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.secondary)
+            TextField("Search \(model.city.areaPhrase)", text: $query)
+                .focused($searchFocused)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !query.isEmpty {
+                Button {
+                    query = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay {
+            Capsule()
+                .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
+        }
+        .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
+        .padding(.horizontal, Brand.pagePad)
+    }
+
+    private var searchHasActiveQuery: Bool {
+        !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func revealSearch() {
+        guard !searchVisible else { return }
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+            searchVisible = true
+        }
+    }
+
+    private func updateSearchVisibility(offset: CGFloat) {
+        if searchFocused || searchHasActiveQuery || offset <= 12 {
+            revealSearch()
+            lastScrollOffset = offset
+            return
+        }
+        let delta = offset - lastScrollOffset
+        if delta > 8 {
+            if searchVisible {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+                    searchVisible = false
+                }
+            }
+        } else if delta < -8 {
+            revealSearch()
+        }
+        lastScrollOffset = offset
     }
 
     private func pinPreview(_ place: SlimPlace) -> some View {
@@ -223,7 +350,6 @@ struct ExploreView: View {
             PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, Brand.pagePad)
         .matchedTransitionSource(id: place.id, in: zoom)
     }
 

@@ -68,6 +68,8 @@ struct PlaceDetailView: View {
         }
         .background(PaperBackground())
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .toolbarBackground(.automatic, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         .navigationTransition(.zoom(sourceID: placeID, in: zoom))
         .task { await load() }
