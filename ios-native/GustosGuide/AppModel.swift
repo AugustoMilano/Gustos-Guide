@@ -58,7 +58,12 @@ final class AppModel {
         } catch {
             guard generation == loadGeneration else { return }
             city = previous
-            failed = true
+            let showingPrevious = !places.isEmpty && places.allSatisfy { $0.city == previous }
+            if !showingPrevious {
+                try? await loadCity(previous, generation: generation)
+            }
+            guard generation == loadGeneration else { return }
+            failed = places.isEmpty
             loading = false
         }
     }
@@ -66,11 +71,12 @@ final class AppModel {
     func loadCity(_ city: CityID, generation: Int? = nil) async throws {
         let file = try await client.loadCity(city)
         let region = (try? await client.loadRegion(city)) ?? file.places
+        let nextScores = await client.allScores()
         if let generation, generation != loadGeneration { return }
         places = file.places
         guides = file.guides
         regionPlaces = region
-        scores = await client.allScores()
+        scores = nextScores
         catalogRevision += 1
     }
 

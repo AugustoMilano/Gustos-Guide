@@ -190,6 +190,17 @@ struct CatalogCacheTests {
         let lastGood = await cache.read(key: "city-seattle-last-good", sha256: nil)
         #expect(lastGood == old)
     }
+
+    @Test func latestLookupDoesNotReturnASiblingPlace() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let cache = CatalogCache(root: root)
+        try await cache.write(Data("canlis".utf8), key: "pd-canlis", sha256: nil)
+        try await cache.write(Data("other".utf8), key: "pd-canlis-annex", sha256: nil)
+        let latest = await cache.readLatest(key: "pd-canlis")
+        #expect(latest == Data("canlis".utf8))
+        #expect(CatalogCache.belongs("pd-canlis.json", to: "pd-canlis"))
+        #expect(!CatalogCache.belongs("pd-canlis-annex.json", to: "pd-canlis"))
+    }
 }
 
 struct ScoreFormatTests {

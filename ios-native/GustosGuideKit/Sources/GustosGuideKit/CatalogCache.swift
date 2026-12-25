@@ -43,8 +43,7 @@ public actor CatalogCache {
             includingPropertiesForKeys: [.contentModificationDateKey]
         ) else { return nil }
         let matches = files.filter { url in
-            let name = url.lastPathComponent
-            return url.pathExtension == "json" && (name == "\(safe).json" || name.hasPrefix("\(safe)-"))
+            Self.belongs(url.lastPathComponent, to: safe)
         }
         let newest = matches.max { left, right in
             let leftDate = (try? left.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
@@ -72,6 +71,17 @@ public actor CatalogCache {
 
     public static func sha256Hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// A cache file belongs to `key` only when the name is exactly that key, its last-good copy, or that key plus a SHA-256 suffix.
+    static func belongs(_ filename: String, to key: String) -> Bool {
+        guard filename.hasSuffix(".json") else { return false }
+        let stem = String(filename.dropLast(5))
+        if stem == key || stem == "\(key)-last-good" { return true }
+        let prefix = "\(key)-"
+        guard stem.hasPrefix(prefix) else { return false }
+        let suffix = String(stem.dropFirst(prefix.count))
+        return suffix.count == 64 && suffix.allSatisfy(\.isHexDigit)
     }
 
     private func fileURL(key: String, sha256: String?) -> URL {

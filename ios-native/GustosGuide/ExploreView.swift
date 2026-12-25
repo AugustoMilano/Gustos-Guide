@@ -65,10 +65,12 @@ struct ExploreView: View {
             .onChange(of: model.city) { _, _ in
                 appliedArea = nil
                 selectedID = nil
+                path = NavigationPath()
             }
             .onChange(of: model.catalogRevision) { _, _ in
                 appliedArea = nil
                 selectedID = nil
+                path = NavigationPath()
                 fitCity()
             }
             .onChange(of: model.location.fixSerial) { _, _ in
