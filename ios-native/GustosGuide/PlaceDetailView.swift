@@ -61,34 +61,82 @@ struct PlaceDetailView: View {
 
 struct PlaceMapCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let placeID: String
     var onClose: () -> Void
     @State private var detail: PlaceDetail?
 
+    private var photoTopInset: CGFloat {
+        horizontalSizeClass == .regular ? 12 : 0
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
-            PlaceProfileHeader(placeID: placeID, detail: detail, showsClose: true, onClose: onClose)
-                .padding(.horizontal, Brand.pagePad)
-                .padding(.top, 16)
-                .padding(.bottom, 12)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if !galleryPhotos.isEmpty {
-                        PlacePhotoGallery(photos: galleryPhotos, corner: 18, height: 188)
-                    }
-                    if let credit = PlaceProfileMedia.credit(from: galleryPhotos.first) {
-                        PlacePhotoCredit(photo: credit)
-                    }
-                    PlaceProfileBody(placeID: placeID, detail: detail, hoursExpandable: true)
-                }
-                .padding(.horizontal, Brand.pagePad)
-                .padding(.bottom, 28)
+        Group {
+            if galleryPhotos.isEmpty {
+                compactCard
+            } else {
+                photoCard
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: placeID) {
             detail = try? await model.client.loadPlaceDetail(id: placeID)
         }
+    }
+
+    private var compactCard: some View {
+        VStack(spacing: 0) {
+            PlaceProfileHeader(placeID: placeID, detail: detail, showsClose: true, compactScore: true, onClose: onClose)
+                .padding(.horizontal, Brand.pagePad)
+                .padding(.top, 16)
+                .padding(.bottom, 12)
+            ScrollView {
+                PlaceProfileBody(placeID: placeID, detail: detail, hoursExpandable: true)
+                    .padding(.horizontal, Brand.pagePad)
+                    .padding(.bottom, 28)
+            }
+        }
+    }
+
+    private var photoCard: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                PlacePhotoGallery(photos: galleryPhotos, corner: 20, height: 210)
+                    .padding(.horizontal, 12)
+                    .overlay(alignment: .topTrailing) {
+                        photoCloseButton
+                            .padding(.top, 12)
+                            .padding(.trailing, 24)
+                    }
+                VStack(alignment: .leading, spacing: 16) {
+                    if let credit = PlaceProfileMedia.credit(from: galleryPhotos.first) {
+                        PlacePhotoCredit(photo: credit)
+                    }
+                    PlaceProfileHeader(placeID: placeID, detail: detail, compactScore: true)
+                    PlaceProfileBody(placeID: placeID, detail: detail, hoursExpandable: true)
+                }
+                .padding(.horizontal, Brand.pagePad)
+            }
+            .padding(.top, photoTopInset)
+            .padding(.bottom, 28)
+        }
+    }
+
+    private var photoCloseButton: some View {
+        Button(action: onClose) {
+            Image(systemName: "xmark")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .background(Color.black.opacity(0.42), in: Circle())
+                .background(.ultraThinMaterial, in: Circle())
+                .overlay {
+                    Circle()
+                        .strokeBorder(.white.opacity(0.32), lineWidth: 0.5)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Close place")
     }
 
     private var place: SlimPlace? { model.place(id: placeID) }
@@ -103,13 +151,14 @@ struct PlaceProfileHeader: View {
     let placeID: String
     var detail: PlaceDetail?
     var showsClose = false
+    var compactScore = false
     var onClose: (() -> Void)? = nil
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(place?.name ?? detail?.name ?? "")
-                    .font(Brand.display(showsClose ? 28 : 34, italic: true))
+                    .font(Brand.display(compactScore || showsClose ? 28 : 34, italic: true))
                     .fixedSize(horizontal: false, vertical: true)
                 Text(meta)
                     .font(.subheadline)
@@ -118,7 +167,7 @@ struct PlaceProfileHeader: View {
                 YelpLine(rating: place?.publicRating)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            ScoreBadge(score: model.score(for: placeID), compact: showsClose)
+            ScoreBadge(score: model.score(for: placeID), compact: compactScore || showsClose)
             if showsClose {
                 Button {
                     onClose?()
@@ -208,16 +257,22 @@ struct PlacePhotoGallery: View {
     let photos: [CatalogPhoto]
     var corner: CGFloat = 16
     var height: CGFloat = 220
+    @State private var page = 0
 
     var body: some View {
         Group {
             if photos.count > 1 {
-                TabView {
-                    ForEach(Array(photos.enumerated()), id: \.offset) { _, photo in
+                TabView(selection: $page) {
+                    ForEach(Array(photos.enumerated()), id: \.offset) { index, photo in
                         PlacePhoto(path: photo.url, corner: corner)
+                            .tag(index)
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .automatic))
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .overlay(alignment: .bottom) {
+                    pageDots
+                        .padding(.bottom, 10)
+                }
             } else {
                 PlacePhoto(path: photos.first?.url, corner: corner)
             }
@@ -226,6 +281,24 @@ struct PlacePhotoGallery: View {
         .frame(maxWidth: .infinity)
         .clipped()
         .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+        .onChange(of: photos.count) { _, count in
+            if page >= count { page = 0 }
+        }
+    }
+
+    private var pageDots: some View {
+        HStack(spacing: 6) {
+            ForEach(0..<photos.count, id: \.self) { index in
+                Circle()
+                    .fill(index == page ? Color.white : Color.white.opacity(0.42))
+                    .frame(width: index == page ? 7 : 6, height: index == page ? 7 : 6)
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 5)
+        .background(.black.opacity(0.32), in: Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Photo \(page + 1) of \(photos.count)")
     }
 }
 
