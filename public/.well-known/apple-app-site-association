@@ -1,0 +1,30 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["AU6SYJCR94.com.gustosguide.app"],
+        "components": [
+          {
+            "/": "/owner*",
+            "exclude": true,
+            "comment": "Owner tools stay in the browser."
+          },
+          {
+            "/": "/api/*",
+            "exclude": true,
+            "comment": "API endpoints are not app routes."
+          },
+          {
+            "/": "/",
+            "comment": "Home."
+          },
+          {
+            "/": "/*",
+            "comment": "Consumer guide routes."
+          }
+        ]
+      }
+    ]
+  }
+}
