@@ -23,6 +23,7 @@ struct ExploreView: View {
     @State private var path = NavigationPath()
     @State private var searchVisible = true
     @State private var lastScrollOffset: CGFloat = 0
+    @State private var ignoreSearchScrollUntil = Date.distantPast
     @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
@@ -58,7 +59,6 @@ struct ExploreView: View {
                     .presentationContentInteraction(.scrolls)
                     .interactiveDismissDisabled()
             }
-            .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
@@ -160,7 +160,7 @@ struct ExploreView: View {
             } label: {
                 Text(model.city.areaTitle)
                     .font(.headline)
-                    .foregroundStyle(Brand.navy)
+                    .foregroundStyle(.primary)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 9)
                     .background(.ultraThinMaterial, in: Capsule())
@@ -169,6 +169,7 @@ struct ExploreView: View {
                             .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
                     }
             }
+            .buttonStyle(.plain)
             .accessibilityLabel("Switch city, \(model.city.areaTitle)")
             Spacer(minLength: 8)
             Button("Near me") { model.location.request() }
@@ -245,6 +246,7 @@ struct ExploreView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .clipped()
         .sheet(isPresented: $showFilters) { filterSheet }
+        .sheet(isPresented: $showCities) { CitySwitcher() }
         .onChange(of: query) { _, _ in
             if searchHasActiveQuery { revealSearch() }
         }
@@ -318,13 +320,22 @@ struct ExploreView: View {
     }
 
     private func revealSearch() {
-        guard !searchVisible else { return }
+        setSearchVisible(true)
+    }
+
+    private func setSearchVisible(_ visible: Bool) {
+        guard searchVisible != visible else { return }
+        ignoreSearchScrollUntil = Date().addingTimeInterval(0.45)
         withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
-            searchVisible = true
+            searchVisible = visible
         }
     }
 
     private func updateSearchVisibility(offset: CGFloat) {
+        if Date() < ignoreSearchScrollUntil {
+            lastScrollOffset = offset
+            return
+        }
         if searchFocused || searchHasActiveQuery || offset <= 12 {
             revealSearch()
             lastScrollOffset = offset
@@ -332,11 +343,7 @@ struct ExploreView: View {
         }
         let delta = offset - lastScrollOffset
         if delta > 8 {
-            if searchVisible {
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
-                    searchVisible = false
-                }
-            }
+            setSearchVisible(false)
         } else if delta < -8 {
             revealSearch()
         }
