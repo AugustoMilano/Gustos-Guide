@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AdaptiveLayout {
-    static let sidebarWidth: CGFloat = 376
+    static let sidebarWidth: CGFloat = 400
     static let sidebarInset: CGFloat = 12
     static let readableWidth: CGFloat = 700
     static let regularWidthMinimum: CGFloat = 650

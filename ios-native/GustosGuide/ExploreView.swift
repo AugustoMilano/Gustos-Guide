@@ -86,6 +86,8 @@ struct ExploreView: View {
                     .presentationContentInteraction(.scrolls)
                     .interactiveDismissDisabled()
             }
+            .sheet(isPresented: $showFilters) { filterSheet }
+            .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
@@ -136,11 +138,19 @@ struct ExploreView: View {
         HStack(alignment: .top, spacing: 0) {
             exploreSidebar
             VStack(spacing: 10) {
-                exploreTopBar
+                HStack {
+                    Spacer(minLength: 0)
+                    nearMeButton
+                }
+                .padding(.horizontal, 16)
+                .opacity(mapMoving ? 0 : 1)
+                .offset(y: mapMoving ? -8 : 0)
+                .allowsHitTesting(!mapMoving)
+                .accessibilityHidden(mapMoving)
                 searchThisAreaButton
                 Spacer(minLength: 0)
             }
-            .padding(.top, topSafeInset + 8)
+            .padding(.top, topSafeInset + 52)
             .padding(.leading, 8)
         }
         .safeAreaPadding(.bottom)
@@ -170,6 +180,7 @@ struct ExploreView: View {
                     HStack {
                         Button {
                             self.sidebarPlaceID = nil
+                            selectedID = nil
                         } label: {
                             Label("Places", systemImage: "chevron.left")
                                 .font(.headline)
@@ -181,6 +192,10 @@ struct ExploreView: View {
                     .padding(.top, 16)
                     .padding(.bottom, 4)
                     PlaceDetailView(placeID: sidebarPlaceID, zoom: zoom, hidesTabBar: false)
+                }
+            } else if let selectedID {
+                PlaceMapCard(placeID: selectedID) {
+                    clearSelectedPlace()
                 }
             } else {
                 sheet
@@ -266,34 +281,24 @@ struct ExploreView: View {
             revealMapChromeWhenSettled()
         }
         .onChange(of: selectedID) { _, id in
-            if id != nil && !usesWideLayout { detent = .medium }
+            if id != nil {
+                if !usesWideLayout { detent = .medium }
+            } else {
+                sidebarPlaceID = nil
+                if !usesWideLayout { detent = peekDetent }
+            }
         }
         .sensoryFeedback(.selection, trigger: selectedID)
         .ignoresSafeArea(edges: [.top, .bottom])
     }
 
-    private var exploreTopBar: some View {
-        HStack(spacing: 10) {
-            Button {
-                showCities = true
-            } label: {
-                Text(model.city.areaTitle)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .overlay {
-                        Capsule()
-                            .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
-                    }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Switch city, \(model.city.areaTitle)")
-            Spacer(minLength: 8)
-            Button("Near me") { model.location.request() }
+    private var citySwitcherButton: some View {
+        Button {
+            showCities = true
+        } label: {
+            Text(model.city.areaTitle)
                 .font(.headline)
-                .foregroundStyle(Brand.coral)
+                .foregroundStyle(.primary)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(.ultraThinMaterial, in: Capsule())
@@ -301,7 +306,30 @@ struct ExploreView: View {
                     Capsule()
                         .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
                 }
-                .accessibilityLabel("Near me")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Switch city, \(model.city.areaTitle)")
+    }
+
+    private var nearMeButton: some View {
+        Button("Near me") { model.location.request() }
+            .font(.headline)
+            .foregroundStyle(Brand.coral)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay {
+                Capsule()
+                    .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+            }
+            .accessibilityLabel("Near me")
+    }
+
+    private var exploreTopBar: some View {
+        HStack(spacing: 10) {
+            citySwitcherButton
+            Spacer(minLength: 8)
+            nearMeButton
         }
         .padding(.horizontal, 16)
         .shadow(color: .black.opacity(0.08), radius: 10, y: 2)
@@ -351,15 +379,31 @@ struct ExploreView: View {
     }
 
     private var sheet: some View {
+        Group {
+            if let selectedID, !usesWideLayout {
+                PlaceMapCard(placeID: selectedID) {
+                    clearSelectedPlace()
+                }
+            } else {
+                placeList
+            }
+        }
+        .padding(.top, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .clipped()
+        .onChange(of: query) { _, _ in
+            if searchHasActiveQuery { revealSearch() }
+        }
+        .onChange(of: searchFocused) { _, focused in
+            if focused { revealSearch() }
+        }
+    }
+
+    private var placeList: some View {
         VStack(spacing: 0) {
             sheetControls
             List {
-                if let selectedID, let place = model.place(id: selectedID) {
-                    pinPreview(place)
-                        .listRowInsets(EdgeInsets(top: 8, leading: Brand.pagePad, bottom: 8, trailing: Brand.pagePad))
-                        .listRowSeparator(.hidden)
-                }
-                ForEach(filtered.filter { $0.id != selectedID }) { place in
+                ForEach(filtered) { place in
                     Button {
                         openPlace(place.id)
                     } label: {
@@ -370,7 +414,7 @@ struct ExploreView: View {
                         )
                     }
                     .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: Brand.pagePad, bottom: 6, trailing: Brand.pagePad))
+                    .listRowInsets(EdgeInsets(top: 6, leading: usesWideLayout ? 16 : Brand.pagePad, bottom: 6, trailing: usesWideLayout ? 16 : Brand.pagePad))
                 }
             }
             .listStyle(.plain)
@@ -387,29 +431,21 @@ struct ExploreView: View {
                 updateSearchVisibility(offset: sample.offset)
             }
         }
-        .padding(.top, 16)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .clipped()
-        .sheet(isPresented: $showFilters) { filterSheet }
-        .sheet(isPresented: $showCities) { CitySwitcher() }
-        .onChange(of: query) { _, _ in
-            if searchHasActiveQuery { revealSearch() }
-        }
-        .onChange(of: searchFocused) { _, focused in
-            if focused { revealSearch() }
-        }
     }
 
     private var sheetControls: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .center, spacing: 12) {
+                if usesWideLayout {
+                    citySwitcherButton
+                }
                 Text("\(filtered.count) places")
                     .font(Brand.display(22, italic: true))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
                 filtersButton
             }
-            .padding(.horizontal, Brand.pagePad)
+            .padding(.horizontal, usesWideLayout ? 16 : Brand.pagePad)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     chip("Open now", on: openNow) { openNow.toggle() }
@@ -417,7 +453,7 @@ struct ExploreView: View {
                         chip(option.label, on: sort == option) { sort = option }
                     }
                 }
-                .padding(.horizontal, Brand.pagePad)
+                .padding(.horizontal, usesWideLayout ? 16 : Brand.pagePad)
             }
             if searchVisible {
                 glassSearchBar
@@ -497,7 +533,7 @@ struct ExploreView: View {
                 .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
         }
         .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
-        .padding(.horizontal, Brand.pagePad)
+        .padding(.horizontal, usesWideLayout ? 16 : Brand.pagePad)
     }
 
     private var searchHasActiveQuery: Bool {
@@ -552,16 +588,6 @@ struct ExploreView: View {
         } else if delta < -8 {
             revealSearch()
         }
-    }
-
-    private func pinPreview(_ place: SlimPlace) -> some View {
-        Button {
-            openPlace(place.id)
-        } label: {
-            PlaceRow(place: place, score: model.score(for: place.id), distance: distanceLabel(place))
-        }
-        .buttonStyle(.plain)
-        .matchedTransitionSource(id: place.id, in: zoom)
     }
 
     private var filterSheet: some View {
@@ -622,6 +648,14 @@ struct ExploreView: View {
               !NearMeEngine.isFarFromCity(spot: spot, places: model.listedPlaces.map(\.coordinate))
         else { return nil }
         return NearMeEngine.formatDistance(km: NearMeEngine.distanceKm(spot, place.coordinate), city: model.city)
+    }
+
+    private func clearSelectedPlace() {
+        selectedID = nil
+        sidebarPlaceID = nil
+        if !usesWideLayout {
+            detent = peekDetent
+        }
     }
 
     private func openPlace(_ id: String) {

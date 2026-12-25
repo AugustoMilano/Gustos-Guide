@@ -63,7 +63,9 @@ struct PlaceRow: View {
                 Text(place.name)
                     .font(Brand.display(20, italic: true))
                     .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(2)
                 Text(meta)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -156,22 +158,48 @@ struct CitySwitcher: View {
 
 struct HoursBreakdown: View {
     let place: SlimPlace
+    var expandable = false
+    @State private var expanded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let line = HoursEngine.displayLine(for: place) {
-                Text(line)
-                    .font(.headline)
-                    .foregroundStyle(line.hasPrefix("Open") || line.hasPrefix("Closes") ? Brand.leaf : .secondary)
+            if expandable {
+                Button {
+                    withAnimation(.easeInOut(duration: 0.22)) { expanded.toggle() }
+                } label: {
+                    HStack(spacing: 8) {
+                        statusLine
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.down")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(expanded ? 180 : 0))
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(expanded ? "Hide hours" : "Show hours")
             } else {
-                Text("Hours not published")
-                    .foregroundStyle(.secondary)
+                statusLine
             }
-            ForEach(HoursEngine.formatPeriods(place.periods), id: \.self) { line in
-                Text(line)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            if !expandable || expanded {
+                ForEach(HoursEngine.formatPeriods(place.periods), id: \.self) { line in
+                    Text(line)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var statusLine: some View {
+        if let line = HoursEngine.displayLine(for: place) {
+            Text(line)
+                .font(.headline)
+                .foregroundStyle(line.hasPrefix("Open") || line.hasPrefix("Closes") ? Brand.leaf : .secondary)
+        } else {
+            Text("Hours not published")
+                .foregroundStyle(.secondary)
         }
     }
 }
