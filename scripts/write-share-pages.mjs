@@ -363,6 +363,12 @@ const CITY_SHARE = [
   ['boston', 'Boston', 'Back Bay, the North End, the Seaport, and Cambridge'],
   ['pullman', 'Pullman, WA', 'Downtown Pullman, College Hill, WSU Campus'],
 ]
+const AREA_SHARE = [
+  ['santamonica', 'Santa Monica & Venice', 'Santa Monica and Venice'],
+  ['beverlyhills', 'Beverly Hills', 'Beverly Hills'],
+  ['malibu', 'Malibu', 'Malibu'],
+  ['cambridge', 'Cambridge', 'Cambridge and Somerville'],
+]
 for (const [id, name, detail] of CITY_SHARE) {
   for (const kind of ['city', 'top']) {
     const dir = join(shareRoot, kind, id)
@@ -370,13 +376,25 @@ for (const [id, name, detail] of CITY_SHARE) {
     const top = kind === 'top'
     writeFileSync(join(dir, 'index.html'), page({
       title: top ? `Top 25 · ${name} · Gusto's Guide` : `${name} · Gusto's Guide`,
-      description: top ? `The Golden Fork list for ${name}, ranked by Augusto's exact Gusto's Score.` : `Where Augusto eats in ${detail}.`,
+      description: top ? `The Golden Fork list for ${name}, ranked by Augusto's exact Gusto's Score.` : `Gusto's Guide for ${name}.`,
       image: `${site}/og/${top ? 'top' : 'cities'}/${id}.png`,
       imageAlt: top ? `Top 25 · ${name}` : name,
       sharePath: `/share/${kind}/${id}/`,
       hashPath: top ? `/${id}/top` : `/${id}`,
     }))
   }
+}
+for (const [id, name, detail] of AREA_SHARE) {
+  const dir = join(shareRoot, 'city', id)
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'index.html'), page({
+    title: `${name} · Gusto's Guide`,
+    description: `Gusto's Guide for ${name}.`,
+    image: `${site}/og/cities/${id}.png`,
+    imageAlt: name,
+    sharePath: `/share/city/${id}/`,
+    hashPath: `/${id}`,
+  }))
 }
 
 console.log(`share pages ${index.places.length + eastside.places.length + la.places.length + santamonica.places.length + beverlyhills.places.length + malibu.places.length + sf.places.length + sd.places.length + added.reduce((n, file) => n + file.places.length, 0)} places, ${guides.length + eastside.guides.length + la.guides.length + santamonica.guides.length + beverlyhills.guides.length + malibu.guides.length + sf.guides.length + sd.guides.length + added.reduce((n, file) => n + file.guides.length, 0)} guides, ${withPhoto} using an owner photo, ${places.size} known`)

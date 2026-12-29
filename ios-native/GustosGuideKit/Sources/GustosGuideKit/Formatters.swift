@@ -74,7 +74,9 @@ public enum GuideFormat {
         if trimmed.hasPrefix("/photos/") {
             let file = String(trimmed.dropFirst("/photos/".count))
             let stem = file.replacingOccurrences(of: #"\.(jpe?g|png|webp)$"#, with: "", options: [.regularExpression, .caseInsensitive])
-            for width in [720, 400] {
+            // Pike Place Market Essentials ships 1600 and 2400 px covers. Other photos still start at 720.
+            let widths = stem == "guide-pike-place" ? [1600, 1200, 720, 400] : [720, 400]
+            for width in widths {
                 if let url = URL(string: "https://gustosguide.com/photos/\(stem).\(width).webp") {
                     urls.append(url)
                 }

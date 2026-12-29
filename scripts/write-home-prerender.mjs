@@ -151,10 +151,17 @@ function sizedPhoto(url) {
   const stem = url.slice(8).replace(/\.(jpe?g|png|webp)$/i, '')
   if (!existsSync(join(root, `public/photos/${stem}.400.webp`))) return null
   const large = `public/photos/${stem}.720.webp`
-  return {
-    src: `/photos/${stem}.400.webp`,
-    src720: existsSync(join(root, large)) ? `/photos/${stem}.720.webp` : '',
+  // Replacing a cached cover needs a new query so year-long photo caches fetch the new file.
+  const bust = stem === 'guide-pike-place' ? '?v=2' : ''
+  const photo = {
+    src: `/photos/${stem}.400.webp${bust}`,
+    src720: existsSync(join(root, large)) ? `/photos/${stem}.720.webp${bust}` : '',
   }
+  if (stem === 'guide-pike-place') {
+    const widths = [400, 720, 960, 1200, 1600, 2400].filter((width) => existsSync(join(root, `public/photos/${stem}.${width}.webp`)))
+    photo.srcSet = widths.map((width) => `/photos/${stem}.${width}.webp${bust} ${width}w`).join(', ')
+  }
+  return photo
 }
 
 // Guide cover, not a place photo. A guide.cover field wins; the map is the
@@ -233,7 +240,9 @@ function NEAR_CTA(city, name) {
 }
 
 function photoImg(photo) {
-  const srcset = photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
+  const srcset = photo.srcSet
+    ? ` srcset="${photo.srcSet}" sizes="(max-width: 767px) 78vw, 30vw"`
+    : photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
   return `<img src="${photo.src}"${srcset} alt="${escapeHtml(photo.alt || '')}" width="400" height="300" decoding="async" loading="lazy" />`
 }
 
@@ -300,8 +309,8 @@ html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-re
 @media (min-width:640px) and (max-width:1023px){html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='boston'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(137px + var(--header-pad))}}
 @media (max-width:639px){html[data-prerender][data-pre-region='sandiego'],html[data-prerender][data-pre-region='vancouver'],html[data-prerender][data-pre-region='portland'],html[data-prerender][data-pre-region='nyc'],html[data-prerender][data-pre-region='denver'],html[data-prerender][data-pre-region='chicago'],html[data-prerender][data-pre-region='nashville']{--header-offset:calc(131px + var(--header-pad))}html[data-prerender][data-pre-region='seattle'],html[data-prerender][data-pre-region='la'],html[data-prerender][data-pre-region='sf'],html[data-prerender][data-pre-region='boston'],html[data-prerender][data-pre-region='pullman']{--header-offset:calc(191px + var(--header-pad))}}
 html[data-prerender] body{margin:0;background:var(--status-bar,#141f4d);color:var(--color-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
-.skip{position:absolute;left:1rem;top:.5rem;z-index:80;transform:translateY(-150%);background:#ff5330;color:#181818;border:2px solid #181818;padding:.55rem .8rem;font-weight:700}
-.skip:focus{transform:none}
+.skip{position:absolute;left:1rem;top:.5rem;z-index:80;clip-path:inset(50%);opacity:0;pointer-events:none;background:#ff5330;color:#181818;border:2px solid #181818;padding:.55rem .8rem;font-weight:700}
+.skip:focus-visible{clip-path:none;opacity:1;pointer-events:auto}
 main.pre-landing,main.pre-top,main.pre-place,.pre-home,.pre-home-city,.pre-top-r{display:none}
 html[data-prerender='1'] main.pre-landing{display:flex;flex-direction:column}
 html[data-prerender='1'] .city-card-main{display:flex;flex:1;align-items:center;gap:14px;min-width:0}
@@ -460,7 +469,7 @@ if ((featured.eastside ?? []).some((guide) => guide.slug === 'eastside-date-nigh
 const bellevue = featured.eastside.find((guide) => guide.slug === 'bellevue')
 if (!bellevue || bellevue.count !== 17) throw new Error('Bellevue Essentials must be 17 places on the Eastside home')
 
-const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
+const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  srcSet?: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
 writeIfChanged('src/content/home-featured.ts', ts)
 
 const shells = Object.fromEntries(

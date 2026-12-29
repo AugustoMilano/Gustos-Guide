@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AreaKicker } from '../components/AreaKicker.tsx'
 import { featuredSlugs, SmartResults } from '../components/SmartResults.tsx'
-import { catalog, ensureAllCities } from '../content/load.ts'
+import { catalog, ensureRegion } from '../content/load.ts'
 import { areaPhrase, cityPath } from '../lib/city.ts'
 import { milesBetween } from '../lib/format.ts'
 import { readPosition } from '../lib/geo.ts'
@@ -30,7 +30,7 @@ export function SearchPage() {
   const typed = draft.trim()
   const query = useDeferredValue(typed)
   const pending = typed !== query
-  useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
+  useEffect(() => { if (typed) void ensureRegion(city) }, [typed, city])
   const featured = useMemo(
     () => featuredSlugs(city).map((slug) => catalog.guides.find((guide) => guide.slug === slug)).filter((guide) => guide !== undefined),
     [city, catalog.guides.length],
@@ -48,7 +48,7 @@ export function SearchPage() {
       })
       .sort((a, b) => a.score - b.score)
     return { ...found, places }
-  }, [gustoScore, query, city, origin, cityPlaces, catalog.places.length])
+  }, [gustoScore, query, city, origin, cityPlaces, catalog.places.length, catalog.guides.length])
 
   function type(value: string) {
     setDraft(value)

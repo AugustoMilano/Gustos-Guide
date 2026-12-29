@@ -104,6 +104,18 @@ export function areaName(city: CityId): string {
   return AREAS[city].name
 }
 
+/** Sub-areas with their own Open Graph card. Other areas keep the region card. */
+const AREA_OG = new Set<CityId>(['santamonica', 'beverlyhills', 'malibu', 'cambridge'])
+
+export function cityOgCard(city: CityId): string {
+  return AREA_OG.has(city) ? city : regionOf(city)
+}
+
+/** Sibling guides in the same region, or an empty list for a single-guide city. */
+export function siblingAreas(city: CityId): CityId[] {
+  return areasFor(city).map((area) => area.id).filter((id) => id !== city)
+}
+
 export function areaDetail(city: CityId): string {
   return AREAS[city].detail
 }

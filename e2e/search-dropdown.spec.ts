@@ -87,14 +87,14 @@ test('a city tab clears the query and does not show the other city', async ({ pa
   await expect(page.getByRole('link', { name: 'Canlis' })).toHaveCount(0)
   await expect(page.getByText('Showing Seattle')).toHaveCount(0)
   await page.locator('#home-search').fill('kanlis')
-  await expect(page.getByRole('link', { name: 'Canlis' })).toHaveCount(0)
-  await expect(page.getByText(/Canlis/)).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Canlis/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Seattle' })).toBeVisible()
 
   if (narrow) await page.getByRole('button', { name: 'Menu' }).click()
   const input = page.locator(narrow ? '#menu-search' : '#site-search')
   await expect(input).toHaveValue('')
   await input.fill('canlis')
-  await expect(page.getByRole('option', { name: /Canlis/ })).toHaveCount(0)
+  await expect(page.getByRole('option', { name: /Canlis/ })).toBeVisible()
 })
 
 test('suggestions stay readable after the header leaves the hero', async ({ page }) => {

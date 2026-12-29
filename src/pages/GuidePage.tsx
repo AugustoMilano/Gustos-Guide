@@ -55,7 +55,7 @@ function GuideLead({ slug, photo, reduce }: { slug: string; photo: HomeFeaturedP
     <span className="guide-lead" style={reduce ? undefined : { viewTransitionName: `guide-photo-${slug}` }}>
       <img
         src={photo.src}
-        srcSet={photo.src720 ? `${photo.src} 400w, ${photo.src720} 720w` : undefined}
+        srcSet={photo.srcSet || (photo.src720 ? `${photo.src} 400w, ${photo.src720} 720w` : undefined)}
         sizes="(max-width: 767px) 92vw, 40rem"
         alt={photo.alt || ''}
         width={400}

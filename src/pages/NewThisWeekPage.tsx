@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AreaKicker } from '../components/AreaKicker.tsx'
 import { NewPlaceRow } from '../components/NewPlaceRow.tsx'
-import { areaName, areaPhrase, regionOf } from '../lib/city.ts'
+import { areaName, areaPhrase, cityOgCard } from '../lib/city.ts'
 import { todayIso } from '../lib/close-date.ts'
 import { usePageMeta } from '../lib/meta.ts'
 import { dayLabel, newHeading, newNote, newThisWeek } from '../lib/new-this-week.ts'
@@ -17,7 +17,7 @@ export function NewThisWeekPage() {
   const today = todayIso()
   const list = useMemo(() => newThisWeek(places, today, gustoScore), [places, today, gustoScore])
   const heading = newHeading(list.mode)
-  usePageMeta(`${heading} in ${areaName(city)} · Gusto's Guide`, `Places recently added to the ${areaName(city)} guide.`, `./og/cities/${regionOf(city)}.png`)
+  usePageMeta(`${heading} in ${areaName(city)} · Gusto's Guide`, `Places recently added to the ${areaName(city)} guide.`, `./og/cities/${cityOgCard(city)}.png`)
   const count = shown[city] ?? STEP
   const visible = list.places.slice(0, count)
 

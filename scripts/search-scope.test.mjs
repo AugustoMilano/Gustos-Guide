@@ -5,9 +5,10 @@ import { resultNote } from '../src/lib/result-note.ts'
 
 const search = readFileSync(new URL('../src/lib/smart-search.ts', import.meta.url), 'utf8')
 
-test('search stays in the open city; a leftover query must not pull another catalog', () => {
-  assert.match(search, /Matches stay in the open city/)
-  assert.match(search, /return searchIn\(current, query, current, places, guides, scoreOf\)/)
+test('search keeps current-guide matches first, then sibling guides in the same region', () => {
+  assert.match(search, /Current guide first/)
+  assert.match(search, /siblingHits\(query, current, places, guides, scoreOf\)/)
+  assert.match(search, /siblingAreas\(current\)/)
   assert.doesNotMatch(search, /function detectScope/)
   assert.doesNotMatch(search, /a place name from another area/)
   assert.doesNotMatch(search, /switches scope/)
@@ -35,7 +36,14 @@ test('home, guides, and header keep a separate search draft per city', () => {
   assert.match(home, /const draft = drafts\[city\] \?\? ''/)
   assert.match(header, /const query = queries\[city\] \?\? ''/)
   assert.match(searchPage, /smartSearch\(query, city,/)
+  assert.match(searchPage, /ensureRegion\(city\)/)
+  assert.match(field, /ensureRegion\(city\)/)
+  assert.doesNotMatch(field, /ensureAllCities/)
   assert.match(field, /if \(hit\.kind === 'place'\) return hit\.detail/)
   assert.match(results, /resultNote\(hit\)/)
+  assert.match(results, /result\.siblings/)
+  assert.match(results, /allPlaces\.length/)
+  assert.match(results, /hasUnknownPrice\(allPlaces/)
+  assert.match(results, /places\.length === 0 && siblingPlaces\.length === 0/)
   assert.doesNotMatch(results, /\{hit\.why\}/)
 })

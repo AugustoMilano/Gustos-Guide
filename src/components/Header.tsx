@@ -13,7 +13,6 @@ import { CitySwitcher } from './CitySwitcher.tsx'
 import { LogoMark } from './LogoMark.tsx'
 import { SignInSheet } from './SignInSheet.tsx'
 import { setStatusBar, watchThemeColor } from '../lib/status-bar.ts'
-import { loadMapLibraries } from '../lib/load-maplibre.ts'
 import { useConcealOnScroll } from '../lib/conceal-on-scroll.ts'
 import { planNavLabel, planTitle } from '../lib/night-plan.ts'
 import { useApp } from '../state/AppState.tsx'
@@ -21,7 +20,7 @@ import { useApp } from '../state/AppState.tsx'
 function prefetch(path: string) {
   if (path === '/explore') {
     void import('../pages/ExplorePage.tsx')
-    void loadMapLibraries()
+    void import('../lib/load-maplibre.ts').then((module) => module.loadMapLibraries())
   }
   if (path === '/plans/wizard') void import('../pages/PlanPage.tsx')
   if (path.startsWith('/list/')) void import('../pages/ListPage.tsx')

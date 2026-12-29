@@ -8,8 +8,8 @@ import { NightBox } from '../components/NightBox.tsx'
 import { RecentlyViewedSection } from '../components/RecentlyViewedSection.tsx'
 import { SmartResults } from '../components/SmartResults.tsx'
 import { HOME_FEATURED } from '../content/home-featured.ts'
-import { catalog, ensureAllCities, ensureRegion } from '../content/load.ts'
-import { areaName, areaPhrase, cityPath, regionOf, type CityId } from '../lib/city.ts'
+import { catalog, ensureRegion } from '../content/load.ts'
+import { areaName, areaPhrase, cityOgCard, cityPath, regionOf, type CityId } from '../lib/city.ts'
 import { countPlaces } from '../lib/format.ts'
 import { isPlaceOpen } from '../lib/hours.ts'
 import { regionBoard } from '../lib/top25.ts'
@@ -57,18 +57,18 @@ export function HomePage() {
   const examples = nightExamples(city)
   const placeholder = nightPlaceholder()
   // Per-city title and share card (C5); sub-areas use their region's card.
-  usePageMeta(`${areaName(city)} · Gusto's Guide`, `${areaName(city)} restaurants and places.`, `./og/cities/${regionOf(city)}.png`)
+  usePageMeta(`${areaName(city)} · Gusto's Guide`, `${areaName(city)} restaurants and places.`, `./og/cities/${cityOgCard(city)}.png`)
   const typed = draft.trim()
   const { gustoScore } = useApp()
   useEffect(() => { void ensureRegion(city) }, [city])
-  useEffect(() => { if (typed.length >= 4) void ensureAllCities() }, [typed])
+  useEffect(() => { if (typed) void ensureRegion(city) }, [typed, city])
   useEffect(() => { void prefetchGuidePage() }, [])
   // Same rule as the Tonight page: a place is open when its published hours say so right now.
   const openCount = useMemo(() => (ready ? places.filter((place) => isPlaceOpen(place, undefined, city)).length : 0), [places, ready, city])
   const topCount = useMemo(() => regionBoard(regionOf(city), gustoScore).shown.length, [city, gustoScore, catalog.places.length])
   const result = useMemo(
     () => (query && ready ? smartSearch(query, city, catalog.places, catalog.guides, gustoScore) : null),
-    [query, city, ready, gustoScore, catalog.places.length],
+    [query, city, ready, gustoScore, catalog.places.length, catalog.guides.length],
   )
   const featured = HOME_FEATURED[city]
   const reduce = useReducedMotion()
@@ -135,7 +135,7 @@ export function HomePage() {
                       <span className="guide-photo" style={reduce ? undefined : { viewTransitionName: `guide-photo-${guide.slug}` }}>
                         <img
                           src={guide.photo.src}
-                          srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
+                          srcSet={guide.photo.srcSet || (guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined)}
                           sizes="(max-width: 767px) 78vw, 30vw"
                           alt={guide.photo.alt || ''}
                           width={400}

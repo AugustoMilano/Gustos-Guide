@@ -1,4 +1,4 @@
-import { areaName, cityPath, type CityId } from './city.ts'
+import { areaName, cityPath, siblingAreas, type CityId } from './city.ts'
 import { seattleCheapEatsBlocked } from './collections.ts'
 import { cuisineLabel } from './cuisine-label.ts'
 import exclusions from '../../data/permanent-exclusions.json'
@@ -17,6 +17,13 @@ export type SmartHit = {
   price?: Price | null
 }
 
+export type SiblingHits = {
+  city: CityId
+  label: string
+  guides: SmartHit[]
+  places: SmartHit[]
+}
+
 export type SmartResult = {
   scope: CityId
   scopeLabel: string
@@ -24,6 +31,7 @@ export type SmartResult = {
   guides: SmartHit[]
   places: SmartHit[]
   suggestions: SmartHit[]
+  siblings: SiblingHits[]
 }
 
 /** Gusto's Score lookup, used only to order results. Never shown here. */
@@ -430,9 +438,37 @@ function whyFrom(parts: string[]): string {
   return [...new Set(parts.filter(Boolean))].slice(0, 2).join(' · ') || 'Match'
 }
 
-/** Matches stay in the open city. A typo or a leftover query must not pull another city's catalog. */
+function labelSibling(hit: SmartHit, city: CityId): SmartHit {
+  const label = areaName(city)
+  const detail = hit.detail.startsWith(`${label} · `) || hit.detail === label ? hit.detail : [label, hit.detail].filter(Boolean).join(' · ')
+  return { ...hit, detail }
+}
+
+function siblingHits(query: string, current: CityId, places: SlimPlace[], guides: GuideSummary[], scoreOf?: ScoreOf): SiblingHits[] {
+  const groups: SiblingHits[] = []
+  for (const city of siblingAreas(current)) {
+    const found = searchIn(city, query, current, places, guides, scoreOf)
+    if (!found.guides.length && !found.places.length) continue
+    groups.push({
+      city,
+      label: areaName(city),
+      guides: found.guides.map((hit) => labelSibling(hit, city)),
+      places: found.places.map((hit) => labelSibling(hit, city)),
+    })
+  }
+  return groups
+}
+
+/** Current guide first. Multi-guide regions also search sibling guides; other regions stay out. */
 export function smartSearch(query: string, current: CityId, places: SlimPlace[], guides: GuideSummary[], scoreOf?: ScoreOf): SmartResult {
-  return searchIn(current, query, current, places, guides, scoreOf)
+  const found = searchIn(current, query, current, places, guides, scoreOf)
+  const siblings = siblingHits(query, current, places, guides, scoreOf)
+  const siblingMatch = siblings.some((group) => group.guides.length || group.places.length)
+  return {
+    ...found,
+    suggestions: siblingMatch ? [] : found.suggestions,
+    siblings,
+  }
 }
 
 function searchIn(scope: CityId, query: string, current: CityId, places: SlimPlace[], guides: GuideSummary[], scoreOf?: ScoreOf): SmartResult {
@@ -610,5 +646,6 @@ function searchIn(scope: CityId, query: string, current: CityId, places: SlimPla
     guides: guideHits.slice(0, 8),
     places: placeHits.slice(0, 8),
     suggestions,
+    siblings: [],
   }
 }
