@@ -3,6 +3,7 @@ import type { CityId } from '../lib/city.ts'
 export type HomeFeaturedPhoto = {
   src: string
   src720: string
+  srcSet?: string
   placeId?: string
   placeName?: string
   alt?: string
@@ -23,8 +24,9 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       "count": 22,
       "photo": {
         "alt": "Pike Place Market sign at sunset",
-        "src": "/photos/guide-pike-place.400.webp",
-        "src720": "/photos/guide-pike-place.720.webp"
+        "src": "/photos/guide-pike-place.400.webp?v=2",
+        "src720": "/photos/guide-pike-place.720.webp?v=2",
+        "srcSet": "/photos/guide-pike-place.400.webp?v=2 400w, /photos/guide-pike-place.720.webp?v=2 720w, /photos/guide-pike-place.960.webp?v=2 960w, /photos/guide-pike-place.1200.webp?v=2 1200w, /photos/guide-pike-place.1600.webp?v=2 1600w, /photos/guide-pike-place.2400.webp?v=2 2400w"
       }
     },
     {

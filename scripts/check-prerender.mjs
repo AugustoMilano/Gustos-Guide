@@ -72,9 +72,10 @@ for (const guides of Object.values(featured)) {
 }
 const pikePhoto = featured.seattle?.find((guide) => guide.slug === 'pike-place')?.photo
 if (!pikePhoto || pikePhoto.placeId || pikePhoto.placeName) problems.push('pike-place cover must not credit a place')
-else if (pikePhoto.src !== '/photos/guide-pike-place.400.webp' || pikePhoto.src720 !== '/photos/guide-pike-place.720.webp') problems.push(`pike-place cover src is ${pikePhoto.src}`)
+else if (pikePhoto.src !== '/photos/guide-pike-place.400.webp?v=2' || pikePhoto.src720 !== '/photos/guide-pike-place.720.webp?v=2') problems.push(`pike-place cover src is ${pikePhoto.src}`)
+else if (!pikePhoto.srcSet?.includes('/photos/guide-pike-place.1600.webp?v=2 1600w') || !pikePhoto.srcSet?.includes('/photos/guide-pike-place.2400.webp?v=2 2400w')) problems.push('pike-place cover missing high-res srcset')
 else if (pikePhoto.alt !== 'Pike Place Market sign at sunset') problems.push('pike-place cover alt')
-else if (!shipped.includes('alt="Pike Place Market sign at sunset"') || !shipped.includes('/photos/guide-pike-place.400.webp')) problems.push('home shell missing pike-place cover')
+else if (!shipped.includes('alt="Pike Place Market sign at sunset"') || !shipped.includes('/photos/guide-pike-place.400.webp?v=2')) problems.push('home shell missing pike-place cover')
 const cocktailPhoto = featured.seattle?.find((guide) => guide.slug === 'cocktail-bars')?.photo
 if (!cocktailPhoto || cocktailPhoto.placeId || cocktailPhoto.placeName) problems.push('cocktail-bars cover must not credit a place')
 else if (cocktailPhoto.src !== '/photos/guide-cocktail-bars.400.webp' || cocktailPhoto.src720 !== '/photos/guide-cocktail-bars.720.webp') problems.push(`cocktail-bars cover src is ${cocktailPhoto.src}`)

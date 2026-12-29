@@ -151,10 +151,17 @@ function sizedPhoto(url) {
   const stem = url.slice(8).replace(/\.(jpe?g|png|webp)$/i, '')
   if (!existsSync(join(root, `public/photos/${stem}.400.webp`))) return null
   const large = `public/photos/${stem}.720.webp`
-  return {
-    src: `/photos/${stem}.400.webp`,
-    src720: existsSync(join(root, large)) ? `/photos/${stem}.720.webp` : '',
+  // Replacing a cached cover needs a new query so year-long photo caches fetch the new file.
+  const bust = stem === 'guide-pike-place' ? '?v=2' : ''
+  const photo = {
+    src: `/photos/${stem}.400.webp${bust}`,
+    src720: existsSync(join(root, large)) ? `/photos/${stem}.720.webp${bust}` : '',
   }
+  if (stem === 'guide-pike-place') {
+    const widths = [400, 720, 960, 1200, 1600, 2400].filter((width) => existsSync(join(root, `public/photos/${stem}.${width}.webp`)))
+    photo.srcSet = widths.map((width) => `/photos/${stem}.${width}.webp${bust} ${width}w`).join(', ')
+  }
+  return photo
 }
 
 // Guide cover, not a place photo. A guide.cover field wins; the map is the
@@ -233,7 +240,9 @@ function NEAR_CTA(city, name) {
 }
 
 function photoImg(photo) {
-  const srcset = photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
+  const srcset = photo.srcSet
+    ? ` srcset="${photo.srcSet}" sizes="(max-width: 767px) 78vw, 30vw"`
+    : photo.src720 ? ` srcset="${photo.src} 400w, ${photo.src720} 720w" sizes="(max-width: 767px) 78vw, 30vw"` : ''
   return `<img src="${photo.src}"${srcset} alt="${escapeHtml(photo.alt || '')}" width="400" height="300" decoding="async" loading="lazy" />`
 }
 
@@ -460,7 +469,7 @@ if ((featured.eastside ?? []).some((guide) => guide.slug === 'eastside-date-nigh
 const bellevue = featured.eastside.find((guide) => guide.slug === 'bellevue')
 if (!bellevue || bellevue.count !== 17) throw new Error('Bellevue Essentials must be 17 places on the Eastside home')
 
-const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
+const ts = `import type { CityId } from '../lib/city.ts'\n\nexport type HomeFeaturedPhoto = {\n  src: string\n  src720: string\n  srcSet?: string\n  placeId?: string\n  placeName?: string\n  alt?: string\n}\n\nexport type HomeFeaturedGuide = {\n  slug: string\n  title: string\n  count: number\n  photo: HomeFeaturedPhoto | null\n}\n\nexport const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = ${JSON.stringify(featured, null, 2)}\n`
 writeIfChanged('src/content/home-featured.ts', ts)
 
 const shells = Object.fromEntries(

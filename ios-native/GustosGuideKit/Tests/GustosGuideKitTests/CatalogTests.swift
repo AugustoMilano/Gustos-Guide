@@ -81,6 +81,9 @@ struct SlimTupleTests {
         #expect(canlis.photo.source == .wikimedia || canlis.photo.source == .gusto)
         #expect(canlis.photo.url?.contains("/photos/") == true)
         #expect(file.guides.first?.slug == "pike-place")
+        #expect(GuideFormat.photoURL("/photos/guide-pike-place.jpg")?.absoluteString == "https://gustosguide.com/photos/guide-pike-place.720.webp")
+        #expect(GuideFormat.photoURL("/photos/guide-pike-place.jpg", width: 1600)?.absoluteString == "https://gustosguide.com/photos/guide-pike-place.1600.webp")
+        #expect(GuideFormat.photoFallbacks("/photos/guide-pike-place.jpg").first?.absoluteString == "https://gustosguide.com/photos/guide-pike-place.1600.webp")
     }
 
     @Test func decodesPlaceAndGuideDetail() throws {

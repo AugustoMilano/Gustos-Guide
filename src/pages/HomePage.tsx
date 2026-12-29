@@ -135,7 +135,7 @@ export function HomePage() {
                       <span className="guide-photo" style={reduce ? undefined : { viewTransitionName: `guide-photo-${guide.slug}` }}>
                         <img
                           src={guide.photo.src}
-                          srcSet={guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined}
+                          srcSet={guide.photo.srcSet || (guide.photo.src720 ? `${guide.photo.src} 400w, ${guide.photo.src720} 720w` : undefined)}
                           sizes="(max-width: 767px) 78vw, 30vw"
                           alt={guide.photo.alt || ''}
                           width={400}
