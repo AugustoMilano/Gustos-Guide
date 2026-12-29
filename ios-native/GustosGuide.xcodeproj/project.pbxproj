@@ -42,6 +42,7 @@
 		D73BD31B622C7F498E41AECA /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		E74671BD8B16C5B7995F664B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F27DA9F02B77897D595BE7FC /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* GustosGuide.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GustosGuide.entitlements; sourceTree = "<group>"; };
 		F6B4156CD5F8FF0B04BEF3A1 /* GustosGuideKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GustosGuideKit; path = GustosGuideKit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -81,6 +82,7 @@
 				D73BD31B622C7F498E41AECA /* Components.swift */,
 				9901E34344DE597A689CCC06 /* ExploreView.swift */,
 				D4C9C8425FEB883F2DF65008 /* GuidesView.swift */,
+				A1B2C3D4E5F60718293A4B5C /* GustosGuide.entitlements */,
 				C28516D293B466D8DCF27216 /* GustosGuideApp.swift */,
 				022F176448C2F101CD236C6E /* HomeView.swift */,
 				F27DA9F02B77897D595BE7FC /* LocationService.swift */,
@@ -278,6 +280,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GustosGuide/GustosGuide.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
@@ -302,6 +305,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GustosGuide/GustosGuide.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;

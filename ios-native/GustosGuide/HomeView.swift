@@ -63,12 +63,17 @@ struct HomeView: View {
             .navigationDestination(for: GuideSummary.self) { guide in
                 GuideDetailView(slug: guide.slug)
             }
-            .onChange(of: model.pendingPlaceID) { _, id in
-                guard model.selectedTab == .home, let id else { return }
-                path.append(id)
-                model.pendingPlaceID = nil
+            .onAppear { openPendingPlace() }
+            .onChange(of: model.pendingPlaceID) { _, _ in
+                openPendingPlace()
             }
         }
+    }
+
+    private func openPendingPlace() {
+        guard model.selectedTab == .home, let id = model.pendingPlaceID else { return }
+        path.append(id)
+        model.pendingPlaceID = nil
     }
 
     private var hero: some View {

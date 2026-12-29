@@ -15,6 +15,7 @@ final class AppModel {
     var selectedTab: AppTab = .home
     var pendingPlaceID: String?
     var pendingGuideSlug: String?
+    var pendingLink: GuideLink?
     var screenshotScreen: String?
     var catalogRevision = 0
     var planTitle = PlanMyNightEngine.planTitle()
@@ -27,6 +28,7 @@ final class AppModel {
     private var loadedCity: CityID = .seattle
     private var didBootstrap = false
     private var refreshing = false
+    var pendingAuthURL: URL?
 
     func score(for id: String) -> Double? { scores[id] }
 
@@ -51,6 +53,7 @@ final class AppModel {
             loading = false
             applyScreenshotRoute()
             didBootstrap = true
+            await applyPendingLink()
             await refreshCatalogInBackground()
             return
         }
@@ -66,6 +69,64 @@ final class AppModel {
             loading = false
         }
         didBootstrap = true
+        await applyPendingLink()
+    }
+
+    func handleOpenURL(_ url: URL) {
+        if url.scheme?.lowercased() == "gustosguide", url.host == "auth" {
+            pendingAuthURL = url
+            return
+        }
+        guard let link = GuideLinkParser.parse(url) else { return }
+        pendingLink = link
+        Task { await applyPendingLink() }
+    }
+
+    func applyPendingLink() async {
+        guard didBootstrap, let link = pendingLink else { return }
+        pendingLink = nil
+        switch link {
+        case .home(let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            }
+            selectedTab = .home
+        case .place(let id, let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            } else if place(id: id) == nil, let found = await cityContainingPlace(id) {
+                if found != self.city { await switchCity(found) }
+            }
+            selectedTab = .home
+            pendingPlaceID = id
+        case .guide(let slug, let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            } else if !guides.contains(where: { $0.slug == slug }), let found = await cityContainingGuide(slug) {
+                if found != self.city { await switchCity(found) }
+            }
+            selectedTab = .guides
+            pendingGuideSlug = slug
+        }
+    }
+
+    private func cityContainingPlace(_ id: String) async -> CityID? {
+        if let hit = regionPlaces.first(where: { $0.id == id }) { return hit.city }
+        for candidate in CityID.catalogOrder {
+            if let file = try? await client.loadCity(candidate), file.places.contains(where: { $0.id == id }) {
+                return candidate
+            }
+        }
+        return nil
+    }
+
+    private func cityContainingGuide(_ slug: String) async -> CityID? {
+        for candidate in CityID.catalogOrder {
+            if let file = try? await client.loadCity(candidate), file.guides.contains(where: { $0.slug == slug }) {
+                return candidate
+            }
+        }
+        return nil
     }
 
     func switchCity(_ next: CityID) async {

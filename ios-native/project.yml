@@ -25,6 +25,12 @@ targets:
           - Info.plist
     dependencies:
       - package: GustosGuideKit
+    entitlements:
+      path: GustosGuide/GustosGuide.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - applinks:gustosguide.com
+          - applinks:www.gustosguide.com
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gustosguide.app
