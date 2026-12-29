@@ -1,0 +1,334 @@
+{
+  "updatedAt": "2026-12-28",
+  "places": [
+    {
+      "id": "proper-fish",
+      "city": "bainbridge",
+      "name": "Proper Fish",
+      "neighborhood": "Winslow",
+      "address": "112 Madison Ave N, Bainbridge Island, WA 98110",
+      "lat": 47.625214,
+      "lng": -122.520561,
+      "cuisine": [
+        "Seafood"
+      ],
+      "placeType": "counter",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "start": 660,
+          "end": 1260
+        },
+        {
+          "days": [
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1320
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.625214,-122.520561&q=Proper%20Fish",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3516207144430949336",
+      "guideSlugs": [],
+      "muid": "3516207144430949336",
+      "hoursLabel": "SUN,MON,TUE,WED,THU 11:00-21:00; FRI,SAT 11:00-22:00",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "proper-fish-bainbridge-island",
+        "fsq": "5cde145b182223002512f744"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Seafood at Proper Fish",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (206) 855-5051",
+      "website": "https://properfish.com/",
+      "yelpSlug": "proper-fish-bainbridge-island"
+    },
+    {
+      "id": "coquette-bake-shop",
+      "city": "bainbridge",
+      "name": "Coquette Bake Shop",
+      "neighborhood": "Winslow",
+      "address": "140 Winslow Way W, Bainbridge Island, WA 98110",
+      "lat": 47.625401,
+      "lng": -122.522074,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.625401,-122.522074&q=Coquette%20Bake%20Shop",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=10242269706417472773",
+      "guideSlugs": [],
+      "muid": "10242269706417472773",
+      "hoursLabel": "SUN,MON,TUE,WED,THU,FRI,SAT 08:00-16:00",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "coquette-bake-shop-bainbridge-island-2"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Coquette Bake Shop",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (206) 922-8939",
+      "website": "https://www.coquettebakeshop.com",
+      "yelpSlug": "coquette-bake-shop-bainbridge-island-2"
+    },
+    {
+      "id": "blackbird-bakery",
+      "city": "bainbridge",
+      "name": "Blackbird Bakery",
+      "neighborhood": "Winslow",
+      "address": "210 Winslow Way E, Bainbridge Island, WA 98110",
+      "lat": 47.6250539,
+      "lng": -122.519381,
+      "cuisine": [
+        "Bakery"
+      ],
+      "placeType": "bakery",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 480,
+          "end": 960
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.6250539,-122.519381&q=Blackbird%20Bakery",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=12508961078676538957",
+      "guideSlugs": [],
+      "muid": "12508961078676538957",
+      "hoursLabel": "SUN,MON,TUE,WED,THU,FRI,SAT 08:00-16:00",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "blackbird-bakery-bainbridge-island",
+        "fsq": "4aabf863f964a5204a5b20e3"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Bakery at Blackbird Bakery",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (206) 780-1322",
+      "website": "http://www.blackbirdbakery.com",
+      "yelpSlug": "blackbird-bakery-bainbridge-island"
+    },
+    {
+      "id": "hi-life",
+      "city": "bainbridge",
+      "name": "Hi Life",
+      "neighborhood": "Winslow",
+      "address": "220 Olympic Dr SE, Bainbridge Island, WA 98110",
+      "lat": 47.6241258,
+      "lng": -122.5129397,
+      "cuisine": [
+        "Poke",
+        "Hawaiian"
+      ],
+      "placeType": "counter",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start": 660,
+          "end": 1140
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.6241258,-122.5129397&q=Hi%20Life",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=6329236297293725210",
+      "guideSlugs": [],
+      "muid": "6329236297293725210",
+      "hoursLabel": "SUN,MON,TUE,WED,THU,FRI,SAT 11:00-19:00",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "hi-life-bainbridge-island"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Poke at Hi Life",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (206) 201-3380",
+      "website": "https://www.instagram.com/hilife_bainbridge/?hl=en",
+      "yelpSlug": "hi-life-bainbridge-island"
+    },
+    {
+      "id": "bainbridge-vineyards",
+      "city": "bainbridge",
+      "name": "Bainbridge Vineyards",
+      "neighborhood": "Bainbridge Island",
+      "address": "8989 NE Day Rd E, Bainbridge Island, WA 98110",
+      "lat": 47.6761158,
+      "lng": -122.5281589,
+      "cuisine": [
+        "Wine"
+      ],
+      "placeType": "winery",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [
+        {
+          "days": [
+            0,
+            5,
+            6
+          ],
+          "start": 780,
+          "end": 1080
+        }
+      ],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.6761158,-122.5281589&q=Bainbridge%20Vineyards",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=3703279914544898605",
+      "guideSlugs": [],
+      "muid": "3703279914544898605",
+      "hoursLabel": "SUN,FRI,SAT 13:00-18:00",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "OXol1b-mVvk1HnrTie9pCg"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Wine at Bainbridge Vineyards",
+          "credit": "Illustration"
+        }
+      ],
+      "price": 2,
+      "phone": "+1 (206) 842-9463",
+      "website": "http://www.bainbridgevineyards.com",
+      "yelpSlug": "OXol1b-mVvk1HnrTie9pCg",
+      "publicRating": {
+        "value": 4.2,
+        "count": 45,
+        "source": "Yelp"
+      }
+    },
+    {
+      "id": "ba-sa-restaurant",
+      "city": "bainbridge",
+      "name": "Ba Sa Restaurant",
+      "neighborhood": "Winslow",
+      "address": "101 Winslow Way E, Bainbridge Island, WA 98110",
+      "lat": 47.6246475,
+      "lng": -122.5208398,
+      "cuisine": [
+        "Vietnamese"
+      ],
+      "placeType": "restaurant",
+      "oneLiner": "",
+      "perfectFor": [],
+      "periods": [],
+      "gustoScore": null,
+      "appleMapsUrl": "https://maps.apple.com/?daddr=47.6246475,-122.5208398&q=Ba%20Sa%20Restaurant",
+      "applePlaceUrl": "https://maps.apple.com/place?auid=15379690894056312200",
+      "guideSlugs": [],
+      "muid": "15379690894056312200",
+      "hoursLabel": "",
+      "blurb": "",
+      "orderThis": [],
+      "ids": {
+        "yelp": "ba-sa-bainbridge-island",
+        "fsq": "5d69bcc0228cfc0008fadfa2"
+      },
+      "copySource": "draft",
+      "updatedAt": "2026-12-28",
+      "addedOn": "2026-12-28",
+      "photos": [
+        {
+          "source": "illustration",
+          "isIllustration": true,
+          "alt": "Illustration suggesting Vietnamese at Ba Sa Restaurant",
+          "credit": "Illustration"
+        }
+      ],
+      "phone": "+1 (206) 565-3287",
+      "website": "https://www.basabainbridgeisland.com",
+      "yelpSlug": "ba-sa-bainbridge-island"
+    }
+  ],
+  "guides": []
+}

@@ -170,6 +170,9 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
   { phrase: 'issaquah', city: 'eastside' },
   { phrase: 'bothell', city: 'eastside' },
   { phrase: 'eastside', city: 'eastside' },
+  { phrase: 'bainbridge island', city: 'bainbridge' },
+  { phrase: 'bainbridge', city: 'bainbridge' },
+  { phrase: 'winslow', city: 'bainbridge' },
   { phrase: 'sammamish', city: 'eastside' },
   { phrase: 'renton', city: 'eastside' },
   { phrase: 'seattle', city: 'seattle' },
@@ -187,7 +190,7 @@ const AREA_WORDS: { phrase: string; city: CityId }[] = [
 ]
 
 /** Region names that only pick the scope; they are not neighborhoods to filter on. */
-const SCOPE_ONLY = new Set(['seattle', 'eastside', 'los angeles', 'santa monica', 'beverly hills', 'malibu', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'nashville', 'boston', 'cambridge', 'pullman', 'moscow'])
+const SCOPE_ONLY = new Set(['seattle', 'eastside', 'bainbridge', 'bainbridge island', 'winslow', 'los angeles', 'santa monica', 'beverly hills', 'malibu', 'san francisco', 'east bay', 'north bay', 'san diego', 'vancouver', 'portland', 'new york', 'nyc', 'manhattan', 'denver', 'boulder', 'chicago', 'nashville', 'boston', 'cambridge', 'pullman', 'moscow'])
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'for', 'in', 'on', 'by', 'at', 'of', 'and', 'or', 'with', 'somewhere', 'something', 'spot', 'spots', 'eats', 'eat', 'eating', 'food', 'place', 'places', 'good', 'best', 'great', 'take', 'taking', 'near', 'around', 'me', 'some', 'want', 'get', 'find', 'restaurant', 'restaurants', 'where', 'go', 'nice', 'top'])
 

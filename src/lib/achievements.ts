@@ -47,7 +47,7 @@ const BEEN_METAL = ['bronze', 'bronze', 'silver', 'silver', 'gold', 'platinum']
 
 // Seattle covers the Eastside too. The old Eastside medals keep their ids as legacy rows so earned ones stay.
 const AREAS: { id: string; title: string; cities: string[]; glyph: BadgeSpec['glyph']; enamel: BadgeSpec['enamel']; ink?: string; legacy?: boolean }[] = [
-  { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside'], glyph: 'needle', enamel: 'navy' },
+  { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside', 'bainbridge'], glyph: 'needle', enamel: 'navy' },
   { id: 'eastside', title: 'the Eastside', cities: ['eastside'], glyph: 'mountain', enamel: 'jade', legacy: true },
   { id: 'la', title: 'Los Angeles', cities: ['la', 'santamonica', 'beverlyhills', 'malibu'], glyph: 'palm', enamel: 'sunrise' },
   { id: 'bay', title: 'SF Bay Area', cities: ['sf', 'eastbay', 'peninsula', 'northbay'], glyph: 'goldengate', enamel: 'midnight', ink: '#ff6a3d' },

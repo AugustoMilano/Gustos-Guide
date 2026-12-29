@@ -139,6 +139,7 @@ export const HOME_FEATURED: Record<CityId, HomeFeaturedGuide[]> = {
       }
     }
   ],
+  "bainbridge": [],
   "la": [
     {
       "slug": "west-hollywood",

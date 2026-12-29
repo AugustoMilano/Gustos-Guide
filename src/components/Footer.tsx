@@ -23,6 +23,7 @@ function footerLine(city: CityId): string {
   if (city === 'moscow') return 'Moscow, ID, with Pullman, WA across the state line.'
   if (city === 'sandiego') return 'San Diego, La Jolla, Coronado, Chula Vista, and North County, on one list.'
   if (city === 'eastside') return 'Seattle’s Eastside, from Old Bellevue to the lake.'
+  if (city === 'bainbridge') return 'Bainbridge Island, from the places on this list.'
   return 'Seattle, from the first coffee to the last stool.'
 }
 

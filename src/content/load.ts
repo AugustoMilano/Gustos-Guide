@@ -7,6 +7,7 @@ import type { Guide, GuideSummary, Place, SlimPlace } from '../types.ts'
 const cityFiles: Record<string, () => Promise<string>> = {
   seattle: () => import('./slim-city-seattle.json?url').then((module) => module.default),
   eastside: () => import('./slim-city-eastside.json?url').then((module) => module.default),
+  bainbridge: () => import('./slim-city-bainbridge.json?url').then((module) => module.default),
   la: () => import('./slim-city-la.json?url').then((module) => module.default),
   santamonica: () => import('./slim-city-santamonica.json?url').then((module) => module.default),
   beverlyhills: () => import('./slim-city-beverlyhills.json?url').then((module) => module.default),
@@ -206,6 +207,7 @@ function placeRecord(places: Place[]): Record<string, Place> {
 const placeLoaders = {
   seattle: () => import('./places.json').then((module) => module.default as unknown as Record<string, Place>),
   eastside: () => import('./eastside.json').then((module) => placeRecord((module.default as RegionFile).places)),
+  bainbridge: () => import('./bainbridge.json').then((module) => placeRecord((module.default as RegionFile).places)),
   la: () => import('./la.json').then((module) => placeRecord((module.default as RegionFile).places)),
   santamonica: () => import('./santamonica.json').then((module) => placeRecord((module.default as RegionFile).places)),
   beverlyhills: () => import('./beverlyhills.json').then((module) => placeRecord((module.default as RegionFile).places)),
@@ -226,6 +228,7 @@ const placeLoaders = {
 const guideLoaders = {
   seattle: () => import('./guides.json').then((module) => module.default as Guide[]),
   eastside: () => import('./eastside.json').then((module) => (module.default as RegionFile).guides),
+  bainbridge: () => import('./bainbridge.json').then((module) => (module.default as RegionFile).guides),
   la: () => import('./la.json').then((module) => (module.default as RegionFile).guides),
   santamonica: () => import('./santamonica.json').then((module) => (module.default as RegionFile).guides),
   beverlyhills: () => import('./beverlyhills.json').then((module) => (module.default as RegionFile).guides),

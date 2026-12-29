@@ -23,6 +23,7 @@ function writeIfChanged(rel, next) {
 const AREA_NAME = {
   seattle: 'Seattle',
   eastside: 'Eastside',
+  bainbridge: 'Bainbridge Island',
   la: 'Los Angeles',
   santamonica: 'Santa Monica & Venice',
   beverlyhills: 'Beverly Hills',
@@ -47,6 +48,7 @@ const AREA_NAME = {
 const GUIDE_FILE = {
   seattle: 'src/content/guides.json',
   eastside: 'src/content/eastside.json',
+  bainbridge: 'src/content/bainbridge.json',
   la: 'src/content/la.json',
   santamonica: 'src/content/santamonica.json',
   beverlyhills: 'src/content/beverlyhills.json',
@@ -73,6 +75,7 @@ const PLACE_FILE = { ...GUIDE_FILE, seattle: 'src/content/places.json' }
 const CATALOG_FILE = {
   seattle: 'src/content/index.json',
   eastside: 'src/content/eastside.json',
+  bainbridge: 'src/content/bainbridge.json',
   la: 'src/content/la.json',
   santamonica: 'src/content/santamonica.json',
   beverlyhills: 'src/content/beverlyhills.json',
@@ -308,6 +311,7 @@ html[data-prerender='place'] main.pre-place{display:block}
 html[data-prerender='home'] .pre-home{display:block}
 html[data-prerender='home'][data-area='seattle'] .pre-home-city[data-city='seattle'],
 html[data-prerender='home'][data-area='eastside'] .pre-home-city[data-city='eastside'],
+html[data-prerender='home'][data-area='bainbridge'] .pre-home-city[data-city='bainbridge'],
 html[data-prerender='home'][data-area='la'] .pre-home-city[data-city='la'],
 html[data-prerender='home'][data-area='santamonica'] .pre-home-city[data-city='santamonica'],
 html[data-prerender='home'][data-area='beverlyhills'] .pre-home-city[data-city='beverlyhills'],

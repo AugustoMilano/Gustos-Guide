@@ -63,6 +63,7 @@ function basemapStyle() {
 const CITY_CENTER: Record<string, [number, number]> = {
   seattle: [47.6062, -122.3321],
   eastside: [47.6101, -122.2015],
+  bainbridge: [47.6262, -122.5210],
   la: [34.0522, -118.2437],
   santamonica: [34.0195, -118.4912],
   beverlyhills: [34.0736, -118.4004],

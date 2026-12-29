@@ -237,6 +237,7 @@ function whereQuestion(city: CityId): string {
   if (city === 'moscow') return 'Where in Moscow?'
   if (city === 'sf') return 'Where in San Francisco?'
   if (city === 'eastside') return 'Where on the Eastside?'
+  if (city === 'bainbridge') return 'Where on Bainbridge Island?'
   return 'Where in Seattle?'
 }
 

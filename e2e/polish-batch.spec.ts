@@ -60,7 +60,7 @@ for (const viewport of VIEWPORTS) {
 
         await page.goto('/photo-credits', { waitUntil: 'domcontentloaded' })
         await expect(page.getByRole('heading', { level: 1, name: 'Photo credits' })).toBeVisible()
-        await expect(page.getByRole('link', { name: 'Daniel Schwen' })).toBeVisible()
+        await expect(page.getByRole('link', { name: 'Daniel Schwen' }).first()).toBeVisible()
         await expect(page.getByText('Market Grill')).toBeVisible()
         await noHorizontalOverflow(page)
 

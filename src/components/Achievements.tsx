@@ -16,7 +16,7 @@ const GROUPS: AchievementGroup[] = ['Ultimate', 'Milestones', 'Cities', 'Guides'
 const GUIDE_PREVIEW = 6
 
 const GUIDE_AREAS = [
-  { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside'] },
+  { id: 'seattle', title: 'Seattle', cities: ['seattle', 'eastside', 'bainbridge'] },
   { id: 'la', title: 'Los Angeles', cities: ['la', 'santamonica', 'beverlyhills', 'malibu'] },
   { id: 'bay', title: 'SF Bay Area', cities: ['sf', 'eastbay', 'peninsula', 'northbay'] },
   { id: 'sandiego', title: 'San Diego', cities: ['sandiego'] },

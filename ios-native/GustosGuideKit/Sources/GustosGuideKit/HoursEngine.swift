@@ -15,6 +15,7 @@ public enum HoursEngine {
     public static let cityZones: [String: String] = [
         "seattle": "America/Los_Angeles",
         "eastside": "America/Los_Angeles",
+        "bainbridge": "America/Los_Angeles",
         "la": "America/Los_Angeles",
         "santamonica": "America/Los_Angeles",
         "beverlyhills": "America/Los_Angeles",

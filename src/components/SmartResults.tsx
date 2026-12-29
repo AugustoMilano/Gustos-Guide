@@ -93,6 +93,7 @@ export function featuredSlugs(city: CityId): string[] {
   const lists: Record<CityId, string[]> = {
     seattle: ['pike-place', 'best-bakeries', 'best-pizza', 'late-night', 'cocktail-bars', 'classics'],
     eastside: ['best-of-bellevue', 'bellevue', 'kirkland', 'best-breakfast-on-the-east-side', 'eastside-drinks'],
+    bainbridge: [],
     la: ['west-hollywood', 'beverly-grove', 'la-sushi', 'downtown-la', 'hollywood', 'la-italian'],
     santamonica: ['santa-monica', 'venice'],
     beverlyhills: ['beverly-hills'],
