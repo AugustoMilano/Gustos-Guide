@@ -2,6 +2,7 @@ import AuthenticationServices
 import CryptoKit
 import Foundation
 import GustosGuideKit
+import Security
 import SwiftUI
 
 @MainActor
@@ -18,8 +19,8 @@ final class AccountStore {
     private let sessionKey = "gustosguide.auth.session"
     private var appleNonce = ""
     var pkceVerifier = ""
-    private var pushing = false
-    private var pushAgain = false
+    private var working = false
+    private var workAgain = false
     private var authEpoch = 0
     private var syncedUserID: String?
 
@@ -37,7 +38,9 @@ final class AccountStore {
             }
             if session != nil {
                 do {
-                    try await syncFromRemoteMergingLocal()
+                    try await runExclusive {
+                        try await syncFromRemoteMergingLocal()
+                    }
                 } catch {
                     errorMessage = "Signed in, but account data didn't sync yet."
                 }
@@ -167,7 +170,7 @@ final class AccountStore {
         persistSession(nil)
         account = .empty
         errorMessage = nil
-        pushAgain = false
+        workAgain = false
         Task { try? await local.clear() }
     }
 
@@ -177,7 +180,9 @@ final class AccountStore {
         syncedUserID = nil
         persistSession(next)
         do {
-            try await syncFromRemoteMergingLocal()
+            try await runExclusive {
+                try await syncFromRemoteMergingLocal()
+            }
             errorMessage = nil
         } catch {
             errorMessage = "Signed in, but account data didn't sync yet."
@@ -188,11 +193,15 @@ final class AccountStore {
     private func syncFromRemoteMergingLocal() async throws {
         let epoch = authEpoch
         try await withFreshSession { session in
+            let started = account
             let remoteAccount = try await remote.pullAccount(session: session)
             guard epoch == authEpoch, self.session?.userID == session.userID else { return }
-            account = AccountMerge.merge(local: account, remote: remoteAccount)
+            var merged = AccountMerge.merge(local: account, remote: remoteAccount)
+            merged = Self.preferEdits(during: started, current: account, merged: merged)
+            account = merged
             try await local.save(account)
-            try await remote.pushAccount(account, session: session, deleteMissing: true)
+            // Upsert and honor explicit clears. Do not delete unseen remote rows.
+            try await remote.pushAccount(account, session: session, deleteMissing: false)
             guard epoch == authEpoch, self.session?.userID == session.userID else { return }
             account.clearedStatuses = []
             account.clearedScores = []
@@ -204,26 +213,33 @@ final class AccountStore {
     private func persistAndPush() async {
         try? await local.save(account)
         guard session != nil else { return }
-        if pushing {
-            pushAgain = true
+        if working {
+            workAgain = true
             return
         }
-        pushing = true
-        defer { pushing = false }
+        working = true
+        defer {
+            working = false
+            if workAgain, session != nil {
+                workAgain = false
+                Task { await persistAndPush() }
+            }
+        }
         repeat {
-            pushAgain = false
+            workAgain = false
             let epoch = authEpoch
-            guard let live = session, epoch == authEpoch else { return }
+            guard let live = session else { return }
             do {
                 if syncedUserID != live.userID {
                     try await syncFromRemoteMergingLocal()
+                    if syncedUserID != session?.userID { break }
                     continue
                 }
                 let snapshot = account
                 try await withFreshSession { session in
-                    try await remote.pushAccount(snapshot, session: session, deleteMissing: true)
+                    try await remote.pushAccount(snapshot, session: session, deleteMissing: false)
                 }
-                guard epoch == authEpoch, session != nil else { return }
+                guard epoch == authEpoch, session != nil else { continue }
                 if snapshot.clearedStatuses == account.clearedStatuses {
                     account.clearedStatuses = []
                 }
@@ -236,7 +252,49 @@ final class AccountStore {
                     errorMessage = "Could not sync account changes."
                 }
             }
-        } while pushAgain && session != nil
+        } while workAgain && session != nil
+    }
+
+    private func runExclusive(_ work: () async throws -> Void) async throws {
+        if working {
+            workAgain = true
+            return
+        }
+        working = true
+        defer {
+            working = false
+            if workAgain, session != nil {
+                workAgain = false
+                Task { await persistAndPush() }
+            }
+        }
+        try await work()
+    }
+
+    /// Keep edits made while a pull was in flight.
+    private static func preferEdits(during started: LocalAccount, current: LocalAccount, merged: LocalAccount) -> LocalAccount {
+        var next = merged
+        for (id, status) in current.statuses where started.statuses[id] != status {
+            next.statuses[id] = status
+        }
+        for id in started.statuses.keys where current.statuses[id] == nil {
+            next.statuses.removeValue(forKey: id)
+        }
+        for (id, score) in current.scores where started.scores[id] != score {
+            next.scores[id] = score
+        }
+        for id in started.scores.keys where current.scores[id] == nil {
+            next.scores.removeValue(forKey: id)
+        }
+        for (id, note) in current.notes where started.notes[id] != note {
+            next.notes[id] = note
+        }
+        if current.lists != started.lists {
+            next.lists = current.lists
+        }
+        next.clearedStatuses = current.clearedStatuses
+        next.clearedScores = current.clearedScores
+        return next
     }
 
     private func withFreshSession<T>(_ work: (AuthSession) async throws -> T) async throws -> T {
@@ -257,16 +315,40 @@ final class AccountStore {
     }
 
     private func persistSession(_ session: AuthSession?) {
-        if let session, let data = try? JSONEncoder().encode(session) {
-            UserDefaults.standard.set(data, forKey: sessionKey)
-        } else {
-            UserDefaults.standard.removeObject(forKey: sessionKey)
-        }
+        UserDefaults.standard.removeObject(forKey: sessionKey)
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "com.gustosguide.app",
+            kSecAttrAccount as String: sessionKey,
+        ]
+        SecItemDelete(query as CFDictionary)
+        guard let session, let data = try? JSONEncoder().encode(session) else { return }
+        var add = query
+        add[kSecValueData as String] = data
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(add as CFDictionary, nil)
     }
 
     private func loadSession() -> AuthSession? {
-        guard let data = UserDefaults.standard.data(forKey: sessionKey) else { return nil }
-        return try? JSONDecoder().decode(AuthSession.self, from: data)
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "com.gustosguide.app",
+            kSecAttrAccount as String: sessionKey,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+        ]
+        var item: CFTypeRef?
+        if SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
+           let data = item as? Data,
+           let session = try? JSONDecoder().decode(AuthSession.self, from: data) {
+            return session
+        }
+        // Move a session saved by an earlier build out of UserDefaults.
+        guard let legacy = UserDefaults.standard.data(forKey: sessionKey),
+              let session = try? JSONDecoder().decode(AuthSession.self, from: legacy)
+        else { return nil }
+        persistSession(session)
+        return session
     }
 
     private func remoteAuthorizeURL(challenge: String) -> URL {
