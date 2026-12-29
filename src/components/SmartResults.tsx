@@ -53,21 +53,23 @@ export function SmartResults({
   const choice = { prices, unknown: unknownPrice }
   const places = result.places.filter((hit) => matchesPrice({ price: hit.price ?? undefined }, choice))
   const siblings = result.siblings ?? []
-  const siblingPlaces = siblings.flatMap((group) => group.places.filter((hit) => matchesPrice({ price: hit.price ?? undefined }, choice)))
+  const unfilteredSiblingPlaces = siblings.flatMap((group) => group.places)
+  const siblingPlaces = unfilteredSiblingPlaces.filter((hit) => matchesPrice({ price: hit.price ?? undefined }, choice))
   const siblingGuides = siblings.flatMap((group) => group.guides)
-  const empty = result.guides.length === 0 && result.places.length === 0 && siblingGuides.length === 0 && siblingPlaces.length === 0
+  const allPlaces = [...result.places, ...unfilteredSiblingPlaces]
+  const empty = result.guides.length === 0 && result.places.length === 0 && siblingGuides.length === 0 && unfilteredSiblingPlaces.length === 0
   // A query that names a place ("pink" → The Pink Door) shows Places first, so the hit is not under the fold.
   const words = query.toLowerCase().split(/\s+/).filter((word) => word.length >= 3)
   const namesPlace = words.length > 0 && places.slice(0, 3).some((hit) => words.every((word) => hit.title.toLowerCase().split(/[^a-z0-9']+/).some((token) => token.startsWith(word))))
-  const pricedOut = !empty && result.places.length > 0 && places.length === 0
+  const pricedOut = !empty && allPlaces.length > 0 && places.length === 0 && siblingPlaces.length === 0
   return (
     <div>
       {result.switched ? <p className="mt-4 text-sm font-bold">Showing {result.scopeLabel}.</p> : null}
-      {result.places.length ? (
+      {allPlaces.length ? (
         <div className="mt-4">
           <PriceFilter
             choice={choice}
-            showUnknown={hasUnknownPrice(result.places.map((hit) => ({ price: hit.price ?? undefined })))}
+            showUnknown={hasUnknownPrice(allPlaces.map((hit) => ({ price: hit.price ?? undefined })))}
             onChange={(next) => { setPrices(next.prices); setUnknownPrice(next.unknown) }}
           />
         </div>

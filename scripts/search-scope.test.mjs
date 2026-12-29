@@ -42,5 +42,8 @@ test('home, guides, and header keep a separate search draft per city', () => {
   assert.match(field, /if \(hit\.kind === 'place'\) return hit\.detail/)
   assert.match(results, /resultNote\(hit\)/)
   assert.match(results, /result\.siblings/)
+  assert.match(results, /allPlaces\.length/)
+  assert.match(results, /hasUnknownPrice\(allPlaces/)
+  assert.match(results, /places\.length === 0 && siblingPlaces\.length === 0/)
   assert.doesNotMatch(results, /\{hit\.why\}/)
 })
