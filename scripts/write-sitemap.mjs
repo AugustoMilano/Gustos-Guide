@@ -84,10 +84,19 @@ export const CITY_CARDS = [
   { id: 'boston', name: 'Boston', detail: 'Back Bay, North End, Seaport, Cambridge' },
   { id: 'pullman', name: 'Pullman, WA', detail: 'Downtown Pullman, College Hill, WSU Campus' },
 ]
+export const AREA_CARDS = [
+  { id: 'santamonica', name: 'Santa Monica & Venice', detail: 'Santa Monica and Venice' },
+  { id: 'beverlyhills', name: 'Beverly Hills', detail: 'Beverly Hills' },
+  { id: 'malibu', name: 'Malibu', detail: 'Malibu' },
+  { id: 'cambridge', name: 'Cambridge', detail: 'Cambridge and Somerville' },
+]
 for (const dir of ['cities', 'top']) mkdirSync(join(root, 'public/og', dir), { recursive: true })
 for (const city of CITY_CARDS) {
   writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Where Augusto eats in ${city.detail}.`))
   writeFileSync(join(root, 'public/og/top', `${city.id}.svg`), card(`Top 25 · ${city.name}`, `The Golden Fork list, ranked by Augusto's exact Gusto's Score.`))
+}
+for (const city of AREA_CARDS) {
+  writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Where Augusto eats in ${city.detail}.`))
 }
 
 const share = new Set([
@@ -106,6 +115,9 @@ for (const guide of [...index.guides, ...eastside.guides, ...la.guides, ...santa
 for (const city of CITY_CARDS) {
   share.add(`${site}/share/city/${city.id}/`)
   share.add(`${site}/share/top/${city.id}/`)
+}
+for (const city of AREA_CARDS) {
+  share.add(`${site}/share/city/${city.id}/`)
 }
 const urls = [...share]
 const body = urls

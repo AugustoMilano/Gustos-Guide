@@ -3,8 +3,8 @@ import { useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { AreaKicker } from '../components/AreaKicker.tsx'
 import { SmartResults } from '../components/SmartResults.tsx'
-import { catalog, ensureAllCities } from '../content/load.ts'
-import { areaName, cityPath, regionOf, type CityId } from '../lib/city.ts'
+import { catalog, ensureRegion } from '../content/load.ts'
+import { areaName, cityOgCard, cityPath, type CityId } from '../lib/city.ts'
 import { groupEastsideCities } from '../lib/eastside-city.ts'
 import { countPlaces } from '../lib/format.ts'
 import { usePageMeta } from '../lib/meta.ts'
@@ -97,10 +97,10 @@ export function GuideIndexPage() {
   const draft = drafts[city] ?? ''
   const setDraft = (value: string) => setDrafts((current) => ({ ...current, [city]: value }))
   const [group, setGroup] = useState<GuideGroup | 'All'>('All')
-  usePageMeta(`${areaName(city)} guides · Gusto's Guide`, guideIndexMeta(city), `./og/cities/${regionOf(city)}.png`)
+  usePageMeta(`${areaName(city)} guides · Gusto's Guide`, guideIndexMeta(city), `./og/cities/${cityOgCard(city)}.png`)
   const query = draft.trim()
   const { gustoScore } = useApp()
-  useEffect(() => { if (query.length >= 4) void ensureAllCities() }, [query])
+  useEffect(() => { if (query) void ensureRegion(city) }, [query, city])
   const result = useMemo(() => {
     if (!query) return null
     const found = smartSearch(query, city, catalog.places, catalog.guides, gustoScore)
@@ -109,8 +109,12 @@ export function GuideIndexPage() {
       ...found,
       guides: found.guides.filter((hit) => hit.group === group),
       suggestions: found.suggestions.filter((hit) => hit.group === group),
+      siblings: found.siblings.map((sibling) => ({
+        ...sibling,
+        guides: sibling.guides.filter((hit) => hit.group === group),
+      })),
     }
-  }, [query, city, group, gustoScore, catalog.places.length])
+  }, [query, city, group, gustoScore, catalog.places.length, catalog.guides.length])
   const visibleGroups = GROUPS.filter((item) => guides.some((guide) => guide.group === item))
 
   return (

@@ -42,17 +42,19 @@ export function SearchField({
   const [active, setActive] = useState(-1)
   const [places, setPlaces] = useState<SlimPlace[] | null>(null)
   const [guides, setGuides] = useState<GuideSummary[] | null>(null)
+  const [loadedCity, setLoadedCity] = useState<string | null>(null)
   const [recents, setRecents] = useState<string[]>(() => readRecent())
   const root = useRef<HTMLFormElement>(null)
   const query = value.trim().toLowerCase()
 
   function loadCatalog() {
-    if (places) return
+    if (places && loadedCity === city) return
     void import('../content/load.ts').then(async (mod) => {
       await mod.catalogReady
-      await mod.ensureAllCities()
+      await mod.ensureRegion(city)
       setPlaces(mod.catalog.places)
       setGuides(mod.catalog.guides)
+      setLoadedCity(city)
     })
   }
 
@@ -60,7 +62,8 @@ export function SearchField({
   const hits = useMemo(() => {
     if (!query || !places || !guides) return []
     const found = smartSearch(query, city, places, guides, gustoScore)
-    const rows = [...found.guides, ...found.places, ...found.suggestions].slice(0, 8)
+    const siblingRows = found.siblings.flatMap((group) => [...group.guides, ...group.places])
+    const rows = [...found.guides, ...found.places, ...siblingRows, ...found.suggestions].slice(0, 10)
     return rows.map((hit) => ({
       key: `${hit.kind}-${hit.id}`,
       label: hit.title,

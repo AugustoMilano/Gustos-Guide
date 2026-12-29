@@ -352,6 +352,19 @@ export default defineConfig({
     assetsInlineLimit(filePath) {
       if (filePath.includes('slim-city-') || filePath.includes('slim-index')) return false
     },
+    modulePreload: {
+      resolveDependencies(_filename, deps) {
+        return deps.filter((dep) => !/maplibre-gl|places-|records-|guides-/.test(dep))
+      },
+    },
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('maplibre-gl')) return 'maplibre-gl'
+          if (id.includes('/src/content/places.json') || id.endsWith('/places.json')) return 'places'
+        },
+      },
+    },
   },
   server: {
     host: '127.0.0.1',

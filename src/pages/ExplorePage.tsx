@@ -13,7 +13,7 @@ import { MapLinks } from '../components/MapLinks.tsx'
 import { PlaceThumb } from '../components/PlaceThumb.tsx'
 import { GoldenFork } from '../components/GoldenFork.tsx'
 import { ScoreBadge, scoreBand } from '../components/ScoreBadge.tsx'
-import { areaName as cityName, areaPhrase, areaTitle, cityPath, regionOf } from '../lib/city.ts'
+import { areaName as cityName, areaPhrase, areaTitle, cityOgCard, cityPath, regionOf } from '../lib/city.ts'
 import { useCityCatalog } from '../lib/use-city.ts'
 import { hasHours, isPlaceOpen, placeHoursPhrase, readOpenNow, saveOpenNow } from '../lib/hours.ts'
 import { AddToGuideSheet } from '../components/AddToGuideSheet.tsx'
@@ -66,7 +66,7 @@ function usePhoneSheet() {
 export function ExplorePage() {
   const { city, places, ready } = useCityCatalog()
   const areaName = areaPhrase(city)
-  usePageMeta(`Explore ${cityName(city)} · Gusto's Guide`, `Every ${areaName} place on the guide, on one map.`, `./og/cities/${regionOf(city)}.png`)
+  usePageMeta(`Explore ${cityName(city)} · Gusto's Guide`, `Every ${areaName} place on the guide, on one map.`, `./og/cities/${cityOgCard(city)}.png`)
   const app = useApp()
   const reduceMotion = useReducedMotion()
   const phoneSheet = usePhoneSheet()

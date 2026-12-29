@@ -10,7 +10,6 @@ function springTo(value: Animatable, target: number) {
 }
 import { barePath, cityPath } from '../lib/city.ts'
 import { hapticSelection } from '../lib/haptics.ts'
-import { loadMapLibraries } from '../lib/load-maplibre.ts'
 import { useApp } from '../state/AppState.tsx'
 
 const ICONS: Record<string, string> = {
@@ -216,8 +215,8 @@ export function TabBar() {
             draggable={false}
             className={`lg-tab${index === lit ? ' is-lit' : ''}${tab.on ? ' is-on' : ''}`}
             viewTransition={!reduce}
-            onMouseEnter={tab.id === 'map' ? () => void loadMapLibraries() : undefined}
-            onFocus={tab.id === 'map' ? () => void loadMapLibraries() : undefined}
+            onMouseEnter={tab.id === 'map' ? () => void import('../lib/load-maplibre.ts').then((module) => module.loadMapLibraries()) : undefined}
+            onFocus={tab.id === 'map' ? () => void import('../lib/load-maplibre.ts').then((module) => module.loadMapLibraries()) : undefined}
             onClick={(event) => {
               // A press already navigated on release; keyboard and assistive clicks come through here.
               if (skipClick.current) event.preventDefault()

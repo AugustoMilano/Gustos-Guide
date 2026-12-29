@@ -221,7 +221,9 @@ body {
   left: 1rem;
   top: 0.5rem;
   z-index: 80;
-  transform: translateY(-150%);
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
   background: #ff5330;
   color: var(--color-on-accent);
   border: 2px solid #181818;
@@ -229,8 +231,10 @@ body {
   font-weight: 700;
 }
 
-.skip:focus {
-  transform: none;
+.skip:focus-visible {
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .sr-only {
