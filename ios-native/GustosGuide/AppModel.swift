@@ -23,6 +23,7 @@ final class AppModel {
 
     let client = CatalogClient()
     let location = LocationService()
+    let account = AccountStore()
     private var loadGeneration = 0
     /// City whose catalog is currently on screen. A failed switch restores this, not an in-flight choice.
     private var loadedCity: CityID = .seattle
@@ -49,6 +50,7 @@ final class AppModel {
         }
         loading = true
         failed = false
+        await account.bootstrap()
         if await applyCachedCatalog(city) {
             loading = false
             applyScreenshotRoute()
@@ -75,6 +77,7 @@ final class AppModel {
     func handleOpenURL(_ url: URL) {
         if url.scheme?.lowercased() == "gustosguide", url.host == "auth" {
             pendingAuthURL = url
+            Task { await account.finishPKCE(url: url) }
             return
         }
         guard let link = GuideLinkParser.parse(url) else { return }

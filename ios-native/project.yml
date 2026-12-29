@@ -31,6 +31,8 @@ targets:
         com.apple.developer.associated-domains:
           - applinks:gustosguide.com
           - applinks:www.gustosguide.com
+        com.apple.developer.applesignin:
+          - Default
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gustosguide.app
