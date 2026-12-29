@@ -290,7 +290,7 @@ final class AccountStore {
             next.notes[id] = note
         }
         if current.lists != started.lists {
-            next.lists = Self.mergeLists(local: current.lists, remote: next.lists)
+            next.lists = Self.mergeLists(local: current.lists, remote: next.lists, started: started.lists)
         }
         next.clearedStatuses = current.clearedStatuses
         next.clearedScores = current.clearedScores
@@ -298,31 +298,43 @@ final class AccountStore {
     }
 
     /// Union list edits made during a pull with lists that arrived from the account.
-    private static func mergeLists(local: [CustomList], remote: [CustomList]) -> [CustomList] {
+    private static func mergeLists(local: [CustomList], remote: [CustomList], started: [CustomList]) -> [CustomList] {
         var listsByID = Dictionary(uniqueKeysWithValues: remote.map { ($0.id, $0) })
         for list in local {
+            let startedList = started.first { $0.id == list.id }
+                ?? started.first { $0.title.caseInsensitiveCompare(list.title) == .orderedSame }
             if var existing = listsByID[list.id] {
-                for placeID in list.placeIds where !existing.placeIds.contains(placeID) {
-                    existing.placeIds.append(placeID)
-                }
-                for (placeID, note) in list.notes where existing.notes[placeID] == nil {
-                    existing.notes[placeID] = note
-                }
+                applyListEdit(list, started: startedList, onto: &existing)
                 listsByID[list.id] = existing
             } else if let match = listsByID.values.first(where: { $0.title.caseInsensitiveCompare(list.title) == .orderedSame }) {
                 var existing = match
-                for placeID in list.placeIds where !existing.placeIds.contains(placeID) {
-                    existing.placeIds.append(placeID)
-                }
-                for (placeID, note) in list.notes where existing.notes[placeID] == nil {
-                    existing.notes[placeID] = note
-                }
+                applyListEdit(list, started: startedList, onto: &existing)
                 listsByID[existing.id] = existing
             } else {
                 listsByID[list.id] = list
             }
         }
         return listsByID.values.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    private static func applyListEdit(_ list: CustomList, started: CustomList?, onto existing: inout CustomList) {
+        for placeID in list.placeIds where !existing.placeIds.contains(placeID) {
+            existing.placeIds.append(placeID)
+        }
+        let placeIDs = Set(list.notes.keys).union(started?.notes.keys ?? [:].keys)
+        for placeID in placeIDs {
+            let before = started?.notes[placeID]
+            let now = list.notes[placeID]
+            guard before != now else {
+                if existing.notes[placeID] == nil, let now { existing.notes[placeID] = now }
+                continue
+            }
+            if let now, !now.isEmpty {
+                existing.notes[placeID] = now
+            } else {
+                existing.notes.removeValue(forKey: placeID)
+            }
+        }
     }
 
     private func withFreshSession<T>(_ work: (AuthSession) async throws -> T) async throws -> T {
