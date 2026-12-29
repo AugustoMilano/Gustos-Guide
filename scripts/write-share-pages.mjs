@@ -376,7 +376,7 @@ for (const [id, name, detail] of CITY_SHARE) {
     const top = kind === 'top'
     writeFileSync(join(dir, 'index.html'), page({
       title: top ? `Top 25 · ${name} · Gusto's Guide` : `${name} · Gusto's Guide`,
-      description: top ? `The Golden Fork list for ${name}, ranked by Augusto's exact Gusto's Score.` : `Where Augusto eats in ${detail}.`,
+      description: top ? `The Golden Fork list for ${name}, ranked by Augusto's exact Gusto's Score.` : `Gusto's Guide for ${name}.`,
       image: `${site}/og/${top ? 'top' : 'cities'}/${id}.png`,
       imageAlt: top ? `Top 25 · ${name}` : name,
       sharePath: `/share/${kind}/${id}/`,
@@ -389,7 +389,7 @@ for (const [id, name, detail] of AREA_SHARE) {
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), page({
     title: `${name} · Gusto's Guide`,
-    description: `Where Augusto eats in ${detail}.`,
+    description: `Gusto's Guide for ${name}.`,
     image: `${site}/og/cities/${id}.png`,
     imageAlt: name,
     sharePath: `/share/city/${id}/`,

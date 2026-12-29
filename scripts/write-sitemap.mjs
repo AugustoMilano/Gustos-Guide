@@ -92,11 +92,11 @@ export const AREA_CARDS = [
 ]
 for (const dir of ['cities', 'top']) mkdirSync(join(root, 'public/og', dir), { recursive: true })
 for (const city of CITY_CARDS) {
-  writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Where Augusto eats in ${city.detail}.`))
+  writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Gusto's Guide for ${city.name}.`))
   writeFileSync(join(root, 'public/og/top', `${city.id}.svg`), card(`Top 25 · ${city.name}`, `The Golden Fork list, ranked by Augusto's exact Gusto's Score.`))
 }
 for (const city of AREA_CARDS) {
-  writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Where Augusto eats in ${city.detail}.`))
+  writeFileSync(join(root, 'public/og/cities', `${city.id}.svg`), card(city.name, `Gusto's Guide for ${city.name}.`))
 }
 
 const share = new Set([
