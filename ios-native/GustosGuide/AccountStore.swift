@@ -290,11 +290,39 @@ final class AccountStore {
             next.notes[id] = note
         }
         if current.lists != started.lists {
-            next.lists = current.lists
+            next.lists = Self.mergeLists(local: current.lists, remote: next.lists)
         }
         next.clearedStatuses = current.clearedStatuses
         next.clearedScores = current.clearedScores
         return next
+    }
+
+    /// Union list edits made during a pull with lists that arrived from the account.
+    private static func mergeLists(local: [CustomList], remote: [CustomList]) -> [CustomList] {
+        var listsByID = Dictionary(uniqueKeysWithValues: remote.map { ($0.id, $0) })
+        for list in local {
+            if var existing = listsByID[list.id] {
+                for placeID in list.placeIds where !existing.placeIds.contains(placeID) {
+                    existing.placeIds.append(placeID)
+                }
+                for (placeID, note) in list.notes where existing.notes[placeID] == nil {
+                    existing.notes[placeID] = note
+                }
+                listsByID[list.id] = existing
+            } else if let match = listsByID.values.first(where: { $0.title.caseInsensitiveCompare(list.title) == .orderedSame }) {
+                var existing = match
+                for placeID in list.placeIds where !existing.placeIds.contains(placeID) {
+                    existing.placeIds.append(placeID)
+                }
+                for (placeID, note) in list.notes where existing.notes[placeID] == nil {
+                    existing.notes[placeID] = note
+                }
+                listsByID[existing.id] = existing
+            } else {
+                listsByID[list.id] = list
+            }
+        }
+        return listsByID.values.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
     }
 
     private func withFreshSession<T>(_ work: (AuthSession) async throws -> T) async throws -> T {
