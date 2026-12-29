@@ -66,12 +66,13 @@ export function formatPeriods(periods: Period[]): string[] {
 /**
  * Hours are published in each place's own local time (E2). Each city is read on its own clock:
  * New York on Eastern; Vancouver on its own Pacific zone (America/Vancouver); Seattle and the
- * Eastside, the Bay Area, Los Angeles, San Diego, Portland, Pullman, WA and Moscow, Idaho (the
+ * Eastside, Bainbridge Island, the Bay Area, Los Angeles, San Diego, Portland, Pullman, WA and Moscow, Idaho (the
  * panhandle keeps Pacific time) on America/Los_Angeles.
  */
 export const CITY_ZONES: Record<string, string> = {
   seattle: 'America/Los_Angeles',
   eastside: 'America/Los_Angeles',
+  bainbridge: 'America/Los_Angeles',
   la: 'America/Los_Angeles',
   santamonica: 'America/Los_Angeles',
   beverlyhills: 'America/Los_Angeles',

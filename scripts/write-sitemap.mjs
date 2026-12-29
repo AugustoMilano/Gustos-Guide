@@ -12,7 +12,7 @@ const beverlyhills = JSON.parse(readFileSync(join(root, 'src/content/beverlyhill
 const malibu = JSON.parse(readFileSync(join(root, 'src/content/malibu.json'), 'utf8'))
 const sf = JSON.parse(readFileSync(join(root, 'src/content/sf.json'), 'utf8'))
 const sd = JSON.parse(readFileSync(join(root, 'src/content/sd.json'), 'utf8'))
-const added = ['vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'cambridge', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
+const added = ['bainbridge', 'vancouver', 'portland', 'nyc', 'denver', 'chicago', 'nashville', 'boston', 'cambridge', 'palouse'].map((name) => JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')))
 const addedPlaces = added.flatMap((file) => file.places)
 const addedGuides = added.flatMap((file) => file.guides)
 const site = (process.env.SITE_URL || 'https://gustosguide.com').replace(/\/$/, '')
@@ -71,7 +71,7 @@ for (const guide of [...index.guides, ...eastside.guides, ...la.guides, ...santa
 
 // City and Top 25 share cards (C5). Mirrors the city picker in src/lib/city.ts.
 export const CITY_CARDS = [
-  { id: 'seattle', name: 'Seattle', detail: 'Seattle, Bellevue, Kirkland, and Redmond' },
+  { id: 'seattle', name: 'Seattle', detail: 'Seattle, Bellevue, Kirkland, Redmond, and Bainbridge Island' },
   { id: 'la', name: 'Los Angeles', detail: 'Los Angeles, Santa Monica, Beverly Hills, and Malibu' },
   { id: 'sf', name: 'San Francisco', detail: 'San Francisco, the East Bay, the Peninsula, and the North Bay' },
   { id: 'sandiego', name: 'San Diego', detail: 'San Diego, La Jolla, Coronado, and Oceanside' },

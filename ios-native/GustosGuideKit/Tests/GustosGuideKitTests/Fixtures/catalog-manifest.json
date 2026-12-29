@@ -48,6 +48,12 @@
       "guides": 9,
       "sha256": "ffc298820f17c03aac4d9650da937e5de48efc2aba124a5faac631aad2b6458a"
     },
+    "bainbridge": {
+      "url": "https://gustosguide.com/assets/slim-city-bainbridge-fixture.json",
+      "places": 6,
+      "guides": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000005"
+    },
     "la": {
       "url": "https://gustosguide.com/assets/slim-city-la-BMh9638h.json",
       "places": 81,

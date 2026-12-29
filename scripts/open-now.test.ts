@@ -17,7 +17,7 @@ const closedTue = { periods: [{ days: [0, 1, 3, 4, 5, 6], start: 9 * 60, end: 21
 const noHours = { periods: [] }
 
 // Every city has a zone, and each is the right one.
-for (const city of ['seattle', 'eastside', 'la', 'santamonica', 'beverlyhills', 'malibu', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'portland', 'pullman', 'moscow']) {
+for (const city of ['seattle', 'eastside', 'bainbridge', 'la', 'santamonica', 'beverlyhills', 'malibu', 'sf', 'eastbay', 'peninsula', 'northbay', 'sandiego', 'portland', 'pullman', 'moscow']) {
   assert.equal(placeZone(city), 'America/Los_Angeles', city)
 }
 assert.equal(placeZone('vancouver'), 'America/Vancouver')
@@ -28,7 +28,7 @@ assert.equal(placeZone('chicago'), 'America/Chicago')
 assert.equal(placeZone('nashville'), 'America/Chicago')
 assert.equal(placeZone('boston'), 'America/New_York')
 assert.equal(placeZone('cambridge'), 'America/New_York')
-assert.equal(Object.keys(CITY_ZONES).length, 21)
+assert.equal(Object.keys(CITY_ZONES).length, 22)
 
 assert.deepEqual(zonedClock('America/Los_Angeles', TUE_10AM_PT), { day: 2, mins: 600 })
 assert.deepEqual(zonedClock('America/New_York', TUE_10AM_PT), { day: 2, mins: 780 })

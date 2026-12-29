@@ -22,6 +22,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellevue_skyline_from_Lake_Washington.JPG"
   },
+  "bainbridge": {
+    "src": "/photos/city-seattle.1600.webp",
+    "src720": "/photos/city-seattle.720.webp",
+    "focal": "5% 14%",
+    "focalMobile": "0% 50%",
+    "alt": "Seattle skyline with the Space Needle and Mount Rainier",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_4.jpg"
+  },
   "la": {
     "src": "/photos/city-la.1600.webp",
     "src720": "/photos/city-la.720.webp",

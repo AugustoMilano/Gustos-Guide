@@ -61,6 +61,7 @@ function guideIndexTitle(city: string): string {
   if (city === 'moscow') return 'Moscow guides'
   if (city === 'sf') return 'San Francisco guides'
   if (city === 'eastside') return 'Seattle’s Eastside guides'
+  if (city === 'bainbridge') return 'Bainbridge Island guides'
   return 'Seattle guides'
 }
 
@@ -85,6 +86,7 @@ function guideIndexMeta(city: string): string {
   if (city === 'moscow') return 'Moscow, ID guides.'
   if (city === 'sandiego') return 'San Diego guides for Little Italy, Coronado, La Jolla, North Park, and East Village.'
   if (city === 'eastside') return 'Eastside guides for Bellevue, Kirkland, Redmond, and Issaquah.'
+  if (city === 'bainbridge') return 'Bainbridge Island guides.'
   return 'Seattle guides by neighborhood and cuisine.'
 }
 

@@ -245,6 +245,7 @@ export function QuickScorePage() {
                   <option value="all">All regions</option>
                   <option value="seattle">Seattle</option>
                   <option value="eastside">Eastside</option>
+                  <option value="bainbridge">Bainbridge Island</option>
                   <option value="la">Los Angeles</option>
                   <option value="sf">San Francisco</option>
                   <option value="eastbay">East Bay</option>

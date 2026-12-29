@@ -1,4 +1,4 @@
-export type CityId = 'seattle' | 'eastside' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
+export type CityId = 'seattle' | 'eastside' | 'bainbridge' | 'la' | 'santamonica' | 'beverlyhills' | 'malibu' | 'sf' | 'eastbay' | 'peninsula' | 'northbay' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'cambridge' | 'pullman' | 'moscow'
 export type RegionId = 'seattle' | 'la' | 'sf' | 'sandiego' | 'vancouver' | 'portland' | 'nyc' | 'denver' | 'chicago' | 'nashville' | 'boston' | 'pullman'
 
 export type City = {
@@ -12,6 +12,7 @@ export type City = {
 const AREAS: Record<CityId, City> = {
   seattle: { id: 'seattle', name: 'Seattle', ready: true, detail: 'Pike Place, Capitol Hill, Ballard' },
   eastside: { id: 'eastside', name: 'Eastside', ready: true, detail: 'Bellevue, Kirkland, Redmond' },
+  bainbridge: { id: 'bainbridge', name: 'Bainbridge Island', ready: true, detail: 'Winslow' },
   la: { id: 'la', name: 'Los Angeles', ready: true, detail: 'West Hollywood, Downtown, Hollywood' },
   santamonica: { id: 'santamonica', name: 'Santa Monica & Venice', ready: true, detail: 'Santa Monica, Venice' },
   beverlyhills: { id: 'beverlyhills', name: 'Beverly Hills', ready: true, detail: 'Beverly Hills' },
@@ -41,7 +42,7 @@ export type Region = {
 }
 
 export const REGIONS: Region[] = [
-  { id: 'seattle', name: 'Seattle', detail: 'Seattle, Bellevue, Kirkland, Redmond', areas: ['seattle', 'eastside'] },
+  { id: 'seattle', name: 'Seattle', detail: 'Seattle, Bellevue, Kirkland, Redmond, Bainbridge Island', areas: ['seattle', 'eastside', 'bainbridge'] },
   { id: 'la', name: 'Los Angeles', detail: 'Los Angeles, Santa Monica, Beverly Hills, Malibu', areas: ['la', 'santamonica', 'beverlyhills', 'malibu'] },
   {
     id: 'sf',
@@ -125,6 +126,7 @@ export function regionName(city: CityId): string {
 
 export function areaTitle(city: CityId): string {
   if (city === 'eastside') return 'Seattle’s Eastside'
+  if (city === 'bainbridge') return 'Bainbridge Island'
   if (city === 'la') return 'Los Angeles'
   if (city === 'santamonica') return 'Santa Monica & Venice'
   if (city === 'beverlyhills') return 'Beverly Hills'
@@ -150,6 +152,7 @@ export function areaTitle(city: CityId): string {
 /** Phrase that can follow "Search" or "in". */
 export function areaPhrase(city: CityId): string {
   if (city === 'eastside') return 'Seattle’s Eastside'
+  if (city === 'bainbridge') return 'Bainbridge Island'
   if (city === 'la') return 'Los Angeles'
   if (city === 'santamonica') return 'Santa Monica & Venice'
   if (city === 'beverlyhills') return 'Beverly Hills'

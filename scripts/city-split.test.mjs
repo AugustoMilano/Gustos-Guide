@@ -33,6 +33,7 @@ assert.equal(branding.includes('Marina del Rey'), false)
 
 const city = readFileSync(new URL('../src/lib/city.ts', import.meta.url), 'utf8')
 assert.match(city, /areas: \['la', 'santamonica', 'beverlyhills', 'malibu'\]/)
+assert.match(city, /areas: \['seattle', 'eastside', 'bainbridge'\]/)
 assert.match(city, /areas: \['boston', 'cambridge'\]/)
 assert.match(city, /Downtown Pullman, College Hill, WSU Campus/)
 assert.match(city, /Downtown Moscow, Main Street, U of I/)

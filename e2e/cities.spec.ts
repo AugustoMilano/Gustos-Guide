@@ -56,6 +56,9 @@ test('city picker, Seattle urls, and Los Angeles', async ({ page }) => {
   await tap(page.getByRole('button', { name: 'Eastside' }))
   await expect(page).toHaveURL(/#\/eastside$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Eastside')
+  await tap(page.getByRole('button', { name: 'Bainbridge Island' }))
+  await expect(page).toHaveURL(/#\/bainbridge$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Bainbridge Island')
 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#/seattle/top')

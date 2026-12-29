@@ -17,7 +17,7 @@ struct HoursEngineTests {
     ]
 
     @Test func cityZonesMatchWeb() {
-        for city in ["seattle", "eastside", "la", "santamonica", "beverlyhills", "malibu", "sf", "eastbay", "peninsula", "northbay", "sandiego", "portland", "pullman", "moscow"] {
+        for city in ["seattle", "eastside", "bainbridge", "la", "santamonica", "beverlyhills", "malibu", "sf", "eastbay", "peninsula", "northbay", "sandiego", "portland", "pullman", "moscow"] {
             #expect(HoursEngine.placeZone(city) == "America/Los_Angeles")
         }
         #expect(HoursEngine.placeZone("vancouver") == "America/Vancouver")
@@ -27,7 +27,7 @@ struct HoursEngineTests {
         #expect(HoursEngine.placeZone("nashville") == "America/Chicago")
         #expect(HoursEngine.placeZone("boston") == "America/New_York")
         #expect(HoursEngine.placeZone("cambridge") == "America/New_York")
-        #expect(HoursEngine.cityZones.count == 21)
+        #expect(HoursEngine.cityZones.count == 22)
     }
 
     @Test func zonedClockReadsPacificAndEastern() {

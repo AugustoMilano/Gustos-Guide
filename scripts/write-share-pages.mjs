@@ -22,6 +22,7 @@ const added = [
   ['chicago', 'chicago', 'A Chicago guide.'],
   ['nashville', 'nashville', 'A Nashville guide.'],
   ['boston', 'boston', 'A Boston guide.'],
+  ['bainbridge', 'bainbridge', 'A Bainbridge Island guide.'],
   ['cambridge', 'cambridge', 'A Cambridge guide.'],
   ['palouse', 'pullman', 'A Pullman and Moscow guide.'],
 ].map(([name, city, fallback]) => ({ city, fallback, ...JSON.parse(readFileSync(join(root, `src/content/${name}.json`), 'utf8')) }))

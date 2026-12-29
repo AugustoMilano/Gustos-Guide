@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const AREA_TITLE = {
   seattle: 'Seattle',
   eastside: 'Seattle’s Eastside',
+  bainbridge: 'Bainbridge Island',
   la: 'Los Angeles',
   santamonica: 'Santa Monica & Venice',
   beverlyhills: 'Beverly Hills',
@@ -35,6 +36,7 @@ const AREA_ORDER = Object.keys(AREA_TITLE)
 const CATALOG_FILES = [
   'src/content/index.json',
   'src/content/eastside.json',
+  'src/content/bainbridge.json',
   'src/content/la.json',
   'src/content/santamonica.json',
   'src/content/beverlyhills.json',

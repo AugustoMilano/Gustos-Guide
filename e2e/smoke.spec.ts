@@ -46,6 +46,8 @@ const STATIC = [
   '/seattle/guides',
   '/eastside',
   '/eastside/guides',
+  '/bainbridge',
+  '/bainbridge/place/proper-fish',
   '/eastside/guide/kirkland',
   '/eastside/place/cafe-juanita',
   '/plans',
@@ -227,7 +229,7 @@ test.describe('routes', () => {
     await expect(page.getByText('hello@gustosguide.com').first()).toBeVisible()
     await page.goto('/photo-credits', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { level: 1, name: 'Photo credits' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Daniel Schwen' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Daniel Schwen' }).first()).toBeVisible()
   })
 
   test('static pages', async ({ page }) => {
