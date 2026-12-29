@@ -25,6 +25,8 @@ final class AppModel {
     private var loadGeneration = 0
     /// City whose catalog is currently on screen. A failed switch restores this, not an in-flight choice.
     private var loadedCity: CityID = .seattle
+    private var didBootstrap = false
+    private var refreshing = false
 
     func score(for id: String) -> Double? { scores[id] }
 
@@ -45,6 +47,13 @@ final class AppModel {
         }
         loading = true
         failed = false
+        if await applyCachedCatalog(city) {
+            loading = false
+            applyScreenshotRoute()
+            didBootstrap = true
+            await refreshCatalogInBackground()
+            return
+        }
         do {
             _ = try await client.loadManifest()
             await client.loadHouseScores()
@@ -56,6 +65,7 @@ final class AppModel {
             failed = places.isEmpty
             loading = false
         }
+        didBootstrap = true
     }
 
     func switchCity(_ next: CityID) async {
@@ -64,6 +74,12 @@ final class AppModel {
         city = next
         loading = true
         failed = false
+        if await applyCachedCatalog(next) {
+            guard generation == loadGeneration else { return }
+            loading = false
+            await refreshCatalogInBackground(generation: generation)
+            return
+        }
         do {
             try await loadCity(next, generation: generation)
             guard generation == loadGeneration else { return }
@@ -81,9 +97,9 @@ final class AppModel {
         }
     }
 
-    func loadCity(_ city: CityID, generation: Int? = nil) async throws {
-        let file = try await client.loadCity(city)
-        let region = (try? await client.loadRegion(city)) ?? file.places
+    func loadCity(_ city: CityID, generation: Int? = nil, force: Bool = false) async throws {
+        let file = try await client.loadCity(city, force: force)
+        let region = (try? await client.loadRegion(city, force: force)) ?? file.places
         let nextScores = await client.allScores()
         if let generation, generation != loadGeneration { return }
         places = file.places
@@ -92,6 +108,34 @@ final class AppModel {
         scores = nextScores
         loadedCity = city
         catalogRevision += 1
+    }
+
+    /// Silent refresh after a disk restore. Failures keep the cached catalog on screen.
+    func refreshCatalogInBackground(generation: Int? = nil) async {
+        guard didBootstrap, !refreshing else { return }
+        refreshing = true
+        defer { refreshing = false }
+        do {
+            _ = try await client.loadManifest(force: true)
+            await client.loadHouseScores()
+            try await loadCity(city, generation: generation, force: true)
+            failed = false
+        } catch {
+            if places.isEmpty { failed = true }
+        }
+    }
+
+    @discardableResult
+    private func applyCachedCatalog(_ city: CityID) async -> Bool {
+        guard let restored = await client.restoreCachedCatalog(for: city) else { return false }
+        places = restored.city.places
+        guides = restored.city.guides
+        regionPlaces = restored.regionPlaces
+        scores = restored.scores
+        loadedCity = city
+        catalogRevision += 1
+        failed = false
+        return true
     }
 
     func place(id: String) -> SlimPlace? {

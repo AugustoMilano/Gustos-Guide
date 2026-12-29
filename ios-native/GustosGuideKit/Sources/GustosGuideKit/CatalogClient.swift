@@ -15,15 +15,21 @@ public actor CatalogClient {
 
     private let session: URLSession
     private let cache: CatalogCache
+    private let manifestURL: URL
     private var manifest: CatalogManifest?
     private var cities: [CityID: SlimCityFile] = [:]
     private var details: [String: PlaceDetail] = [:]
     private var guides: [String: GuideDetail] = [:]
     private var scores: [String: Double] = HouseScoreFallback.scores
 
-    public init(session: URLSession = .shared, cache: CatalogCache = CatalogCache()) {
+    public init(
+        session: URLSession = .shared,
+        cache: CatalogCache = CatalogCache(),
+        manifestURL: URL = CatalogClient.manifestURL
+    ) {
         self.session = session
         self.cache = cache
+        self.manifestURL = manifestURL
     }
 
     public func currentManifest() -> CatalogManifest? { manifest }
@@ -34,13 +40,43 @@ public actor CatalogClient {
 
     public func allScores() -> [String: Double] { scores }
 
+    /// Catalog restored from disk. Nil when this city has never been saved.
+    public struct RestoredCatalog: Sendable {
+        public var city: SlimCityFile
+        public var regionPlaces: [SlimPlace]
+        public var scores: [String: Double]
+    }
+
+    /// Read the last saved manifest and slim city files. Does not touch the network.
+    public func restoreCachedCatalog(for city: CityID) async -> RestoredCatalog? {
+        try? await cache.migrateFromCachesIfNeeded()
+        guard let data = await cache.readManifest(), let decoded = try? decodeManifest(data) else {
+            return nil
+        }
+        manifest = decoded
+        await restoreHouseScoresFromDisk()
+        guard let file = await readCityFromDisk(city, manifest: decoded) else { return nil }
+        cities[city] = file
+        var region = file.places
+        for area in city.region.areas where area != city {
+            if let sibling = await readCityFromDisk(area, manifest: decoded) {
+                cities[area] = sibling
+                region.append(contentsOf: sibling.places)
+            }
+        }
+        return RestoredCatalog(city: file, regionPlaces: region, scores: scores)
+    }
+
     @discardableResult
-    public func loadManifest() async throws -> CatalogManifest {
+    public func loadManifest(force: Bool = false) async throws -> CatalogManifest {
+        try? await cache.migrateFromCachesIfNeeded()
+        if !force, let manifest { return manifest }
         if let cached = await cache.readManifest(), let decoded = try? decodeManifest(cached) {
             manifest = decoded
+            if !force { return decoded }
         }
         do {
-            let data = try await fetch(Self.manifestURL)
+            let data = try await fetch(manifestURL)
             let decoded = try decodeManifest(data)
             manifest = decoded
             try await cache.writeManifest(data)
@@ -57,22 +93,39 @@ public actor CatalogClient {
         return try JSONDecoder().decode(CatalogIndex.self, from: data)
     }
 
-    public func loadCity(_ city: CityID) async throws -> SlimCityFile {
-        if let cached = cities[city] { return cached }
+    public func loadCity(_ city: CityID, force: Bool = false) async throws -> SlimCityFile {
+        if !force, let cached = cities[city] { return cached }
         let manifest = try await ensureManifest()
         guard let entry = manifest.cities[city.rawValue] else {
             throw CatalogClientError.missingCity(city.rawValue)
         }
-        let data = try await loadBytes(url: entry.url, key: "city-\(city.rawValue)", sha256: entry.sha256)
-        let file = try SlimCatalogDecoder.decodeCityFile(data)
-        cities[city] = file
-        return file
+        if !force, let disk = await readCityFromDisk(city, manifest: manifest) {
+            cities[city] = disk
+            return disk
+        }
+        do {
+            let data = try await loadBytes(
+                url: entry.url,
+                key: "city-\(city.rawValue)",
+                sha256: entry.sha256,
+                refresh: force
+            )
+            let file = try SlimCatalogDecoder.decodeCityFile(data)
+            cities[city] = file
+            return file
+        } catch {
+            if let disk = await readCityFromDisk(city, manifest: manifest) {
+                cities[city] = disk
+                return disk
+            }
+            throw error
+        }
     }
 
-    public func loadRegion(_ city: CityID) async throws -> [SlimPlace] {
+    public func loadRegion(_ city: CityID, force: Bool = false) async throws -> [SlimPlace] {
         var places: [SlimPlace] = []
         for area in city.region.areas {
-            let file = try await loadCity(area)
+            let file = try await loadCity(area, force: force)
             places.append(contentsOf: file.places)
         }
         return places
@@ -98,7 +151,17 @@ public actor CatalogClient {
         return file.guide
     }
 
+    public func restoreHouseScoresFromDisk() async {
+        guard let cached = await cache.read(key: "house-scores", sha256: nil),
+              let rows = try? JSONDecoder().decode([HouseScoreRow].self, from: cached)
+        else { return }
+        var next = HouseScoreFallback.scores
+        for row in rows { next[row.place_id] = row.score }
+        scores = next
+    }
+
     public func loadHouseScores() async {
+        await restoreHouseScoresFromDisk()
         var request = URLRequest(url: Self.houseScoresURL)
         request.setValue(Self.supabaseAnonKey, forHTTPHeaderField: "apikey")
         request.setValue("Bearer \(Self.supabaseAnonKey)", forHTTPHeaderField: "Authorization")
@@ -113,12 +176,7 @@ public actor CatalogClient {
             scores = next
             try? await cache.write(data, key: "house-scores", sha256: nil)
         } catch {
-            if let cached = await cache.read(key: "house-scores", sha256: nil),
-               let rows = try? JSONDecoder().decode([HouseScoreRow].self, from: cached) {
-                var next = HouseScoreFallback.scores
-                for row in rows { next[row.place_id] = row.score }
-                scores = next
-            }
+            await restoreHouseScoresFromDisk()
         }
     }
 
@@ -133,6 +191,21 @@ public actor CatalogClient {
     private func ensureManifest() async throws -> CatalogManifest {
         if let manifest { return manifest }
         return try await loadManifest()
+    }
+
+    private func readCityFromDisk(_ city: CityID, manifest: CatalogManifest) async -> SlimCityFile? {
+        let key = "city-\(city.rawValue)"
+        let sha = manifest.cities[city.rawValue]?.sha256
+        let data: Data?
+        if let sha, let exact = await cache.read(key: key, sha256: sha), CatalogCache.sha256Hex(exact) == sha {
+            data = exact
+        } else if let lastGood = await cache.read(key: "\(key)-last-good", sha256: nil) {
+            data = lastGood
+        } else {
+            data = await cache.readLatest(key: key)
+        }
+        guard let data else { return nil }
+        return try? SlimCatalogDecoder.decodeCityFile(data)
     }
 
     private func loadBytes(url: URL, key: String, sha256: String?, refresh: Bool = false) async throws -> Data {
@@ -166,7 +239,7 @@ public actor CatalogClient {
 
     private func fetch(_ url: URL) async throws -> Data {
         var request = URLRequest(url: url)
-        request.setValue("GustosGuideNative/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("GustosGuideNative/2.0", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw CatalogClientError.badResponse

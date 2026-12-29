@@ -118,12 +118,6 @@ struct ExploreView: View {
                 selectedID = nil
                 sidebarPlaceID = nil
                 path = NavigationPath()
-            }
-            .onChange(of: model.catalogRevision) { _, _ in
-                appliedArea = nil
-                selectedID = nil
-                sidebarPlaceID = nil
-                path = NavigationPath()
                 fitCity()
             }
             .onChange(of: model.location.fixSerial) { _, _ in
