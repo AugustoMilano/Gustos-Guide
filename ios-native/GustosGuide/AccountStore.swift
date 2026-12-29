@@ -302,7 +302,6 @@ final class AccountStore {
         var listsByID = Dictionary(uniqueKeysWithValues: remote.map { ($0.id, $0) })
         for list in local {
             let startedList = started.first { $0.id == list.id }
-                ?? started.first { $0.title.caseInsensitiveCompare(list.title) == .orderedSame }
             if var existing = listsByID[list.id] {
                 applyListEdit(list, started: startedList, onto: &existing)
                 listsByID[list.id] = existing

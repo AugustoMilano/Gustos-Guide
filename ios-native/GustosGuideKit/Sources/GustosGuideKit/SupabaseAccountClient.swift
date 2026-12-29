@@ -185,7 +185,7 @@ public actor SupabaseAccountClient {
                         "place_id": placeID,
                         "position": index,
                     ]
-                    let note = account.notes[placeID] ?? list.notes[placeID]
+                    let note = list.notes[placeID] ?? account.notes[placeID]
                     if let note, !note.isEmpty { row["note"] = note }
                     return row
                 }
