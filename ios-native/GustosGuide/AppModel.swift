@@ -29,6 +29,7 @@ final class AppModel {
     private var loadedCity: CityID = .seattle
     private var didBootstrap = false
     private var refreshing = false
+    private var pendingRefresh = false
     var pendingAuthURL: URL?
 
     func score(for id: String) -> Double? { scores[id] }
@@ -176,16 +177,27 @@ final class AppModel {
 
     /// Silent refresh after a disk restore. Failures keep the cached catalog on screen.
     func refreshCatalogInBackground(generation: Int? = nil) async {
-        guard didBootstrap, !refreshing else { return }
+        guard didBootstrap else { return }
+        let expected = generation ?? loadGeneration
+        if refreshing {
+            pendingRefresh = true
+            return
+        }
         refreshing = true
-        defer { refreshing = false }
         do {
             _ = try await client.loadManifest(force: true)
             await client.loadHouseScores()
-            try await loadCity(city, generation: generation, force: true)
-            failed = false
+            if expected == loadGeneration {
+                try await loadCity(city, generation: expected, force: true)
+                failed = false
+            }
         } catch {
             if places.isEmpty { failed = true }
+        }
+        refreshing = false
+        if pendingRefresh || expected != loadGeneration {
+            pendingRefresh = false
+            await refreshCatalogInBackground()
         }
     }
 

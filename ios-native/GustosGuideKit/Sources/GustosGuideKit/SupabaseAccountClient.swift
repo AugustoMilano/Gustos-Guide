@@ -16,6 +16,7 @@ public struct AuthSession: Codable, Sendable, Hashable {
 
 public enum SupabaseAccountError: Error, Equatable, Sendable {
     case badResponse
+    case unauthorized
     case missingSession
 }
 
@@ -177,7 +178,6 @@ public actor SupabaseAccountClient {
                 "title": list.title,
                 "visibility": list.visibility,
             ]], token: session.accessToken)
-            try await deleteItems(guideID: list.id, token: session.accessToken)
             if !list.placeIds.isEmpty {
                 let items: [[String: Any]] = list.placeIds.enumerated().map { index, placeID in
                     var row: [String: Any] = [
@@ -191,6 +191,15 @@ public actor SupabaseAccountClient {
                 }
                 try await upsertJSON(path: "rest/v1/guide_items", rows: items, token: session.accessToken)
             }
+            try await deleteItems(guideID: list.id, keeping: Set(list.placeIds), token: session.accessToken)
+        }
+        try await deleteMissingStatuses(keeping: Set(account.statuses.keys), session: session)
+        try await deleteMissingScores(keeping: Set(account.scores.keys), session: session)
+        for placeID in account.clearedStatuses {
+            try await deleteStatus(placeID: placeID, session: session)
+        }
+        for placeID in account.clearedScores {
+            try await deleteScore(placeID: placeID, session: session)
         }
     }
 
@@ -203,6 +212,47 @@ public actor SupabaseAccountClient {
             ],
             token: session.accessToken
         )
+    }
+
+    public func deleteScore(placeID: String, session: AuthSession) async throws {
+        try await delete(
+            path: "rest/v1/rankings",
+            query: [
+                URLQueryItem(name: "user_id", value: "eq.\(session.userID)"),
+                URLQueryItem(name: "place_id", value: "eq.\(placeID)"),
+            ],
+            token: session.accessToken
+        )
+    }
+
+    private func deleteMissingStatuses(keeping: Set<String>, session: AuthSession) async throws {
+        let rows = try await getRows(
+            path: "rest/v1/place_status",
+            query: [
+                URLQueryItem(name: "select", value: "place_id,status"),
+                URLQueryItem(name: "user_id", value: "eq.\(session.userID)"),
+            ],
+            token: session.accessToken,
+            as: [StatusRow].self
+        )
+        for row in rows where !keeping.contains(row.place_id) {
+            try await deleteStatus(placeID: row.place_id, session: session)
+        }
+    }
+
+    private func deleteMissingScores(keeping: Set<String>, session: AuthSession) async throws {
+        let rows = try await getRows(
+            path: "rest/v1/rankings",
+            query: [
+                URLQueryItem(name: "select", value: "place_id,bucket,score"),
+                URLQueryItem(name: "user_id", value: "eq.\(session.userID)"),
+            ],
+            token: session.accessToken,
+            as: [RankingRow].self
+        )
+        for row in rows where !keeping.contains(row.place_id) {
+            try await deleteScore(placeID: row.place_id, session: session)
+        }
     }
 
     private func tokenRequest(url: URL, body: [String: String]) async throws -> AuthSession {
@@ -233,7 +283,9 @@ public actor SupabaseAccountClient {
         request.setValue(Self.anonKey, forHTTPHeaderField: "apikey")
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         let (data, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        guard let http = response as? HTTPURLResponse else { throw SupabaseAccountError.badResponse }
+        if http.statusCode == 401 { throw SupabaseAccountError.unauthorized }
+        guard (200..<300).contains(http.statusCode) else {
             throw SupabaseAccountError.badResponse
         }
         return try JSONDecoder().decode(T.self, from: data)
@@ -252,17 +304,33 @@ public actor SupabaseAccountClient {
         request.setValue("resolution=merge-duplicates,return=minimal", forHTTPHeaderField: "Prefer")
         request.httpBody = try JSONSerialization.data(withJSONObject: rows)
         let (_, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        guard let http = response as? HTTPURLResponse else { throw SupabaseAccountError.badResponse }
+        if http.statusCode == 401 { throw SupabaseAccountError.unauthorized }
+        guard (200..<300).contains(http.statusCode) else {
             throw SupabaseAccountError.badResponse
         }
     }
 
-    private func deleteItems(guideID: String, token: String) async throws {
-        try await delete(
+    private func deleteItems(guideID: String, keeping: Set<String>, token: String) async throws {
+        let rows = try await getRows(
             path: "rest/v1/guide_items",
-            query: [URLQueryItem(name: "guide_id", value: "eq.\(guideID)")],
-            token: token
+            query: [
+                URLQueryItem(name: "select", value: "guide_id,place_id,position,note"),
+                URLQueryItem(name: "guide_id", value: "eq.\(guideID)"),
+            ],
+            token: token,
+            as: [GuideItemRow].self
         )
+        for row in rows where !keeping.contains(row.place_id) {
+            try await delete(
+                path: "rest/v1/guide_items",
+                query: [
+                    URLQueryItem(name: "guide_id", value: "eq.\(guideID)"),
+                    URLQueryItem(name: "place_id", value: "eq.\(row.place_id)"),
+                ],
+                token: token
+            )
+        }
     }
 
     private func delete(path: String, query: [URLQueryItem], token: String) async throws {
@@ -273,7 +341,9 @@ public actor SupabaseAccountClient {
         request.setValue(Self.anonKey, forHTTPHeaderField: "apikey")
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         let (_, response) = try await session.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        guard let http = response as? HTTPURLResponse else { throw SupabaseAccountError.badResponse }
+        if http.statusCode == 401 { throw SupabaseAccountError.unauthorized }
+        guard (200..<300).contains(http.statusCode) else {
             throw SupabaseAccountError.badResponse
         }
     }

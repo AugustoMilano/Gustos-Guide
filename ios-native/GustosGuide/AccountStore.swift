@@ -18,6 +18,8 @@ final class AccountStore {
     private let sessionKey = "gustosguide.auth.session"
     private var appleNonce = ""
     var pkceVerifier = ""
+    private var pushing = false
+    private var pushAgain = false
 
     var isSignedIn: Bool { session != nil }
 
@@ -25,11 +27,18 @@ final class AccountStore {
         account = await local.load()
         if let stored = loadSession() {
             do {
-                session = try await remote.refresh(stored)
-                persistSession(session)
-                try await syncFromRemoteMergingLocal()
+                let refreshed = try await remote.refresh(stored)
+                session = refreshed
+                persistSession(refreshed)
             } catch {
                 session = stored
+            }
+            if session != nil {
+                do {
+                    try await syncFromRemoteMergingLocal()
+                } catch {
+                    errorMessage = "Signed in, but account data didn't sync yet."
+                }
             }
         }
     }
@@ -41,20 +50,26 @@ final class AccountStore {
     func setStatus(_ status: VisitStatus?, for placeID: String) async {
         if let status {
             account.statuses[placeID] = status
+            account.clearedStatuses.removeAll { $0 == placeID }
         } else {
             account.statuses.removeValue(forKey: placeID)
+            if !account.clearedStatuses.contains(placeID) {
+                account.clearedStatuses.append(placeID)
+            }
         }
         await persistAndPush()
-        if status == nil, let session {
-            try? await remote.deleteStatus(placeID: placeID, session: session)
-        }
     }
 
     func setScore(_ score: PersonalScore?, for placeID: String) async {
         if let score {
+            if account.scores[placeID]?.bucket == score.bucket { return }
             account.scores[placeID] = score
+            account.clearedScores.removeAll { $0 == placeID }
         } else {
             account.scores.removeValue(forKey: placeID)
+            if !account.clearedScores.contains(placeID) {
+                account.clearedScores.append(placeID)
+            }
         }
         await persistAndPush()
     }
@@ -112,7 +127,7 @@ final class AccountStore {
                 throw SupabaseAccountError.badResponse
             }
             let next = try await remote.signInWithApple(idToken: idToken, nonce: appleNonce)
-            try await completeSignIn(next)
+            await completeSignIn(next)
         } catch {
             errorMessage = "Could not sign in with Apple."
         }
@@ -121,17 +136,11 @@ final class AccountStore {
     func startPKCE() -> (url: URL, verifier: String) {
         let verifier = randomNonce(length: 64)
         pkceVerifier = verifier
-        let challenge = sha256(verifier)
-            .replacingOccurrences(of: "+", with: "-")
-            .replacingOccurrences(of: "/", with: "_")
-            .replacingOccurrences(of: "=", with: "")
-        // authorizeAppleURL expects the already-encoded challenge; sha256() returns hex, so hash again as base64url.
         let digest = SHA256.hash(data: Data(verifier.utf8))
         let encoded = Data(digest).base64EncodedString()
             .replacingOccurrences(of: "+", with: "-")
             .replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
-        _ = challenge
         return (remoteAuthorizeURL(challenge: encoded), verifier)
     }
 
@@ -143,7 +152,7 @@ final class AccountStore {
         defer { busy = false }
         do {
             let next = try await remote.exchangePKCE(code: code, verifier: pkceVerifier)
-            try await completeSignIn(next)
+            await completeSignIn(next)
         } catch {
             errorMessage = "Could not finish Apple sign-in."
         }
@@ -152,27 +161,74 @@ final class AccountStore {
     func signOut() {
         session = nil
         persistSession(nil)
+        account = .empty
+        errorMessage = nil
+        Task { try? await local.clear() }
     }
 
-    private func completeSignIn(_ next: AuthSession) async throws {
+    private func completeSignIn(_ next: AuthSession) async {
         session = next
         persistSession(next)
-        try await syncFromRemoteMergingLocal()
+        do {
+            try await syncFromRemoteMergingLocal()
+            errorMessage = nil
+        } catch {
+            errorMessage = "Signed in, but account data didn't sync yet."
+        }
         showSignIn = false
     }
 
     private func syncFromRemoteMergingLocal() async throws {
-        guard let session else { return }
-        let remoteAccount = try await remote.pullAccount(session: session)
-        account = AccountMerge.merge(local: account, remote: remoteAccount)
-        try await local.save(account)
-        try await remote.pushAccount(account, session: session)
+        try await withFreshSession { session in
+            let remoteAccount = try await remote.pullAccount(session: session)
+            account = AccountMerge.merge(local: account, remote: remoteAccount)
+            try await local.save(account)
+            try await remote.pushAccount(account, session: session)
+            account.clearedStatuses = []
+            account.clearedScores = []
+            try await local.save(account)
+        }
     }
 
     private func persistAndPush() async {
         try? await local.save(account)
-        guard let session else { return }
-        try? await remote.pushAccount(account, session: session)
+        guard session != nil else { return }
+        if pushing {
+            pushAgain = true
+            return
+        }
+        pushing = true
+        defer { pushing = false }
+        repeat {
+            pushAgain = false
+            let snapshot = account
+            do {
+                try await withFreshSession { session in
+                    try await remote.pushAccount(snapshot, session: session)
+                }
+                if snapshot.clearedStatuses == account.clearedStatuses {
+                    account.clearedStatuses = []
+                }
+                if snapshot.clearedScores == account.clearedScores {
+                    account.clearedScores = []
+                }
+                try? await local.save(account)
+            } catch {
+                errorMessage = "Could not sync account changes."
+            }
+        } while pushAgain
+    }
+
+    private func withFreshSession<T>(_ work: (AuthSession) async throws -> T) async throws -> T {
+        guard let current = session else { throw SupabaseAccountError.missingSession }
+        do {
+            return try await work(current)
+        } catch SupabaseAccountError.unauthorized {
+            let refreshed = try await remote.refresh(current)
+            session = refreshed
+            persistSession(refreshed)
+            return try await work(refreshed)
+        }
     }
 
     private func persistSession(_ session: AuthSession?) {

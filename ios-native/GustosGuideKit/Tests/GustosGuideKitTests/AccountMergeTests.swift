@@ -34,4 +34,12 @@ struct AccountMergeTests {
         #expect(merged.statuses["canlis"] == .been)
         #expect(merged.lists.isEmpty)
     }
+
+    @Test func clearedLocalStatusDoesNotReturnFromRemote() {
+        let local = LocalAccount(clearedStatuses: ["canlis"])
+        let remote = LocalAccount(statuses: ["canlis": .been, "paparepas": .togo])
+        let merged = AccountMerge.merge(local: local, remote: remote)
+        #expect(merged.statuses["canlis"] == nil)
+        #expect(merged.statuses["paparepas"] == .togo)
+    }
 }

@@ -64,35 +64,59 @@ public struct LocalAccount: Codable, Sendable, Hashable {
     public var scores: [String: PersonalScore]
     public var notes: [String: String]
     public var lists: [CustomList]
+    public var clearedStatuses: [String]
+    public var clearedScores: [String]
 
     public init(
         statuses: [String: VisitStatus] = [:],
         scores: [String: PersonalScore] = [:],
         notes: [String: String] = [:],
-        lists: [CustomList] = []
+        lists: [CustomList] = [],
+        clearedStatuses: [String] = [],
+        clearedScores: [String] = []
     ) {
         self.statuses = statuses
         self.scores = scores
         self.notes = notes
         self.lists = lists
+        self.clearedStatuses = clearedStatuses
+        self.clearedScores = clearedScores
     }
 
     public static let empty = LocalAccount()
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        statuses = try container.decodeIfPresent([String: VisitStatus].self, forKey: .statuses) ?? [:]
+        scores = try container.decodeIfPresent([String: PersonalScore].self, forKey: .scores) ?? [:]
+        notes = try container.decodeIfPresent([String: String].self, forKey: .notes) ?? [:]
+        lists = try container.decodeIfPresent([CustomList].self, forKey: .lists) ?? []
+        clearedStatuses = try container.decodeIfPresent([String].self, forKey: .clearedStatuses) ?? []
+        clearedScores = try container.decodeIfPresent([String].self, forKey: .clearedScores) ?? []
+    }
 }
 
 public enum AccountMerge {
     /// Keep remote rows, then add local rows the account does not already have.
     public static func merge(local: LocalAccount, remote: LocalAccount) -> LocalAccount {
         var next = remote
-        for (id, status) in local.statuses where next.statuses[id] == nil {
+        for id in local.clearedStatuses {
+            next.statuses.removeValue(forKey: id)
+        }
+        for id in local.clearedScores {
+            next.scores.removeValue(forKey: id)
+        }
+        for (id, status) in local.statuses where next.statuses[id] == nil && !local.clearedStatuses.contains(id) {
             next.statuses[id] = status
         }
-        for (id, score) in local.scores where next.scores[id] == nil {
+        for (id, score) in local.scores where next.scores[id] == nil && !local.clearedScores.contains(id) {
             next.scores[id] = score
         }
         for (id, note) in local.notes where next.notes[id] == nil {
             next.notes[id] = note
         }
+        next.clearedStatuses = local.clearedStatuses
+        next.clearedScores = local.clearedScores
         var listsByID = Dictionary(uniqueKeysWithValues: next.lists.map { ($0.id, $0) })
         for list in local.lists {
             if var existing = listsByID[list.id] {
@@ -146,5 +170,9 @@ public actor LocalAccountStore {
         try fileManager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let data = try JSONEncoder().encode(account)
         try data.write(to: url, options: .atomic)
+    }
+
+    public func clear() throws {
+        try save(.empty)
     }
 }

@@ -115,6 +115,7 @@ struct PersonalPlaceActions: View {
             HStack(spacing: 8) {
                 ForEach(RankBucket.allCases, id: \.self) { bucket in
                     Button(bucket.label) {
+                        guard model.account.personalScore(for: placeID)?.bucket != bucket else { return }
                         Task { await model.account.setScore(PersonalScore(bucket: bucket, score: bucket.defaultScore), for: placeID) }
                     }
                     .buttonStyle(.bordered)
