@@ -220,13 +220,14 @@ struct ExploreView: View {
         .padding(.bottom, Brand.tabClearance - 24)
     }
 
-    private var filtered: [SlimPlace] {
+    private var filteredHits: [RegionSearchHit] {
         let near = model.location.spot.flatMap { spot in
             NearMeEngine.isFarFromCity(spot: spot, places: model.listedPlaces.map(\.coordinate)) ? nil : spot
         }
-        return SearchEngine.filter(
-            places: model.listedPlaces,
+        return SearchEngine.regionSearch(
             city: model.city,
+            currentPlaces: model.listedPlaces,
+            regionPlaces: model.regionPlaces.filter(\.isListed),
             filters: ExploreFilters(
                 query: query,
                 openNow: openNow,
@@ -242,6 +243,10 @@ struct ExploreView: View {
                 return NearMeEngine.distanceKm(near, place.coordinate)
             }
         )
+    }
+
+    private var filtered: [SlimPlace] {
+        filteredHits.map(\.place)
     }
 
     private var map: some View {
@@ -411,14 +416,15 @@ struct ExploreView: View {
         VStack(spacing: 0) {
             sheetControls
             List {
-                ForEach(filtered) { place in
+                ForEach(filteredHits) { hit in
                     Button {
-                        openPlace(place.id)
+                        openPlace(hit.place.id)
                     } label: {
                         PlaceRow(
-                            place: place,
-                            score: model.score(for: place.id),
-                            distance: distanceLabel(place)
+                            place: hit.place,
+                            score: model.score(for: hit.place.id),
+                            distance: distanceLabel(hit.place),
+                            areaLabel: hit.areaLabel
                         )
                     }
                     .buttonStyle(.plain)
@@ -447,7 +453,7 @@ struct ExploreView: View {
                 if usesWideLayout {
                     citySwitcherButton
                 }
-                Text("\(filtered.count) places")
+                Text("\(filteredHits.count) places")
                     .font(Brand.display(22, italic: true))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
