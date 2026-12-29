@@ -153,7 +153,7 @@ public actor SupabaseAccountClient {
         return account
     }
 
-    public func pushAccount(_ account: LocalAccount, session: AuthSession) async throws {
+    public func pushAccount(_ account: LocalAccount, session: AuthSession, deleteMissing: Bool = false) async throws {
         let statusRows = account.statuses.map { placeID, status in
             ["user_id": session.userID, "place_id": placeID, "status": status.rawValue]
         }
@@ -191,10 +191,15 @@ public actor SupabaseAccountClient {
                 }
                 try await upsertJSON(path: "rest/v1/guide_items", rows: items, token: session.accessToken)
             }
-            try await deleteItems(guideID: list.id, keeping: Set(list.placeIds), token: session.accessToken)
+            if deleteMissing {
+                try await deleteItems(guideID: list.id, keeping: Set(list.placeIds), token: session.accessToken)
+            }
         }
-        try await deleteMissingStatuses(keeping: Set(account.statuses.keys), session: session)
-        try await deleteMissingScores(keeping: Set(account.scores.keys), session: session)
+        // Only drop remote rows the phone explicitly cleared, or rows missing after a fresh pull.
+        if deleteMissing {
+            try await deleteMissingStatuses(keeping: Set(account.statuses.keys), session: session)
+            try await deleteMissingScores(keeping: Set(account.scores.keys), session: session)
+        }
         for placeID in account.clearedStatuses {
             try await deleteStatus(placeID: placeID, session: session)
         }

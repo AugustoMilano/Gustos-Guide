@@ -20,6 +20,8 @@ final class AccountStore {
     var pkceVerifier = ""
     private var pushing = false
     private var pushAgain = false
+    private var authEpoch = 0
+    private var syncedUserID: String?
 
     var isSignedIn: Bool { session != nil }
 
@@ -159,15 +161,20 @@ final class AccountStore {
     }
 
     func signOut() {
+        authEpoch += 1
         session = nil
+        syncedUserID = nil
         persistSession(nil)
         account = .empty
         errorMessage = nil
+        pushAgain = false
         Task { try? await local.clear() }
     }
 
     private func completeSignIn(_ next: AuthSession) async {
+        authEpoch += 1
         session = next
+        syncedUserID = nil
         persistSession(next)
         do {
             try await syncFromRemoteMergingLocal()
@@ -179,13 +186,17 @@ final class AccountStore {
     }
 
     private func syncFromRemoteMergingLocal() async throws {
+        let epoch = authEpoch
         try await withFreshSession { session in
             let remoteAccount = try await remote.pullAccount(session: session)
+            guard epoch == authEpoch, self.session?.userID == session.userID else { return }
             account = AccountMerge.merge(local: account, remote: remoteAccount)
             try await local.save(account)
-            try await remote.pushAccount(account, session: session)
+            try await remote.pushAccount(account, session: session, deleteMissing: true)
+            guard epoch == authEpoch, self.session?.userID == session.userID else { return }
             account.clearedStatuses = []
             account.clearedScores = []
+            syncedUserID = session.userID
             try await local.save(account)
         }
     }
@@ -201,11 +212,18 @@ final class AccountStore {
         defer { pushing = false }
         repeat {
             pushAgain = false
-            let snapshot = account
+            let epoch = authEpoch
+            guard let live = session, epoch == authEpoch else { return }
             do {
-                try await withFreshSession { session in
-                    try await remote.pushAccount(snapshot, session: session)
+                if syncedUserID != live.userID {
+                    try await syncFromRemoteMergingLocal()
+                    continue
                 }
+                let snapshot = account
+                try await withFreshSession { session in
+                    try await remote.pushAccount(snapshot, session: session, deleteMissing: true)
+                }
+                guard epoch == authEpoch, session != nil else { return }
                 if snapshot.clearedStatuses == account.clearedStatuses {
                     account.clearedStatuses = []
                 }
@@ -214,17 +232,24 @@ final class AccountStore {
                 }
                 try? await local.save(account)
             } catch {
-                errorMessage = "Could not sync account changes."
+                if epoch == authEpoch {
+                    errorMessage = "Could not sync account changes."
+                }
             }
-        } while pushAgain
+        } while pushAgain && session != nil
     }
 
     private func withFreshSession<T>(_ work: (AuthSession) async throws -> T) async throws -> T {
+        let epoch = authEpoch
         guard let current = session else { throw SupabaseAccountError.missingSession }
         do {
             return try await work(current)
         } catch SupabaseAccountError.unauthorized {
+            guard epoch == authEpoch, session?.userID == current.userID else {
+                throw SupabaseAccountError.missingSession
+            }
             let refreshed = try await remote.refresh(current)
+            guard epoch == authEpoch else { throw SupabaseAccountError.missingSession }
             session = refreshed
             persistSession(refreshed)
             return try await work(refreshed)
