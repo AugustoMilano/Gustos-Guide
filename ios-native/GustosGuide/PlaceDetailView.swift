@@ -150,6 +150,7 @@ struct PlaceMapCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Close place")
+        .accessibilityIdentifier("close-place")
     }
 
     private var place: SlimPlace? { model.place(id: placeID) }
@@ -205,6 +206,7 @@ struct PlaceProfileHeader: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Close place")
+                .accessibilityIdentifier("close-place")
             }
         }
     }

@@ -226,7 +226,7 @@ struct HomeView: View {
     private var shortcuts: some View {
         HStack(spacing: 12) {
             Button {
-                model.selectedTab = .explore
+                model.openExplore()
             } label: {
                 Label("Explore", systemImage: "map")
                     .frame(maxWidth: .infinity)

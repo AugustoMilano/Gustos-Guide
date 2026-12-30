@@ -14,7 +14,9 @@ struct ExploreView: View {
     @State private var unknownPrice = false
     @State private var sort: ExploreSort = .guide
     @State private var selectedID: String?
-    @State private var detent: PresentationDetent = AdaptiveLayout.peekDetent
+    @State private var panelDetent: ExplorePanelDetent = .peek
+    @State private var panelDragHeight: CGFloat?
+    @State private var panelDragStart: CGFloat?
     @State private var position: MapCameraPosition = .automatic
     @State private var visibleBox: AreaBox?
     @State private var pendingArea = false
@@ -32,6 +34,12 @@ struct ExploreView: View {
     @State private var mapSettleTask: Task<Void, Never>?
     @State private var containerSize: CGSize = .zero
     @State private var topSafeInset: CGFloat = 59
+    @State private var didFitCity = false
+    @State private var openedPlaceFromList = false
+    @State private var layoutTransition = false
+    @State private var exploreEntryReset = false
+    @State private var handledExploreEntrySerial = 0
+    @State private var searchEntryActive = false
     @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
@@ -48,8 +56,22 @@ struct ExploreView: View {
         )
     }
 
-    private var peekDetent: PresentationDetent {
-        AdaptiveLayout.peekDetent(compactHeight: isCompactHeight)
+    private var showsPlacesPanel: Bool {
+        ExploreNavigation.shouldPresentPlacesPanel(
+            isExploreTab: model.selectedTab == .explore,
+            pathEmpty: path.isEmpty,
+            wideLayout: usesWideLayout
+        )
+    }
+
+    private var panelHeight: CGFloat {
+        if let panelDragHeight { return panelDragHeight }
+        return ExploreNavigation.panelHeight(
+            detent: panelDetent,
+            containerHeight: max(containerSize.height, 1),
+            tabClearance: Brand.tabClearance,
+            compactHeight: isCompactHeight
+        )
     }
 
     var body: some View {
@@ -76,38 +98,67 @@ struct ExploreView: View {
             .ignoresSafeArea(edges: .top)
             .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
             .toolbarBackground(path.isEmpty ? .hidden : .automatic, for: .navigationBar)
-            .sheet(isPresented: Binding(
-                get: { path.isEmpty && !usesWideLayout },
-                set: { _ in }
-            )) {
-                sheet
-                    .presentationDetents([peekDetent, .medium, .large], selection: $detent)
-                    .presentationDragIndicator(.visible)
-                    .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-                    .presentationContentInteraction(.scrolls)
-                    .interactiveDismissDisabled()
-                    .sheet(isPresented: $showFilters) { filterSheet }
-                    .sheet(isPresented: $showCities) { CitySwitcher() }
+            .overlay(alignment: .bottom) {
+                if showsPlacesPanel {
+                    placesPanel
+                }
             }
-            .sheet(isPresented: Binding(
-                get: { usesWideLayout && showFilters },
-                set: { showFilters = $0 }
-            )) { filterSheet }
-            .sheet(isPresented: Binding(
-                get: { usesWideLayout && showCities },
-                set: { showCities = $0 }
-            )) { CitySwitcher() }
+            .sheet(isPresented: $showFilters) { filterSheet }
+            .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
             .onAppear {
-                fitCity()
+                fitCityIfNeeded(cityChanged: false)
+                applyExploreEntryIfNeeded()
                 openPendingPlace()
-                detent = peekDetent
+                if ExploreNavigation.shouldCollapsePlacesPanel(
+                    selectedID: selectedID,
+                    searchActive: searchEntryActive || searchFocused
+                ) {
+                    panelDetent = .peek
+                }
+            }
+            .onChange(of: path.isEmpty) { _, isEmpty in
+                if isEmpty {
+                    if exploreEntryReset {
+                        exploreEntryReset = false
+                        openedPlaceFromList = false
+                        layoutTransition = false
+                        return
+                    }
+                    if ExploreNavigation.shouldClearSelectionWhenPathEmpties(
+                        openedFromList: openedPlaceFromList,
+                        layoutTransition: layoutTransition
+                    ) {
+                        selectedID = nil
+                    } else {
+                        selectedID = ExploreNavigation.selectionAfterReturningFromPlace(
+                            openedFromList: false,
+                            selectedID: selectedID
+                        )
+                    }
+                    openedPlaceFromList = false
+                    layoutTransition = false
+                    panelDetent = selectedID == nil ? .peek : .medium
+                }
+            }
+            .onChange(of: model.exploreEntrySerial) { _, _ in
+                applyExploreEntryIfNeeded()
+                openPendingPlace()
+            }
+            .onChange(of: model.selectedTab) { _, tab in
+                if ExploreNavigation.shouldEndSearchEntry(isExploreTab: tab == .explore) {
+                    searchEntryActive = false
+                    searchFocused = false
+                    if selectedID == nil, path.isEmpty {
+                        panelDetent = .peek
+                    }
+                }
             }
             .onChange(of: isCompactHeight) { _, _ in
-                if detent == AdaptiveLayout.peekDetent || detent == AdaptiveLayout.compactPeekDetent {
-                    detent = peekDetent
+                if panelDetent == .peek {
+                    panelDetent = .peek
                 }
             }
             .onChange(of: usesWideLayout) { _, wide in
@@ -118,7 +169,11 @@ struct ExploreView: View {
                 selectedID = nil
                 sidebarPlaceID = nil
                 path = NavigationPath()
-                fitCity()
+                didFitCity = false
+                fitCityIfNeeded(cityChanged: true)
+            }
+            .onChange(of: model.catalogRevision) { _, _ in
+                fitCityIfNeeded(cityChanged: false)
             }
             .onChange(of: model.location.fixSerial) { _, _ in
                 focusNearMe()
@@ -142,14 +197,15 @@ struct ExploreView: View {
             exploreSidebar
             VStack(spacing: 10) {
                 HStack {
+                    mapBackButton
                     Spacer(minLength: 0)
                     nearMeButton
+                        .opacity(mapMoving ? 0 : 1)
+                        .offset(y: mapMoving ? -8 : 0)
+                        .allowsHitTesting(!mapMoving)
+                        .accessibilityHidden(mapMoving)
                 }
                 .padding(.horizontal, 16)
-                .opacity(mapMoving ? 0 : 1)
-                .offset(y: mapMoving ? -8 : 0)
-                .allowsHitTesting(!mapMoving)
-                .accessibilityHidden(mapMoving)
                 searchThisAreaButton
                 Spacer(minLength: 0)
             }
@@ -165,7 +221,7 @@ struct ExploreView: View {
             Button("Search this area") {
                 appliedArea = visibleBox
                 pendingArea = false
-                if !usesWideLayout { detent = .medium }
+                if !usesWideLayout { panelDetent = .medium }
             }
             .buttonStyle(.borderedProminent)
             .sensoryFeedback(.impact, trigger: appliedArea)
@@ -196,7 +252,7 @@ struct ExploreView: View {
                     .padding(.bottom, 4)
                     PlaceDetailView(placeID: sidebarPlaceID, zoom: zoom, hidesTabBar: false, showsNavigationBar: false)
                 }
-            } else if let selectedID {
+            } else if let selectedID, model.place(id: selectedID) != nil {
                 PlaceMapCard(placeID: selectedID) {
                     clearSelectedPlace()
                 }
@@ -264,6 +320,7 @@ struct ExploreView: View {
                             .padding(8)
                             .background(Brand.navy, in: Circle())
                     }
+                    .tag(item.id)
                 }
             }
             if let spot = model.location.spot {
@@ -290,18 +347,125 @@ struct ExploreView: View {
             revealMapChromeWhenSettled()
         }
         .onChange(of: selectedID) { _, id in
+            if let id, id.hasPrefix("c-") {
+                zoomToCluster(id)
+                selectedID = nil
+                return
+            }
             if id != nil {
+                searchEntryActive = false
                 if usesWideLayout, sidebarPlaceID != nil, sidebarPlaceID != id {
                     sidebarPlaceID = nil
                 }
-                if !usesWideLayout { detent = .medium }
+                if !usesWideLayout { panelDetent = .medium }
             } else {
                 sidebarPlaceID = nil
-                if !usesWideLayout { detent = peekDetent }
+                if !usesWideLayout, ExploreNavigation.shouldCollapsePlacesPanel(
+                    selectedID: selectedID,
+                    searchActive: searchEntryActive || searchFocused
+                ) {
+                    panelDetent = .peek
+                }
             }
         }
         .sensoryFeedback(.selection, trigger: selectedID)
         .ignoresSafeArea(edges: [.top, .bottom])
+    }
+
+    private var mapBackButton: some View {
+        Button {
+            model.leaveExplore()
+        } label: {
+            Label("Back", systemImage: "chevron.left")
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(.ultraThinMaterial, in: Capsule())
+                .overlay {
+                    Capsule()
+                        .strokeBorder(.white.opacity(0.45), lineWidth: 0.5)
+                }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Back")
+        .accessibilityIdentifier("explore-back")
+    }
+
+    private var placesPanel: some View {
+        VStack(spacing: 0) {
+            Capsule()
+                .fill(Color.secondary.opacity(0.45))
+                .frame(width: 36, height: 5)
+                .padding(.top, 10)
+                .padding(.bottom, 10)
+                .frame(maxWidth: .infinity)
+                .frame(height: 28)
+                .contentShape(Rectangle())
+                .highPriorityGesture(panelDrag)
+                .onTapGesture { cyclePanelDetent() }
+                .accessibilityLabel("Resize places")
+                .accessibilityIdentifier("explore-panel-handle")
+            sheet
+        }
+        .frame(height: panelHeight, alignment: .top)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+        .clipShape(UnevenRoundedRectangle(topLeadingRadius: 28, bottomLeadingRadius: 0, bottomTrailingRadius: 0, topTrailingRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.12), radius: 18, y: -4)
+        .padding(.bottom, Brand.tabClearance)
+    }
+
+    private var panelDrag: some Gesture {
+        DragGesture(minimumDistance: 8)
+            .onChanged { value in
+                if panelDragStart == nil {
+                    panelDragStart = ExploreNavigation.panelHeight(
+                        detent: panelDetent,
+                        containerHeight: max(containerSize.height, 1),
+                        tabClearance: Brand.tabClearance,
+                        compactHeight: isCompactHeight
+                    )
+                }
+                let proposed = (panelDragStart ?? panelHeight) - value.translation.height
+                let minHeight = ExploreNavigation.panelHeight(
+                    detent: .peek,
+                    containerHeight: max(containerSize.height, 1),
+                    tabClearance: Brand.tabClearance,
+                    compactHeight: isCompactHeight
+                )
+                let maxHeight = ExploreNavigation.panelHeight(
+                    detent: .large,
+                    containerHeight: max(containerSize.height, 1),
+                    tabClearance: Brand.tabClearance,
+                    compactHeight: isCompactHeight
+                )
+                panelDragHeight = min(maxHeight, max(minHeight, proposed))
+            }
+            .onEnded { value in
+                let current = panelDragHeight ?? panelHeight
+                panelDragHeight = nil
+                panelDragStart = nil
+                let flickedDown = value.predictedEndTranslation.height > 80
+                if selectedID != nil && flickedDown && panelDetent != .large {
+                    clearSelectedPlace()
+                    return
+                }
+                panelDetent = ExploreNavigation.snappedDetent(
+                    height: current,
+                    containerHeight: max(containerSize.height, 1),
+                    tabClearance: Brand.tabClearance,
+                    compactHeight: isCompactHeight
+                )
+            }
+    }
+
+    private func cyclePanelDetent() {
+        switch panelDetent {
+        case .peek: panelDetent = .medium
+        case .medium: panelDetent = .large
+        case .large: panelDetent = .peek
+        }
     }
 
     private var citySwitcherButton: some View {
@@ -339,16 +503,21 @@ struct ExploreView: View {
 
     private var exploreTopBar: some View {
         HStack(spacing: 10) {
+            mapBackButton
             citySwitcherButton
+                .opacity(mapMoving ? 0 : 1)
+                .offset(y: mapMoving ? -8 : 0)
+                .allowsHitTesting(!mapMoving)
+                .accessibilityHidden(mapMoving)
             Spacer(minLength: 8)
             nearMeButton
+                .opacity(mapMoving ? 0 : 1)
+                .offset(y: mapMoving ? -8 : 0)
+                .allowsHitTesting(!mapMoving)
+                .accessibilityHidden(mapMoving)
         }
         .padding(.horizontal, 16)
         .shadow(color: .black.opacity(0.08), radius: 10, y: 2)
-        .opacity(mapMoving ? 0 : 1)
-        .offset(y: mapMoving ? -8 : 0)
-        .allowsHitTesting(!mapMoving)
-        .accessibilityHidden(mapMoving)
     }
 
     private func hideMapChromeWhileMoving() {
@@ -392,7 +561,7 @@ struct ExploreView: View {
 
     private var sheet: some View {
         Group {
-            if let selectedID, !usesWideLayout {
+            if let selectedID, !usesWideLayout, model.place(id: selectedID) != nil {
                 PlaceMapCard(placeID: selectedID) {
                     clearSelectedPlace()
                 }
@@ -667,13 +836,15 @@ struct ExploreView: View {
     private func clearSelectedPlace() {
         selectedID = nil
         sidebarPlaceID = nil
+        openedPlaceFromList = false
         if !usesWideLayout {
-            detent = peekDetent
+            panelDetent = .peek
         }
     }
 
     private func openPlace(_ id: String) {
         selectedID = id
+        openedPlaceFromList = true
         if usesWideLayout {
             sidebarPlaceID = id
         } else if path.isEmpty {
@@ -681,7 +852,30 @@ struct ExploreView: View {
         }
     }
 
+    private func applyExploreEntryIfNeeded() {
+        guard model.selectedTab == .explore else { return }
+        guard model.exploreEntrySerial != handledExploreEntrySerial else { return }
+        handledExploreEntrySerial = model.exploreEntrySerial
+        guard ExploreNavigation.shouldResetExploreForIncomingLink() else { return }
+        exploreEntryReset = !path.isEmpty
+        path = NavigationPath()
+        openedPlaceFromList = false
+        layoutTransition = false
+        searchFocused = false
+        searchEntryActive = model.pendingExploreSearch
+        selectedID = nil
+        sidebarPlaceID = nil
+        panelDetent = ExploreNavigation.placesPanelDetentAfterExploreEntry(focusSearch: model.pendingExploreSearch)
+        if model.pendingExploreSearch {
+            searchVisible = true
+            searchFocused = true
+            model.pendingExploreSearch = false
+        }
+    }
+
     private func adaptExploreLayout(wide: Bool) {
+        // Keep this flag until the path handler runs. Clearing the compact path is a layout move, not Back.
+        layoutTransition = !path.isEmpty
         if wide {
             if sidebarPlaceID == nil, let selectedID, path.isEmpty == false {
                 sidebarPlaceID = selectedID
@@ -693,7 +887,7 @@ struct ExploreView: View {
             self.sidebarPlaceID = nil
         }
         if !wide {
-            detent = peekDetent
+            panelDetent = selectedID == nil ? .peek : .medium
         }
     }
 
@@ -721,14 +915,37 @@ struct ExploreView: View {
         sort = .distance
     }
 
-    private func fitCity() {
-        guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return }
+    private func zoomToCluster(_ id: String) {
+        guard let cluster = clustered.first(where: { $0.id == id }) else { return }
+        ignoreCameraUntil = Date().addingTimeInterval(1.2)
+        pendingArea = false
+        position = .region(MKCoordinateRegion(
+            center: cluster.coordinate,
+            latitudinalMeters: 1400,
+            longitudinalMeters: 1400
+        ))
+    }
+
+    private func fitCityIfNeeded(cityChanged: Bool) {
+        guard ExploreNavigation.shouldFitCityCamera(alreadyFitted: didFitCity, cityChanged: cityChanged) else { return }
+        let cities = model.listedPlaces.map(\.city.rawValue)
+        guard ExploreNavigation.placesMatchCity(placeCities: cities, city: model.city.rawValue) else {
+            didFitCity = false
+            return
+        }
+        didFitCity = ExploreNavigation.cityCameraFitCompleted(fitSucceeded: fitCity())
+    }
+
+    @discardableResult
+    private func fitCity() -> Bool {
+        guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return false }
         position = .region(MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: (box.south + box.north) / 2, longitude: (box.west + box.east) / 2),
             span: MKCoordinateSpan(latitudeDelta: max(0.08, (box.north - box.south) * 1.3), longitudeDelta: max(0.08, (box.east - box.west) * 1.3))
         ))
         pendingArea = false
         ignoreCameraUntil = Date().addingTimeInterval(1.2)
+        return true
     }
 }
 

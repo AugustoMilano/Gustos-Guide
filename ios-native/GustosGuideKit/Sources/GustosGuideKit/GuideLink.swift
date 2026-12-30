@@ -2,6 +2,9 @@ import Foundation
 
 public enum GuideLink: Equatable, Sendable {
     case home(CityID?)
+    case explore(CityID?)
+    case search(CityID?)
+    case guides(CityID?)
     case place(id: String, city: CityID?)
     case guide(slug: String, city: CityID?)
 }
@@ -54,8 +57,14 @@ public enum GuideLinkParser {
         if head == "guide", parts.count >= 2 {
             return .guide(slug: parts[1], city: city)
         }
-        if head == "guides" || head == "explore" || head == "search" {
-            return .home(city)
+        if head == "guides" {
+            return .guides(city)
+        }
+        if head == "explore" {
+            return .explore(city)
+        }
+        if head == "search" {
+            return .search(city)
         }
         return .home(city)
     }
