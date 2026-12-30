@@ -220,10 +220,10 @@
       "addedOn": "2026-12-28",
       "photos": [
         {
-          "source": "illustration",
-          "isIllustration": true,
-          "alt": "Illustration suggesting Poke at Hi Life",
-          "credit": "Illustration"
+          "source": "gusto",
+          "url": "/photos/hi-life-gusto-1.jpg",
+          "alt": "Salmon poke bowl with masago, seaweed salad, pickled ginger and spinach at Hi Life",
+          "credit": "Photo by Gusto"
         }
       ],
       "phone": "+1 (206) 201-3380",
