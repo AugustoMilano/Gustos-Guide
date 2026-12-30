@@ -87,6 +87,33 @@ struct ExploreNavigationTests {
         #expect(medium <= 402 - 72)
     }
 
+    @Test func portraitMediumStaysBelowThePeekCeiling() {
+        let peek = ExploreNavigation.panelHeight(
+            detent: .peek,
+            containerHeight: 874,
+            tabClearance: 88,
+            compactHeight: false,
+            topClearance: 111
+        )
+        let medium = ExploreNavigation.panelHeight(
+            detent: .medium,
+            containerHeight: 874,
+            tabClearance: 88,
+            compactHeight: false,
+            topClearance: 111
+        )
+        let large = ExploreNavigation.panelHeight(
+            detent: .large,
+            containerHeight: 874,
+            tabClearance: 88,
+            compactHeight: false,
+            topClearance: 111
+        )
+        #expect(medium > peek)
+        #expect(medium < large)
+        #expect(medium < 600)
+    }
+
     @Test func landscapeDetentsStayDistinct() {
         let peek = ExploreNavigation.panelHeight(
             detent: .peek,

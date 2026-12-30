@@ -83,7 +83,14 @@ public enum ExploreNavigation {
         case .medium:
             let floor: CGFloat = compactHeight ? 190 : 360
             let visible = max(floor, screen * (compactHeight ? 0.55 : 0.52))
-            return min(mediumCap, max(peekCap, visible + tabClearance))
+            let peek = panelHeight(
+                detent: .peek,
+                containerHeight: containerHeight,
+                tabClearance: tabClearance,
+                compactHeight: compactHeight,
+                topClearance: topClearance
+            )
+            return min(mediumCap, max(peek + 40, visible + tabClearance))
         case .large:
             return largeHeight
         }
