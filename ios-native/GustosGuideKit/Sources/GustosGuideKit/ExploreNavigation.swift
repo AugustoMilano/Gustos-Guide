@@ -69,16 +69,23 @@ public enum ExploreNavigation {
         // that background, so the height includes tabClearance instead of leaving a gap.
         // topClearance keeps the expanded panel below the map Back control.
         let screen = max(containerHeight, tabClearance + 180)
-        let maxHeight = max(180, screen - topClearance)
+        let largeHeight = max(160, screen - topClearance)
+        // Keep a gap between detents so a short landscape screen cannot flatten them
+        // onto the same height. Equal heights make the handle a no-op and can snap a
+        // fully expanded panel to .medium, which closes a pin card on a downward flick.
+        let mediumCap = max(140, largeHeight - 40)
+        let peekCap = max(120, mediumCap - 40)
         switch detent {
         case .peek:
-            let visible = max(280, screen * (compactHeight ? 0.34 : 0.40))
-            return min(maxHeight, visible + tabClearance)
+            let floor: CGFloat = compactHeight ? 150 : 280
+            let visible = max(floor, screen * (compactHeight ? 0.36 : 0.40))
+            return min(peekCap, visible + tabClearance)
         case .medium:
-            let visible = max(360, screen * 0.52)
-            return min(maxHeight, visible + tabClearance)
+            let floor: CGFloat = compactHeight ? 190 : 360
+            let visible = max(floor, screen * (compactHeight ? 0.55 : 0.52))
+            return min(mediumCap, max(peekCap, visible + tabClearance))
         case .large:
-            return min(maxHeight, max(280, screen - topClearance))
+            return largeHeight
         }
     }
 

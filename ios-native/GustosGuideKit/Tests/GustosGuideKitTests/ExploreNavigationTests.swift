@@ -87,6 +87,40 @@ struct ExploreNavigationTests {
         #expect(medium <= 402 - 72)
     }
 
+    @Test func landscapeDetentsStayDistinct() {
+        let peek = ExploreNavigation.panelHeight(
+            detent: .peek,
+            containerHeight: 402,
+            tabClearance: 88,
+            compactHeight: true,
+            topClearance: 52
+        )
+        let medium = ExploreNavigation.panelHeight(
+            detent: .medium,
+            containerHeight: 402,
+            tabClearance: 88,
+            compactHeight: true,
+            topClearance: 52
+        )
+        let large = ExploreNavigation.panelHeight(
+            detent: .large,
+            containerHeight: 402,
+            tabClearance: 88,
+            compactHeight: true,
+            topClearance: 52
+        )
+        #expect(peek < medium)
+        #expect(medium < large)
+        #expect(large <= 402 - 52)
+        #expect(ExploreNavigation.snappedDetent(
+            height: large,
+            containerHeight: 402,
+            tabClearance: 88,
+            compactHeight: true,
+            topClearance: 52
+        ) == .large)
+    }
+
     @Test func peekPanelCoversTheTabBarRegion() {
         let peek = ExploreNavigation.panelHeight(detent: .peek, containerHeight: 874, tabClearance: 88, compactHeight: false)
         #expect(peek >= 874 * 0.40 + 88)
