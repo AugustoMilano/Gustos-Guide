@@ -115,8 +115,11 @@ struct ExploreView: View {
                     didFitCity = true
                 }
                 openPendingPlace()
-                focusPendingSearch()
-                panelDetent = .peek
+                if model.pendingExploreSearch {
+                    focusPendingSearch()
+                } else if selectedID == nil {
+                    panelDetent = .peek
+                }
             }
             .onChange(of: path.isEmpty) { _, isEmpty in
                 if isEmpty {
