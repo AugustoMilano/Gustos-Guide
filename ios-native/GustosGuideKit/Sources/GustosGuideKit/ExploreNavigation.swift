@@ -44,9 +44,14 @@ public enum ExploreNavigation {
         focusSearch ? .large : .peek
     }
 
-    /// Search links expand the panel. Clearing a pin or reappearing must not snap that panel shut.
+    /// Search links expand the panel only while that search entry is active.
     public static func shouldCollapsePlacesPanel(selectedID: String?, searchActive: Bool) -> Bool {
         selectedID == nil && !searchActive
+    }
+
+    /// Leaving Explore ends a search-link entry so the next visit can show the map again.
+    public static func shouldEndSearchEntry(isExploreTab: Bool) -> Bool {
+        !isExploreTab
     }
 
     public static func shouldPresentPlacesPanel(isExploreTab: Bool, pathEmpty: Bool, wideLayout: Bool) -> Bool {

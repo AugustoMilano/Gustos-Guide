@@ -40,6 +40,8 @@ struct ExploreNavigationTests {
         #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: nil, searchActive: true) == false)
         #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: nil, searchActive: false) == true)
         #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: "canlis", searchActive: false) == false)
+        #expect(ExploreNavigation.shouldEndSearchEntry(isExploreTab: false))
+        #expect(ExploreNavigation.shouldEndSearchEntry(isExploreTab: true) == false)
     }
 
     @Test func backFromAListOpenedPlaceClearsThePinCard() {

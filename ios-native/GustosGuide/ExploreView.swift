@@ -147,6 +147,15 @@ struct ExploreView: View {
                 applyExploreEntryIfNeeded()
                 openPendingPlace()
             }
+            .onChange(of: model.selectedTab) { _, tab in
+                if ExploreNavigation.shouldEndSearchEntry(isExploreTab: tab == .explore) {
+                    searchEntryActive = false
+                    searchFocused = false
+                    if selectedID == nil, path.isEmpty {
+                        panelDetent = .peek
+                    }
+                }
+            }
             .onChange(of: isCompactHeight) { _, _ in
                 if panelDetent == .peek {
                     panelDetent = .peek
