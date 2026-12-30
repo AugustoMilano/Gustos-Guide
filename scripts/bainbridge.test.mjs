@@ -11,7 +11,15 @@ assert.equal(catalog.places.length, 6)
 assert.deepEqual(catalog.places.map((place) => place.id), ids)
 assert.ok(catalog.places.every((place) => place.city === 'bainbridge'))
 assert.ok(catalog.places.every((place) => place.gustoScore === null))
-assert.ok(catalog.places.every((place) => (place.photos ?? []).every((photo) => photo.isIllustration)))
+assert.ok(catalog.places.filter((place) => place.id !== 'hi-life').every((place) => (place.photos ?? []).every((photo) => photo.isIllustration)))
+assert.deepEqual(catalog.places.find((place) => place.id === 'hi-life')?.photos, [
+  {
+    source: 'gusto',
+    url: '/photos/hi-life-gusto-1.jpg',
+    alt: 'Salmon poke bowl with masago, seaweed salad, pickled ginger and spinach at Hi Life',
+    credit: 'Photo by Gusto',
+  },
+])
 assert.equal(catalog.places.find((place) => place.id === 'bainbridge-vineyards')?.publicRating?.source, 'Yelp')
 assert.equal(catalog.places.find((place) => place.id === 'bainbridge-vineyards')?.publicRating?.value, 4.2)
 for (const id of ids) {
