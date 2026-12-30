@@ -36,6 +36,9 @@ struct ExploreView: View {
     @State private var topSafeInset: CGFloat = 59
     @State private var didFitCity = false
     @State private var openedPlaceFromList = false
+    @State private var layoutTransition = false
+    @State private var exploreEntryReset = false
+    @State private var handledExploreEntrySerial = 0
     @FocusState private var searchFocused: Bool
     @Namespace private var zoom
 
@@ -99,40 +102,47 @@ struct ExploreView: View {
                     placesPanel
                 }
             }
-            .overlay(alignment: .leading) {
-                if path.isEmpty {
-                    mapEdgeBackCatcher
-                }
-            }
+            .simultaneousGesture(mapEdgeBackGesture, including: path.isEmpty ? .all : .none)
             .sheet(isPresented: $showFilters) { filterSheet }
             .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
             .onAppear {
-                if ExploreNavigation.shouldFitCityCamera(alreadyFitted: didFitCity, cityChanged: false) {
-                    fitCity()
-                    didFitCity = true
-                }
+                fitCityIfNeeded(cityChanged: false)
+                applyExploreEntryIfNeeded()
                 openPendingPlace()
-                if model.pendingExploreSearch {
-                    focusPendingSearch()
-                } else if selectedID == nil {
+                if selectedID == nil, !model.pendingExploreSearch {
                     panelDetent = .peek
                 }
             }
             .onChange(of: path.isEmpty) { _, isEmpty in
                 if isEmpty {
-                    selectedID = ExploreNavigation.selectionAfterReturningFromPlace(
+                    if exploreEntryReset {
+                        exploreEntryReset = false
+                        openedPlaceFromList = false
+                        layoutTransition = false
+                        return
+                    }
+                    if ExploreNavigation.shouldClearSelectionWhenPathEmpties(
                         openedFromList: openedPlaceFromList,
-                        selectedID: selectedID
-                    )
+                        layoutTransition: layoutTransition
+                    ) {
+                        selectedID = nil
+                    } else {
+                        selectedID = ExploreNavigation.selectionAfterReturningFromPlace(
+                            openedFromList: false,
+                            selectedID: selectedID
+                        )
+                    }
                     openedPlaceFromList = false
+                    layoutTransition = false
                     panelDetent = selectedID == nil ? .peek : .medium
                 }
             }
-            .onChange(of: model.pendingExploreSearch) { _, _ in
-                focusPendingSearch()
+            .onChange(of: model.exploreEntrySerial) { _, _ in
+                applyExploreEntryIfNeeded()
+                openPendingPlace()
             }
             .onChange(of: isCompactHeight) { _, _ in
                 if panelDetent == .peek {
@@ -147,10 +157,11 @@ struct ExploreView: View {
                 selectedID = nil
                 sidebarPlaceID = nil
                 path = NavigationPath()
-                if ExploreNavigation.shouldFitCityCamera(alreadyFitted: didFitCity, cityChanged: true) {
-                    fitCity()
-                    didFitCity = true
-                }
+                didFitCity = false
+                fitCityIfNeeded(cityChanged: true)
+            }
+            .onChange(of: model.catalogRevision) { _, _ in
+                fitCityIfNeeded(cityChanged: false)
             }
             .onChange(of: model.location.fixSerial) { _, _ in
                 focusNearMe()
@@ -363,23 +374,18 @@ struct ExploreView: View {
         .accessibilityIdentifier("explore-back")
     }
 
-    private var mapEdgeBackCatcher: some View {
-        Color.clear
-            .frame(width: 22)
-            .frame(maxHeight: .infinity)
-            .contentShape(Rectangle())
-            .gesture(
-                DragGesture(minimumDistance: 12)
-                    .onEnded { value in
-                        if ExploreNavigation.shouldLeaveMapOnEdgeSwipe(
-                            translationX: value.translation.width,
-                            translationY: value.translation.height
-                        ) {
-                            model.leaveExplore()
-                        }
-                    }
-            )
-            .accessibilityHidden(true)
+    private var mapEdgeBackGesture: some Gesture {
+        DragGesture(minimumDistance: 20, coordinateSpace: .local)
+            .onEnded { value in
+                guard path.isEmpty else { return }
+                if ExploreNavigation.shouldLeaveMapOnEdgeSwipe(
+                    startX: value.startLocation.x,
+                    translationX: value.translation.width,
+                    translationY: value.translation.height
+                ) {
+                    model.leaveExplore()
+                }
+            }
     }
 
     private var placesPanel: some View {
@@ -842,14 +848,31 @@ struct ExploreView: View {
         }
     }
 
-    private func focusPendingSearch() {
-        guard model.selectedTab == .explore, model.pendingExploreSearch else { return }
-        panelDetent = .large
-        searchFocused = true
-        model.pendingExploreSearch = false
+    private func applyExploreEntryIfNeeded() {
+        guard model.selectedTab == .explore else { return }
+        guard model.exploreEntrySerial != handledExploreEntrySerial else { return }
+        handledExploreEntrySerial = model.exploreEntrySerial
+        guard ExploreNavigation.shouldResetExploreForIncomingLink() else { return }
+        exploreEntryReset = !path.isEmpty
+        path = NavigationPath()
+        openedPlaceFromList = false
+        layoutTransition = false
+        selectedID = nil
+        sidebarPlaceID = nil
+        searchFocused = false
+        if model.pendingExploreSearch {
+            searchVisible = true
+            panelDetent = .large
+            searchFocused = true
+            model.pendingExploreSearch = false
+        } else {
+            panelDetent = .peek
+        }
     }
 
     private func adaptExploreLayout(wide: Bool) {
+        // Keep this flag until the path handler runs. Clearing the compact path is a layout move, not Back.
+        layoutTransition = !path.isEmpty
         if wide {
             if sidebarPlaceID == nil, let selectedID, path.isEmpty == false {
                 sidebarPlaceID = selectedID
@@ -861,7 +884,7 @@ struct ExploreView: View {
             self.sidebarPlaceID = nil
         }
         if !wide {
-            panelDetent = .peek
+            panelDetent = selectedID == nil ? .peek : .medium
         }
     }
 
@@ -900,14 +923,26 @@ struct ExploreView: View {
         ))
     }
 
-    private func fitCity() {
-        guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return }
+    private func fitCityIfNeeded(cityChanged: Bool) {
+        guard ExploreNavigation.shouldFitCityCamera(alreadyFitted: didFitCity, cityChanged: cityChanged) else { return }
+        let cities = model.listedPlaces.map(\.city.rawValue)
+        guard ExploreNavigation.placesMatchCity(placeCities: cities, city: model.city.rawValue) else {
+            didFitCity = false
+            return
+        }
+        didFitCity = ExploreNavigation.cityCameraFitCompleted(fitSucceeded: fitCity())
+    }
+
+    @discardableResult
+    private func fitCity() -> Bool {
+        guard let box = ExploreArea.pinBox(model.listedPlaces.map(\.coordinate)) else { return false }
         position = .region(MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: (box.south + box.north) / 2, longitude: (box.west + box.east) / 2),
             span: MKCoordinateSpan(latitudeDelta: max(0.08, (box.north - box.south) * 1.3), longitudeDelta: max(0.08, (box.east - box.west) * 1.3))
         ))
         pendingArea = false
         ignoreCameraUntil = Date().addingTimeInterval(1.2)
+        return true
     }
 }
 

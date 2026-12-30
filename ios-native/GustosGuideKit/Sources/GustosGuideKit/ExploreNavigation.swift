@@ -18,9 +18,29 @@ public enum ExploreNavigation {
         cityChanged || !alreadyFitted
     }
 
+    /// A fit only counts when the camera actually moved. Empty catalogs must retry after places load.
+    public static func cityCameraFitCompleted(fitSucceeded: Bool) -> Bool {
+        fitSucceeded
+    }
+
+    public static func placesMatchCity(placeCities: [String], city: String) -> Bool {
+        !placeCities.isEmpty && placeCities.allSatisfy { $0 == city }
+    }
+
     public static func selectionAfterReturningFromPlace(openedFromList: Bool, selectedID: String?) -> String? {
         openedFromList ? nil : selectedID
     }
+
+    /// Layout changes clear the compact navigation path so the same place can move into the sidebar.
+    public static func shouldClearSelectionWhenPathEmpties(openedFromList: Bool, layoutTransition: Bool) -> Bool {
+        openedFromList && !layoutTransition
+    }
+
+    public static func shouldResetExploreForIncomingLink() -> Bool {
+        true
+    }
+
+    public static func mapEdgeBackWidth() -> CGFloat { 24 }
 
     public static func shouldPresentPlacesPanel(isExploreTab: Bool, pathEmpty: Bool, wideLayout: Bool) -> Bool {
         isExploreTab && pathEmpty && !wideLayout
@@ -60,7 +80,12 @@ public enum ExploreNavigation {
         return options.min { abs($0.1 - height) < abs($1.1 - height) }?.0 ?? .peek
     }
 
-    public static func shouldLeaveMapOnEdgeSwipe(translationX: CGFloat, translationY: CGFloat) -> Bool {
-        translationX >= 60 && abs(translationX) > abs(translationY)
+    public static func shouldLeaveMapOnEdgeSwipe(
+        startX: CGFloat,
+        translationX: CGFloat,
+        translationY: CGFloat,
+        edgeWidth: CGFloat = mapEdgeBackWidth()
+    ) -> Bool {
+        startX <= edgeWidth && translationX >= 60 && abs(translationX) > abs(translationY)
     }
 }

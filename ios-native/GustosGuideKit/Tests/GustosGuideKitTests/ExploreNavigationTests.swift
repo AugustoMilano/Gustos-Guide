@@ -16,6 +16,24 @@ struct ExploreNavigationTests {
         #expect(ExploreNavigation.shouldFitCityCamera(alreadyFitted: true, cityChanged: true) == true)
     }
 
+    @Test func cityCameraFitRetriesUntilPlacesAreReady() {
+        #expect(ExploreNavigation.cityCameraFitCompleted(fitSucceeded: false) == false)
+        #expect(ExploreNavigation.cityCameraFitCompleted(fitSucceeded: true) == true)
+        #expect(ExploreNavigation.placesMatchCity(placeCities: [], city: "seattle") == false)
+        #expect(ExploreNavigation.placesMatchCity(placeCities: ["portland"], city: "seattle") == false)
+        #expect(ExploreNavigation.placesMatchCity(placeCities: ["seattle", "seattle"], city: "seattle") == true)
+    }
+
+    @Test func layoutChangeKeepsAListOpenedPlace() {
+        #expect(ExploreNavigation.shouldClearSelectionWhenPathEmpties(openedFromList: true, layoutTransition: true) == false)
+        #expect(ExploreNavigation.shouldClearSelectionWhenPathEmpties(openedFromList: true, layoutTransition: false) == true)
+        #expect(ExploreNavigation.shouldClearSelectionWhenPathEmpties(openedFromList: false, layoutTransition: false) == false)
+    }
+
+    @Test func exploreAndSearchLinksResetRetainedPlaceState() {
+        #expect(ExploreNavigation.shouldResetExploreForIncomingLink())
+    }
+
     @Test func backFromAListOpenedPlaceClearsThePinCard() {
         #expect(ExploreNavigation.selectionAfterReturningFromPlace(openedFromList: true, selectedID: "canlis") == nil)
     }
@@ -40,8 +58,9 @@ struct ExploreNavigationTests {
     }
 
     @Test func edgeSwipeLeavesTheMapWhenItIsMostlyHorizontal() {
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(translationX: 80, translationY: 10))
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(translationX: 20, translationY: 4) == false)
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(translationX: 80, translationY: 120) == false)
+        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 80, translationY: 10))
+        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 20, translationY: 4) == false)
+        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 80, translationY: 120) == false)
+        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 80, translationX: 80, translationY: 10) == false)
     }
 }

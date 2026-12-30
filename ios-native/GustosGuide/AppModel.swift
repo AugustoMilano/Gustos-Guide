@@ -17,6 +17,7 @@ final class AppModel {
     var pendingPlaceID: String?
     var pendingGuideSlug: String?
     var pendingExploreSearch = false
+    var exploreEntrySerial = 0
     var pendingLink: GuideLink?
     var screenshotScreen: String?
     var catalogRevision = 0
@@ -46,6 +47,7 @@ final class AppModel {
             previousTab = selectedTab
         }
         pendingExploreSearch = focusSearch
+        exploreEntrySerial += 1
         selectedTab = .explore
     }
 
