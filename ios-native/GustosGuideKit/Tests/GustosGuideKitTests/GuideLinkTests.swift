@@ -37,4 +37,15 @@ struct GuideLinkTests {
         let other = try #require(URL(string: "https://example.com/seattle/place/canlis"))
         #expect(GuideLinkParser.parse(other) == nil)
     }
+
+    @Test func parsesExploreSearchAndGuidesIndexURLs() throws {
+        let explore = try #require(URL(string: "https://gustosguide.com/seattle/explore"))
+        #expect(GuideLinkParser.parse(explore) == .explore(.seattle))
+
+        let search = try #require(URL(string: "https://gustosguide.com/#/eastside/search"))
+        #expect(GuideLinkParser.parse(search) == .search(.eastside))
+
+        let guides = try #require(URL(string: "https://www.gustosguide.com/guides"))
+        #expect(GuideLinkParser.parse(guides) == .guides(nil))
+    }
 }

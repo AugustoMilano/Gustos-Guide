@@ -22,6 +22,9 @@ struct RootView: View {
             }
         }
         .onAppear { model.refreshPlanDayPart() }
+        .onChange(of: model.selectedTab) { old, new in
+            model.rememberTabChange(from: old, to: new)
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 model.refreshPlanDayPart()

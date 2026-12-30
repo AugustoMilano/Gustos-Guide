@@ -13,8 +13,10 @@ final class AppModel {
     var loading = true
     var failed = false
     var selectedTab: AppTab = .home
+    var previousTab: AppTab = .home
     var pendingPlaceID: String?
     var pendingGuideSlug: String?
+    var pendingExploreSearch = false
     var pendingLink: GuideLink?
     var screenshotScreen: String?
     var catalogRevision = 0
@@ -33,6 +35,24 @@ final class AppModel {
     var pendingAuthURL: URL?
 
     func score(for id: String) -> Double? { scores[id] }
+
+    func rememberTabChange(from old: AppTab, to new: AppTab) {
+        guard old != new else { return }
+        previousTab = old
+    }
+
+    func openExplore(focusSearch: Bool = false) {
+        if selectedTab != .explore {
+            previousTab = selectedTab
+        }
+        pendingExploreSearch = focusSearch
+        selectedTab = .explore
+    }
+
+    func leaveExplore() {
+        let next = ExploreNavigation.tabAfterLeavingMap(previous: previousTab.returnTab)
+        selectedTab = AppTab(returnTab: next)
+    }
 
     func refreshPlanDayPart(now: Date = Date()) {
         let part = PlanMyNightEngine.dayPart(now: now)
@@ -95,6 +115,21 @@ final class AppModel {
                 await switchCity(city)
             }
             selectedTab = .home
+        case .explore(let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            }
+            openExplore()
+        case .search(let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            }
+            openExplore(focusSearch: true)
+        case .guides(let city):
+            if let city, city != self.city {
+                await switchCity(city)
+            }
+            selectedTab = .guides
         case .place(let id, let city):
             if let city, city != self.city {
                 await switchCity(city)
@@ -221,7 +256,7 @@ final class AppModel {
     private func applyScreenshotRoute() {
         switch screenshotScreen {
         case "explore":
-            selectedTab = .explore
+            openExplore()
         case "guides":
             selectedTab = .guides
         case "plan":
@@ -230,7 +265,7 @@ final class AppModel {
             selectedTab = .home
             pendingPlaceID = listedPlaces.first { $0.photo.url != nil }?.id ?? listedPlaces.first?.id
         case "explore-place":
-            selectedTab = .explore
+            openExplore()
             pendingPlaceID = listedPlaces.first { $0.photo.url != nil }?.id ?? listedPlaces.first?.id
         case "guide":
             selectedTab = .guides
@@ -243,6 +278,24 @@ final class AppModel {
 
 enum AppTab: Hashable {
     case home, explore, guides, plan
+
+    var returnTab: ExploreReturnTab {
+        switch self {
+        case .home: .home
+        case .explore: .explore
+        case .guides: .guides
+        case .plan: .plan
+        }
+    }
+
+    init(returnTab: ExploreReturnTab) {
+        switch returnTab {
+        case .home: self = .home
+        case .explore: self = .explore
+        case .guides: self = .guides
+        case .plan: self = .plan
+        }
+    }
 }
 
 enum ScreenshotLaunch {
