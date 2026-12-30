@@ -6,6 +6,7 @@ struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var showCities = false
+    @State private var showAccount = false
     @State private var path = NavigationPath()
     @State private var containerSize: CGSize = .zero
     @Namespace private var zoom
@@ -55,20 +56,33 @@ struct HomeView: View {
                     }
                     .accessibilityLabel("Switch city, \(model.city.areaTitle)")
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    AccountButton()
+                }
             }
             .sheet(isPresented: $showCities) { CitySwitcher() }
+            .sheet(isPresented: $showAccount) { AccountSheet() }
+            .sheet(isPresented: Binding(
+                get: { model.account.showSignIn },
+                set: { model.account.showSignIn = $0 }
+            )) { AccountSheet() }
             .navigationDestination(for: String.self) { id in
                 PlaceDetailView(placeID: id, zoom: zoom)
             }
             .navigationDestination(for: GuideSummary.self) { guide in
                 GuideDetailView(slug: guide.slug)
             }
-            .onChange(of: model.pendingPlaceID) { _, id in
-                guard model.selectedTab == .home, let id else { return }
-                path.append(id)
-                model.pendingPlaceID = nil
+            .onAppear { openPendingPlace() }
+            .onChange(of: model.pendingPlaceID) { _, _ in
+                openPendingPlace()
             }
         }
+    }
+
+    private func openPendingPlace() {
+        guard model.selectedTab == .home, let id = model.pendingPlaceID else { return }
+        path.append(id)
+        model.pendingPlaceID = nil
     }
 
     private var hero: some View {

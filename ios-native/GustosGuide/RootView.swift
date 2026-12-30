@@ -23,7 +23,10 @@ struct RootView: View {
         }
         .onAppear { model.refreshPlanDayPart() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.refreshPlanDayPart() }
+            if phase == .active {
+                model.refreshPlanDayPart()
+                Task { await model.refreshCatalogInBackground() }
+            }
         }
         .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in
             model.refreshPlanDayPart()

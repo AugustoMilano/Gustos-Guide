@@ -252,6 +252,7 @@ struct PlaceProfileBody: View {
                     }
                 }
             }
+            PersonalPlaceActions(placeID: placeID)
             PlaceActionRow(placeID: placeID, detail: detail)
             if let address = addressLine, !address.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {

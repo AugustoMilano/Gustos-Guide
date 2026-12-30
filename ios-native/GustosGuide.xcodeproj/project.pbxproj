@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		112F7541C7DD273F90C39970 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A14495342C1C7429D7CF609B /* AppModel.swift */; };
+		B1C2D3E4F5061728394A5B6C /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D3E4F5061728394A5B6C7D /* AccountStore.swift */; };
+		D3E4F5061728394A5B6C7D8E /* AccountViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F5061728394A5B6C7D8E9F /* AccountViews.swift */; };
 		1BFF19450FA984A23053F39B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 30E9C0AEEFDF5F385299B1BB /* PrivacyInfo.xcprivacy */; };
 		3D4A9A32CD17CA8386060ACF /* GustosGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28516D293B466D8DCF27216 /* GustosGuideApp.swift */; };
 		3F7E27CF50B9FCADDB477B15 /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9901E34344DE597A689CCC06 /* ExploreView.swift */; };
@@ -37,11 +39,14 @@
 		8A8CEF5BDA40A1F7FFF05E1F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		9901E34344DE597A689CCC06 /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
 		A14495342C1C7429D7CF609B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C2D3E4F5061728394A5B6C7D /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
+		E4F5061728394A5B6C7D8E9F /* AccountViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountViews.swift; sourceTree = "<group>"; };
 		C28516D293B466D8DCF27216 /* GustosGuideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GustosGuideApp.swift; sourceTree = "<group>"; };
 		D4C9C8425FEB883F2DF65008 /* GuidesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidesView.swift; sourceTree = "<group>"; };
 		D73BD31B622C7F498E41AECA /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		E74671BD8B16C5B7995F664B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F27DA9F02B77897D595BE7FC /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5C /* GustosGuide.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GustosGuide.entitlements; sourceTree = "<group>"; };
 		F6B4156CD5F8FF0B04BEF3A1 /* GustosGuideKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GustosGuideKit; path = GustosGuideKit; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -76,11 +81,14 @@
 		750DC0C57716C0CCEDF20F6A /* GustosGuide */ = {
 			isa = PBXGroup;
 			children = (
+				C2D3E4F5061728394A5B6C7D /* AccountStore.swift */,
+				E4F5061728394A5B6C7D8E9F /* AccountViews.swift */,
 				A14495342C1C7429D7CF609B /* AppModel.swift */,
 				E74671BD8B16C5B7995F664B /* Assets.xcassets */,
 				D73BD31B622C7F498E41AECA /* Components.swift */,
 				9901E34344DE597A689CCC06 /* ExploreView.swift */,
 				D4C9C8425FEB883F2DF65008 /* GuidesView.swift */,
+				A1B2C3D4E5F60718293A4B5C /* GustosGuide.entitlements */,
 				C28516D293B466D8DCF27216 /* GustosGuideApp.swift */,
 				022F176448C2F101CD236C6E /* HomeView.swift */,
 				F27DA9F02B77897D595BE7FC /* LocationService.swift */,
@@ -190,6 +198,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B1C2D3E4F5061728394A5B6C /* AccountStore.swift in Sources */,
+				D3E4F5061728394A5B6C7D8E /* AccountViews.swift in Sources */,
 				112F7541C7DD273F90C39970 /* AppModel.swift in Sources */,
 				3FD46FDB1E085CF2EF6216BA /* Components.swift in Sources */,
 				3F7E27CF50B9FCADDB477B15 /* ExploreView.swift in Sources */,
@@ -278,9 +288,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GustosGuide/GustosGuide.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = AU6SYJCR94;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = GustosGuide/Info.plist;
@@ -288,7 +299,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gustosguide.app;
 				PRODUCT_NAME = GustosGuide;
 				SDKROOT = iphoneos;
@@ -302,9 +313,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GustosGuide/GustosGuide.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = AU6SYJCR94;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = GustosGuide/Info.plist;
@@ -312,7 +324,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gustosguide.app;
 				PRODUCT_NAME = GustosGuide;
 				SDKROOT = iphoneos;

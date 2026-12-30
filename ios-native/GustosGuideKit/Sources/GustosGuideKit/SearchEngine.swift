@@ -52,6 +52,19 @@ public struct ExploreFilters: Sendable, Equatable {
     }
 }
 
+public struct RegionSearchHit: Identifiable, Sendable, Hashable {
+    public var place: SlimPlace
+    /// Set when the place lives on a sibling guide in the same region.
+    public var areaLabel: String?
+
+    public var id: String { place.id }
+
+    public init(place: SlimPlace, areaLabel: String? = nil) {
+        self.place = place
+        self.areaLabel = areaLabel
+    }
+}
+
 public enum SearchEngine {
     public static func matchesPrice(_ place: SlimPlace, choice: PriceChoice) -> Bool {
         if !choice.isActive { return true }
@@ -65,17 +78,19 @@ public enum SearchEngine {
         filters: ExploreFilters,
         now: Date = Date(),
         area: AreaBox? = nil,
+        allowedCities: Set<CityID>? = nil,
         scoreOf: (String) -> Double? = { _ in nil },
         distanceOf: (SlimPlace) -> Double? = { _ in nil }
     ) -> [SlimPlace] {
+        let cities = allowedCities ?? [city]
         var pool = places.filter { place in
-            guard place.isListed, place.city == city else { return false }
+            guard place.isListed, cities.contains(place.city) else { return false }
             if let cuisine = filters.cuisine, !cuisine.isEmpty, !place.cuisine.contains(cuisine) { return false }
             if let type = filters.placeType, !type.isEmpty, place.placeType.caseInsensitiveCompare(type) != .orderedSame {
                 return false
             }
             if !matchesPrice(place, choice: filters.price) { return false }
-            if filters.openNow && !HoursEngine.isPlaceOpen(place, now: now, area: city) { return false }
+            if filters.openNow && !HoursEngine.isPlaceOpen(place, now: now, area: place.city) { return false }
             if let area, !ExploreArea.insideArea(place.coordinate, box: area) { return false }
             return true
         }
@@ -84,6 +99,50 @@ public enum SearchEngine {
             pool = search(query: query, places: pool, scoreOf: scoreOf)
         }
         return sort(pool, sort: filters.sort, scoreOf: scoreOf, distanceOf: distanceOf)
+    }
+
+    /// Current-guide matches first, then sibling-guide matches labeled with their area.
+    public static func regionSearch(
+        city: CityID,
+        currentPlaces: [SlimPlace],
+        regionPlaces: [SlimPlace],
+        filters: ExploreFilters,
+        now: Date = Date(),
+        area: AreaBox? = nil,
+        scoreOf: (String) -> Double? = { _ in nil },
+        distanceOf: (SlimPlace) -> Double? = { _ in nil }
+    ) -> [RegionSearchHit] {
+        let current = filter(
+            places: currentPlaces,
+            city: city,
+            filters: filters,
+            now: now,
+            area: area,
+            scoreOf: scoreOf,
+            distanceOf: distanceOf
+        ).map { RegionSearchHit(place: $0) }
+
+        let query = filters.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let siblings = city.region.areas.filter { $0 != city }
+        guard !query.isEmpty, !siblings.isEmpty else { return current }
+
+        // Sibling hits should still appear when the map is framed on the current guide.
+        let siblingPlaces = filter(
+            places: regionPlaces,
+            city: city,
+            filters: filters,
+            now: now,
+            area: nil,
+            allowedCities: Set(siblings),
+            scoreOf: scoreOf,
+            distanceOf: distanceOf
+        )
+        let seen = Set(current.map(\.id))
+        let labeled = siblingPlaces.compactMap { place -> RegionSearchHit? in
+            guard !seen.contains(place.id) else { return nil }
+            return RegionSearchHit(place: place, areaLabel: place.city.name)
+        }
+        return current + labeled
     }
 
     public static func search(

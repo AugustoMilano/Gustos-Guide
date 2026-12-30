@@ -10,6 +10,14 @@ struct GustosGuideApp: App {
                 .environment(model)
                 .tint(Brand.coral)
                 .task { await model.bootstrap() }
+                .onOpenURL { url in
+                    model.handleOpenURL(url)
+                }
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    if let url = activity.webpageURL {
+                        model.handleOpenURL(url)
+                    }
+                }
         }
     }
 }

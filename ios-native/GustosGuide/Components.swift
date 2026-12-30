@@ -54,6 +54,7 @@ struct PlaceRow: View {
     let place: SlimPlace
     let score: Double?
     var distance: String? = nil
+    var areaLabel: String? = nil
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -91,7 +92,7 @@ struct PlaceRow: View {
     }
 
     private var meta: String {
-        [place.neighborhood, place.cuisine.first.map(GuideFormat.cuisineLabel), GuideFormat.priceLabel(place.price), distance]
+        [areaLabel, place.neighborhood, place.cuisine.first.map(GuideFormat.cuisineLabel), GuideFormat.priceLabel(place.price), distance]
             .compactMap { value in
                 guard let value, !value.isEmpty else { return nil }
                 return value

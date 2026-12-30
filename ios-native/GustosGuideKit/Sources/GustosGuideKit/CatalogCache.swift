@@ -12,9 +12,29 @@ public actor CatalogCache {
         if let root {
             self.root = root
         } else {
-            let base = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first
+            // Application Support survives cache purges, so a saved catalog still opens offline.
+            let support = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+                ?? fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first
                 ?? URL(fileURLWithPath: NSTemporaryDirectory())
-            self.root = base.appendingPathComponent("GustosGuideCatalog", isDirectory: true)
+            self.root = support.appendingPathComponent("GustosGuideCatalog", isDirectory: true)
+        }
+    }
+
+    /// Copy a catalog that still lives in Caches into Application Support, once.
+    public func migrateFromCachesIfNeeded() throws {
+        try prepare()
+        let caches = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first
+        guard let caches else { return }
+        let legacy = caches.appendingPathComponent("GustosGuideCatalog", isDirectory: true)
+        guard fileManager.fileExists(atPath: legacy.path) else { return }
+        let existing = (try? fileManager.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
+        let hasCatalog = existing.contains { $0.lastPathComponent != "version" }
+        guard !hasCatalog else { return }
+        let files = (try? fileManager.contentsOfDirectory(at: legacy, includingPropertiesForKeys: nil)) ?? []
+        for file in files {
+            let dest = root.appendingPathComponent(file.lastPathComponent)
+            if fileManager.fileExists(atPath: dest.path) { continue }
+            try? fileManager.copyItem(at: file, to: dest)
         }
     }
 
