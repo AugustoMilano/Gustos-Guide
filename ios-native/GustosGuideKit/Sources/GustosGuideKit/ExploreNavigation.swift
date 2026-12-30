@@ -40,6 +40,15 @@ public enum ExploreNavigation {
         true
     }
 
+    public static func placesPanelDetentAfterExploreEntry(focusSearch: Bool) -> ExplorePanelDetent {
+        focusSearch ? .large : .peek
+    }
+
+    /// Search links expand the panel. Clearing a pin or reappearing must not snap that panel shut.
+    public static func shouldCollapsePlacesPanel(selectedID: String?, searchActive: Bool) -> Bool {
+        selectedID == nil && !searchActive
+    }
+
     public static func mapEdgeBackWidth() -> CGFloat { 24 }
 
     public static func shouldPresentPlacesPanel(isExploreTab: Bool, pathEmpty: Bool, wideLayout: Bool) -> Bool {

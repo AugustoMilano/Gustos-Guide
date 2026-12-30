@@ -34,6 +34,14 @@ struct ExploreNavigationTests {
         #expect(ExploreNavigation.shouldResetExploreForIncomingLink())
     }
 
+    @Test func searchLinksKeepThePlacesPanelExpanded() {
+        #expect(ExploreNavigation.placesPanelDetentAfterExploreEntry(focusSearch: true) == .large)
+        #expect(ExploreNavigation.placesPanelDetentAfterExploreEntry(focusSearch: false) == .peek)
+        #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: nil, searchActive: true) == false)
+        #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: nil, searchActive: false) == true)
+        #expect(ExploreNavigation.shouldCollapsePlacesPanel(selectedID: "canlis", searchActive: false) == false)
+    }
+
     @Test func backFromAListOpenedPlaceClearsThePinCard() {
         #expect(ExploreNavigation.selectionAfterReturningFromPlace(openedFromList: true, selectedID: "canlis") == nil)
     }
