@@ -64,11 +64,4 @@ struct ExploreNavigationTests {
         #expect(large <= 874 - 88 - 108)
         #expect(large > peek)
     }
-
-    @Test func edgeSwipeLeavesTheMapWhenItIsMostlyHorizontal() {
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 80, translationY: 10))
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 20, translationY: 4) == false)
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 12, translationX: 80, translationY: 120) == false)
-        #expect(ExploreNavigation.shouldLeaveMapOnEdgeSwipe(startX: 80, translationX: 80, translationY: 10) == false)
-    }
 }

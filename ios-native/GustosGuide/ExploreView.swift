@@ -1,6 +1,5 @@
 import MapKit
 import SwiftUI
-import UIKit
 import GustosGuideKit
 
 struct ExploreView: View {
@@ -104,14 +103,6 @@ struct ExploreView: View {
                     placesPanel
                 }
             }
-            .overlay {
-                MapEdgeBackHost(enabled: path.isEmpty && model.selectedTab == .explore) {
-                    model.leaveExplore()
-                }
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-            }
-            .simultaneousGesture(mapEdgeBackGesture, including: path.isEmpty ? .all : .none)
             .sheet(isPresented: $showFilters) { filterSheet }
             .sheet(isPresented: $showCities) { CitySwitcher() }
             .navigationDestination(for: String.self) { id in
@@ -390,20 +381,6 @@ struct ExploreView: View {
         .buttonStyle(.plain)
         .accessibilityLabel("Back")
         .accessibilityIdentifier("explore-back")
-    }
-
-    private var mapEdgeBackGesture: some Gesture {
-        DragGesture(minimumDistance: 20, coordinateSpace: .local)
-            .onEnded { value in
-                guard path.isEmpty else { return }
-                if ExploreNavigation.shouldLeaveMapOnEdgeSwipe(
-                    startX: value.startLocation.x,
-                    translationX: value.translation.width,
-                    translationY: value.translation.height
-                ) {
-                    model.leaveExplore()
-                }
-            }
     }
 
     private var placesPanel: some View {
@@ -979,109 +956,4 @@ private struct MapCluster: Identifiable {
 private struct ListScrollSample: Equatable {
     var offset: CGFloat
     var canScroll: Bool
-}
-
-/// Installs a screen-edge back recognizer on the window so MapKit cannot swallow the swipe,
-/// while hit testing still reaches the map, list, and iPad sidebar.
-private struct MapEdgeBackHost: UIViewRepresentable {
-    var enabled: Bool
-    var onBack: () -> Void
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(onBack: onBack)
-    }
-
-    func makeUIView(context: Context) -> EdgeBackView {
-        let view = EdgeBackView()
-        view.coordinator = context.coordinator
-        view.isEnabled = enabled
-        return view
-    }
-
-    func updateUIView(_ uiView: EdgeBackView, context: Context) {
-        context.coordinator.onBack = onBack
-        uiView.coordinator = context.coordinator
-        uiView.isEnabled = enabled
-        uiView.syncRecognizer()
-    }
-
-    static func dismantleUIView(_ uiView: EdgeBackView, coordinator: Coordinator) {
-        uiView.removeRecognizer()
-    }
-
-    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
-        var onBack: () -> Void
-
-        init(onBack: @escaping () -> Void) {
-            self.onBack = onBack
-        }
-
-        func gestureRecognizer(
-            _ gestureRecognizer: UIGestureRecognizer,
-            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
-        ) -> Bool {
-            true
-        }
-    }
-}
-
-private final class EdgeBackView: UIView {
-    weak var coordinator: MapEdgeBackHost.Coordinator?
-    var isEnabled = false
-    private var recognizer: UIScreenEdgePanGestureRecognizer?
-
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        backgroundColor = .clear
-        isUserInteractionEnabled = false
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    override func didMoveToWindow() {
-        super.didMoveToWindow()
-        syncRecognizer()
-    }
-
-    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        nil
-    }
-
-    func syncRecognizer() {
-        guard isEnabled, window != nil else {
-            removeRecognizer()
-            return
-        }
-        if recognizer == nil, let window {
-            let pan = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(handleEdgePan(_:)))
-            pan.edges = .left
-            pan.cancelsTouchesInView = false
-            pan.delegate = coordinator
-            window.addGestureRecognizer(pan)
-            recognizer = pan
-        }
-        recognizer?.isEnabled = isEnabled
-        recognizer?.delegate = coordinator
-    }
-
-    func removeRecognizer() {
-        if let recognizer {
-            recognizer.view?.removeGestureRecognizer(recognizer)
-        }
-        recognizer = nil
-    }
-
-    @objc private func handleEdgePan(_ gesture: UIScreenEdgePanGestureRecognizer) {
-        guard isEnabled, gesture.state == .ended else { return }
-        let translation = gesture.translation(in: gesture.view)
-        if ExploreNavigation.shouldLeaveMapOnEdgeSwipe(
-            startX: 0,
-            translationX: translation.x,
-            translationY: translation.y
-        ) {
-            coordinator?.onBack()
-        }
-    }
 }

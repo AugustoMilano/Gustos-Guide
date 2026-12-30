@@ -49,8 +49,6 @@ public enum ExploreNavigation {
         selectedID == nil && !searchActive
     }
 
-    public static func mapEdgeBackWidth() -> CGFloat { 24 }
-
     public static func shouldPresentPlacesPanel(isExploreTab: Bool, pathEmpty: Bool, wideLayout: Bool) -> Bool {
         isExploreTab && pathEmpty && !wideLayout
     }
@@ -87,14 +85,5 @@ public enum ExploreNavigation {
             ))
         }
         return options.min { abs($0.1 - height) < abs($1.1 - height) }?.0 ?? .peek
-    }
-
-    public static func shouldLeaveMapOnEdgeSwipe(
-        startX: CGFloat,
-        translationX: CGFloat,
-        translationY: CGFloat,
-        edgeWidth: CGFloat = mapEdgeBackWidth()
-    ) -> Bool {
-        startX <= edgeWidth && translationX >= 60 && abs(translationX) > abs(translationY)
     }
 }
