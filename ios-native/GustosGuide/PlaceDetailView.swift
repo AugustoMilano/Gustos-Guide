@@ -73,6 +73,7 @@ struct PlaceMapCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let placeID: String
+    var bottomInset: CGFloat = 28
     var onClose: () -> Void
     @State private var detail: PlaceDetail?
     @State private var photoPage = 0
@@ -105,7 +106,7 @@ struct PlaceMapCard: View {
             ScrollView {
                 PlaceProfileBody(placeID: placeID, detail: detail, hoursExpandable: true)
                     .padding(.horizontal, Brand.pagePad)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, bottomInset)
             }
         }
     }
@@ -126,7 +127,7 @@ struct PlaceMapCard: View {
                 .padding(.horizontal, Brand.pagePad)
             }
             .padding(.top, photoTopInset)
-            .padding(.bottom, 28)
+            .padding(.bottom, bottomInset)
         }
         .overlay(alignment: .topTrailing) {
             photoCloseButton

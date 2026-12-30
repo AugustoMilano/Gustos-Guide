@@ -34,6 +34,9 @@ struct ExploreView: View {
     @State private var mapSettleTask: Task<Void, Never>?
     @State private var containerSize: CGSize = .zero
     @State private var topSafeInset: CGFloat = 59
+    @State private var bottomSafeInset: CGFloat = Brand.tabClearance
+    @State private var containerGlobalMaxY: CGFloat = 0
+    @State private var screenGlobalMaxY: CGFloat = 0
     @State private var didFitCity = false
     @State private var openedPlaceFromList = false
     @State private var layoutTransition = false
@@ -64,13 +67,31 @@ struct ExploreView: View {
         )
     }
 
+    private var panelBottomClearance: CGFloat {
+        max(bottomSafeInset, Brand.tabClearance)
+    }
+
+    private var bottomGapBelowContainer: CGFloat {
+        guard screenGlobalMaxY > 0, containerGlobalMaxY > 0 else { return bottomSafeInset }
+        return max(0, screenGlobalMaxY - containerGlobalMaxY)
+    }
+
+    private var panelScreenHeight: CGFloat {
+        max(containerSize.height, 1) + bottomGapBelowContainer
+    }
+
+    private var panelTopClearance: CGFloat {
+        topSafeInset + 52
+    }
+
     private var panelHeight: CGFloat {
         if let panelDragHeight { return panelDragHeight }
         return ExploreNavigation.panelHeight(
             detent: panelDetent,
-            containerHeight: max(containerSize.height, 1),
-            tabClearance: Brand.tabClearance,
-            compactHeight: isCompactHeight
+            containerHeight: panelScreenHeight,
+            tabClearance: panelBottomClearance,
+            compactHeight: isCompactHeight,
+            topClearance: panelTopClearance
         )
     }
 
@@ -90,10 +111,29 @@ struct ExploreView: View {
                 containerSize = size
             }
             .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.frame(in: .global).maxY
+            } action: { maxY in
+                if maxY > 0 { containerGlobalMaxY = maxY }
+            }
+            .background {
+                Color.clear
+                    .ignoresSafeArea()
+                    .onGeometryChange(for: CGFloat.self) { proxy in
+                        proxy.frame(in: .global).maxY
+                    } action: { maxY in
+                        if maxY > 0 { screenGlobalMaxY = maxY }
+                    }
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
                 proxy.safeAreaInsets.top
             } action: { inset in
                 // The Explore root ignores the top safe area, so a reported 0 is not a real inset.
                 if inset > 0 { topSafeInset = inset }
+            }
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.safeAreaInsets.bottom
+            } action: { inset in
+                if inset > 0 { bottomSafeInset = inset }
             }
             .ignoresSafeArea(edges: .top)
             .toolbar(path.isEmpty ? .hidden : .visible, for: .navigationBar)
@@ -413,7 +453,7 @@ struct ExploreView: View {
         .background(.regularMaterial)
         .clipShape(UnevenRoundedRectangle(topLeadingRadius: 28, bottomLeadingRadius: 0, bottomTrailingRadius: 0, topTrailingRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.12), radius: 18, y: -4)
-        .padding(.bottom, Brand.tabClearance)
+        .ignoresSafeArea(edges: .bottom)
     }
 
     private var panelDrag: some Gesture {
@@ -422,23 +462,26 @@ struct ExploreView: View {
                 if panelDragStart == nil {
                     panelDragStart = ExploreNavigation.panelHeight(
                         detent: panelDetent,
-                        containerHeight: max(containerSize.height, 1),
-                        tabClearance: Brand.tabClearance,
-                        compactHeight: isCompactHeight
+                        containerHeight: panelScreenHeight,
+                        tabClearance: panelBottomClearance,
+                        compactHeight: isCompactHeight,
+                        topClearance: panelTopClearance
                     )
                 }
                 let proposed = (panelDragStart ?? panelHeight) - value.translation.height
                 let minHeight = ExploreNavigation.panelHeight(
                     detent: .peek,
-                    containerHeight: max(containerSize.height, 1),
-                    tabClearance: Brand.tabClearance,
-                    compactHeight: isCompactHeight
+                    containerHeight: panelScreenHeight,
+                    tabClearance: panelBottomClearance,
+                    compactHeight: isCompactHeight,
+                    topClearance: panelTopClearance
                 )
                 let maxHeight = ExploreNavigation.panelHeight(
                     detent: .large,
-                    containerHeight: max(containerSize.height, 1),
-                    tabClearance: Brand.tabClearance,
-                    compactHeight: isCompactHeight
+                    containerHeight: panelScreenHeight,
+                    tabClearance: panelBottomClearance,
+                    compactHeight: isCompactHeight,
+                    topClearance: panelTopClearance
                 )
                 panelDragHeight = min(maxHeight, max(minHeight, proposed))
             }
@@ -453,9 +496,10 @@ struct ExploreView: View {
                 }
                 panelDetent = ExploreNavigation.snappedDetent(
                     height: current,
-                    containerHeight: max(containerSize.height, 1),
-                    tabClearance: Brand.tabClearance,
-                    compactHeight: isCompactHeight
+                    containerHeight: panelScreenHeight,
+                    tabClearance: panelBottomClearance,
+                    compactHeight: isCompactHeight,
+                    topClearance: panelTopClearance
                 )
             }
     }
@@ -562,7 +606,7 @@ struct ExploreView: View {
     private var sheet: some View {
         Group {
             if let selectedID, !usesWideLayout, model.place(id: selectedID) != nil {
-                PlaceMapCard(placeID: selectedID) {
+                PlaceMapCard(placeID: selectedID, bottomInset: panelBottomClearance) {
                     clearSelectedPlace()
                 }
                 .id(selectedID)
@@ -603,6 +647,7 @@ struct ExploreView: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
+            .contentMargins(.bottom, panelBottomClearance, for: .scrollContent)
             .clipped()
             .onScrollGeometryChange(for: ListScrollSample.self) { geometry in
                 ListScrollSample(

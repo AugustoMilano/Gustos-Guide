@@ -62,16 +62,37 @@ public enum ExploreNavigation {
         detent: ExplorePanelDetent,
         containerHeight: CGFloat,
         tabClearance: CGFloat,
-        compactHeight: Bool
+        compactHeight: Bool,
+        topClearance: CGFloat = 108
     ) -> CGFloat {
-        let available = max(180, containerHeight - tabClearance)
+        // Panel height is measured to the bottom of the screen. The tab bar floats over
+        // that background, so the height includes tabClearance instead of leaving a gap.
+        // topClearance keeps the expanded panel below the map Back control.
+        let screen = max(containerHeight, tabClearance + 180)
+        let largeHeight = max(160, screen - topClearance)
+        // Keep a gap between detents so a short landscape screen cannot flatten them
+        // onto the same height. Equal heights make the handle a no-op and can snap a
+        // fully expanded panel to .medium, which closes a pin card on a downward flick.
+        let mediumCap = max(140, largeHeight - 40)
+        let peekCap = max(120, mediumCap - 40)
         switch detent {
         case .peek:
-            return min(available, max(148, containerHeight * (compactHeight ? 0.22 : 0.28)))
+            let floor: CGFloat = compactHeight ? 150 : 280
+            let visible = max(floor, screen * (compactHeight ? 0.36 : 0.40))
+            return min(peekCap, visible + tabClearance)
         case .medium:
-            return min(available, max(280, containerHeight * 0.50))
+            let floor: CGFloat = compactHeight ? 190 : 360
+            let visible = max(floor, screen * (compactHeight ? 0.55 : 0.52))
+            let peek = panelHeight(
+                detent: .peek,
+                containerHeight: containerHeight,
+                tabClearance: tabClearance,
+                compactHeight: compactHeight,
+                topClearance: topClearance
+            )
+            return min(mediumCap, max(peek + 40, visible + tabClearance))
         case .large:
-            return max(220, available - 108)
+            return largeHeight
         }
     }
 
@@ -79,14 +100,16 @@ public enum ExploreNavigation {
         height: CGFloat,
         containerHeight: CGFloat,
         tabClearance: CGFloat,
-        compactHeight: Bool
+        compactHeight: Bool,
+        topClearance: CGFloat = 108
     ) -> ExplorePanelDetent {
         let options = ExplorePanelDetent.allCases.map { detent in
             (detent, panelHeight(
                 detent: detent,
                 containerHeight: containerHeight,
                 tabClearance: tabClearance,
-                compactHeight: compactHeight
+                compactHeight: compactHeight,
+                topClearance: topClearance
             ))
         }
         return options.min { abs($0.1 - height) < abs($1.1 - height) }?.0 ?? .peek
