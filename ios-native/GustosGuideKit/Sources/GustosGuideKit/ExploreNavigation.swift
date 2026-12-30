@@ -64,14 +64,18 @@ public enum ExploreNavigation {
         tabClearance: CGFloat,
         compactHeight: Bool
     ) -> CGFloat {
-        let available = max(180, containerHeight - tabClearance)
+        // Panel height is measured to the bottom of the screen. The tab bar floats over
+        // that background, so the height includes tabClearance instead of leaving a gap.
+        let screen = max(containerHeight, tabClearance + 180)
         switch detent {
         case .peek:
-            return min(available, max(148, containerHeight * (compactHeight ? 0.22 : 0.28)))
+            let visible = max(280, screen * (compactHeight ? 0.34 : 0.40))
+            return min(screen - 96, visible + tabClearance)
         case .medium:
-            return min(available, max(280, containerHeight * 0.50))
+            let visible = max(360, screen * 0.52)
+            return min(screen - 72, visible + tabClearance)
         case .large:
-            return max(220, available - 108)
+            return max(280, screen - 96)
         }
     }
 

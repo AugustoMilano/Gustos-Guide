@@ -62,8 +62,14 @@ struct ExploreNavigationTests {
     @Test func panelLeavesRoomForTheTabBar() {
         let peek = ExploreNavigation.panelHeight(detent: .peek, containerHeight: 874, tabClearance: 88, compactHeight: false)
         let large = ExploreNavigation.panelHeight(detent: .large, containerHeight: 874, tabClearance: 88, compactHeight: false)
-        #expect(peek < 874 * 0.35)
-        #expect(large <= 874 - 88 - 108)
+        #expect(peek > 88 + 260)
+        #expect(peek < 874 * 0.62)
+        #expect(large <= 874 - 96)
         #expect(large > peek)
+    }
+
+    @Test func peekPanelCoversTheTabBarRegion() {
+        let peek = ExploreNavigation.panelHeight(detent: .peek, containerHeight: 874, tabClearance: 88, compactHeight: false)
+        #expect(peek >= 874 * 0.40 + 88)
     }
 }
